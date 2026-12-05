@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك: القيمة المكانية</title><style>html,body{margin:0}body{background:#f4f6f5;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#1d2a27}
+
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;text-align:center;color:#0b6b57;margin:6px 0}
+.bar{height:10px;background:#d9e5e2;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#0b6b57;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#456}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002}
+.q{font-size:1.1rem;margin-bottom:10px}
+.num{font-size:1.7rem;font-weight:bold;letter-spacing:3px;text-align:center;direction:ltr;color:#0b4f8a;margin:8px 0}
+.hl{color:#d1311f;text-decoration:underline}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #b8cbc7;background:#fff;border-radius:11px;cursor:pointer;min-height:48px}
+.opt.dir{direction:ltr}
+.opt:active{background:#eef6f4}
+.opt.ok{background:#d7f3e1;border-color:#1c9a55}
+.opt.bad{background:#fde0dd;border-color:#d1311f}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;padding:10px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#0b6b57;color:#fff;cursor:pointer;min-height:48px}
+.res{text-align:center}
+.res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
+.foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
+</style></head><body>
+<div class="wrap">
+<h1>🎯 اختبر نفسك: القيمة المكانية</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+function initQuiz(rootEl){
+var document={getElementById:function(i){return rootEl.querySelector("#"+i)}};
+try{
+
+var NAMES=["الآحاد","العشرات","المئات","آحاد الألوف","عشرات الألوف","مئات الألوف"];
+var AD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){var s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+// number with distinct digits, no leading zero
+function mkNum(len,zero){var d=shuffle([0,1,2,3,4,5,6,7,8,9]);
+  if(zero){ // ensure a zero inside (not first)
+    d=d.filter(function(x){return x!==0});d=d.slice(0,len-1);d.splice(ri(1,len-1),0,0);
+  }else{d=d.filter(function(x){return x!==0}).slice(0,len)}
+  if(d[0]===0)d.push(d.shift());
+  return d}
+function digStr(d){return d.join("")}
+function place(d,i){return d.length-1-i} // index->place idx (0=ones)
+function val(d,i){return d[i]*Math.pow(10,place(d,i))}
+function expanded(d){var t=[];for(var i=0;i<d.length;i++)if(d[i]!==0)t.push(d[i]*Math.pow(10,place(d,i)));return t.join(" + ")}
+function numHTML(d,hi){return d.map(function(x,i){return i===hi?'<span class="hl">'+ar(x)+'</span>':ar(x)}).join("")}
+function mk(q,numHtml,correct,wrong,fbOk,fbBad,dir){
+  var o=uniq([correct].concat(wrong)).slice(0,4);
+  if(o.indexOf(correct)<0)o[0]=correct;
+  return {q:q,num:numHtml,opts:shuffle(o.slice()),a:correct,ok:fbOk,bad:fbBad,dir:dir}}
+var gens=[
+ function(){var d=mkNum(ri(5,6));var i=ri(0,d.length-1);var p=place(d,i);var v=val(d,i);
+  var w=[];for(var k=0;k<d.length;k++){if(k!==p)w.push(d[i]*Math.pow(10,k))}w.push(d[i]);
+  return mk("ما قيمة الرقم الملوّن بالأحمر في العدد؟",numHTML(d,i),ar(v),shuffle(w).map(ar).slice(0,3),
+   "أحسنت! الرقم "+ar(d[i])+" في منزلة "+NAMES[p]+"، فقيمته "+ar(v)+".",
+   "الرقم "+ar(d[i])+" في منزلة "+NAMES[p]+"، فقيمته "+ar(v)+". حدّد المنزلة أولًا ثم اكتب القيمة.",true)},
+ function(){var d=mkNum(ri(5,6));var i=ri(0,d.length-1);var p=place(d,i);
+  var w=NAMES.filter(function(n,k){return k<d.length&&k!==p});
+  return mk("ما اسم منزلة الرقم الملوّن بالأحمر؟",numHTML(d,i),NAMES[p],shuffle(w).slice(0,3),
+   "صحيح! الرقم "+ar(d[i])+" في منزلة "+NAMES[p]+".","الرقم "+ar(d[i])+" في منزلة "+NAMES[p]+". عُدّ المنازل من اليمين: الآحاد ثم العشرات ثم المئات...",false)},
+ function(){var d=mkNum(6,true);var good=expanded(d);
+  var d2=d.slice();var i=ri(0,5);var j=(i+ri(1,4))%6;var t=d2[i];d2[i]=d2[j];d2[j]=t;
+  var w=[];
+  // wrong 1: shift one term by a place
+  var terms=good.split(" + ");var t1=terms.slice();var k=ri(0,t1.length-1);t1[k]=String(Number(t1[k])*10>=1000000?Number(t1[k])/10:Number(t1[k])*10);w.push(t1.join(" + "));
+  var t2=terms.slice();var m=ri(0,t2.length-1);t2[m]=String(Number(t2[m])>=10?Number(t2[m])/10:Number(t2[m])*10);w.push(t2.join(" + "));
+  // wrong 3: swapped digits
+  w.push(expanded(d2));
+  return mk("ما الصيغة التحليلية للعدد "+ar(digStr(d))+"؟",null,ar(good),w.map(ar),
+   "ممتاز! الصفر لا يضيف حدًّا، لكنه يحفظ مكان المنزلة.",
+   "الصيغة الصحيحة: "+ar(good)+". انتبه إلى منزلة كل رقم، ولا تكتب حدًّا قيمته صفر.",true)},
+ function(){var d=mkNum(6,false);var i=ri(1,4);var terms=[];
+  for(var k=0;k<6;k++)terms.push(val(d,k));
+  var miss=terms[i];var shown=terms.map(function(x,k){return k===i?"......":x});
+  var w=[miss*10,miss/10,d[i]*Math.pow(10,(place(d,i)+2)%6)];
+  var str=shown.map(function(x){return typeof x==="number"?ar(x):x}).join(" + ");
+  return mk("ما الحد الناقص في الصيغة التحليلية للعدد "+ar(digStr(d))+"؟",'<span style="font-size:.95rem">'+str+'</span>',ar(miss),w.map(ar),
+   "صحيح! الرقم "+ar(d[i])+" في منزلة "+NAMES[place(d,i)]+" فقيمته "+ar(miss)+".",
+   "الحد الناقص هو "+ar(miss)+" لأن الرقم "+ar(d[i])+" في منزلة "+NAMES[place(d,i)]+".",true)},
+ function(){var d=mkNum(6,false);var terms=[];for(var k=0;k<6;k++)terms.push(val(d,k));
+  var good=digStr(d);var e=terms.join(" + ");
+  var a=d.slice();var x=ri(0,4);var t=a[x];a[x]=a[x+1];a[x+1]=t;
+  var b=d.slice();var y=ri(0,5);b[y]=(b[y]+ri(1,8))%9+1;
+  var c=d.slice(1).concat([d[0]]);
+  var w=[digStr(a),digStr(b),digStr(c)];
+  return mk("كوّن العدد الذي تمثله القيم الآتية:",'<span style="font-size:1.05rem">'+ar(e)+"</span>",ar(good),w.map(ar),
+   "أحسنت! رتّبت الأرقام في منازلها صح.","العدد هو "+ar(good)+". كل قيمة تحدد رقمها ومنزلته.",true)},
+ function(){var d=mkNum(6,false);var i=ri(0,4);var p=place(d,i);var v=val(d,i);
+  var wrongv=v/10;var claim=Math.random()<.5;var shown=claim?v:wrongv;
+  var txt="قال سالم: «قيمة الرقم "+ar(d[i])+" في العدد "+ar(digStr(d))+" هي "+ar(shown)+"». هل كلامه صحيح؟";
+  var ok=claim;
+  return mk(txt,null,ok?"صحيح":"خطأ",[ok?"خطأ":"صحيح"],
+   ok?"صح! الرقم "+ar(d[i])+" في منزلة "+NAMES[p]+" فعلًا، فقيمته "+ar(v)+".":"أحسنت! اكتشفت الخطأ. القيمة الصحيحة هي "+ar(v)+".",
+   ok?"كلامه صحيح: الرقم في منزلة "+NAMES[p]+" فقيمته "+ar(v)+".":"كلامه خطأ. الرقم في منزلة "+NAMES[p]+" فقيمته "+ar(v)+" وليس "+ar(shown)+".",false)},
+ function(){var d=mkNum(6,true);var z=d.indexOf(0);var p=place(d,z);
+  var cand=[];for(var k=0;k<6;k++)if(d[k]!==0)cand.push(k);
+  var i=cand[ri(0,cand.length-1)];
+  var del=d.slice();del.splice(z,1);
+  var v=val(d,i);
+  return mk("في العدد "+ar(digStr(d))+": لو حذفنا الصفر وكتبنا "+ar(digStr(del))+" فهل يبقى العدد نفسه؟",null,"لا، لأن الأرقام تتغير منازلها",
+   ["نعم، لأن الصفر لا قيمة له","نعم، لأن الأرقام نفسها باقية","لا، لأن العدد يصبح أكبر"],
+   "صحيح! الصفر يحفظ مكان المنزلة، وحذفه يغيّر منازل الأرقام وقيمها.",
+   "الصفر هنا في منزلة "+NAMES[p]+" ويحفظ مكانها. إذا حذفناه تتغير منازل الأرقام فتتغير قيمتها.",false)},
+ function(){var d=mkNum(5,false);var i=ri(0,3);var p=place(d,i);var v=val(d,i);
+  return mk("إذا انتقل الرقم "+ar(d[i])+" منزلة واحدة إلى اليسار، فكم تصبح قيمته؟",'<span style="font-size:1.1rem">'+"القيمة الآن: "+ar(v)+"</span>",ar(v*10),[ar(v/10>=1?v/10:v+10),ar(v*100),ar(v+10)],
+   "أحسنت! الانتقال منزلة إلى اليسار يجعل القيمة ١٠ أمثال.","القيمة تصبح ١٠ أمثال: "+ar(v)+" × ١٠ = "+ar(v*10)+".",true)}
+];
+// each round: 10 questions, types: mix
+function build(){var order=[0,0,1,2,3,4,5,6,7,0];var qs=order.map(function(t){return gens[t]()});return shuffle(qs)}
+var Q,idx,score,answered;
+var main=document.getElementById("main"),qn=document.getElementById("qn"),sc=document.getElementById("sc"),pb=document.getElementById("pb");
+function start(){Q=build();idx=0;score=0;show()}
+function show(){
+  answered=false;var q=Q[idx];
+  qn.textContent="السؤال "+ar(idx+1)+" من "+ar(Q.length);sc.textContent="النقاط: "+ar(score);pb.style.width=(idx/Q.length*100)+"%";
+  var h='<div class="q">'+q.q+'</div>'+(q.num?'<div class="num">'+q.num+'</div>':'')+'<div class="opts">';
+  q.opts.forEach(function(o,k){h+='<button class="opt'+(q.dir?' dir':'')+'" data-k="'+k+'">'+o+'</button>'});
+  h+='</div><div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none"></button>';
+  main.innerHTML=h;
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",pick);
+}
+function pick(e){
+  if(answered)return;answered=true;var q=Q[idx];var b=e.currentTarget;var ch=q.opts[b.getAttribute("data-k")];
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(q.opts[i]===q.a)bs[i].classList.add("ok")}
+  var fb=document.getElementById("fb");
+  if(ch===q.a){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{b.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad}
+  sc.textContent="النقاط: "+ar(score);
+  var nx=document.getElementById("nx");nx.style.display="block";nx.textContent=idx===Q.length-1?"شاهد النتيجة":"السؤال التالي";
+  nx.addEventListener("click",function(){idx++;if(idx>=Q.length)end();else show()});
+}
+function end(){
+  pb.style.width="100%";qn.textContent="";
+  var p=score/Q.length;var m=p===1?"ممتاز! أتقنت الدرس 🌟":p>=.8?"رائع، قريب جدًا من الإتقان 👏":p>=.5?"جيد، راجع الأخطاء وحاول مرة أخرى 💪":"لا بأس، اقرأ ملخص الدرس ثم أعد المحاولة 📖";
+  main.innerHTML='<div class="res"><div class="big">'+ar(score)+' / '+ar(Q.length)+'</div><p>'+m+'</p><button class="btn" id="again">جولة جديدة بأسئلة جديدة</button></div>';
+  document.getElementById("again").addEventListener("click",start);
+}
+start();
+
+}catch(e){var m=document.getElementById("main");if(m){m.innerHTML="<p>حدث خطأ في تحميل الاختبار. أعد تحميل الصفحة من فضلك.</p>"}}
+}
+
+initQuiz(document.body);
+</script></body></html>
