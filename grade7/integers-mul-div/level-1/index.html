@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك: ضرب وقسمة الأعداد الصحيحة — المستوى الأول</title><style>html,body{margin:0}body{background:#f4f6f5;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#1d2a27}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;text-align:center;color:#0b6b57;margin:6px 0}
+.bar{height:10px;background:#d9e5e2;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#0b6b57;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#456}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002}
+.q{font-size:1.1rem;margin-bottom:10px}
+.num{font-size:1.7rem;font-weight:bold;letter-spacing:3px;text-align:center;color:#0b4f8a;margin:8px 0}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #b8cbc7;background:#fff;border-radius:11px;cursor:pointer;min-height:48px}
+.opt.dir{direction:ltr}
+.opt:active{background:#eef6f4}
+.opt.ok{background:#d7f3e1;border-color:#1c9a55}
+.opt.bad{background:#fde0dd;border-color:#d1311f}
+.opt[disabled]{cursor:default}
+.opt.used{opacity:.35}
+.inp{font:inherit;font-size:1.2rem;padding:10px;border:2px solid #b8cbc7;border-radius:10px;width:120px;text-align:center}
+.inp.ok{border-color:#1c9a55;background:#d7f3e1}
+.inp.bad{border-color:#d1311f;background:#fde0dd}
+.inprow{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.unit{font-size:1.05rem;color:#456}
+.sgnbtn{font:inherit;font-size:.95rem;padding:10px 14px;border:2px solid #b8cbc7;border-radius:10px;background:#fff;cursor:pointer;min-height:48px}
+.seq{min-height:52px;border:2px dashed #b8cbc7;border-radius:11px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.seqph{color:#789;font-size:.95rem}
+.ordchip{font:inherit;font-size:1.1rem;padding:8px 14px;border:2px solid #0b6b57;background:#e7f4f1;border-radius:10px;cursor:pointer}
+.fb{margin-top:12px;padding:10px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#0b6b57;color:#fff;cursor:pointer;min-height:48px}
+.btn[disabled]{opacity:.5}
+.res{text-align:center}
+.res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
+.foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
+.hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a}
+</style></head><body>
+<div class="wrap">
+<h1>🎯 اختبر نفسك: ضرب وقسمة الأعداد الصحيحة — المستوى الأول</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+function initQuiz(rootEl){
+var document={getElementById:function(i){return rootEl.querySelector("#"+i)},createElement:function(t){return rootEl.ownerDocument.createElement(t)}};
+try{
+var AD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){var s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+function sgn(n){return (n<0?"−":"")+ar(Math.abs(n))}
+function term(n){return n<0?"("+sgn(n)+")":sgn(n)}
+function nz(a,b){var n;do{n=ri(a,b)}while(n===0);return n}
+function normDigits(s){return String(s).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)})}
+function mk(q,numHtml,correct,wrong,fbOk,fbBad,dir){
+  var o=uniq([correct].concat(wrong)).slice(0,4);
+  if(o.indexOf(correct)<0)o[0]=correct;
+  return {type:"mcq",q:q,num:numHtml,opts:shuffle(o.slice()),a:correct,ok:fbOk,bad:fbBad,dir:dir}}
+function tf(q,a,ok,bad){return {type:"tf",q:q,a:a,ok:ok,bad:bad}}
+function inp(q,a,ok,bad,unit){return {type:"input",q:q,a:a,adisp:sgn(a),ok:ok,bad:bad,unit:unit||""}}
+function ord(q,nums,asc,ok,bad){var s=nums.slice().sort(function(x,y){return x-y});if(!asc)s.reverse();return {type:"order",q:q,items:nums.map(sgn),sorted:s.map(sgn),ok:ok,bad:bad}}
+//__GENS_START__
+function H(g,h){return function(){var q=g();q.hint=h;return q}}
+// Grade 7 lesson 1-1ب: ضرب وقسمة الأعداد الصحيحة. Engine helpers: ar, ri, shuffle, uniq, sgn, mk, tf, inp, ord.
+function G7B_mulS(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("أوجد الناتج:","( −"+ar(a)+" ) × "+ar(b),sgn(-p),[sgn(p),sgn(-(a+b)),sgn(a+b)],
+  "أحسنت! الإشارتان مختلفتان فالناتج سالب.",
+  "الإشارتان مختلفتان فالناتج سالب: "+sgn(-p)+".",true)}
+function G7B_mulSS(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("أوجد الناتج:","( −"+ar(a)+" ) × ( −"+ar(b)+" )",sgn(p),[sgn(-p),sgn(a+b),sgn(-(a+b))],
+  "أحسنت! الإشارتان متماثلتان فالناتج موجب.",
+  "الإشارتان متماثلتان فالناتج موجب: "+sgn(p)+".",true)}
+function G7B_divS(){var a=ri(2,9),b=ri(2,9);var p=a*b;var neg=Math.random()<.5;
+  var q=neg?"( −"+ar(p)+" ) ÷ "+ar(a):ar(p)+" ÷ ( −"+ar(a)+" )";
+  return mk("أوجد الناتج:",q,sgn(-b),[sgn(b),sgn(-p),sgn(p)],
+  "أحسنت! القسمة تتبع قاعدة الإشارات نفسها.",
+  "إشارتان مختلفتان فالناتج سالب: "+sgn(-b)+".",true)}
+function G7B_divSS(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("أوجد الناتج:","( −"+ar(p)+" ) ÷ ( −"+ar(a)+" )",sgn(b),[sgn(-b),sgn(p),sgn(-p)],
+  "أحسنت! الإشارتان متماثلتان فالناتج موجب.",
+  "الإشارتان متماثلتان فالناتج موجب: "+sgn(b)+".",true)}
+function G7B_tfSign1(){var stmts=[["ناتج ضرب عددين صحيحين سالبين يكون عددًا سالبًا.",false],["ناتج ضرب عددين صحيحين موجبين يكون عددًا موجبًا.",true],["ناتج قسمة عددين مختلفين في الإشارة يكون عددًا سالبًا.",true],["ناتج ضرب عددين مختلفين في الإشارة يكون عددًا موجبًا.",false]];
+  var s=stmts[ri(0,stmts.length-1)];
+  return tf("صواب أم خطأ؟ «"+s[0]+"»",s[1],
+  s[1]?"صح! إشارتان متماثلتان تعطيان ناتجًا موجبًا، ومختلفتان تعطيان سالبًا.":"أحسنت! إشارتان متماثلتان تعطيان ناتجًا موجبًا، ومختلفتان تعطيان سالبًا.",
+  "القاعدة: متماثلتان → موجب، مختلفتان → سالب.")}
+function G7B_tfZero(){var truthful=Math.random()<.5;
+  var stmt=truthful?"حاصل ضرب أي عدد صحيح في صفر يساوي صفرًا.":"حاصل ضرب أي عدد صحيح في صفر يساوي العدد نفسه.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  "صح! أي عدد × ٠ = ٠.",
+  "أي عدد × ٠ = ٠ دائمًا.")}
+function G7B_signOnly(){var a=ri(2,9),b=ri(2,9);var same=Math.random()<.5;
+  var q=same?"( −"+ar(a)+" ) × ( −"+ar(b)+" )":"( −"+ar(a)+" ) × "+ar(b);
+  return mk("ما إشارة ناتج "+q+" ؟","",same?"موجبة":"سالبة",[same?"سالبة":"موجبة","صفر"],
+  "أحسنت! "+(same?"متماثلتان → موجب.":"مختلفتان → سالب."),
+  same?"الإشارتان متماثلتان فالناتج موجب.":"الإشارتان مختلفتان فالناتج سالب.",false)}
+function G7B_inpMul(){var a=ri(2,9),b=ri(2,9);var both=Math.random()<.5;var p=a*b;
+  var q=both?"( −"+ar(a)+" ) × ( −"+ar(b)+" ) =":"( −"+ar(a)+" ) × "+ar(b)+" =";
+  return inp(q,both?p:-p,
+  "صح! حددت الإشارة أولًا ثم ضربت القيمتين.",
+  "حدد الإشارة أولًا: "+(both?"متماثلتان → موجب":"مختلفتان → سالب")+". الناتج "+sgn(both?p:-p)+".")}
+function G7B_inpDiv(){var a=ri(2,9),b=ri(2,9);var p=a*b;var mode=ri(0,2);
+  var q,a2;if(mode===0){q="( −"+ar(p)+" ) ÷ "+ar(a)+" =";a2=-b}else if(mode===1){q=ar(p)+" ÷ ( −"+ar(a)+" ) =";a2=-b}else{q="( −"+ar(p)+" ) ÷ ( −"+ar(a)+" ) =";a2=b}
+  return inp(q,a2,
+  "صح! القسمة تتبع قاعدة الإشارات نفسها.",
+  "حدد الإشارة أولًا ثم اقسم القيمتين. الناتج "+sgn(a2)+".")}
+function G7B_tfDiv(){var a=ri(2,9),b=ri(2,9);var p=a*b;var truthful=Math.random()<.5;
+  var shown=truthful?-b:b;
+  return tf("صواب أم خطأ؟ «( −"+ar(p)+" ) ÷ "+ar(a)+" = "+sgn(shown)+"»",truthful,
+  truthful?"صح!":"أحسنت! الناتج الصحيح "+sgn(-b)+" لأن الإشارتين مختلفتان.",
+  "الإشارتان مختلفتان فالناتج سالب: "+sgn(-b)+".")}
+function G7B_whichPos(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  var good="( −"+ar(a)+" ) × ( −"+ar(b)+" )";
+  var w=["( −"+ar(a)+" ) × "+ar(b),ar(p)+" ÷ ( −"+ar(a)+" )","( −"+ar(p)+" ) ÷ "+ar(a)];
+  return mk("أي العمليات الآتية ناتجها موجب؟","",good,w,
+  "أحسنت! إشارتان متماثلتان تعطيان ناتجًا موجبًا.",
+  "الناتج موجب فقط عندما تتشابه الإشارتان.",true)}
+function G7B_pattern(){var a=ri(3,6);
+  var s=ar(a)+" × ٤ = "+ar(a*4)+"<br>"+ar(a)+" × ٣ = "+ar(a*3)+"<br>"+ar(a)+" × ٢ = "+ar(a*2)+"<br>"+ar(a)+" × ١ = "+ar(a)+"<br>"+ar(a)+" × ٠ = ٠<br>"+ar(a)+" × ( −١ ) = ؟";
+  return mk("أكمل النمط الآتي:",s,sgn(-a),[sgn(a),"٠","١"],
+  "أحسنت! الناتج ينقص "+ar(a)+" في كل خطوة، فبعد الصفر يأتي "+sgn(-a)+".",
+  "كل خطوة تنقص الناتج بمقدار "+ar(a)+": ٠ − "+ar(a)+" = "+sgn(-a)+".",true)}
+function G7B_zeroMul(){var a=ri(2,9);
+  return mk("أوجد الناتج:","٠ × ( −"+ar(a)+" )","٠",[sgn(-a),sgn(a),"١"],
+  "صح! أي عدد × ٠ = ٠.",
+  "حاصل ضرب أي عدد في صفر يساوي صفرًا.",true)}
+function G7B_tfSame(){var truthful=Math.random()<.5;
+  var stmt=truthful?"إذا كان العددان متماثلين في الإشارة فناتج قسمتهما موجب.":"إذا كان العددان مختلفين في الإشارة فناتج قسمتهما موجب.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح!":"أحسنت! مختلفتان → سالب.",
+  "متماثلتان → موجب، ومختلفتان → سالب، في الضرب والقسمة معًا.")}
+function G7B_mulPos(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("أوجد الناتج:",ar(a)+" × ( −"+ar(b)+" )",sgn(-p),[sgn(p),sgn(a+b),sgn(-(a+b))],
+  "أحسنت! الإشارتان مختلفتان فالناتج سالب.",
+  "الإشارتان مختلفتان فالناتج سالب: "+sgn(-p)+".",true)}
+
+// g7 1-1ب mid & high
+function G7B_mul2(){var a=ri(11,19),b=ri(3,9);var p=a*b;var both=Math.random()<.5;
+  var q=both?"( −"+ar(a)+" ) × ( −"+ar(b)+" )":"( −"+ar(a)+" ) × "+ar(b);
+  return mk("أوجد الناتج:",q,sgn(both?p:-p),[sgn(both?-p:p),sgn(p+10),sgn(-(p-10))],
+  "أحسنت! الإشارة أولًا ثم الضرب.",
+  "الناتج "+sgn(both?p:-p)+". "+(both?"متماثلتان → موجب.":"مختلفتان → سالب."),true)}
+function G7B_inpMul2(){var a=ri(12,25),b=ri(3,9);var p=a*b;var both=Math.random()<.5;
+  var q=both?"( −"+ar(a)+" ) × ( −"+ar(b)+" ) =":"( −"+ar(a)+" ) × "+ar(b)+" =";
+  return inp(q,both?p:-p,
+  "صح! الناتج "+sgn(both?p:-p)+".",
+  "حدد الإشارة أولًا. الناتج "+sgn(both?p:-p)+".")}
+function G7B_div2(){var b=ri(6,9),q0=ri(6,12);var p=b*q0;var mode=ri(0,1);
+  var s=mode===0?"( −"+ar(p)+" ) ÷ "+ar(b):"( −"+ar(p)+" ) ÷ ( −"+ar(b)+" )";
+  var a2=mode===0?-q0:q0;
+  return mk("أوجد الناتج:",s,sgn(a2),[sgn(-a2),sgn(a2+1),sgn(-(a2+2))],
+  "أحسنت! القسمة تتبع قاعدة الإشارات نفسها.",
+  "الناتج "+sgn(a2)+".",true)}
+function G7B_inpDiv2(){var b=ri(3,9),q0=ri(7,15);var p=b*q0;var mode=ri(0,2);
+  var s,a2;if(mode===0){s="( −"+ar(p)+" ) ÷ "+ar(b)+" =";a2=-q0}else if(mode===1){s=ar(p)+" ÷ ( −"+ar(b)+" ) =";a2=-q0}else{s="( −"+ar(p)+" ) ÷ ( −"+ar(b)+" ) =";a2=q0}
+  return inp(s,a2,"صح! الناتج "+sgn(a2)+".","الناتج "+sgn(a2)+". حدد الإشارة أولًا ثم اقسم.")}
+function G7B_missFactor(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("ما العدد الناقص؟","( −"+ar(a)+" ) × ____ = "+sgn(p),sgn(-b),[sgn(b),sgn(-p),sgn(p)],
+  "أحسنت! الناتج موجب والعامل الأول سالب، فالعامل الناقص سالب.",
+  "الناتج موجب، فالعاملان متماثلان في الإشارة: "+sgn(-b)+".",true)}
+function G7B_missDividend(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("ما العدد الناقص؟","____ ÷ ( −"+ar(a)+" ) = "+sgn(-b),sgn(p),[sgn(-p),sgn(-b),sgn(b)],
+  "أحسنت! القسمة عكس الضرب: "+sgn(-b)+" × ( −"+ar(a)+" ) = "+sgn(p)+".",
+  "فكّر بالعملية العكسية: "+sgn(-b)+" × ( −"+ar(a)+" ) = "+sgn(p)+".",true)}
+function G7B_tfInv(){var a=ri(2,9),b=ri(2,9);var p=a*b;var truthful=Math.random()<.5;
+  var stmt=truthful?"إذا كان "+ar(a)+" × ( −"+ar(b)+" ) = "+sgn(-p)+" فإن ( −"+ar(p)+" ) ÷ ( −"+ar(b)+" ) = "+ar(a)
+                   :"إذا كان "+ar(a)+" × ( −"+ar(b)+" ) = "+sgn(-p)+" فإن ( −"+ar(p)+" ) ÷ "+ar(a)+" = "+ar(b);
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! القسمة عملية عكسية للضرب.":"أحسنت! الناتج الصحيح للقسمة الثانية "+sgn(-b)+" وليس "+ar(b)+".",
+  "تحقق بالضرب العكسي وراقب الإشارات.")}
+function G7B_sign3(){var a=ri(2,9),b=ri(2,9),c=ri(2,9);var negs=ri(1,3);
+  var parts=[];var nums=[a,b,c];var negcount=0;
+  for(var i=0;i<3;i++){var isn=i<negs;if(isn)negcount++;parts.push(isn?"( −"+ar(nums[i])+" )":ar(nums[i]))}
+  shuffle(parts);
+  return mk("ما إشارة ناتج "+parts.join(" × ")+" ؟","",negcount%2===0?"موجبة":"سالبة",[negcount%2===0?"سالبة":"موجبة","صفر"],
+  "أحسنت! عدد العوامل السالبة "+ar(negcount)+"، "+(negcount%2===0?"وهو عدد زوجي فالناتج موجب.":"وهو عدد فردي فالناتج سالب."),
+  "عد العوامل السالبة: زوجي → موجب، فردي → سالب.",false)}
+function G7B_wordTemp(){var d=ri(2,4),h=ri(3,6);var p=d*h;
+  return mk("انخفضت درجة الحرارة بمعدل "+ar(d)+" درجات كل ساعة. ما مقدار التغير في درجة الحرارة بعد "+ar(h)+" ساعات؟","",sgn(-p)+" درجات",[sgn(p)+" درجات",sgn(-(d+h))+" درجات",sgn(d+h)+" درجات"],
+  "أحسنت! الانخفاض المتكرر يعني ( −"+ar(d)+" ) × "+ar(h)+" = "+sgn(-p)+".",
+  "اكتبها ضربًا: ( −"+ar(d)+" ) × "+ar(h)+" = "+sgn(-p)+" درجات.",false)}
+function G7B_wordDebt(){var a=ri(2,6),b=ri(3,9);var p=a*b;
+  return mk("سحب جاسم من حسابه "+ar(b)+" ريالات "+ar(a)+" مرات. ما العبارة التي تمثل التغير في رصيده؟","",sgn(-p)+" ريالات",[sgn(p)+" ريالات",sgn(-(a+b))+" ريالات","٠ ريال"],
+  "أحسنت! كل سحب سالب: "+ar(a)+" × ( −"+ar(b)+" ) = "+sgn(-p)+".",
+  "السحب المتكرر ضرب في عدد سالب: "+sgn(-p)+" ريالات.",false)}
+function G7B_tfLogic(){var truthful=Math.random()<.5;
+  var stmt=truthful?"إذا كان ناتج ضرب عددين صحيحين موجبًا، فللعددين الإشارة نفسها.":"إذا كان ناتج ضرب عددين صحيحين موجبًا، فالعددان موجبان بالضرورة.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! الناتج موجب عند تشابه الإشارتين سواء كانا موجبين أو سالبين.":"أحسنت! قد يكون العددان سالبين معًا وناتج ضربهما موجب.",
+  "الناتج موجب إذا تشابهت الإشارتان: موجب×موجب أو سالب×سالب.")}
+function G7B_whichNeg(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  var good="( −"+ar(p)+" ) ÷ "+ar(a);
+  var w=["( −"+ar(a)+" ) × ( −"+ar(b)+" )",ar(a)+" × "+ar(b),"( −"+ar(p)+" ) ÷ ( −"+ar(a)+" )"];
+  return mk("أي العمليات الآتية ناتجها سالب؟","",good,w,
+  "أحسنت! إشارتان مختلفتان تعطيان ناتجًا سالبًا.",
+  "الناتج سالب فقط عندما تختلف الإشارتان.",true)}
+function G7B_divFact(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  var good="( −"+ar(p)+" ) ÷ "+ar(a)+" = "+sgn(-b)+" ، ( −"+ar(p)+" ) ÷ ( −"+ar(b)+" ) = "+ar(a);
+  var w=["( −"+ar(p)+" ) ÷ "+ar(a)+" = "+ar(b)+" ، ( −"+ar(p)+" ) ÷ "+ar(b)+" = "+ar(a),
+         "( −"+ar(p)+" ) ÷ ( −"+ar(a)+" ) = "+sgn(-b)+" ، ( −"+ar(p)+" ) ÷ "+ar(b)+" = "+sgn(-a),
+         ar(p)+" ÷ "+ar(a)+" = "+ar(b)+" ، "+ar(p)+" ÷ "+ar(b)+" = "+ar(a)];
+  return mk("إذا كان "+ar(a)+" × ( −"+ar(b)+" ) = "+sgn(-p)+" ، فأي زوج من عمليتي القسمة صحيح؟","",good,w,
+  "أحسنت! كل عملية ضرب صحيحة تعطي عمليتي قسمة صحيحتين بالأعداد نفسها.",
+  "القسمة عكس الضرب مع قاعدة الإشارات نفسها: "+good+".",true)}
+function G7B_mistake(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return tf("كتب طالب: ( −"+ar(a)+" ) × ( −"+ar(b)+" ) = "+sgn(-p)+". هل ما كتبه صحيح؟",false,
+  "أحسنت! الإشارتان متماثلتان فالناتج موجب: "+ar(p)+".",
+  "الإشارتان متماثلتان فالناتج موجب: "+ar(p)+". هذه القاعدة للضرب والقسمة، لا للجمع والطرح.")}
+function G7B_cmpMul(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("أيهما أكبر؟","",ar(p)+" ← ( −"+ar(a)+" ) × ( −"+ar(b)+" )",[sgn(-p)+" ← "+ar(a)+" × ( −"+ar(b)+" )","متساويان","لا يمكن التحديد"],
+  "أحسنت! "+ar(p)+" > "+sgn(-p)+" لأن كل موجب أكبر من كل سالب.",
+  "( −"+ar(a)+" ) × ( −"+ar(b)+" ) = "+ar(p)+" و "+ar(a)+" × ( −"+ar(b)+" ) = "+sgn(-p)+". كل موجب أكبر من كل سالب.",true)}
+function G7B_wordDiver(){var d=ri(2,5),m=ri(3,7);var p=d*m;
+  return mk("غواص ينزل "+ar(d)+" أمتار تحت سطح البحر كل دقيقة. أين يكون بعد "+ar(m)+" دقائق؟","",sgn(-p)+" أمتار",[sgn(p)+" أمتار",sgn(-(d+m))+" أمتار",sgn(-(p+d))+" أمتار"],
+  "أحسنت! النزول المتكرر: ( −"+ar(d)+" ) × "+ar(m)+" = "+sgn(-p)+".",
+  "اكتبها ضربًا: ( −"+ar(d)+" ) × "+ar(m)+" = "+sgn(-p)+" مترًا.",false)}
+// high
+function G7B_multiStep(){var a=ri(2,6),b=ri(2,6),c=ri(2,6),d=ri(2,6);var v=-(a*b)+(c*d);
+  return mk("أوجد الناتج:","( −"+ar(a)+" ) × "+ar(b)+" + ( −"+ar(c)+" ) × ( −"+ar(d)+" )",sgn(v),[sgn(-v),sgn(a*b+c*d),sgn(-(a*b+c*d))],
+  "أحسنت! ( −"+ar(a*b)+" ) + "+ar(c*d)+" = "+sgn(v)+".",
+  "احسب كل ضرب أولًا: "+sgn(-(a*b))+" + "+ar(c*d)+" = "+sgn(v)+".",true)}
+function G7B_multiStep2(){var b=ri(2,8),q0=ri(3,9);var p=b*q0;var c=ri(2,5),d=ri(2,5);var v=-q0+(c*d);
+  return mk("أوجد الناتج:","( −"+ar(p)+" ) ÷ "+ar(b)+" + ( −"+ar(c)+" ) × ( −"+ar(d)+" )",sgn(v),[sgn(-v),sgn(q0+c*d),sgn(-q0-c*d)],
+  "أحسنت! "+sgn(-q0)+" + "+ar(c*d)+" = "+sgn(v)+".",
+  "احسب القسمة والضرب أولًا: "+sgn(-q0)+" + "+ar(c*d)+" = "+sgn(v)+".",true)}
+function G7B_missChain(){var a=ri(3,9),b=ri(3,9);var p=a*b;
+  return mk("ما العدد الناقص؟","( −"+ar(a)+" ) × ____ = "+sgn(-p),ar(b),[sgn(-b),sgn(-p),ar(p)],
+  "أحسنت! الناتج سالب والعامل الأول سالب، فالعامل الناقص موجب: "+ar(b)+".",
+  "سالب × موجب = سالب، والقيمة "+ar(p)+" ÷ "+ar(a)+" = "+ar(b)+".",true)}
+function G7B_tfZeroLogic(){var truthful=Math.random()<.5;
+  var stmt=truthful?"إذا كان أ × ب = ٠ فلا بد أن يكون أحد العددين صفرًا على الأقل.":"إذا كان أ × ب = ٠ فلا بد أن يكون العددان صفرًا معًا.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! يكفي أن يكون أحد العاملين صفرًا ليكون الناتج صفرًا.":"أحسنت! يكفي أن يكون أحدهما صفرًا؛ مثل ٥ × ٠ = ٠.",
+  "يكفي أن يكون أحد العاملين صفرًا ليكون الناتج صفرًا.")}
+function G7B_tfDivSign(){var stmts=[["ناتج قسمة عدد سالب على عدد موجب يكون سالبًا دائمًا.",true],["ناتج قسمة عدد سالب على عدد سالب يكون سالبًا دائمًا.",false],["لا يمكن أن يكون ناتج ضرب عددين مختلفي الإشارة موجبًا.",true],["صفر ÷ ( −٧ ) = −٧.",false]];
+  var s=stmts[ri(0,stmts.length-1)];
+  return tf("صواب أم خطأ؟ «"+s[0]+"»",s[1],
+  s[1]?"صح!":"أحسنت! راجع قاعدة الإشارات.",
+  "متماثلتان → موجب، مختلفتان → سالب، وصفر ÷ أي عدد غير الصفر = ٠.")}
+function G7B_signMystery(){var negB=Math.random()<.5;
+  var q=negB?"أ × ب ناتجها سالب، وكان أ عددًا موجبًا. فما إشارة ب؟":"أ × ب ناتجها موجب، وكان أ عددًا موجبًا. فما إشارة ب؟";
+  return mk(q,"",negB?"سالبة":"موجبة",[negB?"موجبة":"سالبة","صفر","لا يمكن التحديد"],
+  negB?"أحسنت! موجب × سالب = سالب.":"أحسنت! موجب × موجب = موجب.",
+  negB?"الناتج سالب والإشارتان مختلفتان؛ أ موجب فب سالب.":"الناتج موجب والإشارتان متماثلتان؛ أ موجب فب موجب.",false)}
+function G7B_order(){var a=ri(2,5),b=ri(2,5),c=ri(2,6),d=ri(2,6);
+  var vals=[-(a*5),b*4,-(c)*-(d),0];var items=[sgn(vals[0]),sgn(vals[1]),sgn(vals[2]),sgn(vals[3])];
+  var uniqv=uniq(vals);if(uniqv.length<4)return G7B_order();
+  var s=vals.slice().sort(function(x,y){return x-y});
+  return {type:"order",q:"رتّب النواتج الآتية من الأصغر إلى الأكبر بالضغط عليها بالترتيب:<br>( −"+ar(a)+" × ٥ ) ، ( "+ar(b)+" × ٤ ) ، ( −"+ar(c)+" × −"+ar(d)+" ) ، ( ٠ × ٧ )",items:items,sorted:s.map(sgn),
+  ok:"ممتاز! حسبت كل ناتج ثم رتّبت.",bad:"احسب كل ناتج أولًا: "+sgn(vals[0])+" ، "+sgn(vals[1])+" ، "+sgn(vals[2])+" ، ٠ ثم رتّب."}}
+function G7B_greatest(){var a=ri(2,9),b=ri(2,9),c=ri(2,6),d=ri(2,9);
+  var opts=[["( −"+ar(a)+" ) × ( −"+ar(b)+" )",a*b],["( −"+ar(c)+" ) × "+ar(d),-(c*d)],["( −"+ar(a*b)+" ) ÷ ( −"+ar(a)+" )",b],["( −"+ar(d)+" ) × "+ar(c),-(c*d+1)]];
+  var best=0;for(var i=1;i<4;i++)if(opts[i][1]>opts[best][1])best=i;
+  var correct=opts[best][0];var w=opts.filter(function(o,k){return k!==best}).map(function(o){return o[0]});
+  return mk("أي النواتج الآتية هو الأكبر؟","",correct,w,
+  "أحسنت! "+correct+" = "+sgn(opts[best][1])+" وهو الأكبر.",
+  "احسب كل ناتج وراقب الإشارات؛ الأكبر هو "+correct+" = "+sgn(opts[best][1])+".",true)}
+function G7B_wordBank(){var start=ri(2,5)*100;var wd=ri(2,6)*10;var times=ri(2,4);var total=start-wd*times;
+  return mk("كان في حساب مريم "+ar(start)+" ريالًا، وسحبت "+ar(wd)+" ريالات "+ar(times)+" مرات. ما رصيدها الآن؟","",ar(total)+" ريالات",[ar(start+wd*times)+" ريالات",ar(start-wd)+" ريالات",sgn(-(wd*times))+" ريالات"],
+  "أحسنت! "+ar(start)+" − "+ar(wd*times)+" = "+ar(total)+" ريالًا.",
+  "السحوبات "+ar(times)+" × "+ar(wd)+" = "+ar(wd*times)+"، والرصيد "+ar(start)+" − "+ar(wd*times)+" = "+ar(total)+".",false)}
+function G7B_patternAdv(){var b=ri(2,6);
+  var s="٣ × ( −"+ar(b)+" ) = "+sgn(-3*b)+"<br>٢ × ( −"+ar(b)+" ) = "+sgn(-2*b)+"<br>١ × ( −"+ar(b)+" ) = "+sgn(-b)+"<br>٠ × ( −"+ar(b)+" ) = ٠<br>( −١ ) × ( −"+ar(b)+" ) = ؟";
+  return mk("أكمل النمط الآتي:",s,sgn(b),[sgn(-b),"٠",sgn(-2*b)],
+  "أحسنت! الناتج يزيد "+ar(b)+" في كل خطوة: ٠ + "+ar(b)+" = "+ar(b)+".",
+  "لاحظ الزيادة المنتظمة بمقدار "+ar(b)+"؛ بعد الصفر يأتي "+sgn(b)+".",true)}
+function G7B_find2(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return inp("أفكر في عدد؛ إذا ضربته في ( −"+ar(a)+" ) حصلت على "+sgn(p)+". فما العدد؟",-b,
+  "صح! "+sgn(p)+" ÷ ( −"+ar(a)+" ) = "+sgn(-b)+".",
+  "اقسم على العامل المعروف: "+sgn(p)+" ÷ ( −"+ar(a)+" ) = "+sgn(-b)+".")}
+function G7B_tfSquare(){var truthful=Math.random()<.5;
+  var stmt=truthful?"مربع أي عدد صحيح غير الصفر يكون موجبًا دائمًا.":"مربع العدد الصحيح السالب يكون سالبًا.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! العدد × نفسه: إشارتان متماثلتان دائمًا فالناتج موجب.":"أحسنت! العدد السالب × نفسه إشارتان متماثلتان فالناتج موجب.",
+  "تربيع عدد يعني ضربه في نفسه، والإشارتان متماثلتان دائمًا، فالناتج موجب.")}
+function G7B_wordLoss(){var d=ri(15,35)*10;var days=ri(3,7);var p=d*days;
+  return mk("تخسر شركة "+ar(d)+" ريالًا يوميًا. ما مقدار خسارتها بعد "+ar(days)+" أيام؟","",sgn(-p)+" ريالات",[sgn(p)+" ريالات",sgn(-(d+days))+" ريالات",sgn(-d)+" ريالات"],
+  "أحسنت! ( −"+ar(d)+" ) × "+ar(days)+" = "+sgn(-p)+".",
+  "الخسارة اليومية سالبة: ( −"+ar(d)+" ) × "+ar(days)+" = "+sgn(-p)+".",false)}
+function G7B_eval2(){var a=ri(2,7),b=ri(2,7),c=ri(2,7),d=ri(2,7);var v=-(a*b)-(c*d);
+  return mk("أوجد الناتج:","( −"+ar(a)+" ) × "+ar(b)+" − ( −"+ar(c)+" ) × ( −"+ar(d)+" )",sgn(v),[sgn(-v),sgn(-(a*b)+c*d),sgn((a*b)+(c*d))],
+  "أحسنت! "+sgn(-(a*b))+" − "+ar(c*d)+" = "+sgn(v)+".",
+  "احسب أولًا: "+sgn(-(a*b))+" − "+ar(c*d)+" = "+sgn(v)+".",true)}
+function G7B_wordDeep(){var d=ri(2,9)*5;var t=ri(2,4);var p=d*t;
+  return mk("غواص على عمق "+ar(d)+" أمتار تحت سطح البحر، ثم نزل حتى أصبح عمقه "+ar(t)+" أمثال عمقه الأول. ما موضعه الآن؟","",sgn(-p)+" أمتار",[sgn(p)+" أمتار",sgn(-(d+t))+" أمتار",sgn(-d*t+t)+" أمتار"],
+  "أحسنت! ( −"+ar(d)+" ) × "+ar(t)+" = "+sgn(-p)+".",
+  "اضرب العمق الأول في "+ar(t)+": ( −"+ar(d)+" ) × "+ar(t)+" = "+sgn(-p)+".",false)}
+function G7B_missTwo(){var a=ri(2,9),b=ri(2,9);var p=a*b;
+  return mk("ما العدد الناقص؟","____ × ( −"+ar(b)+" ) = "+sgn(-p),ar(a),[sgn(-a),sgn(-p),ar(b)],
+  "أحسنت! موجب × سالب = سالب، والقيمة "+ar(a)+".",
+  "الناتج سالب، فالعامل الناقص موجب: "+ar(p)+" ÷ "+ar(b)+" = "+ar(a)+".",true)}
+
+var LEVELS={all:[H(G7B_mulS,"حدد الإشارة أولًا: إشارتان مختلفتان تعطيان ناتجًا سالبًا، ثم اضرب العددين."),H(G7B_mulSS,"إشارتان متماثلتان (سالب × سالب) تعطيان ناتجًا موجبًا."),H(G7B_divS,"القسمة تتبع قاعدة الإشارات نفسها: مختلفتان → سالب."),H(G7B_divSS,"القسمة تتبع قاعدة الإشارات نفسها: متماثلتان → موجب."),H(G7B_tfSign1,"تذكر القاعدة: متماثلتان → موجب، مختلفتان → سالب."),H(G7B_tfZero,"جرّب بأي عدد: ٥ × ٠ = ؟"),H(G7B_signOnly,"لا تحسب الناتج؛ فقط طبّق قاعدة الإشارات."),H(G7B_inpMul,"حدد الإشارة أولًا، واستخدم زر ± إن كان الناتج سالبًا."),H(G7B_inpDiv,"حدد الإشارة أولًا ثم اقسم القيمتين."),H(G7B_tfDiv,"احسب الناتج بنفسك ثم قارن."),H(G7B_whichPos,"الناتج موجب فقط عندما تتشابه الإشارتان."),H(G7B_pattern,"لاحظ كم ينقص الناتج في كل خطوة، وأكمل بعد الصفر."),H(G7B_zeroMul,"تذكر: أي عدد × ٠ = ٠."),H(G7B_tfSame,"قاعدة القسمة هي قاعدة الضرب نفسها."),H(G7B_mulPos,"موجب × سالب: الإشارتان مختلفتان.")]};
+//__GENS_END__
+var LVNAMES={easy:"سهل 🌱",mid:"متوسط ⭐",hard:"صعب 🔥"};
+var Q,idx,score,answered,lv,chosen,neg;
+var main=document.getElementById("main"),qn=document.getElementById("qn"),sc=document.getElementById("sc"),pb=document.getElementById("pb");
+function menu(){
+  qn.textContent="اختر المستوى";sc.textContent="";pb.style.width="0";
+  main.innerHTML='<div class="res"><p style="font-size:1.15rem;margin:6px 0">كم أنت واثق؟ اختر مستواك:</p>'+
+   '<button class="btn lvbtn" data-lv="easy">🌱 سهل، أراجع الأساسيات</button>'+
+   '<button class="btn lvbtn" data-lv="mid">⭐ متوسط، أتحدى نفسي</button>'+
+   '<button class="btn lvbtn" data-lv="hard">🔥 صعب، لعبتها!</button></div>';
+  var bs=main.querySelectorAll(".lvbtn");
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(e){start(e.currentTarget.getAttribute("data-lv"))});
+}
+function start(){
+  var g=shuffle(LEVELS.all.slice());var n=Math.min(12,g.length);
+  Q=[];for(var i=0;i<n;i++)Q.push(g[i]());
+  idx=0;score=0;show();
+}
+function show(){
+  answered=false;chosen=[];neg=false;var q=Q[idx];
+  qn.textContent="السؤال "+ar(idx+1)+" من "+ar(Q.length);sc.textContent="النقاط: "+ar(score);pb.style.width=(idx/Q.length*100)+"%";
+  var h='<div class="q">';
+  if(q.type==="input"&&q.q.indexOf("____")>=0)h+=q.q.replace("____",'<input class="inp" id="ans" inputmode="numeric" autocomplete="off">');
+  else h+=q.q;
+  h+='</div>'+(q.num?'<div class="num">'+q.num+'</div>':'');
+  if(q.type==="mcq"||q.type==="tf"){
+    var opts=q.type==="tf"?["صواب","خطأ"]:q.opts;
+    h+='<div class="opts">';
+    opts.forEach(function(o,k){h+='<button class="opt'+(q.dir?' dir':'')+'" data-k="'+k+'">'+o+'</button>'});
+    h+='</div>';
+  }else if(q.type==="input"){
+    if(q.q.indexOf("____")<0)h+='<div class="inprow"><button class="sgnbtn" id="sgnbtn" type="button">+</button><input class="inp" id="ans" inputmode="numeric" autocomplete="off">'+(q.unit?'<span class="unit">'+q.unit+'</span>':'')+'</div>';
+    else h+='<div class="inprow"><button class="sgnbtn" id="sgnbtn" type="button">+</button>'+(q.unit?'<span class="unit">'+q.unit+'</span>':'')+'</div>';
+    h+='<button class="btn" id="chk">تحقق</button>';
+  }else if(q.type==="order"){
+    h+='<div class="seq" id="seq"><span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span></div><div class="opts" id="pool">';
+    shuffle(q.items.slice()).forEach(function(o){h+='<button class="opt ord" data-v="'+o+'">'+o+'</button>'});
+    h+='</div><button class="btn" id="chk" disabled>تحقق</button>';
+  }
+  if(q.hint)h+='<button class="hintbtn" id="hintbtn" type="button">💡 تلميح</button><div class="hintbox" id="hintbox" style="display:none"></div>';
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none"></button>';
+  main.innerHTML=h;
+  var i,bs;
+  var hb=document.getElementById("hintbtn");if(hb)hb.addEventListener("click",function(){var x=document.getElementById("hintbox");x.style.display="block";x.textContent=q.hint;hb.disabled=true;});
+  if(q.type==="mcq"||q.type==="tf"){bs=main.querySelectorAll(".opt");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",pick)}
+  else if(q.type==="input"){
+    document.getElementById("chk").addEventListener("click",checkInput);
+    var sb=document.getElementById("sgnbtn");if(sb)sb.addEventListener("click",function(){neg=!neg;sb.textContent=neg?"−":"+";sb.style.borderColor=neg?"#d1311f":"#b8cbc7"});
+    var a=document.getElementById("ans");if(a)a.addEventListener("keydown",function(e){if(e.key==="Enter")checkInput()});
+  }
+  else if(q.type==="order"){bs=main.querySelectorAll(".ord");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",ordTap);document.getElementById("chk").addEventListener("click",checkOrder)}
+}
+function renderSeq(){
+  var seq=document.getElementById("seq");if(!seq)return;
+  seq.innerHTML=chosen.length?"":'<span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span>';
+  chosen.forEach(function(b){seq.appendChild(b._chip)});
+  document.getElementById("chk").disabled=chosen.length<Q[idx].items.length;
+}
+function ordTap(e){
+  if(answered)return;var b=e.currentTarget;b.disabled=true;b.classList.add("used");
+  var s=document.createElement("button");s.className="ordchip";s.type="button";s.textContent=b.getAttribute("data-v");
+  b._chip=s;chosen.push(b);
+  s.addEventListener("click",function(){
+    if(answered)return;var k=chosen.indexOf(b);if(k>=0)chosen.splice(k,1);
+    b.disabled=false;b.classList.remove("used");renderSeq();
+  });
+  renderSeq();
+}
+function checkOrder(){
+  if(answered)return;answered=true;var q=Q[idx];
+  var got=chosen.map(function(b){return b.getAttribute("data-v")}).join("|");
+  var good=got===q.sorted.join("|");var fb=document.getElementById("fb");
+  var ps=main.querySelectorAll(".ord");for(var i=0;i<ps.length;i++)ps[i].disabled=true;
+  chosen.forEach(function(b){b._chip.disabled=true});
+  if(good){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{fb.className="fb bad";fb.innerHTML="❌ "+q.bad+"<br>الترتيب الصحيح: "+q.sorted.join(" ، ")}
+  afterAnswer();
+}
+function checkInput(){
+  if(answered)return;var q=Q[idx];var el=document.getElementById("ans");
+  var raw=el?normDigits(el.value).replace(/[^0-9]/g,""):"";
+  if(raw===""){if(el)el.focus();return}
+  var v=parseInt(raw,10);if(neg)v=-v;
+  answered=true;if(el)el.disabled=true;
+  var sb=document.getElementById("sgnbtn");if(sb)sb.disabled=true;
+  var good=v===q.a;var fb=document.getElementById("fb");
+  if(good){score++;if(el)el.classList.add("ok");fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{if(el)el.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad+" الإجابة الصحيحة: "+q.adisp+(q.unit?" "+q.unit:"")+"."}
+  afterAnswer();
+}
+function pick(e){
+  if(answered)return;answered=true;var q=Q[idx];var b=e.currentTarget;var k=+b.getAttribute("data-k");
+  var ch=q.type==="tf"?(k===0):q.opts[k];
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;var v=q.type==="tf"?(i===0):q.opts[i];if(v===q.a)bs[i].classList.add("ok")}
+  var fb=document.getElementById("fb");
+  if(ch===q.a){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{b.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad}
+  afterAnswer();
+}
+function afterAnswer(){
+  sc.textContent="النقاط: "+ar(score);
+  var chk=document.getElementById("chk");if(chk)chk.style.display="none";
+  var nx=document.getElementById("nx");nx.style.display="block";nx.textContent=idx===Q.length-1?"شاهد النتيجة":"السؤال التالي";
+  nx.addEventListener("click",function(){idx++;if(idx>=Q.length)end();else show()});
+}
+function end(){
+  pb.style.width="100%";qn.textContent="";
+  var p=score/Q.length;var m=p===1?"ممتاز! أتقنت الدرس 🌟":p>=.8?"رائع، قريب جدًا من الإتقان 👏":p>=.5?"جيد، راجع الأخطاء وحاول مرة أخرى 💪":"لا بأس، اقرأ ملخص الدرس ثم أعد المحاولة 📖";
+  main.innerHTML='<div class="res"><div class="big">'+ar(score)+" / "+ar(Q.length)+'</div><p>'+m+'</p><button class="btn" id="again">جولة جديدة بأسئلة جديدة</button></div>';
+  document.getElementById("again").addEventListener("click",start);
+}
+start();
+}catch(e){var m=document.getElementById("main");if(m){m.innerHTML="<p>حدث خطأ في تحميل الاختبار. أعد تحميل الصفحة من فضلك.</p>"}}
+}
+initQuiz(document.body);
+</script></body></html>
