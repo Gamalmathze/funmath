@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مهمة الأعداد — الصف السادس</title>
+<style>
+:root{
+  --ink:#172033; --muted:#667085; --bg:#f5f7fb; --card:#fff;
+  --primary:#2463a6; --primary2:#173f6b; --ok:#16834b; --bad:#c53d3d;
+  --gold:#c98a16; --line:#d9e0ea; --soft:#eef4fb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef4fb,#f9fafc 55%,#eef3f8);
+font-family:"Noto Sans Arabic","Tahoma","Arial",sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{font-weight:800;color:var(--primary2);font-size:18px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px}
+.screen{background:var(--card);border:1px solid #e2e7ef;border-radius:24px;box-shadow:0 12px 35px rgba(22,40,70,.08);padding:26px}
+.hidden{display:none!important}
+h1{font-size:clamp(28px,5vw,48px);margin:4px 0 10px;color:var(--primary2)}
+h2{font-size:clamp(23px,4vw,34px);margin:0 0 14px}
+p{line-height:1.75}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+.numberline{position:relative;height:155px;background:linear-gradient(#fff,#f7fafc);border:1px solid var(--line);border-radius:20px;padding:22px}
+.axis{position:absolute;left:8%;right:8%;top:76px;height:4px;background:var(--primary2);border-radius:4px}
+.tick{position:absolute;top:65px;width:3px;height:26px;background:var(--primary2)}
+.tick span{position:absolute;top:30px;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
+.dot{position:absolute;top:67px;width:20px;height:20px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 8px #999;transform:translateX(-50%);z-index:2}
+.dot span{position:absolute;top:-33px;transform:translateX(-50%);font-weight:800;white-space:nowrap}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary,.secondary,.option,.mini{
+  border:0;border-radius:14px;padding:13px 18px;transition:.15s transform,.15s box-shadow,.15s background
+}
+.primary{background:var(--primary2);color:#fff;font-weight:800}
+.secondary{background:#edf2f7;color:var(--ink);border:1px solid var(--line)}
+.primary:hover,.secondary:hover,.option:hover{transform:translateY(-1px)}
+.info{background:var(--soft);border-right:5px solid var(--primary);padding:12px 14px;border-radius:12px;margin:12px 0}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.rule{background:#f8fafc;border:1px solid var(--line);padding:14px;border-radius:16px}
+.rule b{display:block;color:var(--primary2);margin-bottom:5px}
+.gamehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{height:10px;background:#e8edf4;border-radius:99px;overflow:hidden;margin:12px 0 20px}
+.progress>div{height:100%;background:var(--primary);width:0%;transition:.25s}
+.questionbox{padding:20px;background:#fbfcfe;border:1px solid var(--line);border-radius:20px}
+.kicker{color:var(--muted);font-size:15px;font-weight:700;margin-bottom:8px}
+.prompt{font-size:clamp(25px,4vw,38px);font-weight:900;margin:8px 0 20px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.option{background:#fff;border:2px solid #d9e1eb;font-size:clamp(19px,3vw,26px);font-weight:800;min-height:68px}
+.option:disabled{cursor:default;opacity:.92}
+.option.correct{border-color:var(--ok);background:#eaf8f0}
+.option.wrong{border-color:var(--bad);background:#fff0f0}
+.feedback{margin-top:14px;padding:14px;border-radius:15px;font-weight:700;line-height:1.7}
+.feedback.ok{background:#eaf8f0;color:#12653b}
+.feedback.bad{background:#fff0f0;color:#8d2727}
+.hint{margin-top:10px;padding:12px;background:#fff8e8;border:1px solid #f0d493;border-radius:14px;color:#704e09}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}
+.small{font-size:14px;color:var(--muted)}
+.score{font-size:22px;font-weight:900;color:var(--primary2)}
+.result{text-align:center}
+.bigscore{font-size:58px;font-weight:900;color:var(--primary2)}
+.review{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.review .rule{text-align:center}
+.footer{text-align:center;color:#7b8492;font-size:13px;margin:14px 0 4px}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}.rules,.review{grid-template-columns:1fr}.options{grid-template-columns:1fr}
+ .screen{padding:18px;border-radius:18px}.app{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">استوديو الرياضيات التفاعلي</div>
+    <div class="badges">
+      <span class="badge">الصف السادس</span>
+      <span class="badge">١٥ دقيقة</span>
+      <span class="badge">وضع الطالب</span>
+    </div>
+  </div>
+
+  <section id="start" class="screen">
+    <div class="hero">
+      <div>
+        <div class="kicker">مهمة الأعداد</div>
+        <h1>رتّب، قارن، وقرّب!</h1>
+        <p>ثلاث محطات قصيرة: <b>المقارنة</b> ثم <b>الترتيب</b> ثم <b>التقريب</b>. اقرأ السؤال، فكّر، ثم اختر إجابتك.</p>
+        <div class="info"><b>تذكّر:</b> عند المقارنة ابدأ من أعلى منزلة. وعند التقريب حدّد المنزلة، ثم فكّر في العدد الذي يليها وموقع العدد بالنسبة إلى المنتصف.</div>
+        <div class="controls"><button class="primary" onclick="startGame()">ابدأ المهمة</button></div>
+      </div>
+      <div class="numberline" aria-label="خط أعداد من صفر إلى عشرة آلاف">
+        <div class="axis"></div>
+        <div class="tick" style="left:8%"><span>٠</span></div>
+        <div class="tick" style="left:31%"><span>٢٥٠٠</span></div>
+        <div class="tick" style="left:54%"><span>٥٠٠٠</span></div>
+        <div class="tick" style="left:77%"><span>٧٥٠٠</span></div>
+        <div class="tick" style="left:92%"><span>١٠٠٠٠</span></div>
+        <div class="dot" style="left:62%"><span>عدد على الخط</span></div>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>١٠ نقاط</b>إجابة صحيحة من المحاولة الأولى.</div>
+      <div class="rule"><b>٥ نقاط</b>إجابة صحيحة بعد محاولة ثانية.</div>
+      <div class="rule"><b>٠ نقاط</b>إذا لم تصح الإجابة بعد المحاولتين.</div>
+    </div>
+    <p class="small">لا تظهر الإجابة قبل اختيارك. يمكنك طلب تلميح، ثم الانتقال للسؤال التالي.</p>
+  </section>
+
+  <section id="game" class="screen hidden">
+    <div class="gamehead">
+      <div>
+        <div class="kicker" id="stage"></div>
+        <div class="score">النقاط: <span id="score">٠</span></div>
+      </div>
+      <div class="badges">
+        <span class="badge">السؤال <span id="qnum">١</span> من <span id="total">١٢</span></span>
+        <span class="badge">الوقت: <span id="timer">١٥:٠٠</span></span>
+      </div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="questionbox">
+      <div class="kicker" id="type"></div>
+      <div class="prompt" id="prompt"></div>
+      <div id="visual"></div>
+      <div class="options" id="options"></div>
+      <div id="feedback"></div>
+      <div class="actions">
+        <button class="secondary" id="hintBtn" onclick="showHint()">أحتاج تلميحًا</button>
+        <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="screen hidden result">
+    <div class="kicker">انتهت المهمة</div>
+    <h2>أحسنت على المحاولة 🌟</h2>
+    <div class="bigscore"><span id="finalScore">٠</span></div>
+    <p id="finalText"></p>
+    <div class="review">
+      <div class="rule"><b id="compStat">٠</b><span>المقارنة</span></div>
+      <div class="rule"><b id="orderStat">٠</b><span>الترتيب</span></div>
+      <div class="rule"><b id="roundStat">٠</b><span>التقريب</span></div>
+    </div>
+    <div class="controls" style="justify-content:center">
+      <button class="primary" onclick="restart()">إعادة المهمة</button>
+    </div>
+    <p class="small">إذا احتجت تدريبًا، أعد المحاولة وركّز على نوع السؤال الذي كان أصعب عليك.</p>
+  </section>
+
+  <div class="footer">إعداد الأستاذ/ جمال زيد</div>
+</div>
+
+<script>
+const E = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const fmt = s => String(s).replace(/\./g, ",").replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+
+const questions = [
+  {stage:"المحطة ١ • المقارنة", type:"اختر الرمز المناسب", prompt:"٦٠٤٩٠  ؟  ٦٠٥٠٤", opts:["<",">","="], ans:0,
+   hint:"قارن من أعلى منزلة. إذا تساوت، انتقل إلى المنزلة التالية."},
+  {stage:"المحطة ١ • المقارنة", type:"اختر العدد الأكبر", prompt:"أي عدد أكبر؟", opts:["٤٥٠٧٢","٤٥٧٠٢","٤٤٩٩٩","٤٥٠٢٧"], ans:1,
+   hint:"ابدأ من منزلة عشرات الألوف، ثم الألوف، ثم المئات عند الحاجة."},
+  {stage:"المحطة ١ • المقارنة", type:"تقدير على خط الأعداد", prompt:"أين يقع ٢٥٠٠ تقريبًا على خط من ٠ إلى ١٠٠٠٠؟", opts:["قريب من ٠","قريب من ٢٥٠٠","قريب من ٥٠٠٠","قريب من ٧٥٠٠"], ans:1,
+   hint:"قارن العدد بعلامات ٠، ٢٥٠٠، ٥٠٠٠، ٧٥٠٠، ١٠٠٠٠."},
+  {stage:"المحطة ٢ • الترتيب", type:"رتّب من الأصغر إلى الأكبر", prompt:"أي ترتيب صحيح للأعداد الآتية؟", opts:[
+    "٤٤٩٩٩ ، ٤٥٠٧٢ ، ٤٥٧٠٢ ، ٤٦٠٠٠",
+    "٤٥٠٧٢ ، ٤٤٩٩٩ ، ٤٥٧٠٢ ، ٤٦٠٠٠",
+    "٤٤٩٩٩ ، ٤٥٧٠٢ ، ٤٥٠٧٢ ، ٤٦٠٠٠",
+    "٤٦٠٠٠ ، ٤٥٧٠٢ ، ٤٥٠٧٢ ، ٤٤٩٩٩"
+  ], ans:0, hint:"ابحث عن الأصغر أولًا، ثم التالي. عند ٤٥٠٧٢ و٤٥٧٠٢ قارن منزلة المئات."},
+  {stage:"المحطة ٢ • الترتيب", type:"رتّب من الأصغر إلى الأكبر", prompt:"رتّب: ٧٠٠٠٠ ، ٦٩٩٩٩ ، ٧٠١٠٠ ، ٦٩٥٠٠", opts:[
+    "٦٩٥٠٠ ، ٦٩٩٩٩ ، ٧٠٠٠٠ ، ٧٠١٠٠",
+    "٦٩٩٩٩ ، ٦٩٥٠٠ ، ٧٠٠٠٠ ، ٧٠١٠٠",
+    "٧٠١٠٠ ، ٧٠٠٠٠ ، ٦٩٩٩٩ ، ٦٩٥٠٠",
+    "٦٩٥٠٠ ، ٧٠٠٠٠ ، ٦٩٩٩٩ ، ٧٠١٠٠"
+  ], ans:0, hint:"قارن أولًا منزلة عشرات الألوف، ثم الألوف، ثم المئات."},
+  {stage:"المحطة ٢ • الترتيب", type:"اكتشف الخطأ", prompt:"قال طالب: «٤٥٧٠٢ أصغر من ٤٥٠٧٢ لأن ٢ أصغر من ٧». ما المشكلة؟", opts:[
+    "قارن الآحاد أولًا بدل أعلى منزلة",
+    "العددان متساويان",
+    "يجب أن نقرّب العددين أولًا",
+    "لا يمكن مقارنة أعداد من خمسة أرقام"
+  ], ans:0, hint:"في المقارنة لا نبدأ بالآحاد؛ نبدأ من أعلى منزلة ونقف عند أول اختلاف."},
+  {stage:"المحطة ٣ • التقريب", type:"قرّب إلى أقرب مئة", prompt:"٤٢٦٧ ≈ ؟", opts:["٤٣٠٠","٤٢٠٠","٤٢٧٠","٤٠٠٠"], ans:0,
+   hint:"أنت تقرّب إلى أقرب مئة؛ إذن الناتج يجب أن يكون من مضاعفات ١٠٠. ثم حدّد المنتصف بين ٤٢٠٠ و٤٣٠٠."},
+  {stage:"المحطة ٣ • التقريب", type:"قرّب إلى أقرب مئة", prompt:"٦٨٤٧ ≈ ؟", opts:["٦٨٠٠","٦٩٠٠","٦٨٥٠","٦٨٠٠٠"], ans:0,
+   hint:"المنتصف بين ٦٨٠٠ و٦٩٠٠ هو ٦٨٥٠. أين يقع ٦٨٤٧ بالنسبة إليه؟"},
+  {stage:"المحطة ٣ • التقريب", type:"قرّب إلى أقرب ألف", prompt:"٦٥٥٠٧ ≈ ؟", opts:["٦٥٠٠٠","٦٦٠٠٠","٦٥٥٠٠","٦٠٠٠٠"], ans:1,
+   hint:"المنتصف بين ٦٥٠٠٠ و٦٦٠٠٠ هو ٦٥٥٠٠. العدد أكبر قليلًا من المنتصف."},
+  {stage:"المحطة ٣ • التقريب", type:"قرّب إلى أقرب ألف", prompt:"١٥٧٨٤٦ ≈ ؟", opts:["١٥٧٠٠٠","١٥٨٠٠٠","١٥٧٥٠٠","١٥٠٠٠٠"], ans:1,
+   hint:"حدّد الألفين المحيطين ثم المنتصف ١٥٧٥٠٠."},
+  {stage:"المحطة ٣ • التقريب", type:"تقريب عدد عشري إلى أقرب عدد كامل", prompt:"٦,٤٢ ≈ ؟", opts:["٦","٧","٦,٤","٦,٥"], ans:0,
+   hint:"العدد يقع بين ٦ و٧، والمنتصف هو ٦,٥. العدد قبل المنتصف."},
+  {stage:"التحدي الختامي", type:"تقريب وعكس العملية", prompt:"أي عدد يمكن أن يكون ناتجًا عن تقريب عدد إلى أقرب ألف؟", opts:["٦٥٥٠","٦٥٥٠٠","٦٥٥٠٧","٦٥٠"], ans:1,
+   hint:"عند التقريب إلى أقرب ألف تكون الإجابة من مضاعفات ١٠٠٠."}
+];
+
+let i=0, score=0, attempts=0, seconds=900, timerId=null;
+let stats={comp:0,order:0,round:0};
+
+function startGame(){
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  i=0; score=0; seconds=900; stats={comp:0,order:0,round:0};
+  clearInterval(timerId);
+  timerId=setInterval(tick,1000);
+  render();
+}
+function tick(){
+  if(seconds<=0){ finish(); return; }
+  seconds--;
+  const m=Math.floor(seconds/60), s=seconds%60;
+  document.getElementById("timer").textContent=E(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));
+}
+function render(){
+  const q=questions[i]; attempts=0;
+  document.getElementById("stage").textContent=q.stage;
+  document.getElementById("type").textContent=q.type;
+  document.getElementById("prompt").textContent=q.prompt;
+  document.getElementById("score").textContent=E(score);
+  document.getElementById("qnum").textContent=E(i+1);
+  document.getElementById("total").textContent=E(questions.length);
+  document.getElementById("bar").style.width=((i)/questions.length*100)+"%";
+  document.getElementById("feedback").innerHTML="";
+  document.getElementById("hintBtn").classList.remove("hidden");
+  document.getElementById("nextBtn").classList.add("hidden");
+  const box=document.getElementById("options"); box.innerHTML="";
+  q.opts.forEach((op,k)=>{
+    const b=document.createElement("button"); b.className="option"; b.textContent=op;
+    b.onclick=()=>answer(k,b); box.appendChild(b);
+  });
+}
+function answer(k,btn){
+  const q=questions[i];
+  if(attempts>=2) return;
+  attempts++;
+  const all=[...document.querySelectorAll(".option")];
+  if(k===q.ans){
+    const pts=attempts===1?10:5; score+=pts;
+    if(q.stage.includes("المقارنة")) stats.comp++;
+    else if(q.stage.includes("الترتيب")) stats.order++;
+    else stats.round++;
+    btn.classList.add("correct");
+    all.forEach(b=>b.disabled=true);
+    document.getElementById("feedback").innerHTML=`<div class="feedback ok">إجابة صحيحة! حصلت على ${E(pts)} نقاط.</div>`;
+    document.getElementById("hintBtn").classList.add("hidden");
+    document.getElementById("nextBtn").classList.remove("hidden");
+    document.getElementById("score").textContent=E(score);
+  }else{
+    btn.classList.add("wrong"); btn.disabled=true;
+    if(attempts===1){
+      document.getElementById("feedback").innerHTML=`<div class="feedback bad">ليست الإجابة المطلوبة. حاول مرة أخرى.</div>`;
+    }else{
+      all.forEach(b=>b.disabled=true);
+      document.getElementById("feedback").innerHTML=`<div class="feedback bad">لم تصب هذه المرة. راجع التلميح ثم انتقل للسؤال التالي.</div>`;
+      document.getElementById("hintBtn").classList.remove("hidden");
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+  }
+}
+function showHint(){
+  const q=questions[i];
+  document.getElementById("feedback").innerHTML=`<div class="hint">تلميح: ${q.hint}</div>`;
+}
+function nextQuestion(){
+  if(i<questions.length-1){i++;render();}else finish();
+}
+function finish(){
+  clearInterval(timerId);
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("finalScore").textContent=E(score);
+  document.getElementById("compStat").textContent=E(stats.comp);
+  document.getElementById("orderStat").textContent=E(stats.order);
+  document.getElementById("roundStat").textContent=E(stats.round);
+  const max=questions.length*10;
+  let msg = score>=max*.8 ? "إتقان قوي! واصل تبرير المقارنة والتقريب بالمنتصف." :
+            score>=max*.6 ? "مستوى جيد. ركّز أكثر على المنزلة المطلوبة في التقريب." :
+            "أعد المهمة ببطء، وابدأ المقارنة من أعلى منزلة وحدّد المنتصف قبل التقريب.";
+  document.getElementById("finalText").textContent=msg;
+}
+function restart(){document.getElementById("result").classList.add("hidden");startGame();}
+</script>
+</body>
+</html>
