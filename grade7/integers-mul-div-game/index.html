@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهمة أبطال الإشارات - الصف السابع</title>
+<style>
+
+:root{--ink:#17324d;--bg:#f5f8fb;--card:#fff;--accent:#176b87;--good:#247a4b;--bad:#a33b3b;--muted:#607080}
+*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid #d9e2ea;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700}.sub{font-size:13px;color:var(--muted)}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid #dbe4eb;border-radius:18px;padding:22px;box-shadow:0 5px 18px #17324d12}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{padding:7px 11px;border-radius:999px;background:#e8f2f6;color:var(--accent);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.progress{height:10px;background:#e8edf1;border-radius:10px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:var(--accent);transition:.25s}
+h1{font-size:30px;margin:8px 0 10px} h2{font-size:23px;margin:4px 0 12px}.q{font-size:28px;text-align:center;margin:24px 0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answers button{font-size:21px;padding:15px;border:2px solid #cbd7df;background:#fff;border-radius:13px;cursor:pointer}.answers button:hover{border-color:var(--accent)}
+button.primary,button.next,button.start{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:18px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.feedback{margin-top:16px;padding:13px;border-radius:12px;min-height:48px;font-size:17px}.good{background:#e9f7ef;color:var(--good)}.bad{background:#fff0f0;color:var(--bad)}
+.explain{margin-top:10px;color:#334b60;line-height:1.8}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.score{font-size:18px;font-weight:700}.hidden{display:none}.intro ul{line-height:2}.mini{font-size:14px;color:var(--muted)}
+input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;width:180px;text-align:center}
+@media(max-width:650px){.answers{grid-template-columns:1fr}h1{font-size:24px}.q{font-size:24px}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">الرياضيات • الصف السابع</div>
+  <div class="sub">١-١ب ضرب وقسمة الأعداد الصحيحة</div>
+  <div class="sub">إعداد الأستاذ جمال زيد</div>
+</header>
+
+<main class="wrap">
+<section id="start" class="card intro">
+  <div class="badge">INTERACTIVE GAME • STUDENT MODE</div>
+  <h1>مهمة: أبطال الإشارات</h1>
+  <p>لعبة فردية قصيرة لتثبيت ضرب وقسمة الأعداد الصحيحة، مع كشف الإجابة وشرحها بعد كل استجابة.</p>
+  <ul>
+    <li>الزمن المستهدف: <b>١٥ دقيقة</b>.</li>
+    <li>لا تستخدم الآلة الحاسبة.</li>
+    <li><b>حدد إشارة الناتج أولًا</b>: متماثلتان ← موجب، مختلفتان ← سالب.</li>
+    <li>القسمة تتبع قاعدة الإشارات نفسها، وأي عدد × ٠ = ٠.</li>
+  </ul>
+  <button class="start" id="startBtn">ابدأ اللعبة</button>
+  <p class="mini">المحتوى مبني على موارد الدرس ١-١ب المعتمدة في المشروع.</p>
+</section>
+
+<section id="game" class="card hidden">
+  <div class="top">
+    <div class="badge" id="stage">المرحلة ١</div>
+    <div class="timer" id="timer">١٥:٠٠</div>
+    <div class="score" id="score">النقاط: ٠</div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h2 id="title"></h2>
+  <div class="q" id="question"></div>
+  <div id="answerArea" class="answers"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="controls">
+    <span class="mini" id="hint"></span>
+    <button class="next" id="nextBtn" disabled>التالي</button>
+  </div>
+</section>
+
+<section id="end" class="card hidden">
+  <div class="badge">اكتملت المهمة</div>
+  <h1>أحسنت!</h1>
+  <p id="finalText"></p>
+  <div id="review" class="explain"></div>
+  <button class="primary" id="againBtn">إعادة اللعبة</button>
+</section>
+</main>
+
+
+<script>
+
+const qs=[
+ {stage:"المرحلة ١ • انطلاق",title:"قاعدة الإشارات",q:"ما إشارة ناتج (−٦) × (−٤)؟",opts:["موجبة","سالبة","صفر","لا يمكن تحديدها"],ans:0,exp:"الإشارتان متماثلتان (سالب × سالب) فالناتج موجب."},
+ {stage:"المرحلة ١ • انطلاق",title:"قاعدة الإشارات",q:"ما إشارة ناتج ٨ × (−٥)؟",opts:["موجبة","سالبة","صفر","لا يمكن تحديدها"],ans:1,exp:"الإشارتان مختلفتان (موجب × سالب) فالناتج سالب."},
+ {stage:"المرحلة ٢ • الضرب",title:"إشارتان متماثلتان",q:"أوجد الناتج: (−٧) × (−٣)",opts:["−٢١","٢١","−١٠","١٠"],ans:1,exp:"متماثلتان: الناتج موجب، و٧ × ٣ = ٢١."},
+ {stage:"المرحلة ٢ • الضرب",title:"إشارتان مختلفتان",q:"أوجد الناتج: ٩ × (−٦)",opts:["٥٤","−٣","−٥٤","٣"],ans:2,exp:"مختلفتان: الناتج سالب، و٩ × ٦ = ٥٤ فيكون −٥٤."},
+ {stage:"المرحلة ٢ • الضرب",title:"تذكّر الصفر",q:"ما ناتج (−١٢) × ٠؟",opts:["−١٢","١٢","٠","لا يوجد ناتج"],ans:2,exp:"أي عدد مضروبًا في صفر يساوي صفرًا."},
+ {stage:"المرحلة ٣ • القسمة",title:"إشارتان متماثلتان",q:"أوجد الناتج: (−٤٨) ÷ (−٦)",opts:["−٨","٨","٤٢","−٤٢"],ans:1,exp:"متماثلتان: الناتج موجب، و٤٨ ÷ ٦ = ٨."},
+ {stage:"المرحلة ٣ • القسمة",title:"إشارتان مختلفتان",q:"أوجد الناتج: ٣٦ ÷ (−٩)",opts:["٤","−٤","٢٧","−٢٧"],ans:1,exp:"مختلفتان: الناتج سالب، و٣٦ ÷ ٩ = ٤ فيكون −٤."},
+ {stage:"المرحلة ٣ • القسمة",title:"قاعدة الإشارات",q:"ما إشارة ناتج (−٥٦) ÷ ٧؟",opts:["موجبة","سالبة","صفر","لا يمكن تحديدها"],ans:1,exp:"القسمة تتبع القاعدة نفسها: مختلفتان فالناتج سالب."},
+ {stage:"المرحلة ٤ • تطبيق",title:"الغواص",q:"هبط غواص ٣ أمتار في كل دقيقة لمدة ٥ دقائق. ما موضعه بالنسبة لسطح البحر؟",opts:["−١٥ مترًا","−٨ أمتار","١٥ مترًا","−٢ متر"],ans:0,exp:"الهبوط نمثله بـ −٣: (−٣) × ٥ = −١٥، أي ١٥ مترًا تحت السطح."},
+ {stage:"المرحلة ٤ • تطبيق",title:"الرصيد البنكي",q:"سحب أحمد ٢٠ ريالًا من حسابه ٤ مرات. ما التغير في رصيده؟",opts:["−٢٤ ريالًا","٨٠ ريالًا","−٨٠ ريالًا","−١٦ ريالًا"],ans:2,exp:"السحب يمثل −٢٠: (−٢٠) × ٤ = −٨٠ ريالًا."},
+ {stage:"المرحلة ٥ • تحدٍّ",title:"ثلاث خطوات",q:"أوجد الناتج: (−٢) × (−٣) × (−٤)",opts:["٢٤","−٢٤","−٩","٩"],ans:1,exp:"(−٢) × (−٣) = ٦، ثم ٦ × (−٤) = −٢٤."},
+ {stage:"المرحلة ٥ • تحدٍّ",title:"اكتشف الخطأ",q:"قال سامي: (−٥) × (−٦) = −٣٠. ما الناتج الصحيح؟",opts:["−٣٠","−١١","٣٠","١١"],ans:2,exp:"الإشارتان متماثلتان فالناتج موجب: (−٥) × (−٦) = ٣٠."},
+ {stage:"المرحلة ٥ • تحدٍّ",title:"فكّر وفسّر",q:"هل العبارة صحيحة؟ «ناتج قسمة عدد سالب على عدد سالب يكون دائمًا موجبًا».",opts:["صحيحة دائمًا","خاطئة دائمًا","صحيحة فقط إذا تساوى العددان","لا يمكن تحديد ذلك"],ans:0,exp:"العبارة صحيحة: الإشارتان متماثلتان (سالب ÷ سالب) فالناتج موجب دائمًا، مثل (−١٢) ÷ (−٣) = ٤."}
+];
+let i=0,score=0,answered=false,time=900,tick;
+const arab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function begin(){document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
+function renderTimer(){let m=Math.floor(time/60),s=time%60;document.getElementById("timer").textContent=arab(m)+":"+arab(String(s).padStart(2,"0"))}
+function render(){
+ const x=qs[i];answered=false;
+ document.getElementById("stage").textContent=x.stage;
+ document.getElementById("title").textContent=x.title;
+ document.getElementById("question").textContent=x.q;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+ document.getElementById("bar").style.width=(i/qs.length*100)+"%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("hint").textContent=i>=5?"تذكّر: القسمة تتبع قاعدة الإشارات نفسها.":"حدد الإشارة أولًا ثم احسب.";
+ document.getElementById("nextBtn").disabled=true;
+ const a=document.getElementById("answerArea");a.innerHTML="";
+ x.opts.forEach((o,k)=>{let b=document.createElement("button");b.textContent=o;b.onclick=()=>answer(k);a.appendChild(b)});
+}
+function answer(k){
+ if(answered)return;answered=true;
+ const x=qs[i], fb=document.getElementById("feedback");
+ [...document.querySelectorAll("#answerArea button")].forEach((b,j)=>b.disabled=true);
+ if(k===x.ans){score++;fb.className="feedback good";fb.textContent="✓ إجابة صحيحة";}
+ else {fb.className="feedback bad";fb.textContent="✗ ليست الإجابة الصحيحة";}
+ const p=document.createElement("div");p.className="explain";p.textContent=x.exp;fb.appendChild(p);
+ document.getElementById("nextBtn").disabled=false;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+}
+function nextQ(){if(!answered)return;i++;if(i>=qs.length)finish();else render()}
+function finish(){
+ clearInterval(tick);document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");
+ const pct=Math.round(score/qs.length*100);
+ document.getElementById("finalText").textContent="نتيجتك: "+arab(score)+" من "+arab(qs.length)+" ("+arab(pct)+"٪).";
+ let msg=pct>=85?"إتقان جيد جدًا: أنت جاهز لمسائل أكثر تحديًا في قاعدة الإشارات.":pct>=65?"أداء جيد: راجع قاعدة الإشارات في الضرب والقسمة قبل إعادة اللعبة.":"تدرّب على تحديد إشارة الناتج أولًا (متماثلتان موجب، مختلفتان سالب) ثم أعد اللعبة.";
+ document.getElementById("review").textContent=msg;
+}
+const sb=document.getElementById("startBtn"); if(sb) sb.onclick=begin;
+const nb=document.getElementById("nextBtn"); if(nb) nb.onclick=nextQ;
+const ab=document.getElementById("againBtn"); if(ab) ab.onclick=()=>location.reload();
+
+
+</script>
+</body>
+</html>
