@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصف الخامس | رحلة المضاعفات والمربعات</title>
+<style>
+:root{--navy:#14213d;--blue:#2463eb;--teal:#0f9f8f;--gold:#ffbf47;--paper:#f4f7fb;--ink:#182338;--muted:#63718a;--red:#d9485f}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#e9f3ff,#f8f4ff 55%,#e8fff8);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:700;transition:.15s}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);color:white}.secondary{background:#e7edff;color:#2148a5}.teal{background:var(--teal);color:white}.ghost{background:#eef2f7;color:#334155}
+.wrap{max-width:1000px;margin:auto;padding:18px}
+header{background:var(--navy);color:white;border-radius:24px;padding:22px;position:relative;overflow:hidden;box-shadow:0 12px 28px #14213d22}
+header:after{content:"×";position:absolute;left:20px;top:-36px;font-size:150px;color:#ffffff12;font-weight:bold}
+.kicker{font-size:.9rem;color:#c6d7ff}.school{font-size:.82rem;color:#dbe6ff;margin-bottom:8px}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:8px 0}.subtitle{color:#dbe6ff;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#ffffff14;border:1px solid #ffffff24;padding:10px;border-radius:15px;text-align:center}.stat strong{display:block;font-size:1.3rem}
+main{margin-top:16px}.panel{background:#ffffffec;border:1px solid #e1e8f3;border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 8px 22px #14213d0b}
+.introgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.mission{background:#effaf7;border-radius:18px;padding:18px}.mission h2,.panel h2{margin-top:0}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#e9efff;color:#284aa4;border-radius:999px;padding:7px 11px;font-size:.88rem}
+.progressrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.progress{height:9px;background:#e7edf6;border-radius:99px;overflow:hidden;flex:1;min-width:120px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .25s}
+.questiontop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{background:#fff4d8;color:#805600;border-radius:999px;padding:7px 12px;font-weight:bold;font-size:.9rem}
+.qtext{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.7;margin:20px 0}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{background:white;border:2px solid #dbe4f0;text-align:right;min-height:60px;color:var(--ink);font-size:1.08rem}.opt:hover:not(:disabled){border-color:var(--blue);background:#f3f6ff}
+.opt.correct{border-color:var(--teal);background:#e4faf4}.opt.wrong{border-color:var(--red);background:#fff0f2}
+.feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:15px;line-height:1.8}.feedback.show{display:block}.feedback.good{background:#e4faf4;color:#075e50}.feedback.bad{background:#fff0f2;color:#8c2032}.feedback.hint{background:#fff6df;color:#76500b}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.small{font-size:.9rem;color:var(--muted);line-height:1.8}.timer{font-variant-numeric:tabular-nums;background:#eef2ff;color:#203f9d;padding:9px 13px;border-radius:12px;font-weight:800}
+.hidden{display:none!important}.stars{font-size:2rem;letter-spacing:5px}
+footer{text-align:center;color:#5e6c83;font-size:.82rem;padding:18px}
+@media(max-width:700px){.introgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.options{grid-template-columns:1fr}.wrap{padding:10px}.stat{font-size:.85rem}.stat strong{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">لعبة تفاعلية • وضع الطالب • ١٥ دقيقة</div>
+  <h1>🚀 رحلة المضاعفات والمربعات</h1>
+  <div class="subtitle">اكتشف النمط، التقط الإجابة الصحيحة، واجمع شارات المستكشف الرياضي!</div>
+  <div class="stats">
+    <div class="stat">النقاط<strong id="score">٠</strong></div>
+    <div class="stat">التحديات<strong id="count">٠ / ١٢</strong></div>
+    <div class="stat">المحاولات<strong id="tries">٢</strong></div>
+  </div>
+</header>
+<main>
+<section id="start" class="panel">
+  <div class="introgrid">
+    <div>
+      <h2>🎯 مهمتك</h2>
+      <p>أكمل ١٢ تحديًا قصيرًا عن <b>المضاعفات</b> و<b>الأعداد المربعة</b>. اختر إجابتك بنفسك؛ لن يظهر التصحيح حتى تضغط على اختيارك.</p>
+      <div class="badges"><span class="badge">مستكشف المضاعفات</span><span class="badge">صياد المربعات</span><span class="badge">تحقق من فهمك</span></div>
+      <p class="small">نصيحة: المضاعفات تنتج من ضرب العدد في ١، ٢، ٣، … والعدد المربع ينتج من ضرب عدد في نفسه.</p>
+    </div>
+    <div class="mission">
+      <h2>⏱️ خطة اللعب</h2>
+      <p>٣ دقائق إحماء • ٨ دقائق تحديات • ٣ دقائق تحدي أخير • دقيقة لمراجعة نتيجتك.</p>
+      <p class="small">يمكنك طلب تلميح قبل الإجابة. لديك محاولتان لكل سؤال، وتُحسب النقاط مرة واحدة فقط.</p>
+    </div>
+  </div>
+  <div class="controls"><button class="primary" id="begin">ابدأ المغامرة</button></div>
+</section>
+
+<section id="game" class="panel hidden" aria-live="polite">
+  <div class="progressrow">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <span class="timer" id="timer">١٥:٠٠</span>
+  </div>
+  <div class="questiontop"><span class="tag" id="level">المستوى ١</span><span class="small" id="qnum">التحدي ١ من ١٢</span></div>
+  <div class="qtext" id="question"></div>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="controls">
+    <button class="secondary" id="hintBtn">💡 تلميح</button>
+    <button class="teal hidden" id="nextBtn">التالي ←</button>
+    <button class="ghost" id="quitBtn">إنهاء الجولة</button>
+  </div>
+  <p class="small">تذكّر: اقرأ المطلوب جيدًا، ثم اختر إجابة واحدة.</p>
+</section>
+
+<section id="end" class="panel hidden">
+  <div class="stars" id="stars">🏅</div>
+  <h2 id="endTitle">أحسنت يا مستكشف الرياضيات!</h2>
+  <p id="endText"></p>
+  <div class="mission"><b>ماذا أتقنت؟</b><p id="reviewText"></p></div>
+  <div class="controls"><button class="primary" id="restart">العب من جديد</button></div>
+</section>
+</main>
+<footer>إعداد الأستاذ/ جمال زيد • مورد تعليمي تدريبي من إعداد المعلم، وليس اختبارًا رسميًا.</footer>
+</div>
+<script>
+const questions = [
+ {level:"إحماء المضاعفات",q:"أيُّ عدد هو مضاعف للعدد ٤؟",opts:["١٠","١٢","١٤","١٨"],a:1,h:"جرّب ضرب ٤ في عدد صحيح.",why:"١٢ = ٤ × ٣؛ لذلك هو من مضاعفات ٤."},
+ {level:"إحماء المضاعفات",q:"أكمل سلسلة مضاعفات ٥: ٥، ١٠، ١٥، …",opts:["١٨","٢٠","٢٥","٣٠"],a:1,h:"أضف ٥ إلى العدد الأخير.",why:"١٥ + ٥ = ٢٠."},
+ {level:"إحماء المضاعفات",q:"أيُّ قائمة تتكون كلها من مضاعفات العدد ٣؟",opts:["٣، ٦، ٩","٣، ٥، ٩","٦، ٨، ١٢","٢، ٦، ١٠"],a:0,h:"افحص هل كل عدد يساوي ٣ مضروبًا في عدد صحيح.",why:"٣ و٦ و٩ تساوي ٣×١ و٣×٢ و٣×٣."},
+ {level:"مربعات الأعداد",q:"ما العدد المربع الذي يساوي ٤ × ٤؟",opts:["٨","١٢","١٦","٢٠"],a:2,h:"العدد المربع ينتج من ضرب العدد في نفسه.",why:"٤ × ٤ = ١٦، إذن ١٦ عدد مربع."},
+ {level:"مربعات الأعداد",q:"أيُّ عدد مما يأتي عدد مربع؟",opts:["١٢","١٨","٢٥","٣٠"],a:2,h:"فكّر في عدد صحيح ضُرب في نفسه ليعطي أحد الخيارات.",why:"٢٥ = ٥ × ٥."},
+ {level:"مربعات الأعداد",q:"أكمل: ١، ٤، ٩، ١٦، …",opts:["٢٠","٢٤","٢٥","٣٦"],a:2,h:"هذه مربعات: ١×١، ٢×٢، ٣×٣، ٤×٤…",why:"الحد التالي ٥ × ٥ = ٢٥."},
+ {level:"تحرَّ النمط",q:"أيُّ عدد هو مضاعف مشترك للعددين ٢ و٥؟",opts:["١٢","١٥","٢٠","٢٥"],a:2,h:"المضاعف المشترك يقبل أن يُكتب ٢×عدد صحيح و٥×عدد صحيح.",why:"٢٠ = ٢×١٠ و٥×٤."},
+ {level:"تحرَّ النمط",q:"لدى ليلى ٢٤ بطاقة، وتريد ترتيبها في صفوف متساوية، في كل صف ٦ بطاقات. كم صفًا؟",opts:["٣","٤","٥","٦"],a:1,h:"قسّم عدد البطاقات على عدد البطاقات في الصف.",why:"٢٤ ÷ ٦ = ٤ صفوف."},
+ {level:"تحرَّ النمط",q:"أيُّ عبارة صحيحة؟",opts:["٣٦ عدد مربع لأن ٦×٦=٣٦","٣٦ عدد مربع لأن ٣×٦=١٨","٣٦ ليس عددًا مربعًا","٣٦ عدد مربع لأن ٦+٦=١٢"],a:0,h:"ابحث عن عدد مضروبًا في نفسه ويساوي ٣٦.",why:"٦ × ٦ = ٣٦."},
+ {level:"تحدي المستكشف",q:"أنا عدد بين ٢٠ و٣٠، وأنا عدد مربع. من أنا؟",opts:["٢١","٢٤","٢٥","٢٨"],a:2,h:"أي عدد صحيح بين ٤×٤ و٦×٦ ينتج من ضرب عدد في نفسه؟",why:"٥ × ٥ = ٢٥، وهو بين ٢٠ و٣٠."},
+ {level:"تحدي المستكشف",q:"أيُّ عدد من الآتي ليس من مضاعفات ٦؟",opts:["١٢","١٨","٢٤","٢٨"],a:3,h:"اكتب أول مضاعفات ٦: ٦، ١٢، ١٨، ٢٤، …",why:"٢٨ لا يساوي ٦ مضروبًا في عدد صحيح."},
+ {level:"تحدي المستكشف",q:"ما العدد الذي يجعل العبارة صحيحة؟ ٧ × ٧ = …",opts:["٤٢","٤٨","٤٩","٥٦"],a:2,h:"احسب ٧ مجموعات، في كل مجموعة ٧.",why:"٧ × ٧ = ٤٩؛ إذن ٤٩ عدد مربع."}
+];
+let order=[],idx=0,score=0,tries=2,locked=false,started=false,remaining=900,clock=null,answered=0,correct=0;
+const $=id=>document.getElementById(id);
+const east=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+function show(id){["start","game","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function startGame(){
+ clearInterval(clock);order=questions.map((_,i)=>i);idx=0;score=0;tries=2;answered=0;correct=0;remaining=900;started=true;
+ $("score").textContent=east(score);$("count").textContent="٠ / ١٢";$("tries").textContent=east(tries);show("game");render();
+ clock=setInterval(()=>{remaining--;updateTimer();if(remaining<=0)finish(true)},1000);
+}
+function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;$("timer").textContent=east(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));}
+function render(){
+ const q=questions[order[idx]];locked=false;tries=2;
+ $("tries").textContent=east(tries);$("level").textContent=q.level;$("qnum").textContent="التحدي "+east(idx+1)+" من ١٢";
+ $("question").textContent=q.q;$("options").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";
+ $("hintBtn").disabled=false;$("nextBtn").classList.add("hidden");$("hintBtn").classList.remove("hidden");
+ $("bar").style.width=(idx/12*100)+"%";
+ q.opts.forEach((o,i)=>{let b=document.createElement("button");b.className="opt";b.textContent=""+east(i+1)+". "+o;b.onclick=()=>choose(i,b);$("options").appendChild(b)});
+}
+function choose(i,btn){
+ if(locked)return;
+ const q=questions[order[idx]],buttons=[...$("options").children];
+ if(i===q.a){
+  locked=true;answered++;correct++;score+=tries===2?10:5;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct")});
+  $("feedback").className="feedback show good";$("feedback").textContent="إجابة صحيحة! ⭐ "+q.why;
+  $("score").textContent=east(score);$("count").textContent=east(answered)+" / ١٢";
+  $("hintBtn").disabled=true;$("nextBtn").classList.remove("hidden");
+ }else{
+  tries--; $("tries").textContent=east(tries);btn.disabled=true;btn.classList.add("wrong");
+  if(tries>0){$("feedback").className="feedback show bad";$("feedback").textContent="ليست هذه الإجابة. بقيت محاولة واحدة؛ أعد التفكير قبل الاختيار."}
+  else{
+   locked=true;answered++;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct")});
+   $("feedback").className="feedback show bad";$("feedback").textContent="انتهت المحاولتان. الإجابة الصحيحة: "+q.opts[q.a]+". "+q.why;
+   $("count").textContent=east(answered)+" / ١٢";$("hintBtn").disabled=true;$("nextBtn").classList.remove("hidden");
+  }
+ }
+}
+$("hintBtn").onclick=()=>{if(locked)return;const q=questions[order[idx]];$("feedback").className="feedback show hint";$("feedback").textContent="💡 تلميح: "+q.h;$("hintBtn").disabled=true};
+$("nextBtn").onclick=()=>{idx++;if(idx>=questions.length)finish(false);else render()};
+function finish(timeUp){
+ clearInterval(clock);show("end");$("bar").style.width="100%";
+ let pct=correct/12;
+ $("stars").textContent=pct>=.85?"🏆 ⭐ 🏆":pct>=.6?"🥇 ⭐":"🌟";
+ $("endTitle").textContent=timeUp?"انتهى الوقت! أحسنت في المحاولة":"وصلت إلى نهاية المغامرة!";
+ $("endText").textContent="حصلت على "+east(score)+" نقطة، وأجبت إجابة صحيحة من أول أو ثاني محاولة في "+east(correct)+" من ١٢ تحديًا.";
+ $("reviewText").textContent=pct>=.85?"إتقان رائع! تذكّر أن المضاعف ينتج من الضرب في عدد صحيح، والعدد المربع ينتج من ضرب العدد في نفسه.":pct>=.6?"أداء جيد. راجع الفرق بين مضاعفات العدد والأعداد المربعة، ثم جرّب مرة أخرى.":"واصل التدريب خطوة خطوة: اكتب مضاعفات العدد، ثم ابحث عن الأعداد الناتجة من ضرب عدد في نفسه.";
+}
+$("begin").onclick=startGame;$("restart").onclick=startGame;$("quitBtn").onclick=()=>finish(false);
+</script>
+</body>
+</html>
