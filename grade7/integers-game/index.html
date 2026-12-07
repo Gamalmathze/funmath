@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة جمع وطرح الأعداد الصحيحة — الصف السابع</title>
+<style>
+:root{--ink:#17324d;--bg:#f5f8fb;--card:#fff;--accent:#176b87;--good:#247a4b;--bad:#a33b3b;--muted:#607080}
+*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid #d9e2ea;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700}.sub{font-size:13px;color:var(--muted)}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid #dbe4eb;border-radius:18px;padding:22px;box-shadow:0 5px 18px #17324d12}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{padding:7px 11px;border-radius:999px;background:#e8f2f6;color:var(--accent);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.progress{height:10px;background:#e8edf1;border-radius:10px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:var(--accent);transition:.25s}
+h1{font-size:30px;margin:8px 0 10px} h2{font-size:23px;margin:4px 0 12px}.q{font-size:28px;text-align:center;margin:24px 0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answers button{font-size:21px;padding:15px;border:2px solid #cbd7df;background:#fff;border-radius:13px;cursor:pointer}.answers button:hover{border-color:var(--accent)}
+button.primary,button.next,button.start{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:18px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.feedback{margin-top:16px;padding:13px;border-radius:12px;min-height:48px;font-size:17px}.good{background:#e9f7ef;color:var(--good)}.bad{background:#fff0f0;color:var(--bad)}
+.explain{margin-top:10px;color:#334b60;line-height:1.8}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.score{font-size:18px;font-weight:700}.hidden{display:none}.intro ul{line-height:2}.mini{font-size:14px;color:var(--muted)}
+input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;width:180px;text-align:center}
+@media(max-width:650px){.answers{grid-template-columns:1fr}h1{font-size:24px}.q{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+    <div class="sub">الرياضيات • الصف السابع • ١-١أ جمع وطرح الأعداد الصحيحة</div>
+  <div class="sub">إعداد الأستاذ/ جمال زيد</div>
+</header>
+
+<main class="wrap">
+<section id="start" class="card intro">
+  <div class="badge">INTERACTIVE GAME • STUDENT MODE</div>
+  <h1>مهمة: خطّ الأعداد الذكي</h1>
+  <p>لعبة فردية قصيرة لتثبيت جمع وطرح الأعداد الصحيحة، مع كشف الإجابة بعد الاستجابة.</p>
+  <ul>
+    <li>الزمن المستهدف: <b>١٥ دقيقة</b>.</li>
+    <li>لا تستخدم الآلة الحاسبة.</li>
+    <li>عند الطرح: <b>حوّل الطرح إلى جمع المعكوس الجمعي</b> ثم احسب.</li>
+    <li>في الجمع بإشارتين مختلفتين: قارن القيم المطلقة، ثم ضع إشارة العدد ذي القيمة المطلقة الأكبر.</li>
+  </ul>
+  <button class="start" onclick="begin()">ابدأ اللعبة</button>
+  <p class="mini">المحتوى مبني على موارد الدرس ١-١أ المعتمدة في المشروع.</p>
+</section>
+
+<section id="game" class="card hidden">
+  <div class="top">
+    <div class="badge" id="stage">المرحلة ١</div>
+    <div class="timer" id="timer">١٥:٠٠</div>
+    <div class="score" id="score">النقاط: ٠</div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h2 id="title"></h2>
+  <div class="q" id="question"></div>
+  <div id="answerArea" class="answers"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="controls">
+    <span class="mini" id="hint"></span>
+    <button class="next" id="nextBtn" disabled onclick="nextQ()">التالي</button>
+  </div>
+</section>
+
+<section id="end" class="card hidden">
+  <div class="badge">اكتملت المهمة</div>
+  <h1>أحسنت!</h1>
+  <p id="finalText"></p>
+  <div id="review" class="explain"></div>
+  <button class="primary" onclick="location.reload()">إعادة اللعبة</button>
+</section>
+</main>
+
+<script>
+const qs=[
+ {stage:"المرحلة ١ • انطلاق",title:"المعكوس الجمعي",q:"ما المعكوس الجمعي للعدد (−٧)؟",opts:["−٧","٧","٠","١٤"],ans:1,exp:"العدد الذي مجموعُه مع −٧ يساوي صفرًا هو ٧."},
+ {stage:"المرحلة ١ • انطلاق",title:"تذكّر الصفر",q:"ما ناتج ٥ + ٠؟",opts:["−٥","٠","٥","١٠"],ans:2,exp:"إضافة الصفر لا تغيّر العدد، إذن الناتج ٥."},
+ {stage:"المرحلة ٢ • الجمع",title:"إشارتان متماثلتان",q:"أوجد الناتج: (−٤) + (−٧)",opts:["−١١","−٣","٣","١١"],ans:0,exp:"الإشارتان متماثلتان: نجمع القيمتين ٤ + ٧ = ١١ ونضع الإشارة السالبة."},
+ {stage:"المرحلة ٢ • الجمع",title:"إشارتان مختلفتان",q:"أوجد الناتج: ١٣ + (−٨)",opts:["−٢١","−٥","٥","٢١"],ans:2,exp:"الإشارتان مختلفتان: ١٣ − ٨ = ٥، وإشارة العدد ذي القيمة المطلقة الأكبر هي الموجبة."},
+ {stage:"المرحلة ٢ • الجمع",title:"تغيّر الحرارة",q:"كانت درجة الحرارة −٣°س، ثم ارتفعت ٧ درجات. ما الدرجة الجديدة؟",opts:["−١٠°س","−٤°س","٤°س","١٠°س"],ans:2,exp:"العملية: (−٣) + ٧ = ٤؛ الارتفاع ٧ درجات يعني إضافة ٧."},
+ {stage:"المرحلة ٣ • الطرح",title:"الطرح = جمع المعكوس",q:"اكتب في صورة جمع فقط: ٧ − (−٤)",opts:["٧ + (−٤)","٧ + ٤","−٧ + ٤","−٧ + (−٤)"],ans:1,exp:"عند طرح −٤ نضيف معكوسه الجمعي ٤: ٧ − (−٤) = ٧ + ٤."},
+ {stage:"المرحلة ٣ • الطرح",title:"احسب بعد التحويل",q:"أوجد الناتج: (−٣) − (−٩)",opts:["−١٢","−٦","٦","١٢"],ans:2,exp:"نحوّل أولًا: (−٣) + ٩ = ٦."},
+ {stage:"المرحلة ٣ • الطرح",title:"تحقّق",q:"أوجد الناتج: ٤ − ٩",opts:["−١٣","−٥","٥","١٣"],ans:1,exp:"٤ − ٩ = ٤ + (−٩) = −٥."},
+ {stage:"المرحلة ٤ • تطبيق",title:"المصعد",q:"كان مصعد عند الطابق ٤، ثم هبط ٩ طوابق. عند أي طابق توقف؟",opts:["١٣","٥","−٥","−١٣"],ans:2,exp:"الهبوط ٩ طوابق يمثل −٩: ٤ + (−٩) = −٥."},
+ {stage:"المرحلة ٤ • تطبيق",title:"التغير الكلي",q:"خسر فريق ٦ نقاط ثم كسب ١٠ نقاط. ما التغير الكلي؟",opts:["−١٦","−٤","٤","١٦"],ans:2,exp:"التغير الكلي: (−٦) + ١٠ = ٤ نقاط."},
+ {stage:"المرحلة ٥ • تحدٍّ",title:"خطوتان",q:"كانت الحرارة ٢°س، انخفضت ٧ درجات، ثم ارتفعت ٤ درجات. ما النهاية؟",opts:["−٩°س","−٥°س","−١°س","٣°س"],ans:2,exp:"٢ − ٧ + ٤ = −٥ + ٤ = −١°س."},
+ {stage:"المرحلة ٥ • تحدٍّ",title:"اكتشف الخطأ",q:"قال سامي: (−٨) + ٣ = (−١١). ما الناتج الصحيح؟",opts:["−١١","−٥","٥","١١"],ans:1,exp:"الإشارتان مختلفتان، لذلك نطرح ٣ من ٨ ونضع إشارة −٨: الناتج −٥."},
+ {stage:"المرحلة ٥ • تحدٍّ",title:"فكّر وفسّر",q:"هل العبارة صحيحة؟ «إذا كان العدد الأول سالبًا، فإن طرح (−٥) منه يكون دائمًا سالبًا».",opts:["صحيحة دائمًا","خاطئة؛ لأن طرح السالب يصبح جمعًا","صحيحة إذا كان العدد −٥","لا يمكن تحديد ذلك"],ans:1,exp:"العبارة خاطئة. طرح −٥ يكافئ جمع ٥، وقد يصبح الناتج موجبًا أو صفرًا أو سالبًا حسب العدد الأول."}
+];
+let i=0,score=0,answered=false,time=900,tick;
+const arab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function begin(){document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
+function renderTimer(){let m=Math.floor(time/60),s=time%60;document.getElementById("timer").textContent=arab(m)+":"+arab(String(s).padStart(2,"0"))}
+function render(){
+ const x=qs[i];answered=false;
+ document.getElementById("stage").textContent=x.stage;
+ document.getElementById("title").textContent=x.title;
+ document.getElementById("question").textContent=x.q;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+ document.getElementById("bar").style.width=(i/qs.length*100)+"%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("hint").textContent=i>=5?"تذكّر: الطرح = جمع المعكوس.":"أجب أولًا ثم اكشف.";
+ document.getElementById("nextBtn").disabled=true;
+ const a=document.getElementById("answerArea");a.innerHTML="";
+ x.opts.forEach((o,k)=>{let b=document.createElement("button");b.textContent=o;b.onclick=()=>answer(k);a.appendChild(b)});
+}
+function answer(k){
+ if(answered)return;answered=true;
+ const x=qs[i], fb=document.getElementById("feedback");
+ [...document.querySelectorAll("#answerArea button")].forEach((b,j)=>b.disabled=true);
+ if(k===x.ans){score++;fb.className="feedback good";fb.textContent="✓ إجابة صحيحة";}
+ else {fb.className="feedback bad";fb.textContent="✗ ليست الإجابة الصحيحة";}
+ const p=document.createElement("div");p.className="explain";p.textContent=x.exp;fb.appendChild(p);
+ document.getElementById("nextBtn").disabled=false;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+}
+function nextQ(){if(!answered)return;i++;if(i>=qs.length)finish();else render()}
+function finish(){
+ clearInterval(tick);document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");
+ const pct=Math.round(score/qs.length*100);
+ document.getElementById("finalText").textContent="نتيجتك: "+arab(score)+" من "+arab(qs.length)+" ("+arab(pct)+"٪).";
+ let msg=pct>=85?"إتقان جيد جدًا: أنت جاهز للانتقال إلى تطبيقات أكثر تحديًا.":pct>=65?"أداء جيد: راجع خصوصًا تحويل الطرح إلى جمع المعكوس عند الحاجة.":"أعد تدريبك على المعكوس الجمعي ثم اجمع الإشارتين المختلفتين قبل إعادة اللعبة.";
+ document.getElementById("review").textContent=msg;
+}
+</script>
+</body>
+</html>
