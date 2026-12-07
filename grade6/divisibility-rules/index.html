@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>درس قواعد قابلية القسمة (6Nc3) — الصف السادس الأساسي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f3f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eef4f1;
+      --ink: #172622;
+      --muted: #556963;
+      --primary: #175c4c;
+      --primary-deep: #0e3e33;
+      --primary-tint: #e2f1ec;
+      --accent: #c47a22;
+      --accent-tint: #fdf4e7;
+      --ok: #1b7a43;
+      --ok-bg: #e7f6ed;
+      --err: #b43025;
+      --err-bg: #fdeceb;
+      --warn: #945b0e;
+      --warn-bg: #fff8e6;
+      --line: #d4e2dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(14, 62, 51, 0.06);
+    }
+
+    .stage-section {
+      display: none;
+    }
+
+    .stage-section.active {
+      display: block;
+      animation: stageFade 0.28s ease-out;
+    }
+
+    @keyframes stageFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-tint);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-tint);
+      color: var(--primary-deep);
+    }
+
+    .choice-btn.correct {
+      border-color: var(--ok);
+      background-color: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--err);
+      background-color: var(--err-bg);
+      color: var(--err);
+    }
+
+    .vault-card {
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 3px solid transparent;
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .vault-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .vault-card.picked {
+      border-color: #f5b041;
+      background-color: #fff9ec;
+    }
+
+    .vault-card.matched {
+      border-color: #2ecc71;
+      background-color: #e9f9ef;
+      color: #146c38;
+    }
+
+    .vault-card.mismatched {
+      border-color: #e74c3c;
+      background-color: #fdecea;
+      color: #9e2216;
+    }
+
+    .cert-sheet {
+      background: linear-gradient(155deg, #fffdf9 0%, #f4faf7 100%);
+      border: 4px double var(--primary);
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(14, 62, 51, 0.1);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .app-card {
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- الشريط العلوي الثابت -->
+  <header class="no-print sticky top-0 z-40 border-b border-emerald-900/15 bg-gradient-to-l from-[#0e3e33] to-[#175c4c] text-white shadow-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold tracking-wide border border-white/25">
+          6Nc3 • الصف ٦
+        </span>
+        <div class="min-w-0">
+          <div class="truncate text-sm sm:text-base font-extrabold">قواعد قابلية القسمة (٢، ٤، ٥، ١٠، ٢٥، ١٠٠)</div>
+          <div class="truncate text-xs text-emerald-100/90">إعداد الأستاذ/ جمال زيد</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="hudScore" class="rounded-full bg-white/15 px-3 py-1 text-xs sm:text-sm font-extrabold">النقاط: ٠</span>
+        <span id="hudProgress" class="rounded-full bg-white/15 px-3 py-1 text-xs sm:text-sm font-extrabold">المراحل: ١ / ٩</span>
+        <button
+          id="btnToggleSound"
+          type="button"
+          class="rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs sm:text-sm font-bold text-white transition hover:bg-white/25 cursor-pointer"
+          aria-label="تبديل المؤثرات الصوتية"
+        >
+          الصوت: مفعل
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط تنقل المراحل التسع -->
+    <nav id="stageNav" class="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 pb-2.5" aria-label="تنقل مراحل الدرس"></nav>
+  </header>
+
+  <!-- المحتوى الرئيسي للتطبيق -->
+  <main class="mx-auto w-full max-w-5xl px-3 sm:px-5 py-5 sm:py-7 space-y-5">
+
+    <!-- 1. شاشة البداية -->
+    <section id="stage-0" class="stage-section active">
+      <div class="app-card p-6 sm:p-9 text-center bg-gradient-to-b from-white to-[#eef5f2]">
+        <span class="inline-block rounded-full bg-[#e2f1ec] px-4 py-1.5 text-xs sm:text-sm font-extrabold text-[#0e3e33] mb-3">
+          الرياضيات • الصف السادس الأساسي • هدف التعلم (6Nc3)
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-black text-[#0e3e33] mb-2">
+          قواعد قابلية القسمة
+        </h1>
+        <p class="mx-auto max-w-2xl text-sm sm:text-base font-semibold text-[#556963] mb-4">
+          اختبارات قابلية القسمة على الأعداد (<strong>٢، ٤، ٥، ١٠، ٢٥، ١٠٠</strong>) بسرعة ودقة عبر فحص رقم الآحاد أو آخر رقمين (الآحاد والعشرات).
+        </p>
+
+        <div class="inline-block rounded-xl border border-amber-300/70 bg-[#fdf4e7] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#945b0e] mb-6">
+          إعداد الأستاذ/ جمال زيد
+        </div>
+
+        <!-- ملخص رحلة الدرس -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-right mb-7">
+          <div class="rounded-xl border border-[#d4e2dc] bg-white p-3.5">
+            <div class="text-xs font-extrabold text-[#c47a22]">المرحلتان ٢ و٣</div>
+            <div class="text-sm font-extrabold text-[#0e3e33]">التعلم القبلي والتمهيد المشوق</div>
+            <p class="text-xs text-[#556963] mt-0.5">تنشيط الخبرات السابقة وموقف توزيع ٢٤٠ كتاباً.</p>
+          </div>
+          <div class="rounded-xl border border-[#d4e2dc] bg-white p-3.5">
+            <div class="text-xs font-extrabold text-[#c47a22]">المرحلة ٤</div>
+            <div class="text-sm font-extrabold text-[#0e3e33]">سير الدرس + التقويم + المختبر</div>
+            <p class="text-xs text-[#556963] mt-0.5">٣ أفكار متتابعة وأمثلة محلولة ومختبر فحص فوري.</p>
+          </div>
+          <div class="rounded-xl border border-[#d4e2dc] bg-white p-3.5">
+            <div class="text-xs font-extrabold text-[#c47a22]">المرحلتان ٥ و٦</div>
+            <div class="text-sm font-extrabold text-[#0e3e33]">تفريد التعلم ولعبة فك الخزنة</div>
+            <p class="text-xs text-[#556963] mt-0.5">٣ مسارات تمايز وتحدٍّ تفاعلي من ٣ مستويات.</p>
+          </div>
+          <div class="rounded-xl border border-[#d4e2dc] bg-white p-3.5 sm:col-span-2 lg:col-span-3">
+            <div class="text-xs font-extrabold text-[#c47a22]">المراحل ٧ و٨ و٩</div>
+            <div class="text-sm font-extrabold text-[#0e3e33]">بطاقة الخروج • الاختبار القصير (١٠ درجات) • شهادة التقدير (٨/١٠ فأعلى)</div>
+            <p class="text-xs text-[#556963] mt-0.5">تقويم ختامي شامل وتصحيح فوري وشهادة تقدير قابلة للطباعة أو الحفظ PDF.</p>
+          </div>
+        </div>
+
+        <button
+          id="btnStartLesson"
+          type="button"
+          class="rounded-xl bg-[#175c4c] px-8 py-3.5 text-base sm:text-lg font-black text-white shadow-md transition hover:bg-[#0e3e33] cursor-pointer"
+        >
+          ابدأ التعلم
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. التعلم القبلي -->
+    <section id="stage-1" class="stage-section">
+      <div class="app-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٢. التعلم القبلي: استرجاع المفاهيم الأساسية</h2>
+          <span class="rounded-full bg-[#fdf4e7] px-3 py-1 text-xs font-extrabold text-[#945b0e] border border-amber-200">
+            ٤ أسئلة تمهيدية
+          </span>
+        </div>
+        <p class="text-sm text-[#556963] font-semibold mb-5">
+          أجب عن الأسئلة الأربعة التالية لتنشيط معلوماتك حول الأعداد الزوجية، والقسمة دون باقٍ، والمضاعفات، وحقائق القسمة.
+        </p>
+
+        <div id="pretestList" class="space-y-4"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2dc] pt-4">
+          <button type="button" onclick="goToStage(0)" class="rounded-xl border border-[#d4e2dc] bg-[#eef4f1] px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#e1ece7] cursor-pointer">
+            السابق: البداية
+          </button>
+          <button type="button" onclick="goToStage(2)" class="rounded-xl bg-[#175c4c] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            التالي: التمهيد والإثارة
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. التمهيد والإثارة -->
+    <section id="stage-2" class="stage-section">
+      <div class="app-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٣. التمهيد والإثارة: لغز توزيع ٢٤٠ كتاباً</h2>
+          <span class="rounded-full bg-[#fdf4e7] px-3 py-1 text-xs font-extrabold text-[#945b0e] border border-amber-200">
+            موقف استقصائي
+          </span>
+        </div>
+
+        <div class="rounded-xl border-r-4 border-[#c47a22] bg-[#fdf4e7] p-4 mb-5">
+          <h3 class="text-base font-black text-[#945b0e] mb-1">موقف حياتي مشوق:</h3>
+          <p class="text-sm sm:text-base font-semibold text-[#172622]">
+            لدى أمين مكتبة المدرسة <strong>٢٤٠</strong> كتاباً ويريد توزيعها بالتساوي على مجموعات دون أن يتبقى أي كتاب. تساءل: «كيف أعرف بسرعة ما إذا كان العدد <strong>٢٤٠</strong> يقبل القسمة على <strong>٢، ٤، ٥، ١٠، ٢٥، أو ١٠٠</strong> دون إجراء قسمة طويلة لكل عدد؟»
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-[#cfe0da] bg-[#eef4f1] p-4 sm:p-5">
+          <div class="text-sm sm:text-base font-extrabold text-[#172622] mb-3">
+            سؤال التمهيد الاستقصائي: أيٌّ من الخيارات التالية يصف بدقة قابلية قسمة العدد <strong>٢٤٠</strong>؟
+          </div>
+          <div id="hookChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" data-hook="0" class="choice-btn">يقبل القسمة على ٢ و٥ و١٠ فقط</button>
+            <button type="button" data-hook="1" class="choice-btn">يقبل القسمة على ٢، ٤، ٥، و١٠ فقط (ولا يقبل على ٢٥ أو ١٠٠)</button>
+            <button type="button" data-hook="2" class="choice-btn">يقبل القسمة على ٢، ٤، ٥، ١٠، ٢٥، و١٠٠ جميعها</button>
+            <button type="button" data-hook="3" class="choice-btn">يقبل القسمة على ٢٥ و١٠٠ فقط</button>
+          </div>
+          <div id="hookFeedback" class="hidden mt-3 rounded-xl p-3.5 text-sm font-bold"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2dc] pt-4">
+          <button type="button" onclick="goToStage(1)" class="rounded-xl border border-[#d4e2dc] bg-[#eef4f1] px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#e1ece7] cursor-pointer">
+            السابق: التعلم القبلي
+          </button>
+          <button type="button" onclick="goToStage(3)" class="rounded-xl bg-[#175c4c] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            التالي: سير الدرس والتقويم
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. سير الدرس والتقويم التكويني + المختبر -->
+    <section id="stage-3" class="stage-section">
+      <div class="app-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٤. سير الدرس والتقويم التكويني</h2>
+          <span class="rounded-full bg-[#e2f1ec] px-3 py-1 text-xs font-extrabold text-[#0e3e33] border border-emerald-200">
+            ٣ أفكار + مختبر تفاعلي
+          </span>
+        </div>
+
+        <!-- أزرار الأفكار الثلاث -->
+        <div id="ideaTabs" class="flex flex-wrap gap-2 mb-5">
+          <button type="button" data-idea="0" class="idea-tab rounded-full border-2 border-[#175c4c] bg-[#175c4c] px-4 py-2 text-xs sm:text-sm font-extrabold text-white cursor-pointer">
+            الفكرة ١: قواعد ٢، ٥، و١٠ (رقم الآحاد)
+          </button>
+          <button type="button" data-idea="1" class="idea-tab rounded-full border-2 border-[#d4e2dc] bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-[#556963] hover:border-[#175c4c] cursor-pointer">
+            الفكرة ٢: قواعد ٤، ٢٥، و١٠٠ (آخر رقمين)
+          </button>
+          <button type="button" data-idea="2" class="idea-tab rounded-full border-2 border-[#d4e2dc] bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-[#556963] hover:border-[#175c4c] cursor-pointer">
+            الفكرة ٣: الربط والتبرير الرياضي
+          </button>
+        </div>
+
+        <!-- محتوى الفكرة النشطة -->
+        <div id="ideaPanel"></div>
+
+        <!-- المختبر التفاعلي لفحص أي عدد -->
+        <div class="mt-7 rounded-2xl border-2 border-dashed border-[#8fb7aa] bg-[#f6faf8] p-4 sm:p-6">
+          <h3 class="text-lg font-black text-[#0e3e33] mb-1">مختبر فحص قابلية القسمة التفاعلي</h3>
+          <p class="text-xs sm:text-sm font-semibold text-[#556963] mb-3">
+            أدخل أي عدد كامل ليفحصه المختبر تلقائياً على الأعداد (<strong>٢، ٤، ٥، ١٠، ٢٥، ١٠٠</strong>) مع توضيح رقم الآحاد وآخر رقمين:
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input
+              id="labInput"
+              type="number"
+              min="0"
+              max="9999999"
+              value="240"
+              class="w-40 rounded-xl border-2 border-[#d4e2dc] bg-white px-3.5 py-2 text-center text-base font-black text-[#0e3e33] focus:border-[#175c4c] focus:outline-none"
+              aria-label="أدخل عدداً كاملاً لفحص قابلية قسمته"
+            />
+            <button
+              id="btnLabCheck"
+              type="button"
+              class="rounded-xl bg-[#c47a22] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#a66417] cursor-pointer"
+            >
+              افحص العدد
+            </button>
+            <button type="button" onclick="quickLabTest(125)" class="rounded-xl border border-[#d4e2dc] bg-white px-3 py-2 text-xs font-extrabold text-[#172622] hover:bg-[#eef4f1] cursor-pointer">
+              مثال: ١٢٥
+            </button>
+            <button type="button" onclick="quickLabTest(316)" class="rounded-xl border border-[#d4e2dc] bg-white px-3 py-2 text-xs font-extrabold text-[#172622] hover:bg-[#eef4f1] cursor-pointer">
+              مثال: ٣١٦
+            </button>
+            <button type="button" onclick="quickLabTest(1500)" class="rounded-xl border border-[#d4e2dc] bg-white px-3 py-2 text-xs font-extrabold text-[#172622] hover:bg-[#eef4f1] cursor-pointer">
+              مثال: ١٥٠٠
+            </button>
+          </div>
+
+          <div id="labOutput" class="mt-4"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2dc] pt-4">
+          <button type="button" onclick="goToStage(2)" class="rounded-xl border border-[#d4e2dc] bg-[#eef4f1] px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#e1ece7] cursor-pointer">
+            السابق: التمهيد والإثارة
+          </button>
+          <button type="button" onclick="goToStage(4)" class="rounded-xl bg-[#175c4c] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            التالي: تفريد التعلم والتمايز
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. تفريد التعلم والتمايز -->
+    <section id="stage-4" class="stage-section">
+      <div class="app-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٥. تفريد التعلم والتمايز (ثلاثة مسارات مرنة)</h2>
+          <span class="rounded-full bg-[#e2f1ec] px-3 py-1 text-xs font-extrabold text-[#0e3e33] border border-emerald-200">
+            دعم • أساسي • إثراء
+          </span>
+        </div>
+        <p class="text-sm text-[#556963] font-semibold mb-4">
+          اختر المسار التعليمي الأنسب لمستواك الحالي، ويمكنك تجربة جميع المسارات الثلاثة:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+          <button type="button" data-track="support" class="track-tab rounded-xl border-2 border-[#175c4c] bg-[#e2f1ec] p-3.5 text-center font-extrabold text-sm text-[#0e3e33] cursor-pointer">
+            المسار الأول: الدعم والإرشاد
+          </button>
+          <button type="button" data-track="core" class="track-tab rounded-xl border-2 border-[#d4e2dc] bg-white p-3.5 text-center font-extrabold text-sm text-[#556963] hover:border-[#175c4c] cursor-pointer">
+            المسار الثاني: التعلم الأساسي
+          </button>
+          <button type="button" data-track="enrich" class="track-tab rounded-xl border-2 border-[#d4e2dc] bg-white p-3.5 text-center font-extrabold text-sm text-[#556963] hover:border-[#175c4c] cursor-pointer">
+            المسار الثالث: الإثراء والاستدلال
+          </button>
+        </div>
+
+        <div id="trackPanel"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2dc] pt-4">
+          <button type="button" onclick="goToStage(3)" class="rounded-xl border border-[#d4e2dc] bg-[#eef4f1] px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#e1ece7] cursor-pointer">
+            السابق: سير الدرس
+          </button>
+          <button type="button" onclick="goToStage(5)" class="rounded-xl bg-[#175c4c] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            التالي: اللعبة التعليمية
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. اللعبة التعليمية: تحدي فك شفرة الخزنة -->
+    <section id="stage-5" class="stage-section">
+      <div class="app-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٦. اللعبة التعليمية: تحدي فك شفرة الخزنة</h2>
+          <span class="rounded-full bg-[#fdf4e7] px-3 py-1 text-xs font-extrabold text-[#945b0e] border border-amber-200">
+            ٣ مستويات متدرجة
+          </span>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-[#0e3e33] to-[#1b6352] p-4 sm:p-6 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-xs sm:text-sm font-extrabold mb-4">
+            <span id="gameLevelText">المستوى: ١ من ٣</span>
+            <span id="gameScoreText">نقاط الخزنة: ٠</span>
+            <span id="gameStreakText">السلسلة الصحيحة: ٠</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-emerald-50/95 mb-2">
+            <strong>مهمتك:</strong> اختر <strong>جميع البطاقات العددية</strong> التي تحقق شرط قابلية القسمة في الشفرة، ثم اضغط «تحقق من البطاقات».
+          </p>
+
+          <div id="gameRuleBanner" class="my-3 rounded-xl border border-white/25 bg-black/25 px-4 py-3 text-center text-base sm:text-xl font-black">
+            جاري تجهيز المستوى...
+          </div>
+
+          <div id="gameCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4"></div>
+
+          <div class="flex flex-wrap items-center gap-2.5 mt-4">
+            <button id="btnCheckGame" type="button" class="rounded-xl bg-[#c47a22] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#a66417] cursor-pointer">
+              تحقق من البطاقات
+            </button>
+            <button id="btnNextGame" type="button" class="hidden rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-[#0e3e33] hover:bg-emerald-50 cursor-pointer">
+              المستوى التالي
+            </button>
+            <button id="btnResetGame" type="button" class="rounded-xl border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20 cursor-pointer">
+              إعادة تشغيل اللعبة
+            </button>
+          </div>
+
+          <div id="gameFeedback" class="hidden mt-4 rounded-xl p-3.5 text-sm font-bold"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2dc] pt-4">
+          <button type="button" onclick="goToStage(4)" class="rounded-xl border border-[#d4e2dc] bg-[#eef4f1] px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#e1ece7] cursor-pointer">
+            السابق: تفريد التعلم
+          </button>
+          <button type="button" onclick="goToStage(6)" class="rounded-xl bg-[#175c4c] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            التالي: بطاقة الخروج
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. التقويم الختامي — بطاقة الخروج -->
+    <section id="stage-6" class="stage-section">
+      <div class="app-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٧. التقويم الختامي: بطاقة الخروج</h2>
+          <span class="rounded-full bg-[#e2f1ec] px-3 py-1 text-xs font-extrabold text-[#0e3e33] border border-emerald-200">
+            فهم • تطبيق • استدلال
+          </span>
+        </div>
+
+        <div class="rounded-xl border-r-4 border-[#175c4c] bg-[#eef4f1] p-3.5 text-xs sm:text-sm font-bold text-[#172622] mb-5">
+          خلاصة الدرس: <strong>٢، ٥، ١٠</strong> تعتمد على <u>رقم الآحاد</u>، بينما <strong>٤، ٢٥، ١٠٠</strong> تعتمد على <u>آخر رقمين (الآحاد والعشرات)</u>.
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="exitCardsContainer"></div>
+
+        <div id="exitSummaryCard" class="hidden mt-5 rounded-xl border border-[#cfe0da] bg-[#eef4f1] p-4">
+          <h3 class="text-base font-black text-[#0e3e33] mb-1">ملخص بطاقة الخروج</h3>
+          <p id="exitSummaryText" class="text-sm font-bold text-[#172622]"></p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2dc] pt-4">
+          <button type="button" onclick="goToStage(5)" class="rounded-xl border border-[#d4e2dc] bg-[#eef4f1] px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#e1ece7] cursor-pointer">
+            السابق: اللعبة التعليمية
+          </button>
+          <button type="button" onclick="goToStage(7)" class="rounded-xl bg-[#175c4c] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            التالي: الاختبار القصير (١٠ درجات)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. الاختبار القصير الختامي من ١٠ درجات -->
+    <section id="stage-7" class="stage-section">
+      <div class="app-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٨. الاختبار القصير الختامي (١٠ درجات)</h2>
+          <span class="rounded-full bg-[#fdf4e7] px-3 py-1 text-xs font-extrabold text-[#945b0e] border border-amber-200">
+            ١٠ أسئلة • الشهادة من ٨/١٠ فأعلى
+          </span>
+        </div>
+        <p class="text-sm text-[#556963] font-semibold mb-5">
+          أجب عن الأسئلة العشرة التالية (درجة لكل سؤال). يتطلب الحصول على شهادة التقدير تحقيق <strong>٨ درجات فأعلى من ١٠</strong>.
+        </p>
+
+        <div id="finalQuizList" class="space-y-4"></div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button id="btnSubmitQuiz" type="button" class="rounded-xl bg-[#175c4c] px-6 py-3 text-sm sm:text-base font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            تصحيح الاختبار واحتساب الدرجة
+          </button>
+          <button id="btnRetryQuiz" type="button" class="rounded-xl border-2 border-[#175c4c] bg-white px-5 py-2.5 text-sm font-extrabold text-[#175c4c] hover:bg-[#e2f1ec] cursor-pointer">
+            إعادة محاولة الاختبار
+          </button>
+        </div>
+
+        <div id="quizScoreBanner" class="hidden mt-4 rounded-xl p-4 text-sm sm:text-base font-extrabold"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2dc] pt-4">
+          <button type="button" onclick="goToStage(6)" class="rounded-xl border border-[#d4e2dc] bg-[#eef4f1] px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#e1ece7] cursor-pointer">
+            السابق: بطاقة الخروج
+          </button>
+          <button type="button" onclick="goToStage(8)" class="rounded-xl bg-[#c47a22] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#a66417] cursor-pointer">
+            الانتقال إلى شهادة التقدير
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. شهادة التقدير الرقمية -->
+    <section id="stage-8" class="stage-section">
+      <div class="no-print app-card p-5 sm:p-7 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e2dc] pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-[#0e3e33]">٩. شهادة التقدير الرقمية</h2>
+          <span class="rounded-full bg-[#e2f1ec] px-3 py-1 text-xs font-extrabold text-[#0e3e33] border border-emerald-200">
+            شرط المنح: ٨ / ١٠ فأعلى
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="studentNameField" class="text-sm font-extrabold text-[#172622]">اسم الطالب:</label>
+          <input
+            id="studentNameField"
+            type="text"
+            placeholder="اكتب اسمك هنا..."
+            class="w-full sm:w-64 rounded-xl border-2 border-[#d4e2dc] bg-white px-3.5 py-2 text-sm font-extrabold text-[#172622] focus:border-[#175c4c] focus:outline-none"
+          />
+          <button id="btnIssueCert" type="button" class="rounded-xl bg-[#175c4c] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+            تحديث الاسم في الشهادة
+          </button>
+          <button id="btnPrintCert" type="button" class="hidden rounded-xl bg-[#c47a22] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#a66417] cursor-pointer">
+            طباعة / حفظ PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- رسالة تشجيعية لمن درجته أقل من ٨ أو لم يُسلّم الاختبار -->
+      <div id="certEncouragementBox" class="app-card border-amber-300 bg-[#fff8e6] p-6 text-center">
+        <h3 class="text-lg font-black text-[#945b0e] mb-2">أنت قريب من الإتقان — واصل المحاولة!</h3>
+        <p id="certEncouragementText" class="text-sm sm:text-base font-bold text-[#172622] mb-4">
+          تُمنح شهادة التقدير لمن يحصل على <strong>٨ درجات فأعلى من ١٠</strong> في الاختبار القصير الختامي. أكمل الاختبار لتحقيق درجتك المستحقة.
+        </p>
+        <button type="button" onclick="goToStage(7)" class="rounded-xl bg-[#175c4c] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0e3e33] cursor-pointer">
+          الذهاب إلى الاختبار القصير
+        </button>
+      </div>
+
+      <!-- بطاقة الشهادة عند الحصول على ٨/١٠ فأعلى -->
+      <div id="certSheetBox" class="hidden cert-sheet p-6 sm:p-10 text-center">
+        <span class="inline-block rounded-full bg-[#c47a22] px-4 py-1 text-xs sm:text-sm font-black text-white mb-3">
+          شهادة إتقان وتفوق في الرياضيات
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-black text-[#0e3e33]">شهادة تقدير</h3>
+        <p class="mt-2 text-sm font-bold text-[#556963]">تُمنح هذه الشهادة للطالب المتألق:</p>
+
+        <div id="certStudentName" class="my-3 inline-block border-b-2 border-dashed border-[#c47a22] px-6 pb-1.5 text-xl sm:text-3xl font-black text-[#0e3e33]">
+          طالب الصف السادس
+        </div>
+
+        <p class="mx-auto max-w-2xl text-sm sm:text-base font-bold text-[#172622] mt-2">
+          وذلك لإتقانه درس <strong>«قواعد قابلية القسمة (6Nc3)»</strong> في مادة <strong>الرياضيات — الصف السادس الأساسي</strong>، وحصوله على درجة <strong id="certFinalGrade" class="text-[#1b7a43]">٨ / ١٠</strong> في الاختبار الختامي.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-around gap-4 border-t border-[#d4e2dc] pt-4 text-xs sm:text-sm font-extrabold text-[#556963]">
+          <div>إعداد الأستاذ/ جمال زيد</div>
+                    <div id="certIssueDate"></div>
+        </div>
+      </div>
+
+      <div class="no-print mt-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goToStage(7)" class="rounded-xl border border-[#d4e2dc] bg-white px-4 py-2.5 text-sm font-extrabold text-[#172622] hover:bg-[#eef4f1] cursor-pointer">
+          السابق: الاختبار القصير
+        </button>
+        <button type="button" onclick="goToStage(0)" class="rounded-xl border-2 border-[#175c4c] bg-white px-5 py-2.5 text-sm font-extrabold text-[#175c4c] hover:bg-[#e2f1ec] cursor-pointer">
+          العودة إلى شاشة البداية
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // أسماء المراحل التسع
+    const STAGES = [
+      "١. البداية",
+      "٢. التعلم القبلي",
+      "٣. التمهيد",
+      "٤. سير الدرس",
+      "٥. التمايز",
+      "٦. اللعبة",
+      "٧. بطاقة الخروج",
+      "٨. الاختبار",
+      "٩. الشهادة"
+    ];
+
+    // الحالة العامة للتطبيق
+    const appState = {
+      stage: 0,
+      points: 0,
+      visited: new Set([0]),
+      soundOn: true,
+      pretestDone: {},
+      ideaIdx: 0,
+      ideaCheckDone: {},
+      trackKey: "support",
+      trackDone: {},
+      exitState: { q0: null, q1: null, q2: null },
+      quizAnswers: {},
+      quizSubmitted: false,
+      quizScore: null
+    };
+
+    // تحويل الأرقام إلى العربية في النصوص التوضيحية عند الحاجة
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+    }
+
+    // مؤثرات صوتية لطيفة عبر Web Audio API بدون ملفات خارجية
+    function playCue(kind) {
+      if (!appState.soundOn) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        const ctx = new AudioContextClass();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (kind === "ok") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.22);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.16);
+        }
+        osc.start();
+      } catch (_) {
+        // تجاهل آمن إذا منع المتصفح الصوت
+      }
+    }
+
+    function awardPoints(pts) {
+      appState.points += pts;
+      refreshHud();
+    }
+
+    function refreshHud() {
+      document.getElementById("hudScore").textContent = `النقاط: ${toArabicDigits(appState.points)}`;
+      document.getElementById("hudProgress").textContent = `المراحل: ${toArabicDigits(appState.visited.size)} / ٩`;
+    }
+
+    function buildNav() {
+      const nav = document.getElementById("stageNav");
+      nav.innerHTML = "";
+      STAGES.forEach((label, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = idx === appState.stage;
+        const isDone = appState.visited.has(idx);
+        let cls = "shrink-0 rounded-full px-3 py-1 text-xs font-extrabold transition cursor-pointer border ";
+        if (isActive) {
+          cls += "bg-white text-[#0e3e33] border-white shadow-sm";
+        } else if (isDone) {
+          cls += "bg-emerald-950/55 text-emerald-100 border-emerald-300/40 hover:bg-emerald-950/75";
+        } else {
+          cls += "bg-white/10 text-white/85 border-white/20 hover:bg-white/20";
+        }
+        btn.className = cls;
+        btn.textContent = label;
+        btn.onclick = () => goToStage(idx);
+        nav.appendChild(btn);
+      });
+    }
+
+    function goToStage(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= STAGES.length) return;
+      document.querySelectorAll(".stage-section").forEach((sec) => sec.classList.remove("active"));
+      document.getElementById(`stage-${targetIdx}`).classList.add("active");
+      appState.stage = targetIdx;
+      appState.visited.add(targetIdx);
+      refreshHud();
+      buildNav();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btnStartLesson").addEventListener("click", () => {
+      playCue("ok");
+      goToStage(1);
+    });
+
+    document.getElementById("btnToggleSound").addEventListener("click", () => {
+      appState.soundOn = !appState.soundOn;
+      document.getElementById("btnToggleSound").textContent = appState.soundOn ? "الصوت: مفعل" : "الصوت: مكتوم";
+    });
+
+    // 2. بيانات وأسئلة التعلم القبلي (٤ أسئلة متنوعة)
+    const PRETEST_ITEMS = [
+      {
+        q: "١. أيٌّ من الأعداد التالية يُعدّ عدداً زوجياً؟",
+        opts: ["١٤٣", "٢٦٨", "٣٠٥", "٥١٩"],
+        ans: 1,
+        hint: "تلميح: العدد الزوجي يكون رقم آحاده ٠، ٢، ٤، ٦، أو ٨.",
+        okMsg: "صحيح! العدد ٢٦٨ رقم آحاده ٨ وهو زوجي، لذا فإن ٢٦٨ عدد زوجي."
+      },
+      {
+        q: "٢. موقف حياتي: وزّعت معلمة ٤٢ بطاقة على ٦ مجموعات بالتساوي. ما باقي القسمة؟",
+        opts: ["الباقي ٢", "الباقي ١", "لا يوجد باقٍ (الباقي ٠)", "الباقي ٦"],
+        ans: 2,
+        hint: "تلميح: تحقق من ناتج ضرب ٦ في ٧.",
+        okMsg: "أحسنت! لأن ٦ × ٧ = ٤٢، فلا يتبقى شيء (الباقي ٠)، أي أن ٤٢ يقبل القسمة على ٦."
+      },
+      {
+        q: "٣. أيٌّ من الأعداد التالية يُعدّ من مضاعفات العدد ١٠؟",
+        opts: ["٣٥", "٩٠", "١٠٤", "٢١٥"],
+        ans: 1,
+        hint: "تلميح: مضاعفات العدد ١٠ رقم آحادها دائماً ٠.",
+        okMsg: "ممتاز! العدد ٩٠ ينتهي بالرقم ٠ (٩ × ١٠ = ٩٠)، فهو من مضاعفات ١٠."
+      },
+      {
+        q: "٤. ما ناتج قسمة ١٠٠ ÷ ٢٥؟",
+        opts: ["٢", "٤", "٥", "٢٥"],
+        ans: 1,
+        hint: "تلميح: كم خمسة وعشرين تكوّن مئة واحدة؟",
+        okMsg: "رائع! ٢٥ × ٤ = ١٠٠، إذن ١٠٠ ÷ ٢٥ = ٤ بدون باقٍ."
+      }
+    ];
+
+    function renderPretest() {
+      const wrap = document.getElementById("pretestList");
+      wrap.innerHTML = "";
+      PRETEST_ITEMS.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "rounded-xl border border-[#cfe0da] bg-[#eef4f1] p-4";
+        const qEl = document.createElement("div");
+        qEl.className = "text-sm sm:text-base font-extrabold text-[#172622] mb-2.5";
+        qEl.textContent = item.q;
+        box.appendChild(qEl);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        const fb = document.createElement("div");
+        fb.className = "hidden mt-2.5 rounded-xl p-3 text-xs sm:text-sm font-bold";
+
+        item.opts.forEach((txt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = txt;
+          btn.onclick = () => {
+            grid.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+            if (oIdx === item.ans) {
+              btn.classList.add("correct");
+              fb.className = "mt-2.5 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-3 text-xs sm:text-sm font-bold text-[#1b7a43]";
+              fb.textContent = item.okMsg;
+              playCue("ok");
+              if (!appState.pretestDone[idx]) {
+                appState.pretestDone[idx] = true;
+                awardPoints(10);
+              }
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "mt-2.5 rounded-xl bg-[#fff8e6] border border-amber-300 p-3 text-xs sm:text-sm font-bold text-[#945b0e]";
+              fb.textContent = `${item.hint} — حاول مرة أخرى.`;
+              playCue("err");
+            }
+          };
+          grid.appendChild(btn);
+        });
+
+        box.appendChild(grid);
+        box.appendChild(fb);
+        wrap.appendChild(box);
+      });
+    }
+
+    // 3. التمهيد والإثارة
+    document.querySelectorAll("#hookChoices .choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = Number(btn.dataset.hook);
+        const fb = document.getElementById("hookFeedback");
+        document.querySelectorAll("#hookChoices .choice-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+        if (picked === 1) {
+          btn.classList.add("correct");
+          fb.className = "mt-3 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-3.5 text-sm font-bold text-[#1b7a43]";
+          fb.textContent = "ممتاز! العدد ٢٤٠ آحاده ٠ (يقبل على ٢، ٥، و١٠)، وآخر رقمين ٤٠ تقبل على ٤ (٤٠ ÷ ٤ = ١٠)، لكنه لا يقبل على ٢٥ لأن ٤٠ ليست من مضاعفات ٢٥، ولا على ١٠٠ لأن آخر رقمين ٤٠ وليس ٠٠.";
+          playCue("ok");
+          awardPoints(15);
+        } else {
+          btn.classList.add("wrong");
+          fb.className = "mt-3 rounded-xl bg-[#fff8e6] border border-amber-300 p-3.5 text-sm font-bold text-[#945b0e]";
+          fb.textContent = "تلميح: لاحظ أن رقم الآحاد في ٢٤٠ هو (٠)، وآخر رقمين هما (٤٠). هل ٤٠ تقبل على ٢٥ أو ١٠٠؟ جرّب مجدداً!";
+          playCue("err");
+        }
+      });
+    });
+
+    // 4. سير الدرس (٣ أفكار متتابعة + تقويم تكويني)
+    const LESSON_IDEAS = [
+      {
+        title: "الفكرة الأولى: قواعد تعتمد على رقم الآحاد (٢، ٥، ١٠)",
+        intro: "يمكن معرفة قابلية قسمة عدد كامل على ٢ أو ٥ أو ١٠ بمجرد النظر إلى رقم الآحاد فقط دون إجراء قسمة مطولة.",
+        rules: [
+          { badge: "القسمة على ٢", text: "إذا كان رقم الآحاد عدداً زوجياً (٠، ٢، ٤، ٦، ٨)." },
+          { badge: "القسمة على ٥", text: "إذا كان رقم الآحاد ٠ أو ٥." },
+          { badge: "القسمة على ١٠", text: "إذا كان رقم الآحاد ٠ فقط." }
+        ],
+        workedExample: "مثال محلول: في العدد (٥٨٥)، رقم الآحاد هو (٥). إذن لا يقبل على ٢ (لأن ٥ فردي)، ويقبل على ٥ (لأن الآحاد ٥)، ولا يقبل على ١٠ (لأن الآحاد ليس ٠).",
+        checks: [
+          {
+            q: "تقويم تكويني (١-١): العدد (٧٦٠) يقبل القسمة على:",
+            opts: ["٢ و٥ و١٠ معاً", "٥ فقط", "٢ فقط", "لا يقبل على أي منها"],
+            ans: 0,
+            hint: "تلميح: ما رقم الآحاد في العدد ٧٦٠؟",
+            okMsg: "صحيح! رقم الآحاد (٠) يحقق شروط القسمة على ٢ و٥ و١٠ جميعها."
+          },
+          {
+            q: "تقويم تكويني (١-٢): أيُّ عدد يقبل القسمة على ٥ ولا يقبل على ١٠؟",
+            opts: ["٣٤٠", "٥٢٥", "٨٠٠", "٢١٤"],
+            ans: 1,
+            hint: "تلميح: ابحث عن عدد آحاده ٥ وليس ٠.",
+            okMsg: "أحسنت! العدد ٥٢٥ آحاده ٥ فيقبل على ٥ ولا يقبل على ١٠."
+          }
+        ]
+      },
+      {
+        title: "الفكرة الثانية: قواعد تعتمد على آخر رقمين (٤، ٢٥، ١٠٠)",
+        intro: "عند اختبار قابلية القسمة على ٤ أو ٢٥ أو ١٠٠، ننظر إلى العدد المكوّن من آخر رقمين (الآحاد والعشرات).",
+        rules: [
+          { badge: "القسمة على ٤", text: "إذا كان آخر رقمين (الآحاد والعشرات) يقبلان القسمة على ٤ (أو ينتهي بـ ٠٠)." },
+          { badge: "القسمة على ٢٥", text: "إذا كان آخر رقمين هما: ٠٠، ٢٥، ٥٠، أو ٧٥." },
+          { badge: "القسمة على ١٠٠", text: "إذا كان آخر رقمين صفرين (٠٠)." }
+        ],
+        workedExample: "مثال محلول: في العدد (١٤٧٥)، آخر رقمين هما (٧٥). لا يقبل على ٤ (٧٥ ÷ ٤ لها باقٍ)، ويقبل على ٢٥ (٢٥ × ٣ = ٧٥)، ولا يقبل على ١٠٠ (لأنه لا ينتهي بـ ٠٠).",
+        checks: [
+          {
+            q: "تقويم تكويني (٢-١): أيُّ عدد مما يلي يقبل القسمة على ٤؟",
+            opts: ["٦١٨", "٨٣٢", "٥٢٦", "٤١٠"],
+            ans: 1,
+            hint: "تلميح: اختبر آخر رقمين في كل عدد بقسمتهما على ٤.",
+            okMsg: "ممتاز! آخر رقمين في ٨٣٢ هما ٣٢، و٣٢ ÷ ٤ = ٨ بدون باقٍ."
+          },
+          {
+            q: "تقويم تكويني (٢-٢): العدد (٢١٥٠) يقبل القسمة على:",
+            opts: ["١٠٠ فقط", "٢٥ فقط", "١٠٠ و٢٥ معاً", "٤ و١٠٠ معاً"],
+            ans: 1,
+            hint: "تلميح: انظر إلى آخر رقمين (٥٠).",
+            okMsg: "صحيح! آخر رقمين (٥٠) من مضاعفات ٢٥، ولا ينتهي العدد بصفرين (٠٠)."
+          }
+        ]
+      },
+      {
+        title: "الفكرة الثالثة: الربط بين القواعد والتبرير الرياضي",
+        intro: "فهم العلاقات بين الأعداد يساعد على التبرير السريع؛ فكل مضاعف للعدد ١٠٠ يقبل أيضاً على ٢٥، ٤، ١٠، ٥، و٢.",
+        rules: [
+          { badge: "علاقة ١٠٠", text: "العدد المنتهي بـ (٠٠) يقبل على ١٠٠ وعلى ٢٥ و٤ و١٠ و٥ و٢." },
+          { badge: "علاقة ٠ في الآحاد", text: "العدد الذي رقم آحاده ٠ يقبل دائماً على ٢ و٥ و١٠." },
+          { badge: "الأعداد الفردية", text: "العدد الفردي لا يقبل على ٢ ولا على ٤ ولا على ١٠ ولا على ١٠٠." }
+        ],
+        workedExample: "مثال محلول: العدد (١٣٠٠) ينتهي بـ (٠٠)، إذن يقبل على ١٠٠، وبما أن ١٠٠ = ٢٥ × ٤ فإنه يقبل أيضاً على ٢٥ وعلى ٤.",
+        checks: [
+          {
+            q: "تقويم تكويني (٣-١): أيُّ عبارة تمثل تبريراً رياضياً صحيحاً؟",
+            opts: [
+              "كل عدد يقبل على ٥ يقبل حتماً على ١٠",
+              "كل عدد ينتهي بـ (٠٠) يقبل على ١٠٠ وعلى ٢٥ معاً",
+              "العدد ١٩ يقبل على ٢ لأن آحاده أكبر من ٥",
+              "العدد ٤٥ يقبل على ٤ لأن ٤٥ من مضاعفات ٥"
+            ],
+            ans: 1,
+            hint: "تلميح: تذكر أن ١٠٠ = ٢٥ × ٤.",
+            okMsg: "رائع! أي عدد ينتهي بـ (٠٠) يقبل على ١٠٠، وبالتالي يقبل على ٢٥ أيضاً."
+          }
+        ]
+      }
+    ];
+
+    function renderIdeaPanel() {
+      const idea = LESSON_IDEAS[appState.ideaIdx];
+      const panel = document.getElementById("ideaPanel");
+
+      const rulesCards = idea.rules
+        .map(
+          (r) => `
+          <div class="rounded-xl border border-[#d4e2dc] border-t-4 border-t-[#175c4c] bg-white p-4">
+            <span class="inline-block rounded-lg bg-[#e2f1ec] px-3 py-0.5 text-xs sm:text-sm font-black text-[#0e3e33] mb-2">${r.badge}</span>
+            <p class="text-xs sm:text-sm font-bold text-[#172622]">${r.text}</p>
+          </div>`
+        )
+        .join("");
+
+      const checksHtml = idea.checks
+        .map((chk, cIdx) => {
+          const key = `${appState.ideaIdx}_${cIdx}`;
+          const optsHtml = chk.opts
+            .map(
+              (o, oIdx) =>
+                `<button type="button" data-ckey="${key}" data-cidx="${oIdx}" data-cans="${chk.ans}" class="choice-btn">${o}</button>`
+            )
+            .join("");
+          return `
+            <div class="rounded-xl border border-[#cfe0da] bg-[#eef4f1] p-4 mt-4">
+              <div class="text-sm sm:text-base font-extrabold text-[#172622] mb-2.5">${chk.q}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+              <div id="cfb_${key}" class="hidden mt-2.5 rounded-xl p-3 text-xs sm:text-sm font-bold"></div>
+            </div>`;
+        })
+        .join("");
+
+      panel.innerHTML = `
+        <h3 class="text-lg sm:text-xl font-black text-[#0e3e33] mb-1">${idea.title}</h3>
+        <p class="text-sm font-semibold text-[#556963] mb-4">${idea.intro}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">${rulesCards}</div>
+        <div class="rounded-xl border-r-4 border-[#c47a22] bg-[#fdf4e7] p-3.5 text-xs sm:text-sm font-bold text-[#172622]">
+          ${idea.workedExample}
+        </div>
+        ${checksHtml}
+      `;
+
+      idea.checks.forEach((chk, cIdx) => {
+        const key = `${appState.ideaIdx}_${cIdx}`;
+        const fb = document.getElementById(`cfb_${key}`);
+        panel.querySelectorAll(`.choice-btn[data-ckey="${key}"]`).forEach((btn) => {
+          btn.onclick = () => {
+            const oIdx = Number(btn.dataset.cidx);
+            const ans = Number(btn.dataset.cans);
+            panel.querySelectorAll(`.choice-btn[data-ckey="${key}"]`).forEach((b) => b.classList.remove("correct", "wrong"));
+            if (oIdx === ans) {
+              btn.classList.add("correct");
+              fb.className = "mt-2.5 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-3 text-xs sm:text-sm font-bold text-[#1b7a43]";
+              fb.textContent = chk.okMsg;
+              playCue("ok");
+              if (!appState.ideaCheckDone[key]) {
+                appState.ideaCheckDone[key] = true;
+                awardPoints(15);
+              }
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "mt-2.5 rounded-xl bg-[#fff8e6] border border-amber-300 p-3 text-xs sm:text-sm font-bold text-[#945b0e]";
+              fb.textContent = `${chk.hint} — جرّب اختياراً آخر.`;
+              playCue("err");
+            }
+          };
+        });
+      });
+    }
+
+    document.querySelectorAll("#ideaTabs .idea-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        appState.ideaIdx = Number(tab.dataset.idea);
+        document.querySelectorAll("#ideaTabs .idea-tab").forEach((t) => {
+          t.className = "idea-tab rounded-full border-2 border-[#d4e2dc] bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-[#556963] hover:border-[#175c4c] cursor-pointer";
+        });
+        tab.className = "idea-tab rounded-full border-2 border-[#175c4c] bg-[#175c4c] px-4 py-2 text-xs sm:text-sm font-extrabold text-white cursor-pointer";
+        renderIdeaPanel();
+      });
+    });
+
+    // مختبر فحص أي عدد على (2، 4، 5، 10، 25، 100)
+    function runLabCheck(rawVal) {
+      const n = Math.abs(Math.floor(Number(rawVal)));
+      if (Number.isNaN(n)) return;
+      const lastDigit = n % 10;
+      const lastTwo = n % 100;
+      const paddedTwo = String(lastTwo).padStart(2, "0");
+
+      const tests = [
+        { d: 2, pass: lastDigit % 2 === 0, note: lastDigit % 2 === 0 ? `الآحاد ${lastDigit} زوجي` : `الآحاد ${lastDigit} فردي` },
+        { d: 4, pass: lastTwo % 4 === 0, note: `آخر رقمين (${paddedTwo}) ${lastTwo % 4 === 0 ? "تقبل على ٤" : "لا تقبل على ٤"}` },
+        { d: 5, pass: lastDigit === 0 || lastDigit === 5, note: lastDigit === 0 || lastDigit === 5 ? `الآحاد ${lastDigit}` : `الآحاد ${lastDigit} ≠ ٠ أو ٥` },
+        { d: 10, pass: lastDigit === 0, note: lastDigit === 0 ? "الآحاد ٠" : `الآحاد ${lastDigit} ≠ ٠` },
+        { d: 25, pass: [0, 25, 50, 75].includes(lastTwo), note: `آخر رقمين (${paddedTwo}) ${[0, 25, 50, 75].includes(lastTwo) ? "من مضاعفات ٢٥" : "ليست من مضاعفات ٢٥"}` },
+        { d: 100, pass: lastTwo === 0, note: lastTwo === 0 ? "ينتهي بـ (٠٠)" : `آخر رقمين (${paddedTwo}) ≠ ٠٠` }
+      ];
+
+      const badges = tests
+        .map(
+          (t) =>
+            `<span class="inline-block rounded-full px-3 py-1 text-xs font-extrabold border ${
+              t.pass
+                ? "bg-[#e7f6ed] text-[#1b7a43] border-emerald-300"
+                : "bg-white text-[#556963] border-[#d4e2dc]"
+            }">${t.pass ? "✓" : "✕"} يقبل على ${toArabicDigits(t.d)} (${t.note})</span>`
+        )
+        .join("");
+
+      document.getElementById("labOutput").innerHTML = `
+        <div class="text-xs sm:text-sm font-extrabold text-[#172622] mb-2">
+          نتيجة فحص العدد <span class="text-[#0e3e33]">${toArabicDigits(n)}</span> — رقم الآحاد: <strong>${toArabicDigits(lastDigit)}</strong> | آخر رقمين: <strong>${toArabicDigits(paddedTwo)}</strong>
+        </div>
+        <div class="flex flex-wrap gap-2">${badges}</div>
+      `;
+    }
+
+    function quickLabTest(val) {
+      document.getElementById("labInput").value = val;
+      runLabCheck(val);
+      playCue("ok");
+    }
+
+    document.getElementById("btnLabCheck").addEventListener("click", () => {
+      runLabCheck(document.getElementById("labInput").value);
+      playCue("ok");
+    });
+
+    // 5. تفريد التعلم والتمايز (٣ مسارات)
+    const TRACKS = {
+      support: {
+        heading: "المسار الأول: الدعم والإرشاد",
+        guide: "خطوة مساعدة: انظر أولاً إلى رقم الآحاد في العدد (٤١٥)، ثم قارنه بشرط القسمة على ٥ وعلى ١٠.",
+        q: "في العدد (٤١٥)، ما الحكم الصحيح لقابلية قسمته على ٥ و١٠؟",
+        opts: [
+          "يقبل القسمة على ٥ فقط (لأن آحاده ٥ ولا يقبل على ١٠ لأن آحاده ليس ٠)",
+          "يقبل القسمة على ٥ و١٠ معاً",
+          "لا يقبل القسمة على ٥ ولا على ١٠"
+        ],
+        ans: 0,
+        hint: "إرشاد: رقم الآحاد هو ٥؛ هل ٥ من أرقام الآحاد التي تقبل على ١٠؟",
+        okMsg: "أحسنت! يقبل ٤١٥ على ٥ لأن آحاده ٥، ولا يقبل على ١٠ لأن آحاده ليس صفراً."
+      },
+      core: {
+        heading: "المسار الثاني: التعلم الأساسي",
+        guide: "تطبيق مباشر على قواعد رقم الآحاد وآخر رقمين للعدد (٦٢٠).",
+        q: "أيُّ الأعداد التالية يقبل العدد (٦٢٠) القسمة عليها؟",
+        opts: [
+          "٢، ٤، ٥، و١٠ فقط",
+          "٢، ٤، ٥، ١٠، ٢٥، و١٠٠ جميعها",
+          "١٠ و١٠٠ فقط"
+        ],
+        ans: 0,
+        hint: "تلميح: الآحاد ٠، وآخر رقمين هما ٢٠ (تقبل على ٤، ولا تقبل على ٢٥ ولا على ١٠٠).",
+        okMsg: "ممتاز! يقبل ٦٢٠ على ٢، ٤، ٥، و١٠، ولا يقبل على ٢٥ أو ١٠٠."
+      },
+      enrich: {
+        heading: "المسار الثالث: الإثراء والاستدلال",
+        guide: "تحدٍّ استدلالي يجمع بين شرطين في الوقت نفسه.",
+        q: "عدد كامل أكبر من ١٠٠ وأصغر من ٢٠٠، يقبل القسمة على ٢٥ وعلى ٤ معاً. ما هذا العدد؟",
+        opts: ["١٠٠", "١٢٥", "١٥٠", "العدد ١٠٠ على الحد أو ١٢٥؟ انتبه للشرط: يقبل على ٢٥ وعلى ٤"],
+        ans: 0,
+        hint: "تلميح: العدد الذي يقبل على ٢٥ وعلى ٤ معاً يقبل على ١٠٠ (ينتهي بصفرين).",
+        okMsg: "رائع! العدد الوحيد في هذا النطاق الذي يقبل على ٢٥ وعلى ٤ معاً هو ١٠٠ (لأنه يقبل على ١٠٠: ١٠٠ ÷ ٢٥ = ٤ و١٠٠ ÷ ٤ = ٢٥)."
+      }
+    };
+
+    function renderTrackPanel() {
+      const tr = TRACKS[appState.trackKey];
+      const box = document.getElementById("trackPanel");
+      const optsHtml = tr.opts
+        .map((o, idx) => `<button type="button" data-topt="${idx}" class="choice-btn">${o}</button>`)
+        .join("");
+
+      box.innerHTML = `
+        <div class="rounded-xl border-r-4 border-[#175c4c] bg-[#eef4f1] p-4 mb-4">
+          <h3 class="text-base font-black text-[#0e3e33] mb-1">${tr.heading}</h3>
+          <p class="text-xs sm:text-sm font-bold text-[#556963]">${tr.guide}</p>
+        </div>
+        <div class="rounded-xl border border-[#cfe0da] bg-white p-4">
+          <div class="text-sm sm:text-base font-extrabold text-[#172622] mb-3">${tr.q}</div>
+          <div class="grid grid-cols-1 gap-2">${optsHtml}</div>
+          <div id="trackFb" class="hidden mt-3 rounded-xl p-3 text-xs sm:text-sm font-bold"></div>
+        </div>
+      `;
+
+      const fb = document.getElementById("trackFb");
+      box.querySelectorAll(".choice-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.topt);
+          box.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+          if (idx === tr.ans) {
+            btn.classList.add("correct");
+            fb.className = "mt-3 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-3 text-xs sm:text-sm font-bold text-[#1b7a43]";
+            fb.textContent = tr.okMsg;
+            playCue("ok");
+            if (!appState.trackDone[appState.trackKey]) {
+              appState.trackDone[appState.trackKey] = true;
+              awardPoints(20);
+            }
+          } else {
+            btn.classList.add("wrong");
+            fb.className = "mt-3 rounded-xl bg-[#fff8e6] border border-amber-300 p-3 text-xs sm:text-sm font-bold text-[#945b0e]";
+            fb.textContent = tr.hint;
+            playCue("err");
+          }
+        };
+      });
+    }
+
+    document.querySelectorAll(".track-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.trackKey = btn.dataset.track;
+        document.querySelectorAll(".track-tab").forEach((b) => {
+          b.className = "track-tab rounded-xl border-2 border-[#d4e2dc] bg-white p-3.5 text-center font-extrabold text-sm text-[#556963] hover:border-[#175c4c] cursor-pointer";
+        });
+        btn.className = "track-tab rounded-xl border-2 border-[#175c4c] bg-[#e2f1ec] p-3.5 text-center font-extrabold text-sm text-[#0e3e33] cursor-pointer";
+        renderTrackPanel();
+      });
+    });
+
+    // 6. اللعبة التعليمية: تحدي فك شفرة الخزنة (٣ مستويات: ٥، ٤، ٢٥)
+    const VAULT_LEVELS = [
+      {
+        code: "شفرة المستوى ١: الأعداد التي تقبل القسمة على (٥)",
+        cards: [135, 244, 510, 623, 785, 902],
+        valid: [135, 510, 785],
+        hint: "تلميح: اختر الأعداد التي رقم آحادها (٠) أو (٥)."
+      },
+      {
+        code: "شفرة المستوى ٢: الأعداد التي تقبل القسمة على (٤)",
+        cards: [216, 330, 444, 518, 700, 822],
+        valid: [216, 444, 700],
+        hint: "تلميح: انظر إلى آخر رقمين (١٦، ٣٠، ٤٤، ١٨، ٠٠، ٢٢) وتحقق من القسمة على ٤."
+      },
+      {
+        code: "شفرة المستوى ٣: الأعداد التي تقبل القسمة على (٢٥)",
+        cards: [175, 260, 450, 615, 825, 1100],
+        valid: [175, 450, 825, 1100],
+        hint: "تلميح: اختر الأعداد التي ينتهي آخر رقمين فيها بـ (٠٠، ٢٥، ٥٠، أو ٧٥)."
+      }
+    ];
+
+    const vaultGame = {
+      level: 0,
+      score: 0,
+      streak: 0,
+      chosen: new Set(),
+      solved: false
+    };
+
+    function renderVaultLevel() {
+      const lvl = VAULT_LEVELS[vaultGame.level];
+      vaultGame.chosen = new Set();
+      vaultGame.solved = false;
+
+      document.getElementById("gameLevelText").textContent = `المستوى: ${toArabicDigits(vaultGame.level + 1)} من ${toArabicDigits(VAULT_LEVELS.length)}`;
+      document.getElementById("gameScoreText").textContent = `نقاط الخزنة: ${toArabicDigits(vaultGame.score)}`;
+      document.getElementById("gameStreakText").textContent = `السلسلة الصحيحة: ${toArabicDigits(vaultGame.streak)}`;
+      document.getElementById("gameRuleBanner").textContent = lvl.code;
+      document.getElementById("btnNextGame").classList.add("hidden");
+
+      const fb = document.getElementById("gameFeedback");
+      fb.className = "hidden mt-4 rounded-xl p-3.5 text-sm font-bold";
+      fb.textContent = "";
+
+      const grid = document.getElementById("gameCardsGrid");
+      grid.innerHTML = "";
+
+      lvl.cards.forEach((num) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "vault-card";
+        card.textContent = toArabicDigits(num);
+        card.onclick = () => {
+          if (vaultGame.solved) return;
+          if (vaultGame.chosen.has(num)) {
+            vaultGame.chosen.delete(num);
+            card.classList.remove("picked");
+          } else {
+            vaultGame.chosen.add(num);
+            card.classList.add("picked");
+          }
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnCheckGame").addEventListener("click", () => {
+      if (vaultGame.solved) return;
+      const lvl = VAULT_LEVELS[vaultGame.level];
+      const validSet = new Set(lvl.valid);
+      const pickedArr = Array.from(vaultGame.chosen);
+      const isExact = pickedArr.length === validSet.size && pickedArr.every((x) => validSet.has(x));
+
+      const cards = document.querySelectorAll("#gameCardsGrid .vault-card");
+      cards.forEach((c, idx) => {
+        const val = lvl.cards[idx];
+        c.classList.remove("matched", "mismatched");
+        if (validSet.has(val) && vaultGame.chosen.has(val)) {
+          c.classList.add("matched");
+        } else if (!validSet.has(val) && vaultGame.chosen.has(val)) {
+          c.classList.add("mismatched");
+        }
+      });
+
+      const fb = document.getElementById("gameFeedback");
+      if (isExact) {
+        vaultGame.solved = true;
+        vaultGame.streak += 1;
+        const earned = 25 + vaultGame.streak * 5;
+        vaultGame.score += earned;
+        awardPoints(earned);
+        playCue("ok");
+
+        document.getElementById("gameScoreText").textContent = `نقاط الخزنة: ${toArabicDigits(vaultGame.score)}`;
+        document.getElementById("gameStreakText").textContent = `السلسلة الصحيحة: ${toArabicDigits(vaultGame.streak)}`;
+
+        fb.className = "mt-4 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-3.5 text-sm font-bold text-[#1b7a43]";
+        if (vaultGame.level < VAULT_LEVELS.length - 1) {
+          fb.textContent = `أحسنت! فككت شفرة المستوى بنجاح (+${toArabicDigits(earned)} نقطة). البطاقات الصحيحة: ${lvl.valid.map(toArabicDigits).join(" ، ")}.`;
+          document.getElementById("btnNextGame").classList.remove("hidden");
+        } else {
+          fb.textContent = `رائع! أتممت جميع مستويات الخزنة الثلاثة بنجاح (+${toArabicDigits(earned)} نقطة). مجموع نقاطك في اللعبة: ${toArabicDigits(vaultGame.score)}.`;
+        }
+      } else {
+        vaultGame.streak = 0;
+        playCue("err");
+        document.getElementById("gameStreakText").textContent = "السلسلة الصحيحة: ٠";
+        fb.className = "mt-4 rounded-xl bg-[#fff8e6] border border-amber-300 p-3.5 text-sm font-bold text-[#945b0e]";
+        fb.textContent = `${lvl.hint} — راجع البطاقات المحددة ثم اضغط «تحقق من البطاقات».`;
+      }
+    });
+
+    document.getElementById("btnNextGame").addEventListener("click", () => {
+      if (vaultGame.level < VAULT_LEVELS.length - 1) {
+        vaultGame.level += 1;
+        renderVaultLevel();
+      }
+    });
+
+    document.getElementById("btnResetGame").addEventListener("click", () => {
+      vaultGame.level = 0;
+      vaultGame.streak = 0;
+      renderVaultLevel();
+    });
+
+    // 7. التقويم الختامي — بطاقة الخروج (٣ أسئلة: فهم، تطبيق، استدلال + ملخص)
+    const EXIT_ITEMS = [
+      {
+        kind: "فهم",
+        q: "متى يقبل عدد كامل القسمة على ٥؟",
+        opts: ["إذا كان آحاده عدداً زوجياً", "إذا كان رقم آحاده ٠ أو ٥", "إذا كان آخر رقمين ٠٠"],
+        ans: 1,
+        hint: "تلميح: راجع قاعدة رقم الآحاد للعدد ٥.",
+        okMsg: "صحيح! يقبل العدد القسمة على ٥ إذا كان رقم آحاده ٠ أو ٥."
+      },
+      {
+        kind: "تطبيق",
+        q: "هل يقبل العدد (٥٢٨) القسمة على ٤؟",
+        opts: ["نعم، لأن ٢٨ تقبل على ٤", "لا، لأن ٥٢٨ لا ينتهي بصفر", "لا، لأن ٨ لا تقبل على ٤"],
+        ans: 0,
+        hint: "تلميح: اقسم آخر رقمين (٢٨) على ٤.",
+        okMsg: "ممتاز! آخر رقمين ٢٨ تقبل على ٤ (٢٨ ÷ ٤ = ٧)، إذن ٥٢٨ تقبل على ٤."
+      },
+      {
+        kind: "استدلال",
+        q: "إذا قبل عدد القسمة على ١٠٠، فهل يقبل دائماً على ٢٥؟",
+        opts: ["نعم دائماً، لأن ١٠٠ = ٢٥ × ٤", "لا، لأن ٢٥ تتطلب آحاداً تساوي ٥", "أحياناً فقط"],
+        ans: 0,
+        hint: "تلميح: فكّر في علاقة ١٠٠ بالعدد ٢٥.",
+        okMsg: "رائع! لأن ١٠٠ من مضاعفات ٢٥، فكل عدد يقبل على ١٠٠ يقبل على ٢٥ أيضاً."
+      }
+    ];
+
+    function renderExitCard() {
+      const container = document.getElementById("exitCardsContainer");
+      container.innerHTML = "";
+      EXIT_ITEMS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-[#cfe0da] bg-[#eef4f1] p-4 flex flex-col justify-between";
+        const topHtml = `
+          <div>
+            <span class="inline-block rounded-full bg-[#e2f1ec] px-2.5 py-0.5 text-xs font-extrabold text-[#0e3e33] mb-2">${item.kind}</span>
+            <div class="text-sm font-extrabold text-[#172622] mb-3">${item.q}</div>
+          </div>`;
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "space-y-2";
+        const fb = document.createElement("div");
+        fb.className = "hidden mt-2.5 rounded-xl p-2.5 text-xs font-bold";
+
+        item.opts.forEach((oTxt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn text-xs sm:text-sm";
+          btn.textContent = oTxt;
+          btn.onclick = () => {
+            optsWrap.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+            if (oIdx === item.ans) {
+              btn.classList.add("correct");
+              fb.className = "mt-2.5 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-2.5 text-xs font-bold text-[#1b7a43]";
+              fb.textContent = item.okMsg;
+              appState.exitState[`q${idx}`] = true;
+              playCue("ok");
+              awardPoints(10);
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "mt-2.5 rounded-xl bg-[#fff8e6] border border-amber-300 p-2.5 text-xs font-bold text-[#945b0e]";
+              fb.textContent = item.hint;
+              appState.exitState[`q${idx}`] = false;
+              playCue("err");
+            }
+            refreshExitSummary();
+          };
+          optsWrap.appendChild(btn);
+        });
+
+        card.innerHTML = topHtml;
+        card.appendChild(optsWrap);
+        card.appendChild(fb);
+        container.appendChild(card);
+      });
+    }
+
+    function refreshExitSummary() {
+      const vals = Object.values(appState.exitState);
+      if (vals.every((v) => v !== null)) {
+        const rightCnt = vals.filter(Boolean).length;
+        const box = document.getElementById("exitSummaryCard");
+        const txt = document.getElementById("exitSummaryText");
+        box.classList.remove("hidden");
+        txt.textContent =
+          rightCnt === 3
+            ? "ملخص بطاقة الخروج: أتقنت أسئلة الفهم والتطبيق والاستدلال (٣ من ٣)! يمكنك الآن التوجه إلى الاختبار القصير من ١٠ درجات."
+            : `ملخص بطاقة الخروج: أجبت إجابة صحيحة عن ${toArabicDigits(rightCnt)} من ٣ أسئلة. راجع الأسئلة غير المكتملة ثم انتقل للاختبار القصير.`;
+      }
+    }
+
+    // 8. الاختبار القصير الختامي من ١٠ درجات (١٠ أسئلة متنوعة: معرفة، تطبيق، استدلال)
+    const FINAL_QUIZ = [
+      { cat: "معرفة", q: "١. يقبل العدد القسمة على ١٠ إذا كان رقم آحاده:", opts: ["٠", "٥", "٢", "٨"], ans: 0, why: "العدد يقبل القسمة على ١٠ فقط عندما يكون رقم آحاده ٠." },
+      { cat: "معرفة", q: "٢. أيُّ رقم آحاد يجعل العدد (٣١...) يقبل على ٢ ولا يقبل على ٥؟", opts: ["٠", "٥", "٤", "٩"], ans: 2, why: "الرقم ٤ زوجي (يقبل على ٢) وليس ٠ أو ٥ (لا يقبل على ٥)." },
+      { cat: "معرفة", q: "٣. أيُّ نهاية عددية تدل على أن العدد يقبل القسمة على ١٠٠؟", opts: ["٥٠", "٠٠", "٢٥", "٧٥"], ans: 1, why: "قابلية القسمة على ١٠٠ تتطلب أن ينتهي العدد بصفرين (٠٠)." },
+      { cat: "تطبيق", q: "٤. يقبل العدد (٤٧٥) القسمة على:", opts: ["٢ فقط", "٥ و٢٥ معاً", "١٠ و١٠٠ معاً", "٤ و١٠ معاً"], ans: 1, why: "آحاده ٥ (يقبل على ٥) وآخر رقمين ٧٥ (من مضاعفات ٢٥)." },
+      { cat: "تطبيق", q: "٥. أيُّ عدد مما يلي يقبل القسمة على ٤؟", opts: ["١١٦", "٢٢٢", "٣١٤", "٥١٨"], ans: 0, why: "آخر رقمين في ١١٦ هما ١٦، و١٦ ÷ ٤ = ٤ بدون باقٍ." },
+      { cat: "تطبيق", q: "٦. في العدد (١٨٥٠)، هل يقبل القسمة على ٢٥؟", opts: ["نعم، لأن آخر رقمين هما ٥٠", "لا، لأن ٥٠ عدد زوجي", "لا، لأن آحاده ٠", "نعم، لأنه يقبل على ١٠٠"], ans: 0, why: "آخر رقمين هما ٥٠، وهي من مضاعفات ٢٥ (٢٥ × ٢ = ٥٠)." },
+      { cat: "تطبيق", q: "٧. أيُّ عدد يقبل القسمة على ٢ و٥ و١٠ معاً؟", opts: ["٢٠٥", "٣٦٠", "٤١٢", "٥٢٥"], ans: 1, why: "العدد ٣٦٠ رقم آحاده ٠، فيقبل على ٢ و٥ و١٠ في الوقت نفسه." },
+      { cat: "استدلال", q: "٨. قال سامي: «العدد ٥١٢ يقبل على ٤ لأن آحاده ٢ زوجي». ما تقييمك؟", opts: ["تبريره صحيح بالكامل", "النتيجة صحيحة لكن السبب الصحيح هو أن آخر رقمين (١٢) يقبلان على ٤", "العدد ٥١٢ لا يقبل على ٤", "العدد ٥١٢ يقبل على ١٠٠"], ans: 1, why: "نعتمد في القسمة على ٤ على آخر رقمين (١٢) وليس على رقم الآحاد وحده." },
+      { cat: "استدلال", q: "٩. ما أصغر عدد مكون من ٣ أرقام يقبل القسمة على ٢٥؟", opts: ["١٠٠", "١٢٥", "١٥٠", "١٠٥"], ans: 0, why: "العدد ١٠٠ مكون من ٣ أرقام ويقبل على ٢٥ (١٠٠ ÷ ٢٥ = ٤)." },
+      { cat: "استدلال", q: "١٠. إذا قبل عدد كامل القسمة على ١٠٠، فإنه يقبل دائماً على:", opts: ["٢٥ و٤ و١٠ و٥ و٢ جميعها", "٢٥ فقط", "لا يقبل على ٥", "الأعداد الفردية فقط"], ans: 0, why: "لأن ١٠٠ تقبل القسمة على ٢، ٤، ٥، ١٠، و٢٥، فكل مضاعف للمائة يقبل عليها." }
+    ];
+
+    function renderFinalQuiz() {
+      const container = document.getElementById("finalQuizList");
+      container.innerHTML = "";
+
+      FINAL_QUIZ.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-[#d4e2dc] bg-white p-4";
+        card.innerHTML = `
+          <span class="inline-block rounded-full bg-[#e2f1ec] px-3 py-0.5 text-xs font-extrabold text-[#0e3e33] mb-1.5">${item.cat} • درجة واحدة</span>
+          <div class="text-sm sm:text-base font-extrabold text-[#172622] mb-2.5">${item.q}</div>
+        `;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        const fb = document.createElement("div");
+        fb.id = `fqFb_${qIdx}`;
+        fb.className = "hidden mt-2.5 rounded-xl p-3 text-xs sm:text-sm font-bold";
+
+        item.opts.forEach((oTxt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = oTxt;
+          if (appState.quizAnswers[qIdx] === oIdx) {
+            btn.classList.add("selected");
+          }
+          btn.onclick = () => {
+            if (appState.quizSubmitted) return;
+            appState.quizAnswers[qIdx] = oIdx;
+            grid.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          };
+          grid.appendChild(btn);
+        });
+
+        card.appendChild(grid);
+        card.appendChild(fb);
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnSubmitQuiz").addEventListener("click", () => {
+      let total = 0;
+      const cards = document.querySelectorAll("#finalQuizList > div");
+
+      FINAL_QUIZ.forEach((item, idx) => {
+        const picked = appState.quizAnswers[idx];
+        const btns = cards[idx].querySelectorAll(".choice-btn");
+        const fb = document.getElementById(`fqFb_${idx}`);
+        btns.forEach((b) => b.classList.remove("correct", "wrong", "selected"));
+
+        if (picked === item.ans) {
+          total += 1;
+          btns[picked].classList.add("correct");
+          fb.className = "mt-2.5 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-3 text-xs sm:text-sm font-bold text-[#1b7a43]";
+          fb.textContent = `إجابة صحيحة (+١ درجة): ${item.why}`;
+        } else {
+          if (typeof picked === "number") btns[picked].classList.add("wrong");
+          btns[item.ans].classList.add("correct");
+          fb.className = "mt-2.5 rounded-xl bg-[#fdeceb] border border-red-300 p-3 text-xs sm:text-sm font-bold text-[#b43025]";
+          fb.textContent = `إجابة غير صحيحة (٠ درجة): ${item.why}`;
+        }
+      });
+
+      appState.quizSubmitted = true;
+      appState.quizScore = total;
+      awardPoints(total * 10);
+
+      const banner = document.getElementById("quizScoreBanner");
+      if (total >= 8) {
+        playCue("ok");
+        banner.className = "mt-4 rounded-xl bg-[#e7f6ed] border border-emerald-300 p-4 text-sm sm:text-base font-extrabold text-[#1b7a43]";
+        banner.textContent = `مبارك! حصلت على (${toArabicDigits(total)} من ١٠). لقد حققت الحد المطلوب (٨ / ١٠ فأعلى) ويمكنك الآن استلام شهادة التقدير في المرحلة التاسعة!`;
+      } else {
+        playCue("err");
+        banner.className = "mt-4 rounded-xl bg-[#fff8e6] border border-amber-300 p-4 text-sm sm:text-base font-extrabold text-[#945b0e]";
+        banner.textContent = `درجتك هي (${toArabicDigits(total)} من ١٠). تحتاج إلى (٨ من ١٠ فأعلى) للحصول على شهادة التقدير. راجع التفسيرات أعلاه وأعد المحاولة!`;
+      }
+
+      syncCertificateView();
+    });
+
+    document.getElementById("btnRetryQuiz").addEventListener("click", () => {
+      appState.quizSubmitted = false;
+      appState.quizScore = null;
+      appState.quizAnswers = {};
+      const banner = document.getElementById("quizScoreBanner");
+      banner.className = "hidden mt-4 rounded-xl p-4 text-sm sm:text-base font-extrabold";
+      banner.textContent = "";
+      renderFinalQuiz();
+      syncCertificateView();
+    });
+
+    // 9. شهادة التقدير الرقمية (تُمنح فقط عند الحصول على ٨ درجات فأعلى من ١٠)
+    function syncCertificateView() {
+      const encBox = document.getElementById("certEncouragementBox");
+      const encText = document.getElementById("certEncouragementText");
+      const sheetBox = document.getElementById("certSheetBox");
+      const printBtn = document.getElementById("btnPrintCert");
+
+      const score = appState.quizScore;
+      if (typeof score === "number" && score >= 8) {
+        encBox.classList.add("hidden");
+        sheetBox.classList.remove("hidden");
+        printBtn.classList.remove("hidden");
+
+        const typedName = document.getElementById("studentNameField").value.trim();
+        document.getElementById("certStudentName").textContent = typedName || "طالب الصف السادس";
+        document.getElementById("certFinalGrade").textContent = `${toArabicDigits(score)} / ١٠`;
+        document.getElementById("certIssueDate").textContent = `التاريخ: ${new Date().toLocaleDateString("ar-OM")}`;
+      } else {
+        sheetBox.classList.add("hidden");
+        printBtn.classList.add("hidden");
+        encBox.classList.remove("hidden");
+
+        if (typeof score === "number") {
+          encText.innerHTML = `درجتك الحالية في الاختبار الختامي هي <strong>${toArabicDigits(score)} من ١٠</strong>. تُمنح شهادة التقدير لمن يحصل على <strong>٨ درجات فأعلى من ١٠</strong>. راجع قواعد الدرس ثم أعد محاولة الاختبار بكل همة!`;
+        } else {
+          encText.innerHTML = `تُمنح شهادة التقدير لمن يحصل على <strong>٨ درجات فأعلى من ١٠</strong> في الاختبار القصير الختامي. أكمل الاختبار أولاً لتظهر نتيجتك.`;
+        }
+      }
+    }
+
+    document.getElementById("btnIssueCert").addEventListener("click", () => {
+      syncCertificateView();
+      playCue("ok");
+    });
+
+    document.getElementById("btnPrintCert").addEventListener("click", () => {
+      window.print();
+    });
+
+    // تهيئة التطبيق عند التحميل
+    buildNav();
+    refreshHud();
+    renderPretest();
+    renderIdeaPanel();
+    runLabCheck(240);
+    renderTrackPanel();
+    renderVaultLevel();
+    renderExitCard();
+    renderFinalQuiz();
+    syncCertificateView();
+  </script>
+</body>
+</html>
