@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدرس ٢-٨: حساب الكسور والكسور العشرية والنسب المئوية المتكافئة | الصف السابع</title>
+<style>
+  :root {
+    --bg: #f4f7f9;
+    --surface: #ffffff;
+    --surface-alt: #f0f5f5;
+    --primary: #0f5c5c;
+    --primary-dark: #093d3d;
+    --primary-light: #e0f2f1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --info: #0284c7;
+    --info-light: #e0f2fe;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(15, 92, 92, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Stacked vertical fraction */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-size: 0.95em;
+  }
+  .frac > .num {
+    border-bottom: 2px solid currentColor;
+    padding: 0 5px 2px;
+    text-align: center;
+  }
+  .frac > .den {
+    padding: 2px 5px 0;
+    text-align: center;
+  }
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .brand-badge {
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .top-btn {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .top-btn:hover { background: rgba(255,255,255,0.28); }
+  .top-btn.teacher-btn { background: var(--accent); border-color: var(--accent); }
+  .top-btn.teacher-btn:hover { background: #b45309; }
+
+  /* Progress strip */
+  .progress-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 18px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-pill {
+    white-space: nowrap;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nav-pill.done {
+    border-color: var(--success);
+    color: var(--success);
+    background: var(--success-light);
+  }
+
+  /* Main container */
+  .container {
+    width: 100%;
+    max-width: 960px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+    flex: 1;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .screen { display: none; animation: fadeIn 0.28s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 { font-size: 1.65rem; color: var(--primary-dark); margin-bottom: 10px; }
+  h2 { font-size: 1.32rem; color: var(--primary-dark); margin-bottom: 12px; }
+  h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; }
+  p { margin-bottom: 10px; }
+
+  /* Cover */
+  .cover-hero {
+    background: linear-gradient(135deg, #093d3d 0%, #0f5c5c 60%, #147a7a 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .cover-hero .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .cover-hero h1 { color: #fff; font-size: 1.85rem; margin-bottom: 8px; }
+  .cover-hero .author {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .meta-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .meta-box strong { display: block; color: var(--primary-dark); font-size: 0.95rem; }
+  .meta-box span { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* Buttons & inputs */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.2s, opacity 0.2s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { background: #b45309; }
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .btn-outline:hover:not(:disabled) { background: var(--primary-light); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 7px 14px; font-size: 0.86rem; }
+
+  .input-field {
+    width: 100%;
+    max-width: 340px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { outline: none; border-color: var(--primary); }
+  .inline-input {
+    width: 110px;
+    padding: 7px 10px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+    font-weight: 700;
+  }
+  .inline-input:focus { outline: none; border-color: var(--primary); }
+
+  /* Question & options */
+  .q-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .opt-btn {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-light); border: 1px solid var(--success); color: #065f46; }
+  .feedback.err { background: var(--danger-light); border: 1px solid var(--danger); color: #991b1b; }
+  .feedback.hint { background: var(--accent-light); border: 1px solid var(--accent); color: #78350f; }
+  .feedback.info { background: var(--info-light); border: 1px solid var(--info); color: #0c4a6e; }
+
+  /* Interactive Visuals */
+  .visual-panel {
+    background: #f8fafc;
+    border: 2px dashed var(--primary);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .tri-line-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 10px;
+  }
+  .tri-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .tri-row:last-child { border-bottom: none; }
+  .tri-label { font-weight: 700; font-size: 0.9rem; color: var(--primary-dark); }
+  .tri-track {
+    position: relative;
+    height: 36px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+  }
+  .tri-fill {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 8px;
+    opacity: 0.25;
+    transition: width 0.25s ease;
+  }
+  .tri-val {
+    position: relative;
+    z-index: 2;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .grid-100 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 3px;
+    max-width: 240px;
+    margin: 10px auto;
+  }
+  .cell-100 {
+    aspect-ratio: 1;
+    background: #e2e8f0;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .cell-100.on { background: var(--primary); }
+
+  /* Step-by-step box */
+  .steps-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .step-item {
+    padding: 8px 12px;
+    border-right: 4px solid var(--primary);
+    background: var(--surface-alt);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: none;
+  }
+  .step-item.visible { display: block; animation: fadeIn 0.25s ease; }
+
+  /* Matching cards */
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) {
+    .match-board { grid-template-columns: 1fr; }
+  }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-card {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.18s;
+  }
+  .match-card.active { border-color: var(--accent); background: var(--accent-light); }
+  .match-card.matched { border-color: var(--success); background: var(--success-light); color: #065f46; cursor: default; }
+
+  /* Idea sub-nav */
+  .idea-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .idea-tab {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .idea-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .idea-tab.done { background: var(--success-light); border-color: var(--success); color: #065f46; }
+  .idea-tab:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Game Lab */
+  .game-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .triplet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .tile-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile-card:hover:not(.locked) { border-color: var(--primary); transform: translateY(-2px); }
+  .tile-card.picked { border-color: var(--accent); background: var(--accent-light); }
+  .tile-card.locked { border-color: var(--success); background: var(--success-light); color: #065f46; cursor: default; }
+
+  /* Certificate */
+  .certificate {
+    border: 8px double var(--primary);
+    background: linear-gradient(135deg, #fffdf7 0%, #ffffff 100%);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    margin-top: 18px;
+    position: relative;
+  }
+  .certificate h2 { color: var(--primary-dark); font-size: 1.6rem; margin-bottom: 8px; }
+  .cert-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 12px 0;
+    border-bottom: 2px dashed var(--accent);
+    display: inline-block;
+    padding: 4px 24px;
+  }
+  .cert-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--primary-dark);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Teacher Dashboard */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .stat-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 0.85rem; color: var(--text-muted); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: center;
+  }
+  th { background: var(--primary-light); color: var(--primary-dark); }
+
+  .flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  @media print {
+    .topbar, .progress-wrap, .nav-pills, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span>استوديو الرياضيات التفاعلي</span>
+    <span class="brand-badge">الصف السابع • الدرس ٢-٨</span>
+  </div>
+  <div class="top-actions">
+    <span id="studentHeaderName" style="font-size:0.86rem;opacity:0.9;"></span>
+    <button class="top-btn" id="soundToggleBtn" onclick="toggleSound()">الصوت: مفعّل</button>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span id="progressLabel">المرحلة ١ من ١٢: شاشة الغلاف</span>
+    <span id="progressPct">٠٪</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<nav class="nav-pills" id="navPills"></nav>
+
+<main class="container">
+
+  <!-- 1. COVER -->
+  <section class="screen active" id="screen-cover">
+    <div class="cover-hero">
+      <div class="tag">استوديو الرياضيات التفاعلي • سلطنة عُمان</div>
+      <h1>الدرس (٢-٨): حساب الكسور والكسور العشرية والنسب المئوية المتكافئة</h1>
+      <p>الوحدة الثامنة: النسب المئوية — الصف السابع الأساسي</p>
+      <div class="author">إعداد الأستاذ/ جمال زيد</div>
+    </div>
+
+    <div class="card">
+      <h2>أهداف التعلم (أنا أستطيع...)</h2>
+      <div class="meta-grid">
+        <div class="meta-box">
+          <strong>التحويل المتكافئ (7Nf2)</strong>
+          <span>أستطيع التحويل بين الكسور والكسور العشرية والنسب المئوية المتكافئة.</span>
+        </div>
+        <div class="meta-box">
+          <strong>استرجاع الحقائق (7Nc4)</strong>
+          <span>أستطيع أن أتذكر الكسور المتكافئة البسيطة والكسور العشرية والنسب المئوية.</span>
+        </div>
+        <div class="meta-box">
+          <strong>التبسيط والمقارنة (7Nf1 / 7Nf8)</strong>
+          <span>أضع الكسر في أبسط صورة وأقارن الكميات باستخدام الصور المتكافئة.</span>
+        </div>
+        <div class="meta-box">
+          <strong>الزمن المقدر</strong>
+          <span>حصتان دراسيتان (نشاط صفي متكامل + تطبيق ذاتي).</span>
+        </div>
+      </div>
+
+      <div class="q-box">
+        <label for="studentNameInput" style="display:block;font-weight:700;margin-bottom:8px;">اكتب اسمك الثلاثي ليظهر في ملف إنجازك وشهادة التقدير:</label>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <input type="text" id="studentNameInput" class="input-field" placeholder="اكتب اسمك هنا">
+          <button class="btn btn-primary" onclick="startLesson()">ابدأ الدرس الآن</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HOOK -->
+  <section class="screen" id="screen-hook">
+    <div class="card">
+      <h2>التهيئة والتحفيز: أي العروض الثلاثة أوفر؟</h2>
+      <p>أعلن متجر للمستلزمات الرياضية في ولاية صور عن ثلاثة عروض تخفيض على نفس الحذاء الرياضي:</p>
+      <div class="meta-grid">
+        <div class="meta-box" style="background:#e0f2fe;border-color:#0284c7;">
+          <strong>العرض الأول</strong>
+          <span style="font-size:1.2rem;font-weight:800;color:#0369a1;">خصم <span class="frac"><span class="num">١</span><span class="den">٤</span></span> السعر</span>
+        </div>
+        <div class="meta-box" style="background:#fef3c7;border-color:#d97706;">
+          <strong>العرض الثاني</strong>
+          <span style="font-size:1.2rem;font-weight:800;color:#b45309;">خصم ٠٫٢٥ من السعر</span>
+        </div>
+        <div class="meta-box" style="background:#d1fae5;border-color:#059669;">
+          <strong>العرض الثالث</strong>
+          <span style="font-size:1.2rem;font-weight:800;color:#047857;">خصم ٢٥٪ من السعر</span>
+        </div>
+      </div>
+
+      <div class="q-box">
+        <p style="font-weight:700;">برأيك، أي العروض الثلاثة يمنح المشتري توفيرًا أكبر؟</p>
+        <div class="options-grid" id="hookOptions">
+          <button class="opt-btn" onclick="answerHook(0)">العرض الأول (<span class="frac"><span class="num">١</span><span class="den">٤</span></span>) هو الأكبر</button>
+          <button class="opt-btn" onclick="answerHook(1)">العرض الثاني (٠٫٢٥) هو الأكبر</button>
+          <button class="opt-btn" onclick="answerHook(2)">العرض الثالث (٢٥٪) هو الأكبر</button>
+          <button class="opt-btn" onclick="answerHook(3)">جميع العروض الثلاثة متساوية تمامًا</button>
+        </div>
+        <div class="feedback" id="hookFeedback"></div>
+      </div>
+
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('cover')">السابق</button>
+        <button class="btn btn-primary" id="hookNextBtn" onclick="goScreen('pretest')" disabled>الانتقال إلى التعلم القبلي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRETEST -->
+  <section class="screen" id="screen-pretest">
+    <div class="card">
+      <h2>التعلم القبلي: فحص الجاهزية (٥ أسئلة تشخيصية)</h2>
+      <p>أجب عن الأسئلة الآتية لقياس جاهزيتك. هذا النشاط للتشخيص والدعم ولا يدخل في درجة الاختبار النهائي.</p>
+      <div id="pretestContainer"></div>
+      <div class="feedback info" id="pretestSummary"></div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('hook')">السابق</button>
+        <button class="btn btn-primary" id="pretestNextBtn" onclick="goScreen('learn')" disabled>الانتقال إلى بناء المفهوم</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LEARN (6 IDEAS) -->
+  <section class="screen" id="screen-learn">
+    <div class="card">
+      <h2>تقديم المفهوم وبناء التعلم (٦ أفكار متتابعة)</h2>
+      <p>استكشف كل فكرة، جرّب النموذج البصري، تابع خطوات المثال، ثم أجب عن التقويم التكويني لفتح الفكرة التالية.</p>
+      <div class="idea-tabs" id="ideaTabs"></div>
+      <div id="ideaContent"></div>
+    </div>
+  </section>
+
+  <!-- 5. COMMON ERRORS -->
+  <section class="screen" id="screen-errors">
+    <div class="card">
+      <h2>معالجة الأخطاء المتوقعة: «انتبه! هل تقع في هذا الخطأ؟»</h2>
+      <p>هذه أشهر الأخطاء التي يقع فيها طلاب الصف السابع عند التحويل بين الكسور والكسور العشرية والنسب المئوية. افحص كل حالة وحدد التصحيح:</p>
+      <div id="errorsContainer"></div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('learn')">السابق</button>
+        <button class="btn btn-primary" onclick="goScreen('guided')">الانتقال إلى التدريب الموجه</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GUIDED PRACTICE -->
+  <section class="screen" id="screen-guided">
+    <div class="card">
+      <h2>التدريب الموجه (٥ أسئلة متدرجة مع تلميحات)</h2>
+      <p>طبّق قواعد التحويل خطوة بخطوة. يمكنك فتح «تلميح» عند الحاجة قبل التحقق من إجابتك.</p>
+      <div id="guidedContainer"></div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('errors')">السابق</button>
+        <button class="btn btn-primary" onclick="goScreen('independent')">الانتقال إلى التدريب المستقل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INDEPENDENT PRACTICE -->
+  <section class="screen" id="screen-independent">
+    <div class="card">
+      <h2>التدريب المستقل (٥ أسئلة دون تلميحات مسبقة)</h2>
+      <p>اختبر قدرتك على الحل بمفردك، وسيظهر لك التصحيح والشرح مباشرة بعد التحقق.</p>
+      <div id="independentContainer"></div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('guided')">السابق</button>
+        <button class="btn btn-primary" onclick="goScreen('game')">الانتقال إلى اللعبة التعليمية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GAME -->
+  <section class="screen" id="screen-game">
+    <div class="card">
+      <h2>اللعبة التعليمية: مختبر الثلاثيات المتكافئة</h2>
+      <p>أكمل المستويات الثلاثة لتشغيل مختبر الطاقة عبر مطابقة الكسور والكسور العشرية والنسب المئوية المتكافئة!</p>
+      <div class="game-hud">
+        <div>المستوى: <strong id="gameLevelLabel">١ من ٣</strong></div>
+        <div>النقاط: <strong id="gameScoreLabel">٠</strong></div>
+        <div>السلسلة الصحيحة: <strong id="gameStreakLabel">٠</strong></div>
+      </div>
+      <div id="gameBoard"></div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('independent')">السابق</button>
+        <button class="btn btn-primary" onclick="goScreen('differentiation')">الانتقال إلى التفريد التعليمي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. DIFFERENTIATION -->
+  <section class="screen" id="screen-differentiation">
+    <div class="card">
+      <h2>التفريد التعليمي: اختر مسارك المناسب</h2>
+      <p id="diffRecommendText" class="feedback info show"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;">
+        <button class="btn btn-outline" id="btnTrackSupport" onclick="selectDiffTrack('support')">مسار الدعم والتأسيس</button>
+        <button class="btn btn-accent" id="btnTrackChallenge" onclick="selectDiffTrack('challenge')">مسار التحدي والاستدلال</button>
+      </div>
+      <div id="diffContainer"></div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('game')">السابق</button>
+        <button class="btn btn-primary" onclick="goScreen('closing')">الانتقال إلى التقويم الختامي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CLOSING -->
+  <section class="screen" id="screen-closing">
+    <div class="card">
+      <h2>التقويم الختامي: جدول التكافؤ الشامل</h2>
+      <p>أكمل الخانات الفارغة في الجدول الآتي لتتأكد من إتقانك للتحويلات الستة قبل الاختبار النهائي:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>الكسر (أبسط صورة)</th>
+            <th>الكسر العشري</th>
+            <th>النسبة المئوية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="frac"><span class="num">٣</span><span class="den">٥</span></span></td>
+            <td><input type="text" class="inline-input" id="close-0-d" placeholder="٠٫؟"></td>
+            <td><input type="text" class="inline-input" id="close-0-p" placeholder="؟٪"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="inline-input" id="close-1-f" placeholder="؟/؟"></td>
+            <td>٠٫١٥</td>
+            <td><input type="text" class="inline-input" id="close-1-p" placeholder="؟٪"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="inline-input" id="close-2-f" placeholder="؟/؟"></td>
+            <td><input type="text" class="inline-input" id="close-2-d" placeholder="٠٫؟"></td>
+            <td>٨٪</td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="btn btn-primary" onclick="checkClosing()">تحقق من الجدول</button>
+      <div class="feedback" id="closingFeedback"></div>
+
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('differentiation')">السابق</button>
+        <button class="btn btn-primary" onclick="goScreen('quiz')">الانتقال إلى الاختبار القصير</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FINAL QUIZ -->
+  <section class="screen" id="screen-quiz">
+    <div class="card">
+      <h2>الاختبار القصير النهائي (١٠ درجات)</h2>
+      <p>موزع وفق وثيقة التقويم: ٤ أسئلة معرفة وفهم، ٤ أسئلة تطبيق، وسؤالان في الاستدلال. لا تظهر الإجابات إلا بعد تسليم الاختبار كاملًا.</p>
+      <div id="quizContainer"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="submitQuizBtn" onclick="submitQuiz()">تسليم الاختبار وعرض النتيجة</button>
+        <button class="btn btn-outline" id="retryQuizBtn" onclick="resetQuiz()" style="display:none;">إعادة الاختبار</button>
+      </div>
+      <div id="quizResultBox"></div>
+
+      <div class="flex-between no-print">
+        <button class="btn btn-outline" onclick="goScreen('closing')">السابق</button>
+        <button class="btn btn-primary" onclick="goScreen('exit')">الانتقال إلى بطاقة الخروج</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. EXIT TICKET -->
+  <section class="screen" id="screen-exit">
+    <div class="card">
+      <h2>بطاقة الخروج</h2>
+      <div class="q-box">
+        <label style="font-weight:700;display:block;margin-bottom:6px;">١. ما أهم قاعدة تعلمتها اليوم للتحويل بين الصور الثلاث؟</label>
+        <textarea id="exitMainIdea" class="input-field" style="max-width:100%;height:70px;" placeholder="اكتب تلخيصك هنا..."></textarea>
+      </div>
+      <div class="q-box">
+        <label style="font-weight:700;display:block;margin-bottom:6px;">٢. اشرح لصديقك لماذا ٦٪ تساوي ٠٫٠٦ وليس ٠٫٦:</label>
+        <textarea id="exitExplain" class="input-field" style="max-width:100%;height:70px;" placeholder="اكتب تفسيرك هنا..."></textarea>
+      </div>
+      <div class="q-box">
+        <p style="font-weight:700;">٣. سؤال تطبيقي سريع: إذا أنجزت <span class="frac"><span class="num">٩</span><span class="den">٢٠</span></span> من واجبك، فما النسبة المئوية لما أنجزته؟</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
+          <input type="text" id="exitAppInput" class="inline-input" placeholder="؟٪">
+          <button class="btn btn-primary btn-sm" onclick="saveExitTicket()">حفظ بطاقة الخروج</button>
+        </div>
+        <div class="feedback" id="exitFeedback"></div>
+      </div>
+      <div class="q-box">
+        <p style="font-weight:700;">٤. قيّم فهمك للدرس اليوم:</p>
+        <div class="options-grid" id="exitRatingOpts">
+          <button class="opt-btn" onclick="setExitRating('ثقة تامة')">أشعر بثقة تامة وأستطيع التحويل بسهولة</button>
+          <button class="opt-btn" onclick="setExitRating('تدريب إضافي')">فهمت الفكرة وأحتاج تدريبًا إضافيًا</button>
+          <button class="opt-btn" onclick="setExitRating('دعم المعلم')">أحتاج مراجعة ومساعدة من المعلم</button>
+        </div>
+      </div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="goScreen('quiz')">السابق</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. TEACHER DASHBOARD -->
+  <section class="screen" id="screen-teacher">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2>لوحة تحكم المعلم — متابعة الأداء الفوري</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;">الدرس ٢-٨: حساب الكسور والكسور العشرية والنسب المئوية المتكافئة • إعداد الأستاذ/ جمال زيد</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="resetQuiz()">إعادة تعيين الاختبار</button>
+          <button class="btn btn-danger btn-sm" onclick="resetAll()">إعادة تعيين الدرس بالكامل</button>
+        </div>
+      </div>
+
+      <div class="dash-grid" id="teacherStatsGrid"></div>
+
+      <h3>حالة الأفكار الست (التقويم التكويني)</h3>
+      <div id="teacherIdeasTable"></div>
+
+      <h3>تشخيص المهارات والتوصية التلقائية</h3>
+      <div id="teacherSkillReport"></div>
+
+      <div class="flex-between">
+        <button class="btn btn-primary" onclick="goScreen('cover')">العودة إلى واجهة الطالب</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- Utilities: Eastern Arabic Numerals & Normalization ---------- */
+const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function toAr(val) {
+  return String(val)
+    .replace(/\d/g, d => AR_DIGITS[d])
+    .replace(/\./g, '٫')
+    .replace(/%/g, '٪');
+}
+function normNum(str) {
+  if (!str) return '';
+  let s = String(str).trim();
+  s = s.replace(/[٠-٩]/g, d => AR_DIGITS.indexOf(d));
+  s = s.replace(/[٫,]/g, '.').replace(/[٪%]/g, '').replace(/\s+/g, '');
+  return s;
+}
+function fracHTML(n, d) {
+  return `<span class="frac"><span class="num">${toAr(n)}</span><span class="den">${toAr(d)}</span></span>`;
+}
+function eqNum(input, expected) {
+  const a = parseFloat(normNum(input));
+  const b = parseFloat(normNum(expected));
+  if (isNaN(a) || isNaN(b)) return false;
+  return Math.abs(a - b) < 1e-6;
+}
+function eqFrac(input, expN, expD) {
+  const s = normNum(input);
+  if (!s.includes('/')) return false;
+  const parts = s.split('/');
+  if (parts.length !== 2) return false;
+  const n = parseInt(parts[0], 10);
+  const d = parseInt(parts[1], 10);
+  return n === expN && d === expD;
+}
+
+/* ---------- Web Audio SFX ---------- */
+let audioCtx = null;
+let soundEnabled = true;
+function playTone(freq, dur, type='sine') {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+function sfxOk() { playTone(523.25, 0.12); setTimeout(() => playTone(659.25, 0.18), 90); }
+function sfxErr() { playTone(220, 0.22, 'triangle'); }
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundToggleBtn').textContent = soundEnabled ? 'الصوت: مفعّل' : 'الصوت: صامت';
+}
+
+/* ---------- State & Storage ---------- */
+const STORAGE_KEY = 'oman_math_7_8_2_v1';
+const SCREENS = [
+  { id: 'cover', title: 'الغلاف' },
+  { id: 'hook', title: 'التهيئة' },
+  { id: 'pretest', title: 'التعلم القبلي' },
+  { id: 'learn', title: 'بناء المفهوم' },
+  { id: 'errors', title: 'أخطاء شائعة' },
+  { id: 'guided', title: 'تدريب موجه' },
+  { id: 'independent', title: 'تدريب مستقل' },
+  { id: 'game', title: 'اللعبة' },
+  { id: 'differentiation', title: 'التفريد' },
+  { id: 'closing', title: 'الختامي' },
+  { id: 'quiz', title: 'الاختبار' },
+  { id: 'exit', title: 'بطاقة الخروج' },
+  { id: 'teacher', title: 'لوحة المعلم' }
+];
+
+let state = {
+  studentName: '',
+  currentScreen: 'cover',
+  visited: ['cover'],
+  hookAnswered: false,
+  pretest: { answers: {}, score: 0, weakSkills: [] },
+  learn: { currentIdea: 0, unlocked: 0, completedIdeas: [], stepsShown: {} },
+  errorsDone: {},
+  guidedDone: {},
+  independentDone: {},
+  game: { level: 1, score: 0, streak: 0, completedLevels: [] },
+  diffTrack: 'support',
+  diffDone: {},
+  closingDone: false,
+  quiz: { answers: {}, submitted: false, score: 0 },
+  exit: { mainIdea: '', explain: '', appCorrect: false, rating: '' },
+  attempts: 0,
+  answeredCount: 0
+};
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch(e) {}
+}
+
+/* ---------- Navigation ---------- */
+function renderNav() {
+  const pills = document.getElementById('navPills');
+  pills.innerHTML = '';
+  SCREENS.filter(s => s.id !== 'teacher').forEach((s, idx) => {
+    const b = document.createElement('button');
+    b.className = 'nav-pill' + (state.currentScreen === s.id ? ' active' : '') + (state.visited.includes(s.id) && state.currentScreen !== s.id ? ' done' : '');
+    b.textContent = `${toAr(idx + 1)}. ${s.title}`;
+    b.onclick = () => goScreen(s.id);
+    pills.appendChild(b);
+  });
+
+  const idx = SCREENS.findIndex(s => s.id === state.currentScreen);
+  const studentScreensCount = SCREENS.length - 1;
+  const pct = state.currentScreen === 'teacher' ? 100 : Math.round(((idx + 1) / studentScreensCount) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = toAr(pct) + '٪';
+  const curObj = SCREENS[idx] || SCREENS[0];
+  document.getElementById('progressLabel').textContent =
+    state.currentScreen === 'teacher' ? 'لوحة تحكم المعلم' : `المرحلة ${toAr(idx + 1)} من ${toAr(studentScreensCount)}: ${curObj.title}`;
+
+  document.getElementById('studentHeaderName').textContent = state.studentName ? `الطالب: ${state.studentName}` : '';
+}
+
+function goScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('screen-' + id);
+  if (target) target.classList.add('active');
+  state.currentScreen = id;
+  if (!state.visited.includes(id)) state.visited.push(id);
+  saveState();
+  renderNav();
+  if (id === 'teacher') renderTeacherDashboard();
+  if (id === 'differentiation') renderDiffRecommendation();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startLesson() {
+  const val = document.getElementById('studentNameInput').value.trim();
+  if (val) state.studentName = val;
+  else if (!state.studentName) state.studentName = 'طالب الصف السابع';
+  saveState();
+  goScreen('hook');
+}
+
+/* ---------- 2. Hook ---------- */
+function answerHook(idx) {
+  const btns = document.querySelectorAll('#hookOptions .opt-btn');
+  btns.forEach(b => b.classList.remove('selected','correct','wrong'));
+  btns[idx].classList.add('selected');
+  const fb = document.getElementById('hookFeedback');
+  state.attempts++;
+  if (idx === 3) {
+    btns[idx].classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `أحسنت! العروض الثلاثة متساوية تمامًا؛ لأن ${fracHTML(1,4)} = ٠٫٢٥ = ٢٥٪. وهذا هو جوهر درسنا اليوم: <strong>حساب الكسور والكسور العشرية والنسب المئوية المتكافئة</strong>.`;
+    state.hookAnswered = true;
+    document.getElementById('hookNextBtn').disabled = false;
+    sfxOk();
+  } else {
+    btns[idx].classList.add('wrong');
+    fb.className = 'feedback show hint';
+    fb.innerHTML = `تلميح: تذكر من الدرس السابق أن ٢٥٪ = ${fracHTML(25,100)} = ${fracHTML(1,4)}، و٠٫٢٥ تعني ٢٥ جزءًا من مئة! جرّب المقارنة مرة أخرى.`;
+    sfxErr();
+  }
+  saveState();
+}
+
+/* ---------- 3. Pretest ---------- */
+const PRETEST_QS = [
+  {
+    id: 'p1', skill: 'القيمة المكانية العشرية',
+    q: 'ما قيمة الرقم ٥ في العدد العشري ٠٫٠٥؟',
+    opts: ['٥ أعشار', '٥ أجزاء من مئة', '٥ آحاد', '٥ أجزاء من ألف'],
+    ans: 1,
+    hint: 'الرقم ٥ يقع في المنزلة الثانية يمين الفاصلة العشرية.',
+    exp: 'صحيح! المنزلة الأولى أجزاء من عشرة، والثانية أجزاء من مئة، إذن ٠٫٠٥ = ٥ أجزاء من مئة.'
+  },
+  {
+    id: 'p2', skill: 'تحويل العشري إلى كسر',
+    q: 'أي كسر يساوي الكسر العشري ٠٫٦؟',
+    opts: [fracHTML(6,100), fracHTML(6,10), fracHTML(1,6), fracHTML(60,10)],
+    ans: 1,
+    hint: '٠٫٦ يُقرأ ستة أجزاء من عشرة.',
+    exp: 'ممتاز! ٠٫٦ = ستة أعشار = ٦/١٠.'
+  },
+  {
+    id: 'p3', skill: 'الكسور المتكافئة',
+    q: `ما الكسر المكافئ للكسر ${fracHTML(3,5)} ومقامه ١٠؟`,
+    opts: [fracHTML(3,10), fracHTML(5,10), fracHTML(6,10), fracHTML(8,10)],
+    ans: 2,
+    hint: 'اضرب المقام ٥ في ٢ لتصل إلى ١٠، واضرب البسط في ٢ أيضًا.',
+    exp: 'أحسنت! (٣×٢)/(٥×٢) = ٦/١٠.'
+  },
+  {
+    id: 'p4', skill: 'تبسيط الكسور',
+    q: `ما أبسط صورة للكسر ${fracHTML(68,100)}؟`,
+    opts: [fracHTML(34,50), fracHTML(17,25), fracHTML(17,50), fracHTML(34,25)],
+    ans: 1,
+    hint: 'اقسم البسط والمقام على العامل المشترك الأكبر وهو ٤.',
+    exp: 'رائع! ٦٨ ÷ ٤ = ١٧، و ١٠٠ ÷ ٤ = ٢٥، إذن أبسط صورة هي ١٧/٢٥.'
+  },
+  {
+    id: 'p5', skill: 'النسب المئوية البسيطة',
+    q: 'أي كسر يكافئ النسبة المئوية ٧٥٪؟',
+    opts: [fracHTML(1,4), fracHTML(1,2), fracHTML(3,4), fracHTML(7,5)],
+    ans: 2,
+    hint: '٧٥٪ = ٧٥/١٠٠، بسّط بالقسمة على ٢٥.',
+    exp: 'ممتاز! ٧٥٪ = ٧٥/١٠٠ = ٣/٤.'
+  }
+];
+
+function renderPretest() {
+  const box = document.getElementById('pretestContainer');
+  box.innerHTML = '';
+  PRETEST_QS.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-box';
+    div.innerHTML = `<p style="font-weight:700;">${toAr(i+1)}. ${item.q}</p>
+      <div class="options-grid" id="pre-opts-${i}">
+        ${item.opts.map((o, oi) => `<button class="opt-btn" onclick="answerPre(${i},${oi})">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="pre-fb-${i}"></div>`;
+    box.appendChild(div);
+  });
+}
+
+function answerPre(qi, oi) {
+  const item = PRETEST_QS[qi];
+  const btns = document.querySelectorAll(`#pre-opts-${qi} .opt-btn`);
+  const fb = document.getElementById(`pre-fb-${qi}`);
+  state.attempts++;
+  if (state.pretest.answers[item.id] === undefined) state.answeredCount++;
+  const firstTry = state.pretest.answers[item.id] === undefined;
+  btns.forEach(b => b.classList.remove('selected','correct','wrong'));
+  btns[oi].classList.add('selected');
+
+  if (oi === item.ans) {
+    btns[oi].classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = item.exp;
+    if (firstTry) state.pretest.score++;
+    state.pretest.answers[item.id] = true;
+    sfxOk();
+  } else {
+    btns[oi].classList.add('wrong');
+    fb.className = 'feedback show hint';
+    fb.innerHTML = `تلميح: ${item.hint}`;
+    if (firstTry) {
+      state.pretest.answers[item.id] = false;
+      if (!state.pretest.weakSkills.includes(item.skill)) state.pretest.weakSkills.push(item.skill);
+    }
+    sfxErr();
+  }
+  if (Object.keys(state.pretest.answers).length === PRETEST_QS.length) {
+    const sum = document.getElementById('pretestSummary');
+    sum.className = 'feedback show info';
+    const weakTxt = state.pretest.weakSkills.length ? `المهارات التي تحتاج تعزيزًا: ${state.pretest.weakSkills.join('، ')}.` : 'أنت مستعد تمامًا لبداية الدرس!';
+    sum.innerHTML = `أنهيت الاختبار القبلي (${toAr(state.pretest.score)} من ${toAr(PRETEST_QS.length)}). ${weakTxt}`;
+    document.getElementById('pretestNextBtn').disabled = false;
+  }
+  saveState();
+}
+
+/* ---------- 4. Learn (6 Ideas) ---------- */
+const IDEAS = [
+  { id: 0, title: '١. مفهوم التكافؤ الثلاثي' },
+  { id: 1, title: '٢. كسر ← كسر عشري' },
+  { id: 2, title: '٣. كسر ← نسبة مئوية' },
+  { id: 3, title: '٤. كسر عشري ← نسبة وكسر' },
+  { id: 4, title: '٥. نسبة مئوية ← كسر عشري' },
+  { id: 5, title: '٦. نسبة مئوية ← أبسط كسر' }
+];
+
+function renderIdeaTabs() {
+  const tabs = document.getElementById('ideaTabs');
+  tabs.innerHTML = '';
+  IDEAS.forEach((idea, idx) => {
+    const b = document.createElement('button');
+    b.className = 'idea-tab' + (state.learn.currentIdea === idx ? ' active' : '') + (state.learn.completedIdeas.includes(idx) ? ' done' : '');
+    b.textContent = idea.title;
+    b.disabled = idx > state.learn.unlocked;
+    b.onclick = () => { state.learn.currentIdea = idx; saveState(); renderIdeaTabs(); renderIdeaBody(); };
+    tabs.appendChild(b);
+  });
+}
+
+function revealStep(ideaIdx, totalSteps) {
+  const cur = state.learn.stepsShown[ideaIdx] || 0;
+  if (cur < totalSteps) {
+    state.learn.stepsShown[ideaIdx] = cur + 1;
+    saveState();
+    for (let i = 1; i <= state.learn.stepsShown[ideaIdx]; i++) {
+      const el = document.getElementById(`step-${ideaIdx}-${i}`);
+      if (el) el.classList.add('visible');
+    }
+    if (state.learn.stepsShown[ideaIdx] >= totalSteps) {
+      const btn = document.getElementById(`stepBtn-${ideaIdx}`);
+      if (btn) btn.style.display = 'none';
+    }
+  }
+}
+
+function completeIdea(idx) {
+  if (!state.learn.completedIdeas.includes(idx)) state.learn.completedIdeas.push(idx);
+  if (state.learn.unlocked < idx + 1 && idx + 1 < IDEAS.length) state.learn.unlocked = idx + 1;
+  saveState();
+  renderIdeaTabs();
+  const nextBtn = document.getElementById(`ideaNext-${idx}`);
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+function renderIdeaBody() {
+  const idx = state.learn.currentIdea;
+  const c = document.getElementById('ideaContent');
+  const shown = state.learn.stepsShown[idx] || 0;
+  const isDone = state.learn.completedIdeas.includes(idx);
+
+  if (idx === 0) {
+    c.innerHTML = `
+      <h3>الفكرة الأولى: الكسور والكسور العشرية والنسب المئوية المتكافئة</h3>
+      <div class="q-box"><strong>أ. استكشف:</strong> هل القيم ${fracHTML(3,4)} و ٠٫٧٥ و ٧٥٪ متساوية أم مختلفة؟ فكر ثم حرّك المنزلق أدناه لتكتشف!</div>
+      <p><strong>ب. الشرح المركز:</strong> كل كمية يمكن كتابتها بثلاث صور متكافئة: <strong>كسر اعتيادي</strong>، <strong>كسر عشري</strong>، و<strong>نسبة مئوية</strong>.</p>
+      <div class="visual-panel">
+        <strong>ج. النموذج التفاعلي: خط الأعداد الثلاثي المتكافئ</strong>
+        <div style="margin:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <label for="triSlider" style="font-weight:700;">حرّك المنزلق:</label>
+          <input type="range" id="triSlider" min="0" max="4" value="1" step="1" oninput="updateTriLine(this.value)" style="flex:1;min-width:180px;">
+        </div>
+        <div class="tri-line-wrap" id="triLineDisplay"></div>
+      </div>
+      <div class="steps-box">
+        <strong>د. مثال محلول خطوة بخطوة:</strong> أوجد الصور المتكافئة للكسر ${fracHTML(1,4)}.
+        <div class="step-item ${shown>=1?'visible':''}" id="step-0-1">١. نضرب البسط والمقام في ٢٥ للحصول على مقام ١٠٠: ${fracHTML(1,4)} = ${fracHTML(25,100)}.</div>
+        <div class="step-item ${shown>=2?'visible':''}" id="step-0-2">٢. الكسر العشري المقابل لـ ${fracHTML(25,100)} هو ٠٫٢٥.</div>
+        <div class="step-item ${shown>=3?'visible':''}" id="step-0-3">٣. النسبة المئوية المقابلة هي ٢٥٪. إذن: ${fracHTML(1,4)} = ٠٫٢٥ = ٢٥٪.</div>
+        <button class="btn btn-outline btn-sm" id="stepBtn-0" onclick="revealStep(0,3)" style="${shown>=3?'display:none':''}">متابعة الخطوة التالية</button>
+      </div>
+      <div class="q-box">
+        <strong>هـ. تقويم تكويني (مطابقة من كتاب النشاط ص ١٠١):</strong> اختر بطاقة من اليمين ثم بطاقتها المكافئة من اليسار:
+        <div class="match-board" id="idea0Match"></div>
+        <div class="feedback" id="idea0Fb"></div>
+      </div>
+      <div class="flex-between">
+        <span></span>
+        <button class="btn btn-primary" id="ideaNext-0" onclick="state.learn.currentIdea=1;saveState();renderIdeaTabs();renderIdeaBody();" ${isDone?'':'disabled'}>الفكرة التالية</button>
+      </div>`;
+    updateTriLine(1);
+    initIdea0Match();
+  } else if (idx === 1) {
+    c.innerHTML = `
+      <h3>الفكرة الثانية: التحويل من كسر إلى كسر عشري</h3>
+      <div class="q-box"><strong>أ. استكشف:</strong> كيف تكتب الكسر ${fracHTML(3,5)} على صورة كسر عشري دون آلة حاسبة؟</div>
+      <p><strong>ب. الشرح المركز:</strong> اكتب الكسر في صورة كسر مكافئ مقامه <strong>١٠</strong> أو <strong>١٠٠</strong> أو <strong>١٠٠٠</strong>، ثم اكتبه في صورة كسر عشري.</p>
+      <div class="visual-panel">
+        <strong>ج. نموذج تفاعلي: محوّل المقام إلى ١٠ أو ١٠٠</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+          <button class="btn btn-outline btn-sm" onclick="showFracToDec(3,5,2)">${fracHTML(3,5)}</button>
+          <button class="btn btn-outline btn-sm" onclick="showFracToDec(3,20,5)">${fracHTML(3,20)}</button>
+          <button class="btn btn-outline btn-sm" onclick="showFracToDec(2,25,4)">${fracHTML(2,25)}</button>
+        </div>
+        <div id="fracToDecViz" style="font-size:1.1rem;font-weight:700;padding:10px;background:#fff;border-radius:8px;"></div>
+      </div>
+      <div class="steps-box">
+        <strong>د. مثال محلول خطوة بخطوة:</strong> حوّل ${fracHTML(2,25)} إلى كسر عشري.
+        <div class="step-item ${shown>=1?'visible':''}" id="step-1-1">١. المقام هو ٢٥، ونعلم أن ٢٥ × ٤ = ١٠٠.</div>
+        <div class="step-item ${shown>=2?'visible':''}" id="step-1-2">٢. نضرب البسط والمقام في ٤: ${fracHTML('٢×٤','٢٥×٤')} = ${fracHTML(8,100)}.</div>
+        <div class="step-item ${shown>=3?'visible':''}" id="step-1-3">٣. ${fracHTML(8,100)} يعني ٨ أجزاء من مئة = <strong>٠٫٠٨</strong> (احذر كتابتها ٠٫٨!).</div>
+        <button class="btn btn-outline btn-sm" id="stepBtn-1" onclick="revealStep(1,3)" style="${shown>=3?'display:none':''}">متابعة الخطوة التالية</button>
+      </div>
+      <div class="q-box">
+        <strong>هـ. تقويم تكويني (أكمل الناتج):</strong> اكتب الكسر ${fracHTML(7,20)} في صورة كسر عشري:
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+          <input type="text" id="f1Input" class="inline-input" placeholder="٠٫؟؟">
+          <button class="btn btn-primary btn-sm" onclick="checkIdea1()">تحقق</button>
+        </div>
+        <div class="feedback" id="idea1Fb"></div>
+      </div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="state.learn.currentIdea=0;saveState();renderIdeaTabs();renderIdeaBody();">السابق</button>
+        <button class="btn btn-primary" id="ideaNext-1" onclick="state.learn.currentIdea=2;saveState();renderIdeaTabs();renderIdeaBody();" ${isDone?'':'disabled'}>الفكرة التالية</button>
+      </div>`;
+    showFracToDec(3,5,2);
+  } else if (idx === 2) {
+    c.innerHTML = `
+      <h3>الفكرة الثالثة: التحويل من كسر إلى نسبة مئوية</h3>
+      <div class="q-box"><strong>أ. استكشف:</strong> سجل لاعب ٩ أهداف من ٢٥ تسديدة (${fracHTML(9,25)}). ما نسبته المئوية؟</div>
+      <p><strong>ب. الشرح المركز:</strong> لتحويل الكسر إلى نسبة مئوية، نكتبه في صورة كسر مكافئ مقامه <strong>١٠٠</strong>، فيكون البسط هو النسبة المئوية.</p>
+      <div class="visual-panel">
+        <strong>ج. مثال محلول تفاعلي:</strong> ${fracHTML(2,50)} = ${fracHTML('٢×٢','٥٠×٢')} = ${fracHTML(4,100)} = <strong>٤٪</strong> | ${fracHTML(9,25)} = ${fracHTML('٩×٤','٢٥×٤')} = ${fracHTML(36,100)} = <strong>٣٦٪</strong>
+      </div>
+      <div class="steps-box">
+        <strong>د. مثال محلول خطوة بخطوة:</strong> حوّل ${fracHTML(3,20)} إلى نسبة مئوية.
+        <div class="step-item ${shown>=1?'visible':''}" id="step-2-1">١. نبحث عن عدد نضربه في ٢٠ لنحصل على ١٠٠: هو ٥.</div>
+        <div class="step-item ${shown>=2?'visible':''}" id="step-2-2">٢. نضرب البسط والمقام في ٥: ${fracHTML('٣×٥','٢٠×٥')} = ${fracHTML(15,100)}.</div>
+        <div class="step-item ${shown>=3?'visible':''}" id="step-2-3">٣. إذن النسبة المئوية = <strong>١٥٪</strong>.</div>
+        <button class="btn btn-outline btn-sm" id="stepBtn-2" onclick="revealStep(2,3)" style="${shown>=3?'display:none':''}">متابعة الخطوة التالية</button>
+      </div>
+      <div class="q-box">
+        <strong>هـ. تقويم تكويني (اختيار من متعدد):</strong> ما النسبة المئوية المكافئة للكسر ${fracHTML(9,20)}؟
+        <div class="options-grid" id="idea2Opts">
+          <button class="opt-btn" onclick="checkIdea2(0)">٩٪</button>
+          <button class="opt-btn" onclick="checkIdea2(1)">١٨٪</button>
+          <button class="opt-btn" onclick="checkIdea2(2)">٤٥٪</button>
+          <button class="opt-btn" onclick="checkIdea2(3)">٩٠٪</button>
+        </div>
+        <div class="feedback" id="idea2Fb"></div>
+      </div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="state.learn.currentIdea=1;saveState();renderIdeaTabs();renderIdeaBody();">السابق</button>
+        <button class="btn btn-primary" id="ideaNext-2" onclick="state.learn.currentIdea=3;saveState();renderIdeaTabs();renderIdeaBody();" ${isDone?'':'disabled'}>الفكرة التالية</button>
+      </div>`;
+  } else if (idx === 3) {
+    c.innerHTML = `
+      <h3>الفكرة الرابعة: التحويل من كسر عشري إلى نسبة مئوية وإلى كسر في أبسط صورة</h3>
+      <div class="q-box"><strong>أ. استكشف:</strong> هل الكسر العشري ٠٫٦ يساوي ٦٪ أم ٦٠٪؟</div>
+      <p><strong>ب. الشرح المركز:</strong><br>• <strong>إلى نسبة مئوية:</strong> اضرب الكسر العشري في ١٠٠ (مثل: ٠٫٦ × ١٠٠ = ٦٠٪، ٠٫٠٨ × ١٠٠ = ٨٪).<br>• <strong>إلى كسر في أبسط صورة:</strong> اكتبه بمقام ١٠ أو ١٠٠ ثم اختصر على العامل المشترك الأكبر.</p>
+      <div class="steps-box">
+        <strong>د. مثال محلول خطوة بخطوة:</strong> حوّل ٠٫٦٨ إلى نسبة مئوية وإلى كسر في أبسط صورة.
+        <div class="step-item ${shown>=1?'visible':''}" id="step-3-1">١. للنسبة المئوية: ٠٫٦٨ × ١٠٠ = <strong>٦٨٪</strong>.</div>
+        <div class="step-item ${shown>=2?'visible':''}" id="step-3-2">٢. للكسر: ٠٫٦٨ = ${fracHTML(68,100)}.</div>
+        <div class="step-item ${shown>=3?'visible':''}" id="step-3-3">٣. نبسط بقسمة البسط والمقام على ٤: ${fracHTML('٦٨÷٤','١٠٠÷٤')} = ${fracHTML(17,25)}.</div>
+        <button class="btn btn-outline btn-sm" id="stepBtn-3" onclick="revealStep(3,3)" style="${shown>=3?'display:none':''}">متابعة الخطوة التالية</button>
+      </div>
+      <div class="q-box">
+        <strong>هـ. تقويم تكويني (صواب أم خطأ مع التعليل):</strong> قال طالب: «٠٫٤ = ٤٪». ما رأيك؟
+        <div class="options-grid" id="idea3Opts">
+          <button class="opt-btn" onclick="checkIdea3(0)">صواب؛ لأن الرقم ٤ بعد الفاصلة مباشرة</button>
+          <button class="opt-btn" onclick="checkIdea3(1)">خطأ؛ لأن ٠٫٤ × ١٠٠ = ٤٠٪ وليس ٤٪</button>
+          <button class="opt-btn" onclick="checkIdea3(2)">خطأ؛ لأن ٠٫٤ = ٤٠٠٪</button>
+        </div>
+        <div class="feedback" id="idea3Fb"></div>
+      </div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="state.learn.currentIdea=2;saveState();renderIdeaTabs();renderIdeaBody();">السابق</button>
+        <button class="btn btn-primary" id="ideaNext-3" onclick="state.learn.currentIdea=4;saveState();renderIdeaTabs();renderIdeaBody();" ${isDone?'':'disabled'}>الفكرة التالية</button>
+      </div>`;
+  } else if (idx === 4) {
+    c.innerHTML = `
+      <h3>الفكرة الخامسة: التحويل من نسبة مئوية إلى كسر عشري</h3>
+      <div class="q-box"><strong>أ. استكشف:</strong> أيهما يمثل ٥٪: الكسر العشري ٠٫٥ أم ٠٫٠٥؟</div>
+      <p><strong>ب. الشرح المركز:</strong> اكتب النسبة المئوية في صورة كسر مقامه ١٠٠ ثم حوّله إلى كسر عشري (اقسم على ١٠٠ بتحريك الفاصلة منزلتين يسارًا):<br>٥٪ = ${fracHTML(5,100)} = <strong>٠٫٠٥</strong> &nbsp;|&nbsp; ١٤٪ = ${fracHTML(14,100)} = <strong>٠٫١٤</strong> &nbsp;|&nbsp; ٧٤٪ = ${fracHTML(74,100)} = <strong>٠٫٧٤</strong>.</p>
+      <div class="visual-panel">
+        <strong>ج. مقارنة بصرية على شبكة ١٠٠ مربع:</strong>
+        <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:10px;">
+          <div style="text-align:center;">
+            <div style="font-weight:700;margin-bottom:4px;">٥٪ = ٠٫٠٥ (٥ مربعات)</div>
+            <div class="grid-100" id="grid5"></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-weight:700;margin-bottom:4px;">٥٠٪ = ٠٫٥٠ (٥٠ مربعًا)</div>
+            <div class="grid-100" id="grid50"></div>
+          </div>
+        </div>
+      </div>
+      <div class="steps-box">
+        <strong>د. مثال محلول خطوة بخطوة:</strong> حوّل ٨٪ إلى كسر عشري.
+        <div class="step-item ${shown>=1?'visible':''}" id="step-4-1">١. نكتب ٨٪ في صورة كسر مقامه ١٠٠: ${fracHTML(8,100)}.</div>
+        <div class="step-item ${shown>=2?'visible':''}" id="step-4-2">٢. ٨ أجزاء من مئة تعني وجود صفر في منزلة الأعشار: <strong>٠٫٠٨</strong>.</div>
+        <button class="btn btn-outline btn-sm" id="stepBtn-4" onclick="revealStep(4,2)" style="${shown>=2?'display:none':''}">متابعة الخطوة التالية</button>
+      </div>
+      <div class="q-box">
+        <strong>هـ. تقويم تكويني (اكتب الناتج):</strong> حوّل النسبة المئوية <strong>٤٪</strong> إلى كسر عشري:
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+          <input type="text" id="f4Input" class="inline-input" placeholder="٠٫؟؟">
+          <button class="btn btn-primary btn-sm" onclick="checkIdea4()">تحقق</button>
+        </div>
+        <div class="feedback" id="idea4Fb"></div>
+      </div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="state.learn.currentIdea=3;saveState();renderIdeaTabs();renderIdeaBody();">السابق</button>
+        <button class="btn btn-primary" id="ideaNext-4" onclick="state.learn.currentIdea=5;saveState();renderIdeaTabs();renderIdeaBody();" ${isDone?'':'disabled'}>الفكرة التالية</button>
+      </div>`;
+    renderSmallGrid('grid5', 5);
+    renderSmallGrid('grid50', 50);
+  } else if (idx === 5) {
+    c.innerHTML = `
+      <h3>الفكرة السادسة: التحويل من نسبة مئوية إلى كسر في أبسط صورة</h3>
+      <div class="q-box"><strong>أ. استكشف:</strong> كيف نكتب ٧٤٪ ككسر في أبسط صورة؟</div>
+      <p><strong>ب. الشرح المركز:</strong> اكتب النسبة المئوية في صورة كسر بمقام ١٠٠، ثم اقسم البسط والمقام على أكبر عامل مشترك:<br>
+      ٥٪ = ${fracHTML(5,100)} = ${fracHTML(1,20)} &nbsp;|&nbsp; ١٤٪ = ${fracHTML(14,100)} = ${fracHTML(7,50)} &nbsp;|&nbsp; ٧٤٪ = ${fracHTML(74,100)} = ${fracHTML(37,50)}.</p>
+      <div class="steps-box">
+        <strong>د. مثال محلول خطوة بخطوة:</strong> بسّط ٨٨٪ إلى أبسط كسر.
+        <div class="step-item ${shown>=1?'visible':''}" id="step-5-1">١. نكتب ٨٨٪ = ${fracHTML(88,100)}.</div>
+        <div class="step-item ${shown>=2?'visible':''}" id="step-5-2">٢. العامل المشترك الأكبر للعددين ٨٨ و ١٠٠ هو ٤.</div>
+        <div class="step-item ${shown>=3?'visible':''}" id="step-5-3">٣. نقسم على ٤: ${fracHTML('٨٨÷٤','١٠٠÷٤')} = ${fracHTML(22,25)}.</div>
+        <button class="btn btn-outline btn-sm" id="stepBtn-5" onclick="revealStep(5,3)" style="${shown>=3?'display:none':''}">متابعة الخطوة التالية</button>
+      </div>
+      <div class="q-box">
+        <strong>هـ. تقويم تكويني (اكتشف الخطأ — كتاب النشاط ص ١٠٢):</strong><br>
+        أراد طالب كتابة ${fracHTML(3,40)} في صورة نسبة مئوية، فكتب: ${fracHTML(3,40)} = ${fracHTML(15,200)} = ${fracHTML(75,1000)} = <strong>٧٥٪</strong>.<br>
+        أين الخطأ؟ وما النسبة المئوية الصحيحة؟
+        <div class="options-grid" id="idea5Opts">
+          <button class="opt-btn" onclick="checkIdea5(0)">الحل صحيح لأن البسط ٧٥</button>
+          <button class="opt-btn" onclick="checkIdea5(1)">خطأ؛ المقام ١٠٠٠ وليس ١٠٠، والصواب ٧٫٥٪</button>
+          <button class="opt-btn" onclick="checkIdea5(2)">خطأ؛ الصواب ٣٠٪</button>
+        </div>
+        <div class="feedback" id="idea5Fb"></div>
+      </div>
+      <div class="flex-between">
+        <button class="btn btn-outline" onclick="state.learn.currentIdea=4;saveState();renderIdeaTabs();renderIdeaBody();">السابق</button>
+        <button class="btn btn-primary" id="ideaNext-5" onclick="goScreen('errors')" ${isDone?'':'disabled'}>الانتقال إلى الأخطاء الشائعة</button>
+      </div>`;
+  }
+}
+
+const TRI_DATA = [
+  { dec: '٠', num: 0, den: 1, pct: '٠٪', w: 0 },
+  { dec: '٠٫٢٥', num: 1, den: 4, pct: '٢٥٪', w: 25 },
+  { dec: '٠٫٥', num: 1, den: 2, pct: '٥٠٪', w: 50 },
+  { dec: '٠٫٧٥', num: 3, den: 4, pct: '٧٥٪', w: 75 },
+  { dec: '١', num: 1, den: 1, pct: '١٠٠٪', w: 100 }
+];
+function updateTriLine(val) {
+  const d = TRI_DATA[val];
+  const fracStr = (d.num === 0 || d.den === 1) ? toAr(d.num) : fracHTML(d.num, d.den);
+  document.getElementById('triLineDisplay').innerHTML = `
+    <div class="tri-row"><div class="tri-label">الكسور العشرية</div><div class="tri-track"><div class="tri-fill" style="width:${d.w}%;background:#0284c7;"></div><span class="tri-val">${d.dec}</span></div></div>
+    <div class="tri-row"><div class="tri-label">الكسور</div><div class="tri-track"><div class="tri-fill" style="width:${d.w}%;background:#0f5c5c;"></div><span class="tri-val">${fracStr}</span></div></div>
+    <div class="tri-row"><div class="tri-label">النسب المئوية</div><div class="tri-track"><div class="tri-fill" style="width:${d.w}%;background:#d97706;"></div><span class="tri-val">${d.pct}</span></div></div>`;
+}
+
+let matchLeftSel = null;
+let matchedPairs = 0;
+const IDEA0_PAIRS = [
+  { id: 'a', left: fracHTML(1,2), right: '٠٫٥' },
+  { id: 'b', left: fracHTML(4,5), right: '٨٠٪' },
+  { id: 'c', left: fracHTML(1,5), right: '٢٠٪' },
+  { id: 'd', left: fracHTML(9,10), right: '٩٠٪' }
+];
+function initIdea0Match() {
+  matchedPairs = 0; matchLeftSel = null;
+  const board = document.getElementById('idea0Match');
+  const rights = [IDEA0_PAIRS[2], IDEA0_PAIRS[0], IDEA0_PAIRS[3], IDEA0_PAIRS[1]];
+  board.innerHTML = `
+    <div class="match-col">${IDEA0_PAIRS.map(p => `<div class="match-card" id="ml-${p.id}" onclick="pickMatchLeft('${p.id}')">${p.left}</div>`).join('')}</div>
+    <div class="match-col">${rights.map(p => `<div class="match-card" id="mr-${p.id}" onclick="pickMatchRight('${p.id}')">${p.right}</div>`).join('')}</div>`;
+}
+function pickMatchLeft(id) {
+  const el = document.getElementById('ml-'+id);
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('[id^="ml-"]').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  matchLeftSel = id;
+}
+function pickMatchRight(id) {
+  if (!matchLeftSel) return;
+  const rEl = document.getElementById('mr-'+id);
+  const lEl = document.getElementById('ml-'+matchLeftSel);
+  if (rEl.classList.contains('matched')) return;
+  state.attempts++;
+  const fb = document.getElementById('idea0Fb');
+  if (matchLeftSel === id) {
+    lEl.classList.remove('active'); lEl.classList.add('matched');
+    rEl.classList.add('matched');
+    matchedPairs++;
+    sfxOk();
+    if (matchedPairs === IDEA0_PAIRS.length) {
+      fb.className = 'feedback show ok';
+      fb.textContent = 'ممتاز! طابقت جميع البطاقات المتكافئة بنجاح.';
+      completeIdea(0);
+    }
+  } else {
+    fb.className = 'feedback show hint';
+    fb.textContent = 'تلميح: حوّل الكسر إلى مقام ١٠ أو ١٠٠ ثم قارن!';
+    sfxErr();
+  }
+  matchLeftSel = null;
+  saveState();
+}
+
+function showFracToDec(n, d, mul) {
+  const nn = n * mul, dd = d * mul;
+  const dec = toAr((nn / dd).toString());
+  document.getElementById('fracToDecViz').innerHTML =
+    `${fracHTML(n,d)} = ${fracHTML(toAr(n)+'×'+toAr(mul), toAr(d)+'×'+toAr(mul))} = ${fracHTML(nn,dd)} = <span style="color:var(--primary);">${dec}</span>`;
+}
+function checkIdea1() {
+  const v = document.getElementById('f1Input').value;
+  const fb = document.getElementById('idea1Fb');
+  state.attempts++;
+  if (eqNum(v, '0.35')) {
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `أحسنت! ${fracHTML(7,20)} = ${fracHTML(35,100)} = ٠٫٣٥.`;
+    completeIdea(1); sfxOk();
+  } else {
+    fb.className = 'feedback show hint';
+    fb.innerHTML = `تلميح: اضرب البسط والمقام في ٥ لتحصل على مقام ١٠٠، ثم اكتب الكسر العشري.`;
+    sfxErr();
+  }
+  saveState();
+}
+function checkIdea2(oi) {
+  const btns = document.querySelectorAll('#idea2Opts .opt-btn');
+  const fb = document.getElementById('idea2Fb');
+  state.attempts++;
+  btns.forEach(b => b.classList.remove('correct','wrong'));
+  if (oi === 2) {
+    btns[oi].classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `ممتاز! ${fracHTML('٩×٥','٢٠×٥')} = ${fracHTML(45,100)} = ٤٥٪.`;
+    completeIdea(2); sfxOk();
+  } else {
+    btns[oi].classList.add('wrong');
+    fb.className = 'feedback show hint';
+    fb.innerHTML = 'تلميح: المقام ٢٠، اضرب البسط والمقام في ٥ ليصبح المقام ١٠٠.';
+    sfxErr();
+  }
+  saveState();
+}
+function checkIdea3(oi) {
+  const btns = document.querySelectorAll('#idea3Opts .opt-btn');
+  const fb = document.getElementById('idea3Fb');
+  state.attempts++;
+  btns.forEach(b => b.classList.remove('correct','wrong'));
+  if (oi === 1) {
+    btns[oi].classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = 'أحسنت! ٠٫٤ = ٠٫٤٠ = ٤٠٪، أما ٤٪ فتكتب ٠٫٠٤.';
+    completeIdea(3); sfxOk();
+  } else {
+    btns[oi].classList.add('wrong');
+    fb.className = 'feedback show hint';
+    fb.textContent = 'تلميح: للتحويل من كسر عشري إلى نسبة مئوية نضرب في ١٠٠.';
+    sfxErr();
+  }
+  saveState();
+}
+function renderSmallGrid(id, count) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let html = '';
+  for (let i = 0; i < 100; i++) html += `<div class="cell-100 ${i < count ? 'on' : ''}"></div>`;
+  el.innerHTML = html;
+}
+function checkIdea4() {
+  const v = document.getElementById('f4Input').value;
+  const fb = document.getElementById('idea4Fb');
+  state.attempts++;
+  if (eqNum(v, '0.04')) {
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `رائع! ٤٪ = ${fracHTML(4,100)} = ٠٫٠٤.`;
+    completeIdea(4); sfxOk();
+  } else {
+    fb.className = 'feedback show hint';
+    fb.textContent = 'تلميح: ٤٪ تعني ٤ أجزاء من مئة (وليس ٤ أعشار ٠٫٤!).';
+    sfxErr();
+  }
+  saveState();
+}
+function checkIdea5(oi) {
+  const btns = document.querySelectorAll('#idea5Opts .opt-btn');
+  const fb = document.getElementById('idea5Fb');
+  state.attempts++;
+  btns.forEach(b => b.classList.remove('correct','wrong'));
+  if (oi === 1) {
+    btns[oi].classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `تحليل دقيق! النسبة المئوية تعني جزءًا من ١٠٠ وليس من ١٠٠٠؛ لذا ${fracHTML(75,1000)} = ${fracHTML('٧٫٥',100)} = ٧٫٥٪.`;
+    completeIdea(5); sfxOk();
+  } else {
+    btns[oi].classList.add('wrong');
+    fb.className = 'feedback show hint';
+    fb.textContent = 'تلميح: انظر إلى مقام الكسر ٧٥/١٠٠٠، هل هو ١٠٠؟';
+    sfxErr();
+  }
+  saveState();
+}
+
+/* ---------- 5. Common Errors ---------- */
+const ERRORS_DATA = [
+  {
+    q: 'كتب خالد: ٨٪ = ٠٫٨. ما التصحيح الصحيح؟',
+    opts: ['٠٫٨ صحيحة', 'الصواب ٠٫٠٨ لأن ٨٪ = ٨ من ١٠٠', 'الصواب ٨٫٠'],
+    ans: 1
+  },
+  {
+    q: 'كتبت مريم: ٠٫٣ = ٣٪. ما التصحيح الصحيح؟',
+    opts: ['الصواب ٣٠٪ لأن ٠٫٣ × ١٠٠ = ٣٠٪', '٣٪ صحيحة', 'الصواب ٠٫٠٣٪'],
+    ans: 0
+  },
+  {
+    q: 'كتب طالب: ١٥٪ = ١٥/١٠٠ وهي في أبسط صورة. ما التصحيح؟',
+    opts: ['نعم في أبسط صورة', 'ليست في أبسط صورة، نقسم على ٥ فتصبح ٣/٢٠', 'تصبح ٣/١٠'],
+    ans: 1
+  }
+];
+function renderErrors() {
+  const box = document.getElementById('errorsContainer');
+  box.innerHTML = ERRORS_DATA.map((e, i) => `
+    <div class="q-box">
+      <p style="font-weight:700;">تنبيه ${toAr(i+1)}: ${e.q}</p>
+      <div class="options-grid" id="err-opts-${i}">
+        ${e.opts.map((o, oi) => `<button class="opt-btn" onclick="answerErr(${i},${oi})">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="err-fb-${i}"></div>
+    </div>`).join('');
+}
+function answerErr(i, oi) {
+  const e = ERRORS_DATA[i];
+  const btns = document.querySelectorAll(`#err-opts-${i} .opt-btn`);
+  const fb = document.getElementById(`err-fb-${i}`);
+  state.attempts++;
+  btns.forEach(b => b.classList.remove('correct','wrong'));
+  if (oi === e.ans) {
+    btns[oi].classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = 'أحسنت! انتبه دائمًا لهذا الفخ الشائع.';
+    state.errorsDone[i] = true;
+    sfxOk();
+  } else {
+    btns[oi].classList.add('wrong');
+    fb.className = 'feedback show err';
+    fb.textContent = 'أعد التفكير في القاعدة الأساسية ثم اختر التصحيح الدقيق.';
+    sfxErr();
+  }
+  saveState();
+}
+
+/* ---------- 6. Guided Practice ---------- */
+const GUIDED_QS = [
+  { q: 'حوّل ١٦٪ إلى كسر عشري:', ph: '٠٫؟؟', check: v => eqNum(v,'0.16'), hint: 'اقسم ١٦ على ١٠٠.' },
+  { q: 'حوّل ٠٫١٢ إلى كسر في أبسط صورة (اكتب البسط/المقام):', ph: '؟/؟', check: v => eqFrac(v,3,25), hint: '١٢/١٠٠، اقسم البسط والمقام على ٤.' },
+  { q: 'حوّل ٠٫٠٥ إلى نسبة مئوية:', ph: '؟٪', check: v => eqNum(v,'5'), hint: 'اضرب ٠٫٠٥ × ١٠٠.' },
+  { q: `حوّل ${fracHTML(11,20)} إلى نسبة مئوية:`, ph: '؟٪', check: v => eqNum(v,'55'), hint: 'اضرب البسط والمقام في ٥.' },
+  { q: 'حوّل ٨٨٪ إلى كسر في أبسط صورة:', ph: '؟/؟', check: v => eqFrac(v,22,25), hint: '٨٨/١٠٠، اقسم على ٤.' }
+];
+function renderGuided() {
+  document.getElementById('guidedContainer').innerHTML = GUIDED_QS.map((g, i) => `
+    <div class="q-box">
+      <p style="font-weight:700;">${toAr(i+1)}. ${g.q}</p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <input type="text" class="inline-input" id="g-in-${i}" placeholder="${g.ph}">
+        <button class="btn btn-primary btn-sm" onclick="checkGuided(${i})">تحقق</button>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('g-hint-${i}').classList.toggle('show')">تلميح</button>
+      </div>
+      <div class="feedback hint" id="g-hint-${i}">${g.hint}</div>
+      <div class="feedback" id="g-fb-${i}"></div>
+    </div>`).join('');
+}
+function checkGuided(i) {
+  const v = document.getElementById(`g-in-${i}`).value;
+  const fb = document.getElementById(`g-fb-${i}`);
+  state.attempts++;
+  if (GUIDED_QS[i].check(v)) {
+    fb.className = 'feedback show ok';
+    fb.textContent = 'إجابة صحيحة! عمل رائع.';
+    state.guidedDone[i] = true;
+    sfxOk();
+  } else {
+    fb.className = 'feedback show err';
+    fb.textContent = 'ليست دقيقة بعد. استعن بزر التلميح وأعد المحاولة.';
+    sfxErr();
+  }
+  saveState();
+}
+
+/* ---------- 7. Independent Practice ---------- */
+const IND_QS = [
+  { q: 'اكتب ٩٩٪ في صورة كسر عشري:', ph: '٠٫؟؟', check: v => eqNum(v,'0.99'), exp: '٩٩٪ = ٩٩/١٠٠ = ٠٫٩٩.' },
+  { q: 'اكتب ٠٫٩٨ في صورة كسر في أبسط صورة:', ph: '؟/؟', check: v => eqFrac(v,49,50), exp: '٠٫٩٨ = ٩٨/١٠٠ ÷ ٢ = ٤٩/٥٠.' },
+  { q: `اكتب ${fracHTML(4,5)} في صورة نسبة مئوية:`, ph: '؟٪', check: v => eqNum(v,'80'), exp: '٤/٥ = ٨/١٠ = ٨٠/١٠٠ = ٨٠٪.' },
+  { q: 'اكتب ٠٫٧٨ في صورة نسبة مئوية:', ph: '؟٪', check: v => eqNum(v,'78'), exp: '٠٫٧٨ × ١٠٠ = ٧٨٪.' },
+  { q: `اكتب ${fracHTML(9,20)} في صورة كسر عشري:`, ph: '٠٫؟؟', check: v => eqNum(v,'0.45'), exp: '٩/٢٠ = ٤٥/١٠٠ = ٠٫٤٥.' }
+];
+function renderIndependent() {
+  document.getElementById('independentContainer').innerHTML = IND_QS.map((q, i) => `
+    <div class="q-box">
+      <p style="font-weight:700;">${toAr(i+1)}. ${q.q}</p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <input type="text" class="inline-input" id="ind-in-${i}" placeholder="${q.ph}">
+        <button class="btn btn-primary btn-sm" onclick="checkInd(${i})">تحقق</button>
+      </div>
+      <div class="feedback" id="ind-fb-${i}"></div>
+    </div>`).join('');
+}
+function checkInd(i) {
+  const v = document.getElementById(`ind-in-${i}`).value;
+  const fb = document.getElementById(`ind-fb-${i}`);
+  state.attempts++;
+  if (IND_QS[i].check(v)) {
+    fb.className = 'feedback show ok';
+    fb.textContent = 'صحيح! ' + IND_QS[i].exp;
+    state.independentDone[i] = true;
+    sfxOk();
+  } else {
+    fb.className = 'feedback show err';
+    fb.textContent = 'حاول مرة أخرى. ' + IND_QS[i].exp;
+    sfxErr();
+  }
+  saveState();
+}
+
+/* ---------- 8. Game: Equivalent Triplets Lab ---------- */
+let gameSelected = [];
+let gameMatchedGroups = 0;
+const GAME_L1_CARDS = [
+  { g: 1, t: fracHTML(1,2) }, { g: 1, t: '٠٫٥' }, { g: 1, t: '٥٠٪' },
+  { g: 2, t: fracHTML(1,4) }, { g: 2, t: '٠٫٢٥' }, { g: 2, t: '٢٥٪' },
+  { g: 3, t: fracHTML(3,4) }, { g: 3, t: '٠٫٧٥' }, { g: 3, t: '٧٥٪' },
+  { g: 4, t: fracHTML(1,5) }, { g: 4, t: '٠٫٢' }, { g: 4, t: '٢٠٪' }
+];
+function renderGame() {
+  document.getElementById('gameLevelLabel').textContent = `${toAr(state.game.level)} من ٣`;
+  document.getElementById('gameScoreLabel').textContent = toAr(state.game.score);
+  document.getElementById('gameStreakLabel').textContent = toAr(state.game.streak);
+  const board = document.getElementById('gameBoard');
+
+  if (state.game.level === 1) {
+    gameSelected = []; gameMatchedGroups = 0;
+    const shuffled = [...GAME_L1_CARDS].sort((a,b) => (a.t.length - b.t.length));
+    board.innerHTML = `
+      <p style="font-weight:700;">المستوى ١: اختر ٣ بطاقات متكافئة (كسر + عشري + نسبة مئوية) في كل مرة!</p>
+      <div class="triplet-grid" id="g1Grid">
+        ${shuffled.map((c, idx) => `<div class="tile-card" id="g1-${idx}" data-g="${c.g}" onclick="pickG1(${idx})">${c.t}</div>`).join('')}
+      </div>
+      <div class="feedback" id="gameFb"></div>`;
+  } else if (state.game.level === 2) {
+    board.innerHTML = `
+      <p style="font-weight:700;">المستوى ٢ (فك الشيفرة): اكتب القيمة المجهولة لإكمال الطاقة:</p>
+      <div class="q-box">
+        <p>${fracHTML(2,25)} = <strong>؟؟</strong> (كسر عشري) = ٨٪</p>
+        <input type="text" id="g2-a" class="inline-input" placeholder="٠٫؟؟">
+        <p style="margin-top:10px;">${fracHTML(3,20)} = ٠٫١٥ = <strong>؟؟</strong> (نسبة مئوية)</p>
+        <input type="text" id="g2-b" class="inline-input" placeholder="؟٪">
+        <div style="margin-top:12px;"><button class="btn btn-accent btn-sm" onclick="checkG2()">تشغيل المولد</button></div>
+        <div class="feedback" id="gameFb"></div>
+      </div>`;
+  } else {
+    board.innerHTML = `
+      <p style="font-weight:700;">المستوى ٣ (تحدي الترتيب والمقارنة): أي القيم الآتية هي الأكبر؟</p>
+      <div class="options-grid" id="g3Opts">
+        <button class="opt-btn" onclick="checkG3(0)">٠٫٣٨</button>
+        <button class="opt-btn" onclick="checkG3(1)">${fracHTML(2,5)}</button>
+        <button class="opt-btn" onclick="checkG3(2)">٣٥٪</button>
+        <button class="opt-btn" onclick="checkG3(3)">${fracHTML(7,20)}</button>
+      </div>
+      <div class="feedback" id="gameFb"></div>`;
+  }
+}
+
+function pickG1(idx) {
+  const el = document.getElementById('g1-'+idx);
+  if (el.classList.contains('locked')) return;
+  if (gameSelected.includes(idx)) {
+    el.classList.remove('picked');
+    gameSelected = gameSelected.filter(x => x !== idx);
+    return;
+  }
+  el.classList.add('picked');
+  gameSelected.push(idx);
+  if (gameSelected.length === 3) {
+    const groups = gameSelected.map(i => document.getElementById('g1-'+i).dataset.g);
+    const fb = document.getElementById('gameFb');
+    if (groups[0] === groups[1] && groups[1] === groups[2]) {
+      gameSelected.forEach(i => { const x = document.getElementById('g1-'+i); x.classList.remove('picked'); x.classList.add('locked'); });
+      gameMatchedGroups++;
+      state.game.score += 10; state.game.streak++;
+      sfxOk();
+      if (gameMatchedGroups === 4) {
+        fb.className = 'feedback show ok';
+        fb.innerHTML = 'رائع! أكملت المستوى ١ بنجاح. <button class="btn btn-primary btn-sm" onclick="state.game.level=2;saveState();renderGame();">انتقل للمستوى ٢</button>';
+      }
+    } else {
+      state.game.streak = 0;
+      gameSelected.forEach(i => document.getElementById('g1-'+i).classList.remove('picked'));
+      fb.className = 'feedback show hint';
+      fb.textContent = 'هذه البطاقات الثلاث ليست من نفس العائلة المتكافئة. حاول مجددًا!';
+      sfxErr();
+    }
+    gameSelected = [];
+    document.getElementById('gameScoreLabel').textContent = toAr(state.game.score);
+    document.getElementById('gameStreakLabel').textContent = toAr(state.game.streak);
+    saveState();
+  }
+}
+function checkG2() {
+  const a = document.getElementById('g2-a').value;
+  const b = document.getElementById('g2-b').value;
+  const fb = document.getElementById('gameFb');
+  if (eqNum(a,'0.08') && eqNum(b,'15')) {
+    state.game.score += 20; state.game.streak++;
+    fb.className = 'feedback show ok';
+    fb.innerHTML = 'تم تشغيل المولد! <button class="btn btn-primary btn-sm" onclick="state.game.level=3;saveState();renderGame();">انتقل للمستوى ٣</button>';
+    sfxOk();
+  } else {
+    state.game.streak = 0;
+    fb.className = 'feedback show err';
+    fb.textContent = 'تأكد من الصفر في منزلة الأعشار للعدد ٠٫٠٨ ومن تحويل ٣/٢٠ إلى ١٥٪.';
+    sfxErr();
+  }
+  saveState();
+}
+function checkG3(oi) {
+  const fb = document.getElementById('gameFb');
+  if (oi === 1) {
+    state.game.score += 30; state.game.streak++;
+    if (!state.game.completedLevels.includes(3)) state.game.completedLevels.push(3);
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `بطل المختبر! ${fracHTML(2,5)} = ٠٫٤٠ = ٤٠٪ وهي الأكبر بين ٠٫٣٨ و ٣٥٪ و ٣٥٪ (${fracHTML(7,20)}). مجموع نقاطك: ${toAr(state.game.score)}!`;
+    sfxOk();
+  } else {
+    state.game.streak = 0;
+    fb.className = 'feedback show hint';
+    fb.textContent = 'تلميح: حوّل جميع البطاقات إلى نسب مئوية ثم قارن!';
+    sfxErr();
+  }
+  document.getElementById('gameScoreLabel').textContent = toAr(state.game.score);
+  document.getElementById('gameStreakLabel').textContent = toAr(state.game.streak);
+  saveState();
+}
+
+/* ---------- 9. Differentiation ---------- */
+function renderDiffRecommendation() {
+  const weak = state.pretest.weakSkills.length;
+  const rec = document.getElementById('diffRecommendText');
+  if (weak >= 2) {
+    rec.textContent = 'التوصية التلقائية: ننصحك ببدء مسار الدعم والتأسيس لتعزيز المهارات الأساسية أولًا، ثم الانتقال إلى التحدي.';
+  } else {
+    rec.textContent = 'التوصية التلقائية: أداؤك الأساسي متين! يمكنك البدء بمسار التحدي والاستدلال مباشرة.';
+  }
+  selectDiffTrack(state.diffTrack || (weak >= 2 ? 'support' : 'challenge'));
+}
+function selectDiffTrack(track) {
+  state.diffTrack = track;
+  saveState();
+  const c = document.getElementById('diffContainer');
+  if (track === 'support') {
+    c.innerHTML = `
+      <div class="q-box">
+        <h3>مسار الدعم والتأسيس</h3>
+        <p>١. تذكر أن <strong>٠٫٣</strong> = ${fracHTML(3,10)} = ${fracHTML(30,100)} = <strong>٣٠٪</strong>.</p>
+        <p>الآن أكمل: ٠٫٧ في صورة نسبة مئوية = </p>
+        <input type="text" id="diff-s1" class="inline-input" placeholder="؟٪">
+        <button class="btn btn-primary btn-sm" onclick="checkDiff('s1','70')">تحقق</button>
+        <div class="feedback" id="diff-fb-s1"></div>
+      </div>`;
+  } else {
+    c.innerHTML = `
+      <div class="q-box">
+        <h3>مسار التحدي والاستدلال</h3>
+        <p>مع سلمى ${fracHTML(21,50)} من كعكة، ومع أمل ٠٫٤٥ منها، ومع ريم ٤٠٪ منها. أيُّهن معها النصيب الأكبر؟</p>
+        <div class="options-grid" id="diffChOpts">
+          <button class="opt-btn" onclick="checkDiffCh(0)">سلمى (${fracHTML(21,50)})</button>
+          <button class="opt-btn" onclick="checkDiffCh(1)">أمل (٠٫٤٥)</button>
+          <button class="opt-btn" onclick="checkDiffCh(2)">ريم (٤٠٪)</button>
+        </div>
+        <div class="feedback" id="diff-fb-ch"></div>
+      </div>`;
+  }
+}
+function checkDiff(id, exp) {
+  const v = document.getElementById('diff-'+id).value;
+  const fb = document.getElementById('diff-fb-'+id);
+  if (eqNum(v, exp)) { fb.className='feedback show ok'; fb.textContent='أحسنت! ٠٫٧ × ١٠٠ = ٧٠٪.'; state.diffDone[id]=true; sfxOk(); }
+  else { fb.className='feedback show hint'; fb.textContent='تلميح: اضرب ٠٫٧ في ١٠٠.'; sfxErr(); }
+  saveState();
+}
+function checkDiffCh(oi) {
+  const fb = document.getElementById('diff-fb-ch');
+  if (oi === 1) {
+    fb.className='feedback show ok';
+    fb.innerHTML = `استدلال ممتاز! ${fracHTML(21,50)} = ٤٢٪، و٠٫٤٥ = ٤٥٪، وريم ٤٠٪؛ إذن أمل لديها الأكبر.`;
+    state.diffDone.ch = true; sfxOk();
+  } else {
+    fb.className='feedback show hint'; fb.textContent='تلميح: حوّل ٢١/٥٠ و٠٫٤٥ إلى نسب مئوية لتقارن بسهولة.'; sfxErr();
+  }
+  saveState();
+}
+
+/* ---------- 10. Closing ---------- */
+function checkClosing() {
+  const ok0 = eqNum(document.getElementById('close-0-d').value,'0.6') && eqNum(document.getElementById('close-0-p').value,'60');
+  const ok1 = eqFrac(document.getElementById('close-1-f').value,3,20) && eqNum(document.getElementById('close-1-p').value,'15');
+  const ok2 = eqFrac(document.getElementById('close-2-f').value,2,25) && eqNum(document.getElementById('close-2-d').value,'0.08');
+  const fb = document.getElementById('closingFeedback');
+  state.attempts++;
+  if (ok0 && ok1 && ok2) {
+    fb.className = 'feedback show ok';
+    fb.textContent = 'أبدعت! جميع القيم في جدول التكافؤ صحيحة ١٠٠٪. أنت جاهز للاختبار القصير!';
+    state.closingDone = true; sfxOk();
+  } else {
+    fb.className = 'feedback show hint';
+    fb.textContent = 'بعض الخانات تحتاج مراجعة (تأكد من كتابة الكسور في أبسط صورة، وأن ٨٪ = ٠٫٠٨).';
+    sfxErr();
+  }
+  saveState();
+}
+
+/* ---------- 11. Final Quiz (10 Questions: 4 K, 4 A, 2 R) ---------- */
+const QUIZ_QS = [
+  { cat: 'معرفة وفهم', q: `ما النسبة المئوية المكافئة للكسر ${fracHTML(1,5)}؟`, opts: ['٥٪', '٢٠٪', '٢٥٪', '٥٠٪'], ans: 1, exp: '١/٥ = ٢٠/١٠٠ = ٢٠٪.' },
+  { cat: 'معرفة وفهم', q: 'ما النسبة المئوية المكافئة للكسر العشري ٠٫٣٤؟', opts: ['٣٫٤٪', '٣٤٪', '٣٤٠٪', '٠٫٣٤٪'], ans: 1, exp: '٠٫٣٤ × ١٠٠ = ٣٤٪.' },
+  { cat: 'معرفة وفهم', q: 'كيف تُكتب النسبة المئوية ٥٪ في صورة كسر عشري؟', opts: ['٠٫٥', '٠٫٠٥', '٠٫٠٠٥', '٥٫٠'], ans: 1, exp: '٥٪ = ٥/١٠٠ = ٠٫٠٥.' },
+  { cat: 'معرفة وفهم', q: `ما الكسر العشري المكافئ للكسر ${fracHTML(1,4)}؟`, opts: ['٠٫٤', '٠٫٢٥', '٠٫٥', '٠٫٧٥'], ans: 1, exp: '١/٤ = ٢٥/١٠٠ = ٠٫٢٥.' },
+  { cat: 'تطبيق', q: `حوّل الكسر ${fracHTML(9,25)} إلى نسبة مئوية:`, opts: ['٩٪', '١٨٪', '٣٦٪', '٤٥٪'], ans: 2, exp: '(٩×٤)/(٢٥×٤) = ٣٦/١٠٠ = ٣٦٪.' },
+  { cat: 'تطبيق', q: 'اكتب الكسر العشري ٠٫٦٨ في صورة كسر في أبسط صورة:', opts: [fracHTML(34,50), fracHTML(17,25), fracHTML(68,10), fracHTML(17,50)], ans: 1, exp: '٦٨/١٠٠ ÷ ٤ = ١٧/٢٥.' },
+  { cat: 'تطبيق', q: 'اكتب النسبة المئوية ٧٤٪ في صورة كسر في أبسط صورة:', opts: [fracHTML(37,50), fracHTML(74,100), fracHTML(37,100), fracHTML(7,10)], ans: 0, exp: '٧٤/١٠٠ ÷ ٢ = ٣٧/٥٠.' },
+  { cat: 'تطبيق', q: `ما الكسر العشري المكافئ للكسر ${fracHTML(3,20)}؟`, opts: ['٠٫٣', '٠٫١٥', '٠٫٠٣', '١٫٥'], ans: 1, exp: '٣/٢٠ = ١٥/١٠٠ = ٠٫١٥.' },
+  { cat: 'استدلال', q: 'أيّ القيم الآتية لا تكافئ القيم الثلاث الأخرى؟', opts: ['٠٫٦', '٦٠٪', fracHTML(3,5), fracHTML(6,100)], ans: 3, exp: '٠٫٦ = ٦٠٪ = ٣/٥، أما ٦/١٠٠ فتساوي ٠٫٠٦ = ٦٪.' },
+  { cat: 'استدلال', q: `رتّب القيم الآتية وحدّد الأكبر: ٠٫٤٢ ، ${fracHTML(9,25)} ، ٤٥٪`, opts: ['٠٫٤٢ هو الأكبر', `${fracHTML(9,25)} هو الأكبر`, '٤٥٪ هي الأكبر', 'جميعها متساوية'], ans: 2, exp: '٠٫٤٢ = ٤٢٪، و ٩/٢٥ = ٣٦٪، إذن ٤٥٪ هي الأكبر.' }
+];
+
+function renderQuiz() {
+  const box = document.getElementById('quizContainer');
+  box.innerHTML = '';
+  QUIZ_QS.forEach((item, i) => {
+    const chosen = state.quiz.answers[i];
+    const div = document.createElement('div');
+    div.className = 'q-box';
+    div.innerHTML = `<div style="font-size:0.8rem;color:var(--primary);font-weight:700;margin-bottom:4px;">[${item.cat}]</div>
+      <p style="font-weight:700;">${toAr(i+1)}. ${item.q}</p>
+      <div class="options-grid" id="quiz-opts-${i}">
+        ${item.opts.map((o, oi) => `<button class="opt-btn ${chosen===oi?'selected':''}" ${state.quiz.submitted?'disabled':''} onclick="selectQuizOpt(${i},${oi})">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="quiz-fb-${i}"></div>`;
+    box.appendChild(div);
+  });
+  if (state.quiz.submitted) showQuizResults();
+}
+function selectQuizOpt(qi, oi) {
+  if (state.quiz.submitted) return;
+  state.quiz.answers[qi] = oi;
+  document.querySelectorAll(`#quiz-opts-${qi} .opt-btn`).forEach((b, idx) => b.classList.toggle('selected', idx === oi));
+  saveState();
+}
+function submitQuiz() {
+  if (Object.keys(state.quiz.answers).length < QUIZ_QS.length) {
+    const res = document.getElementById('quizResultBox');
+    res.innerHTML = `<div class="feedback show err">يرجى الإجابة عن جميع الأسئلة العشرة قبل التسليم!</div>`;
+    return;
+  }
+  let score = 0;
+  QUIZ_QS.forEach((q, i) => { if (state.quiz.answers[i] === q.ans) score++; });
+  state.quiz.score = score;
+  state.quiz.submitted = true;
+  saveState();
+  renderQuiz();
+  if (score >= 8) sfxOk(); else sfxErr();
+}
+function showQuizResults() {
+  document.getElementById('submitQuizBtn').style.display = 'none';
+  document.getElementById('retryQuizBtn').style.display = 'inline-flex';
+  QUIZ_QS.forEach((q, i) => {
+    const chosen = state.quiz.answers[i];
+    const btns = document.querySelectorAll(`#quiz-opts-${i} .opt-btn`);
+    btns[q.ans].classList.add('correct');
+    if (chosen !== q.ans && btns[chosen]) btns[chosen].classList.add('wrong');
+    const fb = document.getElementById(`quiz-fb-${i}`);
+    fb.className = 'feedback show ' + (chosen === q.ans ? 'ok' : 'err');
+    fb.textContent = (chosen === q.ans ? 'إجابة صحيحة! ' : 'إجابة غير صحيحة. ') + q.exp;
+  });
+
+  const s = state.quiz.score;
+  const res = document.getElementById('quizResultBox');
+  const name = state.studentName || 'طالب الصف السابع';
+  if (s >= 8) {
+    res.innerHTML = `
+      <div class="certificate">
+        <div style="color:var(--primary);font-weight:700;">سلطنة عُمان • استوديو الرياضيات التفاعلي</div>
+        <h2>شهادة تقدير وإنجاز</h2>
+        <p>يتقدم الأستاذ جمال زيد بالتهنئة الخالصة إلى الطالب المتميز:</p>
+        <div class="cert-name">${name}</div>
+        <p>لإتقانه درس <strong>(٢-٨): حساب الكسور والكسور العشرية والنسب المئوية المتكافئة</strong><br>وحصوله على درجة <strong>${toAr(s)} من ١٠</strong> في الاختبار النهائي.</p>
+        <div class="cert-footer">
+          <span>الصف السابع الأساسي • الوحدة الثامنة</span>
+          <span>إعداد الأستاذ/ جمال زيد</span>
+        </div>
+        <button class="btn btn-accent no-print" style="margin-top:14px;" onclick="window.print()">طباعة الشهادة</button>
+      </div>`;
+  } else {
+    res.innerHTML = `<div class="feedback show hint" style="margin-top:16px;">
+      حصلت على <strong>${toAr(s)} من ١٠</strong>. تحتاج إلى ٨ من ١٠ فأعلى للحصول على شهادة التقدير. راجع الأخطاء أعلاه ثم اضغط «إعادة الاختبار»!
+    </div>`;
+  }
+}
+function resetQuiz() {
+  state.quiz = { answers: {}, submitted: false, score: 0 };
+  document.getElementById('submitQuizBtn').style.display = 'inline-flex';
+  document.getElementById('retryQuizBtn').style.display = 'none';
+  document.getElementById('quizResultBox').innerHTML = '';
+  saveState();
+  renderQuiz();
+}
+
+/* ---------- 12. Exit Ticket ---------- */
+function saveExitTicket() {
+  state.exit.mainIdea = document.getElementById('exitMainIdea').value;
+  state.exit.explain = document.getElementById('exitExplain').value;
+  const appVal = document.getElementById('exitAppInput').value;
+  const fb = document.getElementById('exitFeedback');
+  if (eqNum(appVal, '45')) {
+    state.exit.appCorrect = true;
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `ممتاز! ${fracHTML(9,20)} = ${fracHTML(45,100)} = ٤٥٪. تم حفظ بطاقة الخروج بنجاح.`;
+    sfxOk();
+  } else {
+    state.exit.appCorrect = false;
+    fb.className = 'feedback show hint';
+    fb.textContent = 'تلميح: اضرب البسط والمقام في ٥ لتحصل على النسبة المئوية، ثم احفظ مجددًا.';
+    sfxErr();
+  }
+  saveState();
+}
+function setExitRating(r) {
+  state.exit.rating = r;
+  document.querySelectorAll('#exitRatingOpts .opt-btn').forEach(b => b.classList.toggle('selected', b.textContent.includes(r.split(' ')[0])));
+  saveState();
+}
+
+/* ---------- 13. Teacher Dashboard ---------- */
+function renderTeacherDashboard() {
+  const grid = document.getElementById('teacherStatsGrid');
+  const quizScoreTxt = state.quiz.submitted ? `${toAr(state.quiz.score)} / ١٠` : 'لم يُسلّم بعد';
+  grid.innerHTML = `
+    <div class="stat-card"><div class="stat-num" style="font-size:1.15rem;">${state.studentName || 'غير مدخل'}</div><div class="stat-lbl">اسم الطالب</div></div>
+    <div class="stat-card"><div class="stat-num">${toAr(state.pretest.score)} / ٥</div><div class="stat-lbl">درجة التعلم القبلي</div></div>
+    <div class="stat-card"><div class="stat-num">${toAr(state.learn.completedIdeas.length)} / ٦</div><div class="stat-lbl">الأفكار المنجزة</div></div>
+    <div class="stat-card"><div class="stat-num">${toAr(state.attempts)}</div><div class="stat-lbl">إجمالي المحاولات</div></div>
+    <div class="stat-card"><div class="stat-num">${quizScoreTxt}</div><div class="stat-lbl">درجة الاختبار النهائي</div></div>`;
+
+  document.getElementById('teacherIdeasTable').innerHTML = `
+    <table>
+      <thead><tr><th>الفكرة العلمية</th><th>حالة التقويم التكويني</th></tr></thead>
+      <tbody>
+        ${IDEAS.map((idObj, idx) => `<tr><td>${idObj.title}</td><td>${state.learn.completedIdeas.includes(idx) ? '✅ متقن' : '⏳ قيد الإنجاز'}</td></tr>`).join('')}
+      </tbody>
+    </table>`;
+
+  let rec = 'أكمل الطالب مراحل الدرس بنجاح؛ يُوصى بالانتقال إلى الدرس (٣-٨) حساب النسب المئوية من الكميات.';
+  if (!state.quiz.submitted) rec = 'لم يُنهِ الطالب الاختبار النهائي بعد.';
+  else if (state.quiz.score < 8) rec = 'يُوصى بتكليف الطالب بمسار الدعم العلاجي ومراجعة التحويلات ذات المقام ٢٠ و ٢٥ و الكسور العشرية ذات المنزلتين.';
+
+  document.getElementById('teacherSkillReport').innerHTML = `
+    <div class="q-box">
+      <p><strong>نقاط تحتاج لدعم (من التعلم القبلي):</strong> ${state.pretest.weakSkills.length ? state.pretest.weakSkills.join('، ') : 'لا توجد فجوات مسجلة.'}</p>
+      <p><strong>نقاط اللعبة التعليمية:</strong> ${toAr(state.game.score)} نقطة</p>
+      <p><strong>التقييم الذاتي في بطاقة الخروج:</strong> ${state.exit.rating || 'لم يُحدد بعد'}</p>
+      <p><strong>التوصية التلقائية للمسار التالي:</strong> ${rec}</p>
+    </div>`;
+}
+
+function resetAll() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  location.reload();
+}
+
+/* ---------- Init ---------- */
+window.onload = function() {
+  loadState();
+  if (state.studentName) document.getElementById('studentNameInput').value = state.studentName;
+  renderPretest();
+  renderIdeaTabs();
+  renderIdeaBody();
+  renderErrors();
+  renderGuided();
+  renderIndependent();
+  renderGame();
+  renderQuiz();
+  goScreen(state.currentScreen || 'cover');
+};
+</script>
+</body>
+</html>
