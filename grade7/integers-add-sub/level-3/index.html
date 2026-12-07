@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك: جمع وطرح الأعداد الصحيحة — المستوى المتقدم</title><style>html,body{margin:0}body{background:#f4f6f5;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#1d2a27}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;text-align:center;color:#0b6b57;margin:6px 0}
+.bar{height:10px;background:#d9e5e2;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#0b6b57;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#456}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002}
+.q{font-size:1.1rem;margin-bottom:10px}
+.num{font-size:1.7rem;font-weight:bold;letter-spacing:3px;text-align:center;color:#0b4f8a;margin:8px 0}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #b8cbc7;background:#fff;border-radius:11px;cursor:pointer;min-height:48px}
+.opt.dir{direction:ltr}
+.opt:active{background:#eef6f4}
+.opt.ok{background:#d7f3e1;border-color:#1c9a55}
+.opt.bad{background:#fde0dd;border-color:#d1311f}
+.opt[disabled]{cursor:default}
+.opt.used{opacity:.35}
+.inp{font:inherit;font-size:1.2rem;padding:10px;border:2px solid #b8cbc7;border-radius:10px;width:120px;text-align:center}
+.inp.ok{border-color:#1c9a55;background:#d7f3e1}
+.inp.bad{border-color:#d1311f;background:#fde0dd}
+.inprow{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.unit{font-size:1.05rem;color:#456}
+.sgnbtn{font:inherit;font-size:.95rem;padding:10px 14px;border:2px solid #b8cbc7;border-radius:10px;background:#fff;cursor:pointer;min-height:48px}
+.seq{min-height:52px;border:2px dashed #b8cbc7;border-radius:11px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.seqph{color:#789;font-size:.95rem}
+.ordchip{font:inherit;font-size:1.1rem;padding:8px 14px;border:2px solid #0b6b57;background:#e7f4f1;border-radius:10px;cursor:pointer}
+.fb{margin-top:12px;padding:10px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#0b6b57;color:#fff;cursor:pointer;min-height:48px}
+.btn[disabled]{opacity:.5}
+.res{text-align:center}
+.res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
+.foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
+.hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a}
+</style></head><body>
+<div class="wrap">
+<h1>🎯 اختبر نفسك: جمع وطرح الأعداد الصحيحة — المستوى المتقدم</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+function initQuiz(rootEl){
+var document={getElementById:function(i){return rootEl.querySelector("#"+i)},createElement:function(t){return rootEl.ownerDocument.createElement(t)}};
+try{
+var AD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){var s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+function sgn(n){return (n<0?"−":"")+ar(Math.abs(n))}
+function term(n){return n<0?"("+sgn(n)+")":sgn(n)}
+function nz(a,b){var n;do{n=ri(a,b)}while(n===0);return n}
+function normDigits(s){return String(s).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)})}
+function mk(q,numHtml,correct,wrong,fbOk,fbBad,dir){
+  var o=uniq([correct].concat(wrong)).slice(0,4);
+  if(o.indexOf(correct)<0)o[0]=correct;
+  return {type:"mcq",q:q,num:numHtml,opts:shuffle(o.slice()),a:correct,ok:fbOk,bad:fbBad,dir:dir}}
+function tf(q,a,ok,bad){return {type:"tf",q:q,a:a,ok:ok,bad:bad}}
+function inp(q,a,ok,bad,unit){return {type:"input",q:q,a:a,adisp:sgn(a),ok:ok,bad:bad,unit:unit||""}}
+function ord(q,nums,asc,ok,bad){var s=nums.slice().sort(function(x,y){return x-y});if(!asc)s.reverse();return {type:"order",q:q,items:nums.map(sgn),sorted:s.map(sgn),ok:ok,bad:bad}}
+//__GENS_START__
+function H(g,h){return function(){var q=g();q.hint=h;return q}}
+// Grade 7 unit 1 lesson 1 generator library. Helpers (mk, tf, inp, ord, ar, sgn, term, nz, ri, shuffle, uniq) come from the engine.
+function G7_inv(){var a=nz(-14,14);var w=[a,-a+1,-a-1];
+  return mk("المعكوس الجمعي للعدد "+term(a)+" هو:","",sgn(-a),w.map(sgn),
+   "صحيح! المعكوس الجمعي هو العدد الذي إذا جمعناه إليه كان الناتج صفرًا.",
+   "المعكوس الجمعي للعدد "+term(a)+" هو "+sgn(-a)+" لأن مجموعهما صفر.",true)}
+function G7_invEq(){var a=nz(-12,12);var w=[a,-a+1,-a-1];
+  return mk("العدد الذي معكوسه الجمعي "+term(a)+" هو:","",sgn(-a),w.map(sgn),
+   "أحسنت! معكوس "+term(a)+" هو "+sgn(-a)+"، فالعدد المطلوب "+sgn(-a)+".",
+   "إذا كان معكوسه الجمعي "+term(a)+" فالعدد نفسه هو "+sgn(-a)+".",true)}
+function G7_greatest4(){var ns=[];while(ns.length<4){var v=nz(-12,12);if(ns.indexOf(v)<0)ns.push(v)}
+  var g=Math.max.apply(null,ns);var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأكبر؟","",sgn(g),w.map(sgn),
+   "صحيح! في الأعداد السالبة، الأقرب إلى الصفر هو الأكبر.",
+   "الأكبر هو "+sgn(g)+". كل موجب أكبر من كل سالب، وفي السالبة الأصغر قيمة مطلقة هو الأكبر.",true)}
+function G7_smallest4(){var ns=[];while(ns.length<4){var v=nz(-12,12);if(ns.indexOf(v)<0)ns.push(v)}
+  var g=Math.min.apply(null,ns);var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأصغر؟","",sgn(g),w.map(sgn),
+   "أحسنت! كل سالب أصغر من كل موجب.",
+   "الأصغر هو "+sgn(g)+". في الأعداد السالبة، الأكبر قيمة مطلقة هو الأصغر.",true)}
+function G7_greatestNeg(){var ns=[];while(ns.length<4){var v=-ri(1,19);if(ns.indexOf(v)<0)ns.push(v)}
+  var g=Math.max.apply(null,ns);var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد السالبة الآتية هو الأكبر؟","",sgn(g),w.map(sgn),
+   "صحيح! في السالبة، الأقرب إلى الصفر هو الأكبر.",
+   "الأكبر هو "+sgn(g)+": في الأعداد السالبة الأصغر قيمة مطلقة هو الأكبر.",true)}
+function G7_cmpPair(){var a=nz(-15,15),b;do{b=nz(-15,15)}while(b===a);
+  var good=a>b?"أكبر من":"أصغر من";
+  return mk("العدد "+term(a)+" ..... العدد "+term(b),"",good,[a>b?"أصغر من":"أكبر من","يساوي"],
+   "صحيح! "+term(a)+" "+good+" "+term(b)+".",
+   "على خط الأعداد، الأكبر هو الأبعد إلى اليمين: "+term(a)+" "+good+" "+term(b)+".",true)}
+function G7_cmpBig(){var a=-ri(100,999),b=-ri(100,999);if(a===b)b-=1;
+  var good=a>b?">":"<";
+  return mk("ضع العلامة المناسبة (< أو >):",term(a)+" .... "+term(b),good,[good===">"?"<":">","="],
+   "أحسنت! في السالبة، الأصغر قيمة مطلقة هو الأكبر.",
+   "كلاهما سالب: الأصغر قيمة مطلقة هو الأكبر، لذلك "+term(a)+" "+good+" "+term(b)+".",true)}
+function G7_absval(){var a=nz(-15,15);
+  return inp("ما القيمة المطلقة للعدد "+term(a)+"؟",Math.abs(a),
+   "صحيح! القيمة المطلقة هي بعد العدد عن الصفر، وهي دائمًا موجبة.",
+   "القيمة المطلقة تساوي بعد العدد عن الصفر دون إشارة.")}
+function G7_absCmp(){var a=nz(-15,15),b;do{b=nz(-15,15)}while(Math.abs(b)===Math.abs(a));
+  var good=Math.abs(a)>Math.abs(b)?">":"<";
+  return mk("ضع العلامة المناسبة (< أو >):","|"+term(a)+"| .... |"+term(b)+"|",good,[good===">"?"<":">","="],
+   "أحسنت! قارنت بين القيمتين المطلقتين: "+ar(Math.abs(a))+" و"+ar(Math.abs(b))+".",
+   "القيمة المطلقة تزيل الإشارة: |"+term(a)+"| = "+ar(Math.abs(a))+" و|"+term(b)+"| = "+ar(Math.abs(b))+"، لذلك الناتج "+good+".",true)}
+function G7_absEq(){var a=ri(2,15);
+  return mk("إذا كان |س| = "+ar(a)+" فإن قيمة س هي:","",sgn(a)+" أو "+sgn(-a),[sgn(a),sgn(-a),sgn(a+1)+" أو "+sgn(-(a+1))],
+   "أحسنت! العددان "+sgn(a)+" و"+sgn(-a)+" كلاهما يبعد "+ar(a)+" عن الصفر.",
+   "القيمة المطلقة "+ar(a)+" تعني أن س يبعد "+ar(a)+" عن الصفر: س = "+sgn(a)+" أو "+sgn(-a)+".",true)}
+function G7_tfBasic(){var pool=[
+   ["الصفر عدد صحيح موجب",false,"الصفر عدد صحيح ليس موجبًا وليس سالبًا."],
+   ["كل عدد سالب أصغر من أي عدد موجب",true,"الأعداد السالبة كلها تقع يسار الصفر، والموجبة يمينه."],
+   ["العدد "+sgn(-ri(2,9))+" أكبر من "+sgn(-ri(10,19)),true,"في الأعداد السالبة، الأقرب إلى الصفر هو الأكبر."],
+   ["المعكوس الجمعي للعدد "+ar(ri(2,15))+" هو نفس العدد",false,"المعكوس الجمعي للعدد الموجب هو العدد السالب المناظر له."],
+   ["ناتج جمع أي عدد صحيح مع معكوسه الجمعي يساوي صفرًا",true,"ناتج جمع أي عدد صحيح مع معكوسه الجمعي يساوي صفرًا دائمًا."],
+   ["ناتج جمع عددين صحيحين سالبين هو دائمًا عدد صحيح موجب",false,"ناتج جمع عددين سالبين سالب دائمًا: نجمع القيمتين ونبقي الإشارة السالبة."],
+   ["ناتج جمع عددين مختلفين في الإشارة هو دائمًا عدد صحيح سالب",false,"ناتج جمع عددين مختلفي الإشارة يأخذ إشارة الأكبر قيمة مطلقة، وقد يكون موجبًا أو سالبًا."]];
+  var s=pool[ri(0,pool.length-1)];
+  return tf("صواب أم خطأ؟ «"+s[0]+"».",s[1],"أحسنت! "+s[2],s[2])}
+function G7_tfEq(){var a=nz(-12,12);var truthful=Math.random()<.5;
+  var stmt=truthful?("إذا كان "+term(a)+" + ب = ٠ فإن ب هي المعكوس الجمعي للعدد "+term(a)):("إذا كان "+term(a)+" + ب = ٠ فإن ب = "+term(a));
+  return tf("صواب أم خطأ؟ «"+stmt+"».",truthful,
+   truthful?"أحسنت! مجموع العدد ومعكوسه صفر.":"أحسنت! ب يجب أن تكون المعكوس "+sgn(-a)+" وليس "+term(a)+".",
+   "مجموع العدد ومعكوسه الجمعي يساوي صفرًا: ب = "+sgn(-a)+".")}
+function G7_tfCmpSamy(){var a=-ri(2,9),b=-ri(10,19);
+  return tf("قال سامي: «"+term(a)+" أكبر من "+term(b)+"». هل هو محق؟",a>b,
+   "أحسنت! "+term(a)+(a>b?" أكبر من ":" أصغر من ")+term(b)+".",
+   "في الأعداد السالبة الأقرب إلى الصفر هو الأكبر: "+term(a)+(a>b?" أكبر من ":" أصغر من ")+term(b)+".")}
+function G7_order4(){var ns=[];while(ns.length<4){var v=nz(-12,12);if(ns.indexOf(v)<0)ns.push(v)}
+  var asc=Math.random()<.5;
+  return ord(asc?"رتّب الأعداد الآتية من الأصغر إلى الأكبر:":"رتّب الأعداد الآتية من الأكبر إلى الأصغر:",ns,asc,
+   "ممتاز! راعيت أن كل سالب أصغر من كل موجب.",
+   "تذكر: كل سالب أصغر من كل موجب، وفي السالبة الأكبر قيمة مطلقة هو الأصغر.")}
+function G7_order5(){var ns=[];while(ns.length<5){var v=nz(-15,15);if(ns.indexOf(v)<0)ns.push(v)}
+  return ord("رتّب الأعداد الآتية من الأصغر إلى الأكبر:",ns,true,
+   "ممتاز! ترتيب صحيح من السالبة البعيدة إلى الموجبة.",
+   "ابدأ بالسالبة الأبعد عن الصفر، ثم اقترب من الصفر، ثم الموجبة.")}
+function G7_orderAbs(){var ns=[-5,-3,0,2];var lbl={"−٥":"|−٥|","−٣":"−٣","٠":"٠","٢":"|٢|"};
+  var fmt=function(n){var s=sgn(n);return lbl[s]||s};
+  return ord("رتّب القيم الآتية من الأصغر إلى الأكبر:",ns,true,
+   "أحسنت! |−٥| = ٥ و|٢| = ٢، فالترتيب −٣ ، ٠ ، |٢| ، |−٥|.",
+   "احسب القيمة المطلقة أولًا: |−٥| = ٥ و|٢| = ٢، فالترتيب الصحيح −٣ ، ٠ ، |٢| ، |−٥|.",fmt)}
+function G7_chainCmp(){var a=-ri(2,9),b=-ri(10,19),c=ri(1,9);
+  var good=term(b)+" < "+term(a)+" < "+sgn(c);
+  var w=[term(a)+" < "+term(b)+" < "+sgn(c),sgn(c)+" < "+term(a)+" < "+term(b),term(b)+" < "+sgn(c)+" < "+term(a)];
+  return mk("أي العبارات الآتية صحيحة؟","",good,w,
+   "أحسنت! "+term(b)+" أصغر من "+term(a)+" وكلاهما أصغر من "+sgn(c)+".",
+   "السالب الأبعد عن الصفر هو الأصغر، وكل موجب أكبر من كل سالب: "+good+".",true)}
+function G7_addSame(){var a=ri(2,9),b=ri(2,9);if(Math.random()<.5){a=-a;b=-b}var c=a+b;
+  var w=[-(Math.abs(a)+Math.abs(b))*(c>=0?1:-1)+1,c-2,Math.abs(a)-Math.abs(b)];
+  return mk("ما ناتج: "+term(a)+" + "+term(b)+" ؟","",sgn(c),w.map(sgn),
+   "أحسنت! الإشارتان متماثلتان: نجمع ونضع الإشارة نفسها.",
+   "عند جمع عددين لهما الإشارة نفسها نجمع القيمتين ونضع الإشارة نفسها: "+sgn(c)+".",true)}
+function G7_signSum(){var a=nz(-9,9),b=nz(-9,9);var c=a+b;if(c===0)c=1;
+  var good=c>0?"موجب":"سالب";
+  return mk("بدون حساب الناتج: ناتج "+term(a)+" + "+term(b)+" سيكون عددًا:","",good,[c>0?"سالب":"موجب","صفر"],
+   "أحسنت! "+((a<0)===(b<0)?"للعددين نفس الإشارة فنضع الإشارة نفسها.":"نطرح القيمتين ونأخذ إشارة الأكبر قيمة مطلقة."),
+   "الناتج "+good+": "+((a<0)===(b<0)?"نجمع القيمتين ونبقي الإشارة المشتركة.":"نطرح القيمتين ونأخذ إشارة الأكبر قيمة مطلقة."),false)}
+function G7_tfAdd(){var pool=[
+   ["مجموع عددين صحيحين موجبين هو دائمًا عدد موجب",true,"مجموع عددين موجبين موجب دائمًا."],
+   ["مجموع عددين صحيحين سالبين هو دائمًا عدد سالب",true,"مجموع عددين سالبين سالب دائمًا."],
+   ["مجموع عددين مختلفين في الإشارة هو دائمًا عدد سالب",false,"المجموع يأخذ إشارة الأكبر قيمة مطلقة، وقد يكون موجبًا."],
+   ["مجموع أي عدد صحيح والصفر هو العدد نفسه",true,"الصفر هو العنصر المحايد في الجمع."],
+   ["مجموع أي عدد صحيح ومعكوسه الجمعي يساوي صفرًا",true,"ناتج جمع أي عدد صحيح مع معكوسه الجمعي يساوي صفرًا دائمًا."]];
+  var s=pool[ri(0,pool.length-1)];
+  return tf("صواب أم خطأ؟ «"+s[0]+"».",s[1],"أحسنت! "+s[2],s[2])}
+function G7_addTypedS(){var a=ri(2,9),b=ri(2,9);if(Math.random()<.5){a=-a;b=-b}var c=a+b;
+  return inp("احسب: "+term(a)+" + "+term(b)+" =",c,
+   "أحسنت! الإشارتان متماثلتان: جمعت ووضعت الإشارة نفسها.",
+   "الإشارتان متماثلتان: نجمع القيمتين ونضع الإشارة نفسها: "+sgn(c)+".")}
+function G7_sumZero(){var a=nz(-14,14);
+  return inp("أكمل: "+term(a)+" + ____ = ٠",-a,
+   "صحيح! "+term(a)+" + "+term(-a)+" = ٠، فالمعكوس الجمعي هو الإجابة.",
+   "العدد الذي مجموعه مع "+term(a)+" يساوي صفرًا هو معكوسه الجمعي "+sgn(-a)+".")}
+function G7_tempRise(){var t=nz(-8,4),r=ri(3,9);var c=t+r;
+  var w=[t-r,-c,c+2];
+  return mk("كانت درجة الحرارة "+sgn(t)+"°س، ثم ارتفعت "+ar(r)+" درجات. ما درجة الحرارة الجديدة؟","",sgn(c),w.map(sgn),
+   "صحيح! الارتفاع جمع: "+term(t)+" + "+ar(r)+" = "+sgn(c)+"°س.",
+   "الارتفاع جمع: "+term(t)+" + "+ar(r)+" = "+sgn(c)+"°س.",true)}
+function G7_add2(){var a=nz(-12,12),b=nz(-12,12);var c=a+b;
+  var w=[-c,(Math.abs(a)+Math.abs(b))*(c>=0?1:-1)+1,a-b,c+2];
+  return mk("ما ناتج: "+term(a)+" + "+term(b)+" ؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+term(a)+" + "+term(b)+" = "+sgn(c)+".",
+   (a<0&&b<0)?"عند جمع عددين سالبين نجمع القيمتين ونبقي الإشارة سالبة: "+sgn(c)+".":"عند جمع عددين مختلفي الإشارة نطرح القيمتين ونأخذ إشارة الأكبر قيمة: "+sgn(c)+".",true)}
+function G7_addTyped(){var a=nz(-12,12),b=nz(-12,12);var c=a+b;
+  return inp("احسب: "+term(a)+" + "+term(b)+" =",c,
+   "أحسنت! "+term(a)+" + "+term(b)+" = "+sgn(c)+".",
+   (a<0&&b<0)?"نجمع القيمتين ونبقي الإشارة سالبة.":"نطرح القيمتين ونأخذ إشارة الأكبر قيمة مطلقة.")}
+function G7_temp(){var t=nz(-8,8),r=ri(3,9);var up=Math.random()<.5;var c=up?t+r:t-r;
+  var w=[up?t-r:t+r,-c,c+2,Math.abs(t)+r];
+  return mk("كانت درجة الحرارة "+sgn(t)+"°س، ثم "+(up?"ارتفعت "+ar(r):"انخفضت "+ar(r))+" درجات. ما درجة الحرارة الجديدة؟","",sgn(c),w.map(sgn),
+   "صحيح! "+term(t)+" + "+term(up?r:-r)+" = "+sgn(c)+"°س.",
+   "الارتفاع جمع والانخفاض طرح: "+term(t)+" + "+term(up?r:-r)+" = "+sgn(c)+"°س.",true)}
+function G7_points(){var x=ri(3,9),y=ri(3,12);var c=y-x;
+  var w=[x+y,x-y,-(y-x)+2,y-x+2];
+  return mk("خسر فريق "+ar(x)+" نقاط ثم كسب "+ar(y)+" نقاط. ما التغير الكلي في رصيده؟","",sgn(c),w.map(sgn),
+   "صحيح! الخسارة "+sgn(-x)+" والكسب +"+ar(y)+"، والمجموع "+sgn(c)+".",
+   "مثّل الخسارة بعدد سالب: "+term(-x)+" + "+ar(y)+" = "+sgn(c)+".",true)}
+function G7_missAdd(){var b=nz(-12,12),c=nz(-12,12);var a=c-b;
+  return inp("العدد الذي إذا جمعته مع "+term(b)+" كان الناتج "+sgn(c)+" هو ____",a,
+   "ممتاز! "+term(a)+" + "+term(b)+" = "+sgn(c)+".",
+   "اطرح: "+sgn(c)+" − "+term(b)+" = "+sgn(a)+".")}
+function G7_modelSit(){var x=ri(4,15),y=ri(2,9);var good=term(-x)+" + "+ar(y);
+  var w=[ar(x)+" + "+ar(y),term(-x)+" − "+ar(y),ar(x)+" − "+ar(y)];
+  return mk("أي عبارة تمثل الموقف الآتي: «دفع جاسم "+ar(x)+" ريالًا ثم كسب "+ar(y)+" ريالات»؟","",good,w,
+   "صحيح! الدفع سالب والكسب موجب: "+good+".",
+   "الدفع يُمثل بعدد سالب: "+term(-x)+"، والكسب +"+ar(y)+"، فالعبارة "+good+".",true)}
+function G7_cmpSum(){var a=nz(-9,9),b=nz(-9,9),c=nz(-9,9),d=nz(-9,9);var s1=a+b,s2=c+d;
+  if(s1===s2){d+=2;s2=c+d}
+  var good=term(a)+" + "+term(b);var other=term(c)+" + "+term(d);
+  if(s2>s1){var t=good;good=other;other=t}
+  return mk("أي ناتج أكبر؟","",good,[other],
+   "أحسنت! قارنت بين الناتجين.",
+   "احسب كل ناتج ثم قارن: "+good+" أكبر.",true)}
+function G7_add3(){var a=nz(-9,9),b=nz(-9,9),c=nz(-9,9);var s=a+b+c;
+  return inp("احسب: "+term(a)+" + "+term(b)+" + "+term(c)+" =",s,
+   "أحسنت! جمعت خطوة خطوة: "+term(a)+" + "+term(b)+" = "+sgn(a+b)+"، ثم + "+term(c)+" = "+sgn(s)+".",
+   "اجمع خطوة خطوة: "+term(a)+" + "+term(b)+" = "+sgn(a+b)+"، ثم "+sgn(a+b)+" + "+term(c)+" = "+sgn(s)+".")}
+function G7_chainWord(){var a=nz(-9,9),b=nz(-9,9),c=nz(-9,9);var s=a+b+c;
+  return inp("أوجد: مجموع "+term(a)+" و"+term(b)+"، ثم أضف "+term(c)+" إلى الناتج.",s,
+   "أحسنت! "+term(a)+" + "+term(b)+" = "+sgn(a+b)+"، ثم + "+term(c)+" = "+sgn(s)+".",
+   "ابدأ بالمجموع: "+term(a)+" + "+term(b)+" = "+sgn(a+b)+"، ثم أضف "+term(c)+": "+sgn(s)+".")}
+function G7_mistakeAdd(){var a=ri(4,12),b=ri(2,a-1);var wrongShown=-(a+b);var c=-a+b;
+  var w=[wrongShown,a+b,-(a-b)-2,c-2];
+  return mk("قالت هدى: "+term(-a)+" + "+ar(b)+" = "+sgn(wrongShown)+". أخطأت! ما الناتج الصحيح؟","",sgn(c),w.map(sgn),
+   "أحسنت! الإشارتان مختلفتان: "+ar(a)+" − "+ar(b)+" = "+ar(a-b)+" ونضع إشارة الأكبر قيمة: "+sgn(c)+".",
+   "الإشارتان مختلفتان فنطرح ونأخذ إشارة الأكبر قيمة مطلقة: "+sgn(c)+" وليس "+sgn(wrongShown)+".",true)}
+function G7_addBig(){var a=ri(100,400),b=-ri(50,600);var c=a+b;
+  return inp("احسب: "+ar(a)+" + "+term(b)+" =",c,
+   "أحسنت! الإشارتان مختلفتان: طَرحت وأخذت إشارة الأكبر قيمة.",
+   "اطرح القيمتين وخذ إشارة الأكبر قيمة مطلقة: "+sgn(c)+".")}
+function G7_tfAdvAdd(){var truthful=Math.random()<.5;
+  var stmt=truthful?"إذا كان مجموع عددين صحيحين سالبًا فقد يكون أحدهما موجبًا":"إذا كان مجموع عددين صحيحين سالبًا فالعددان سالبان معًا";
+  return tf("صواب أم خطأ؟ «"+stmt+"».",truthful,
+   "أحسنت! مثال: ٣ + (−٨) = −٥ مجموع سالب وأحد العددين موجب.",
+   "قد يكون أحد العددين موجبًا: ٣ + (−٨) = −٥. المهم إشارة الأكبر قيمة مطلقة.")}
+function G7_bankWord(){var r=ri(150,400),w=ri(r+50,r+300),d=ri(50,150);var c=r-w+d;
+  return inp("كان رصيد حساب سالم "+ar(r)+" ريالًا. سحب "+ar(w)+" ريالًا ثم أودع "+ar(d)+" ريالًا. ما رصيده الآن؟",c,
+   "أحسنت! "+ar(r)+" − "+ar(w)+" + "+ar(d)+" = "+sgn(c)+" ريال.",
+   "السحب سالب والإيداع موجب: "+ar(r)+" − "+ar(w)+" + "+ar(d)+" = "+sgn(c)+" ريال.","ريال")}
+function G7_asAdd(){var a=nz(-9,9),b=nz(-9,9);var good=term(a)+" + "+term(-b);
+  var w=[term(a)+" + "+term(b),term(-a)+" + "+term(b),term(a)+" − "+term(-b)];
+  return mk("اكتب في صورة جمع فقط: "+term(a)+" − "+term(b),"",good,w,
+   "ممتاز! طرح "+term(b)+" يعني جمع معكوسه "+term(-b)+".",
+   "الطرح يتحول إلى جمع المعكوس: "+term(a)+" − "+term(b)+" = "+good+".",true)}
+function G7_tfSub(){var pool=[
+   ["طرح "+term(-ri(2,12))+" يكافئ جمع "+sgn(ri(2,12)),false,"طرح عدد سالب يكافئ جمع معكوسه الموجب."],
+   ["طرح أي عدد يكافئ جمع معكوسه الجمعي",true,"طرح أي عدد يكافئ جمع معكوسه الجمعي."],
+   ["طرح عدد موجب يكافئ جمع عدد سالب",true,"طرح "+ar(5)+" يعني جمع (−٥)."]];
+  var k=ri(2,12);
+  if(Math.random()<.5){var s=pool[ri(0,pool.length-1)];
+    return tf("صواب أم خطأ؟ «"+s[0]+"».",s[1],"أحسنت! "+s[2],s[2])}
+  var truthful=Math.random()<.5;
+  var stmt=truthful?("طرح "+term(-k)+" يكافئ جمع "+sgn(k)):("طرح "+term(-k)+" يكافئ جمع "+term(-k));
+  return tf("صواب أم خطأ؟ «"+stmt+"».",truthful,
+   truthful?"صح! طرح عدد سالب يكافئ جمع معكوسه الموجب.":"أحسنت! طرح "+term(-k)+" يكافئ جمع "+sgn(k)+" وليس جمع "+term(-k)+".",
+   "طرح أي عدد يكافئ جمع معكوسه: طرح "+term(-k)+" يعني جمع "+sgn(k)+".")}
+function G7_subSmall(){var a=ri(2,9),b=ri(2,9);var neg=Math.random()<.5;if(neg){a=-a}var c=a-b;
+  var w=[a+b,-c,c+2];
+  return mk("ما ناتج: "+term(a)+" − "+ar(b)+" ؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+term(a)+" − "+ar(b)+" = "+sgn(c)+".",
+   "طرح "+ar(b)+" يعني جمع "+term(-b)+": "+sgn(c)+".",true)}
+function G7_subTypedS(){var a=ri(2,9),b=ri(2,9);if(Math.random()<.5)a=-a;var c=a-b;
+  return inp("احسب: "+term(a)+" − "+ar(b)+" =",c,
+   "أحسنت! حوّلت الطرح إلى جمع المعكوس.",
+   "طرح "+ar(b)+" يعني جمع "+term(-b)+": الناتج "+sgn(c)+".")}
+function G7_fillInv(){var a=nz(-9,9),b=nz(-9,9);
+  return inp(term(a)+" − "+term(b)+" = "+term(a)+" + ____",-b,
+   "صحيح! طرح "+term(b)+" يكافئ جمع "+term(-b)+".",
+   "الطرح يتحول إلى جمع المعكوس الجمعي: نجمع "+term(-b)+".")}
+function G7_signDiff(){var a=nz(-12,12),b=nz(-12,12);var c=a-b;if(c===0){a+=1;c=a-b}
+  var good=c>0?"موجب":"سالب";
+  return mk("بدون حساب الناتج: ناتج "+term(a)+" − "+term(b)+" سيكون عددًا:","",good,[c>0?"سالب":"موجب","صفر"],
+   "أحسنت! طرح "+term(b)+" يعني جمع "+term(-b)+"، ثم طبقت قواعد الجمع.",
+   "حوّل الطرح إلى جمع المعكوس أولًا: "+term(a)+" + "+term(-b)+". الناتج "+good+".",false)}
+function G7_sub2(){var a=nz(-12,12),b=nz(-12,12);var c=a-b;
+  var w=[a+b,b-a,-(a-b),c+2];
+  return mk("ما ناتج: "+term(a)+" − "+term(b)+" ؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+term(a)+" − "+term(b)+" = "+term(a)+" + "+term(-b)+" = "+sgn(c)+".",
+   "حوّل الطرح إلى جمع المعكوس: "+term(a)+" − "+term(b)+" = "+term(a)+" + "+term(-b)+" = "+sgn(c)+".",true)}
+function G7_subTyped(){var a=nz(-12,12),b=nz(-12,12);var c=a-b;
+  return inp("احسب: "+term(a)+" − "+term(b)+" =",c,
+   "أحسنت! حوّلت الطرح إلى جمع المعكوس بنجاح.",
+   "حوّل الطرح إلى جمع المعكوس: "+term(a)+" + "+term(-b)+" = "+sgn(c)+".")}
+function G7_elevator(){var f=ri(2,7),d=ri(f+1,f+8);var c=f-d;
+  var w=[f+d,d-f,c-1,-f+d+2];
+  return mk("كان مصعد عند الطابق "+ar(f)+"، ثم هبط "+ar(d)+" طوابق. عند أي طابق توقف؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+ar(f)+" − "+ar(d)+" = "+sgn(c)+". الطوابق تحت الأرض أعداد سالبة.",
+   "الهبوط طرح: "+ar(f)+" − "+ar(d)+" = "+sgn(c)+"، أي الطابق "+sgn(c)+" تحت الأرض.",true)}
+function G7_tempDelta(){var t1=nz(-5,8),t2;do{t2=nz(-9,7)}while(t2>=t1);var c=t1-t2;
+  return inp("انخفضت درجة الحرارة من "+sgn(t1)+"°س إلى "+sgn(t2)+"°س. بكم درجة انخفضت؟",c,
+   "أحسنت! مقدار الانخفاض = "+term(t1)+" − "+term(t2)+" = "+ar(c)+" درجات.",
+   "مقدار الانخفاض = الأولى − الثانية: "+term(t1)+" − "+term(t2)+" = "+ar(c)+" درجات.","درجات")}
+function G7_mistake(){var a=ri(3,12),b=ri(2,a+2);var wrongShown=-(a+b);var c=-a+b;
+  var w=[wrongShown,a+b,a-b+2,-a-b+1];
+  return mk("كتب سامي: "+term(-a)+" − "+term(-b)+" = "+sgn(wrongShown)+". أخطأ! ما الناتج الصحيح؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+term(-a)+" − "+term(-b)+" = "+term(-a)+" + "+ar(b)+" = "+sgn(c)+".",
+   "طرح "+term(-b)+" يعني جمع "+ar(b)+": "+term(-a)+" + "+ar(b)+" = "+sgn(c)+".",true)}
+function G7_modelSub(){var t=nz(-8,8),d=ri(3,9);var good=term(t)+" − "+ar(d);
+  var w=[term(t)+" + "+ar(d),ar(d)+" − "+term(t),term(t)+" − "+term(-d)];
+  return mk("أي عبارة تمثل الموقف الآتي: «كانت درجة الحرارة "+sgn(t)+"°س ثم انخفضت "+ar(d)+" درجات»؟","",good,w,
+   "صحيح! الانخفاض طرح: "+good+".",
+   "الانخفاض يعني الطرح: "+term(t)+" − "+ar(d)+".",true)}
+function G7_temp2(){var t=nz(-5,6),d1=ri(3,8),d2=ri(2,7);var c=t-d1+d2;
+  var w=[t-d1-d2,t+d1+d2,c+1,t+d1-d2];
+  return mk("كانت درجة الحرارة "+sgn(t)+"°س. انخفضت "+ar(d1)+" درجات، ثم ارتفعت "+ar(d2)+" درجات. أوجد درجة الحرارة النهائية.","",sgn(c),w.map(sgn),
+   "ممتاز! "+term(t)+" − "+ar(d1)+" + "+ar(d2)+" = "+sgn(c)+"°س.",
+   "خطوة خطوة: "+term(t)+" − "+ar(d1)+" = "+sgn(t-d1)+"، ثم +"+ar(d2)+" = "+sgn(c)+"°س.",true)}
+function G7_diver(){var d=ri(8,15),u=ri(3,7),v=ri(2,6);var c=-d+u-v;
+  return inp("كان غواص على عمق "+sgn(-d)+" متر تحت سطح البحر، ثم صعد "+ar(u)+" أمتار، ثم هبط "+ar(v)+" أمتار. عند أي عمق أصبح؟",c,
+   "أحسنت! "+term(-d)+" + "+ar(u)+" − "+ar(v)+" = "+sgn(c)+" متر.",
+   "مثّل العمق بعدد سالب: "+term(-d)+" + "+ar(u)+" − "+ar(v)+" = "+sgn(c)+" متر.","م")}
+function G7_tempDiff(){var a=ri(2,10),b=-ri(2,10);if(Math.random()<.5){var t=a;a=b;b=t}var c=Math.max(a,b)-Math.min(a,b);
+  return inp("سجلت مدينة درجة حرارة "+sgn(a)+"°س، ومدينة أخرى "+sgn(b)+"°س. ما الفرق بين درجتي الحرارة؟",c,
+   "صحيح! الفرق = "+term(Math.max(a,b))+" − "+term(Math.min(a,b))+" = "+ar(c)+"°س.",
+   "الفرق = الأكبر − الأصغر: "+term(Math.max(a,b))+" − "+term(Math.min(a,b))+" = "+ar(c)+"°س.","°س")}
+function G7_eqSub(){var a=nz(-9,9),b=nz(-9,9);var x=b+a;
+  return inp("أوجد قيمة س: س − "+term(a)+" = "+sgn(b),x,
+   "أحسنت! س = "+sgn(b)+" + "+term(a)+" = "+sgn(x)+".",
+   "س = "+sgn(b)+" + "+term(a)+" = "+sgn(x)+".")}
+function G7_multiStep(){var a=nz(-9,9),b=nz(-9,9),c=nz(-9,9);var s=a-b+c;
+  return inp("احسب: "+term(a)+" − "+term(b)+" + "+term(c)+" =",s,
+   "أحسنت! "+term(a)+" − "+term(b)+" = "+sgn(a-b)+"، ثم + "+term(c)+" = "+sgn(s)+".",
+   "خطوة خطوة: "+term(a)+" − "+term(b)+" = "+sgn(a-b)+"، ثم "+sgn(a-b)+" + "+term(c)+" = "+sgn(s)+".")}
+function G7_mistakeHard(){var a=ri(3,12),b=ri(2,9);var wrongShown=-a-b;var c=-a-(-b);var truthful=Math.random()<.5;
+  if(truthful){
+   return tf("قال سامي: «"+term(-a)+" − "+term(-b)+" = "+term(-a)+" + "+ar(b)+"». هل هو محق؟",true,
+    "أحسنت! طرح "+term(-b)+" يكافئ جمع "+ar(b)+".",
+    "طرح "+term(-b)+" يكافئ جمع معكوسه "+ar(b)+".")}
+  return tf("قال سامي: «"+term(-a)+" − "+term(-b)+" = "+sgn(wrongShown)+"». هل هو محق؟",false,
+   "أحسنت! طرح "+term(-b)+" يعني جمع "+ar(b)+": الناتج "+sgn(c)+" وليس "+sgn(wrongShown)+".",
+   "طرح "+term(-b)+" يعني جمع "+ar(b)+": "+term(-a)+" + "+ar(b)+" = "+sgn(c)+".")}
+
+var LEVELS={all:[G7_temp2,G7_diver,G7_tempDiff,G7_eqSub,G7_multiStep,G7_mistakeHard,G7_add3,G7_chainWord,G7_mistakeAdd,G7_addBig,G7_tfAdvAdd,G7_bankWord,G7_absEq,G7_order5,G7_chainCmp,G7_cmpSum,G7_tfCmpSamy,G7_orderAbs]};
+//__GENS_END__
+var LVNAMES={easy:"سهل 🌱",mid:"متوسط ⭐",hard:"صعب 🔥"};
+var Q,idx,score,answered,lv,chosen,neg;
+var main=document.getElementById("main"),qn=document.getElementById("qn"),sc=document.getElementById("sc"),pb=document.getElementById("pb");
+function menu(){
+  qn.textContent="اختر المستوى";sc.textContent="";pb.style.width="0";
+  main.innerHTML='<div class="res"><p style="font-size:1.15rem;margin:6px 0">كم أنت واثق؟ اختر مستواك:</p>'+
+   '<button class="btn lvbtn" data-lv="easy">🌱 سهل، أراجع الأساسيات</button>'+
+   '<button class="btn lvbtn" data-lv="mid">⭐ متوسط، أتحدى نفسي</button>'+
+   '<button class="btn lvbtn" data-lv="hard">🔥 صعب، لعبتها!</button></div>';
+  var bs=main.querySelectorAll(".lvbtn");
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(e){start(e.currentTarget.getAttribute("data-lv"))});
+}
+function start(){
+  var g=shuffle(LEVELS.all.slice());var n=Math.min(12,g.length);
+  Q=[];for(var i=0;i<n;i++)Q.push(g[i]());
+  idx=0;score=0;show();
+}
+function show(){
+  answered=false;chosen=[];neg=false;var q=Q[idx];
+  qn.textContent="السؤال "+ar(idx+1)+" من "+ar(Q.length);sc.textContent="النقاط: "+ar(score);pb.style.width=(idx/Q.length*100)+"%";
+  var h='<div class="q">';
+  if(q.type==="input"&&q.q.indexOf("____")>=0)h+=q.q.replace("____",'<input class="inp" id="ans" inputmode="numeric" autocomplete="off">');
+  else h+=q.q;
+  h+='</div>'+(q.num?'<div class="num">'+q.num+'</div>':'');
+  if(q.type==="mcq"||q.type==="tf"){
+    var opts=q.type==="tf"?["صواب","خطأ"]:q.opts;
+    h+='<div class="opts">';
+    opts.forEach(function(o,k){h+='<button class="opt'+(q.dir?' dir':'')+'" data-k="'+k+'">'+o+'</button>'});
+    h+='</div>';
+  }else if(q.type==="input"){
+    if(q.q.indexOf("____")<0)h+='<div class="inprow"><button class="sgnbtn" id="sgnbtn" type="button">+</button><input class="inp" id="ans" inputmode="numeric" autocomplete="off">'+(q.unit?'<span class="unit">'+q.unit+'</span>':'')+'</div>';
+    else h+='<div class="inprow"><button class="sgnbtn" id="sgnbtn" type="button">+</button>'+(q.unit?'<span class="unit">'+q.unit+'</span>':'')+'</div>';
+    h+='<button class="btn" id="chk">تحقق</button>';
+  }else if(q.type==="order"){
+    h+='<div class="seq" id="seq"><span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span></div><div class="opts" id="pool">';
+    shuffle(q.items.slice()).forEach(function(o){h+='<button class="opt ord" data-v="'+o+'">'+o+'</button>'});
+    h+='</div><button class="btn" id="chk" disabled>تحقق</button>';
+  }
+  if(q.hint)h+='<button class="hintbtn" id="hintbtn" type="button">💡 تلميح</button><div class="hintbox" id="hintbox" style="display:none"></div>';
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none"></button>';
+  main.innerHTML=h;
+  var hb=document.getElementById("hintbtn");if(hb)hb.addEventListener("click",function(){var x=document.getElementById("hintbox");x.style.display="block";x.textContent=q.hint;hb.disabled=true;});
+  var i,bs;
+  if(q.type==="mcq"||q.type==="tf"){bs=main.querySelectorAll(".opt");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",pick)}
+  else if(q.type==="input"){
+    document.getElementById("chk").addEventListener("click",checkInput);
+    var sb=document.getElementById("sgnbtn");if(sb)sb.addEventListener("click",function(){neg=!neg;sb.textContent=neg?"−":"+";sb.style.borderColor=neg?"#d1311f":"#b8cbc7"});
+    var a=document.getElementById("ans");if(a)a.addEventListener("keydown",function(e){if(e.key==="Enter")checkInput()});
+  }
+  else if(q.type==="order"){bs=main.querySelectorAll(".ord");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",ordTap);document.getElementById("chk").addEventListener("click",checkOrder)}
+}
+function renderSeq(){
+  var seq=document.getElementById("seq");if(!seq)return;
+  seq.innerHTML=chosen.length?"":'<span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span>';
+  chosen.forEach(function(b){seq.appendChild(b._chip)});
+  document.getElementById("chk").disabled=chosen.length<Q[idx].items.length;
+}
+function ordTap(e){
+  if(answered)return;var b=e.currentTarget;b.disabled=true;b.classList.add("used");
+  var s=document.createElement("button");s.className="ordchip";s.type="button";s.textContent=b.getAttribute("data-v");
+  b._chip=s;chosen.push(b);
+  s.addEventListener("click",function(){
+    if(answered)return;var k=chosen.indexOf(b);if(k>=0)chosen.splice(k,1);
+    b.disabled=false;b.classList.remove("used");renderSeq();
+  });
+  renderSeq();
+}
+function checkOrder(){
+  if(answered)return;answered=true;var q=Q[idx];
+  var got=chosen.map(function(b){return b.getAttribute("data-v")}).join("|");
+  var good=got===q.sorted.join("|");var fb=document.getElementById("fb");
+  var ps=main.querySelectorAll(".ord");for(var i=0;i<ps.length;i++)ps[i].disabled=true;
+  chosen.forEach(function(b){b._chip.disabled=true});
+  if(good){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{fb.className="fb bad";fb.innerHTML="❌ "+q.bad+"<br>الترتيب الصحيح: "+q.sorted.join(" ، ")}
+  afterAnswer();
+}
+function checkInput(){
+  if(answered)return;var q=Q[idx];var el=document.getElementById("ans");
+  var raw=el?normDigits(el.value).replace(/[^0-9]/g,""):"";
+  if(raw===""){if(el)el.focus();return}
+  var v=parseInt(raw,10);if(neg)v=-v;
+  answered=true;if(el)el.disabled=true;
+  var sb=document.getElementById("sgnbtn");if(sb)sb.disabled=true;
+  var good=v===q.a;var fb=document.getElementById("fb");
+  if(good){score++;if(el)el.classList.add("ok");fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{if(el)el.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad+" الإجابة الصحيحة: "+q.adisp+(q.unit?" "+q.unit:"")+"."}
+  afterAnswer();
+}
+function pick(e){
+  if(answered)return;answered=true;var q=Q[idx];var b=e.currentTarget;var k=+b.getAttribute("data-k");
+  var ch=q.type==="tf"?(k===0):q.opts[k];
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;var v=q.type==="tf"?(i===0):q.opts[i];if(v===q.a)bs[i].classList.add("ok")}
+  var fb=document.getElementById("fb");
+  if(ch===q.a){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{b.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad}
+  afterAnswer();
+}
+function afterAnswer(){
+  sc.textContent="النقاط: "+ar(score);
+  var chk=document.getElementById("chk");if(chk)chk.style.display="none";
+  var nx=document.getElementById("nx");nx.style.display="block";nx.textContent=idx===Q.length-1?"شاهد النتيجة":"السؤال التالي";
+  nx.addEventListener("click",function(){idx++;if(idx>=Q.length)end();else show()});
+}
+function end(){
+  pb.style.width="100%";qn.textContent="";
+  var p=score/Q.length;var m=p===1?"ممتاز! أتقنت الدرس 🌟":p>=.8?"رائع، قريب جدًا من الإتقان 👏":p>=.5?"جيد، راجع الأخطاء وحاول مرة أخرى 💪":"لا بأس، اقرأ ملخص الدرس ثم أعد المحاولة 📖";
+  main.innerHTML='<div class="res"><div class="big">'+ar(score)+" / "+ar(Q.length)+'</div><p>'+m+'</p><button class="btn" id="again">جولة جديدة بأسئلة جديدة</button></div>';
+  document.getElementById("again").addEventListener("click",start);
+}
+start();
+}catch(e){var m=document.getElementById("main");if(m){m.innerHTML="<p>حدث خطأ في تحميل الاختبار. أعد تحميل الصفحة من فضلك.</p>"}}
+}
+initQuiz(document.body);
+</script></body></html>
