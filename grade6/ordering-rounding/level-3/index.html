@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك: ترتيب ومقارنة وتقريب الأعداد — المستوى المتقدم</title><style>html,body{margin:0}body{background:#f4f6f5;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#1d2a27}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;text-align:center;color:#0b6b57;margin:6px 0}
+.bar{height:10px;background:#d9e5e2;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#0b6b57;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#456}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002}
+.q{font-size:1.1rem;margin-bottom:10px}
+.num{font-size:1.7rem;font-weight:bold;letter-spacing:3px;text-align:center;direction:ltr;color:#0b4f8a;margin:8px 0}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #b8cbc7;background:#fff;border-radius:11px;cursor:pointer;min-height:48px}
+.opt.dir{direction:ltr}
+.opt:active{background:#eef6f4}
+.opt.ok{background:#d7f3e1;border-color:#1c9a55}
+.opt.bad{background:#fde0dd;border-color:#d1311f}
+.opt[disabled]{cursor:default}
+.opt.used{opacity:.35}
+.inp{font:inherit;font-size:1.2rem;padding:10px;border:2px solid #b8cbc7;border-radius:10px;width:140px;text-align:center}
+.inp.ok{border-color:#1c9a55;background:#d7f3e1}
+.inp.bad{border-color:#d1311f;background:#fde0dd}
+.inprow{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.unit{font-size:1.05rem;color:#456}
+.seq{min-height:52px;border:2px dashed #b8cbc7;border-radius:11px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.seqph{color:#789;font-size:.95rem}
+.ordchip{font:inherit;font-size:1.1rem;padding:8px 14px;border:2px solid #0b6b57;background:#e7f4f1;border-radius:10px;cursor:pointer}
+.fb{margin-top:12px;padding:10px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#0b6b57;color:#fff;cursor:pointer;min-height:48px}
+.btn[disabled]{opacity:.5}
+.res{text-align:center}
+.res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
+.foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
+.hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a}
+</style></head><body>
+<div class="wrap">
+<h1>🎯 اختبر نفسك: ترتيب ومقارنة وتقريب الأعداد — المستوى المتقدم</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+function initQuiz(rootEl){
+var document={getElementById:function(i){return rootEl.querySelector("#"+i)},createElement:function(t){return rootEl.ownerDocument.createElement(t)}};
+try{
+var NAMES=["الآحاد","العشرات","المئات","آحاد الألوف","عشرات الألوف","مئات الألوف"];
+var AD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){var s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+function mkNum(len){var d=shuffle([0,1,2,3,4,5,6,7,8,9]).filter(function(x){return x!==0}).slice(0,len);
+  if(d[0]===0)d.push(d.shift());return d}
+function numOf(d){return Number(d.join(""))}
+function roundTo(n,p){return Math.round(n/p)*p}
+function normDigits(s){return String(s).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)})}
+function firstDiff(a,b){for(var i=0;i<a.length;i++)if(a[i]!==b[i])return i;return -1}
+function placeName(len,i){return NAMES[len-1-i]}
+function fourNums(len,plen){var base=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,plen);
+  var out=[],seen={};
+  while(out.length<4){var d=base.concat(shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,len-plen));
+    var n=numOf(d);if(!seen[n]){seen[n]=1;out.push(n)}}
+  return out}
+function seqStr(a){return a.map(ar).join(" ، ")}
+function mk(q,numHtml,correct,wrong,fbOk,fbBad,dir){
+  var o=uniq([correct].concat(wrong)).slice(0,4);
+  if(o.indexOf(correct)<0)o[0]=correct;
+  return {type:"mcq",q:q,num:numHtml,opts:shuffle(o.slice()),a:correct,ok:fbOk,bad:fbBad,dir:dir}}
+function tf(q,a,ok,bad){return {type:"tf",q:q,a:a,ok:ok,bad:bad}}
+function inp(q,a,ok,bad,unit){return {type:"input",q:q,a:a,adisp:ar(a),ok:ok,bad:bad,unit:unit||""}}
+function sgn(n){return (n<0?"−":"")+ar(Math.abs(n))}
+function ord(q,nums,asc,ok,bad,fmt){fmt=fmt||ar;var s=nums.slice().sort(function(x,y){return x-y});if(!asc)s.reverse();return {type:"order",q:q,items:nums.map(fmt),sorted:s.map(fmt),ok:ok,bad:bad}}
+//__GENS_START__
+function H(g,h){return function(){var q=g();q.hint=h;return q}}
+// g6 lesson 1-2 reused generators (renamed from g5 lib)
+function G6B_greatest4(){var len=ri(4,5);var ns=fourNums(len,1);var g=Math.max.apply(null,ns);
+  var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأكبر؟","",ar(g),w.map(ar),
+   "أحسنت! قارنت من أكبر منزلة.",
+   "الأكبر هو "+ar(g)+". ابدأ المقارنة من أكبر منزلة.",true)}
+function G6B_smallest4(){var len=ri(4,5);var ns=fourNums(len,1);var g=Math.min.apply(null,ns);
+  var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأصغر؟","",ar(g),w.map(ar),
+   "أحسنت! قارنت من أكبر منزلة.",
+   "الأصغر هو "+ar(g)+". ابدأ المقارنة من أكبر منزلة.",true)}
+function G6B_cmpSign(lenMin,lenMax){return function(){var len=ri(lenMin,lenMax);var d1=mkNum(len);var d2=d1.slice();var i=ri(0,len-1);
+  var nd;do{nd=ri(0,9)}while(nd===d2[i]||(i===0&&nd===0));d2[i]=nd;
+  var n1=numOf(d1),n2=numOf(d2);var fd=firstDiff(d1,d2);var pn=placeName(len,fd);
+  var good=n1>n2?">":"<";
+  return mk("أي علامة تجعل العبارة صحيحة؟",ar(n1)+" .... "+ar(n2),good,[good===">"?"<":">","="],
+   "أحسنت! أول اختلاف في منزلة "+pn+"، و"+ar(n1)+" أكبر من "+ar(n2)+".",
+   "قارن من أكبر منزلة: أول اختلاف في منزلة "+pn+"، لذلك "+ar(n1)+" "+good+" "+ar(n2)+".",true)}}
+function G6B_firstAsc(){var len=ri(4,5);var ns=fourNums(len,1);var g=Math.min.apply(null,ns);
+  var w=ns.filter(function(x){return x!==g});
+  return mk("عند ترتيب الأعداد الآتية تصاعديًا، أي عدد يأتي أولًا؟","",ar(g),w.map(ar),
+   "أحسنت! الترتيب التصاعدي يبدأ بالأصغر.",
+   "الأول تصاعديًا هو الأصغر: "+ar(g)+". قارن من أكبر منزلة.",true)}
+function G6B_tfCmpSimple(){var len=ri(4,5);var d1=mkNum(len);var d2=d1.slice();var i=ri(0,len-1);
+  var nd;do{nd=ri(0,9)}while(nd===d2[i]||(i===0&&nd===0));d2[i]=nd;
+  var n1=numOf(d1),n2=numOf(d2);var truthful=Math.random()<.5;
+  var stmt=truthful?(ar(Math.max(n1,n2))+" أكبر من "+ar(Math.min(n1,n2))):(ar(Math.min(n1,n2))+" أكبر من "+ar(Math.max(n1,n2)));
+  return tf("صواب أم خطأ؟ «"+stmt+"».",truthful,
+   "أحسنت! قارنت من أكبر منزلة.",
+   "قارن من أكبر منزلة حتى تجد أول رقمين مختلفين.")}
+function G6B_tfCmp(){var len=ri(5,6);var d1=mkNum(len);var d2=d1.slice();var i=ri(0,len-1);
+  var nd;do{nd=ri(0,9)}while(nd===d2[i]||(i===0&&nd===0));d2[i]=nd;
+  var n1=numOf(d1),n2=numOf(d2);var truthful=Math.random()<.5;
+  var stmt=truthful?(ar(Math.max(n1,n2))+" > "+ar(Math.min(n1,n2))):(ar(Math.min(n1,n2))+" > "+ar(Math.max(n1,n2)));
+  return tf("صواب أم خطأ؟ «"+stmt+"».",truthful,
+   "أحسنت! قارنت من أكبر منزلة حتى أول اختلاف.",
+   "قارن رقمًا رقمًا من اليسار حتى تجد أول رقمين مختلفين.")}
+function G6B_cmpFill(){var len=ri(4,5);var d=mkNum(len);var n=numOf(d);
+  var good=n+ri(1,50);var w=[n-ri(1,50),n-ri(51,200),n-ri(201,500)];
+  return mk("أي الأعداد الآتية يصلح في الفراغ؟ "+ar(n)+" < ____","",ar(good),w.map(ar),
+   "أحسنت! "+ar(good)+" أكبر من "+ar(n)+".",
+   "نحتاج عددًا أكبر من "+ar(n)+": "+ar(good)+".",true)}
+function G6B_cmpTrick(){var base=ri(2,9);var ns=[base*11111,base*100000+ri(1,9),base*11111-ri(1,9)];
+  var g=Math.max.apply(null,ns);var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأكبر؟","",ar(g),w.map(ar),
+   "أحسنت! عدد المنازل أولًا: الأكثر منازل هو الأكبر.",
+   "العدد ذو المنازل الأكثر هو الأكبر: "+ar(g)+".",true)}
+function G6B_orderMcq(asc){return function(){var len=ri(5,6);var ns=fourNums(len,2);var s=ns.slice().sort(function(a,b){return a-b});
+  if(!asc)s.reverse();
+  var good=seqStr(s);var rev=s.slice().reverse();var w=[seqStr(rev)];
+  var t=s.slice();var i=ri(0,2);var x=t[i];t[i]=t[i+1];t[i+1]=x;w.push(seqStr(t));
+  var t2=s.slice();var j=(i+1)%3;var x2=t2[j];t2[j]=t2[j+1];t2[j+1]=x2;w.push(seqStr(t2));
+  return mk(asc?"رتّب الأعداد الآتية من الأصغر إلى الأكبر:":"رتّب الأعداد الآتية من الأكبر إلى الأصغر:","",good,w,
+   "ممتاز! قارنت من أكبر منزلة حتى أول اختلاف.",
+   "الترتيب الصحيح: "+good+". ابدأ من أكبر منزلة وقارن حتى تجد أول رقمين مختلفين.",false)}}
+function G6B_firstPlace(){var len=ri(5,6);var d1=mkNum(len);var d2=d1.slice();var i=ri(0,len-1);
+  var nd;do{nd=ri(0,9)}while(nd===d2[i]||(i===0&&nd===0));d2[i]=nd;
+  var fd=firstDiff(d1,d2);var good=placeName(len,fd);
+  var w=NAMES.filter(function(x,k){return k<len&&x!==good});w=shuffle(w).slice(0,3);
+  return mk("أول منزلة تحسم المقارنة بين العددين هي:",ar(numOf(d1))+" .... "+ar(numOf(d2)),good,w,
+   "أحسنت! أول اختلاف من اليسار في منزلة "+good+".",
+   "قارن رقمًا رقمًا من اليسار: أول رقمين مختلفين في منزلة "+good+".",false)}
+function G6B_orderTap(){var len=ri(5,6);var ns=fourNums(len,2);var asc=Math.random()<.5;
+  return ord(asc?"رتّب الأعداد الآتية من الأصغر إلى الأكبر بالضغط عليها بالترتيب:":"رتّب الأعداد الآتية من الأكبر إلى الأصغر بالضغط عليها بالترتيب:",ns,asc,
+   "ممتاز! ترتيب صحيح.",
+   "قارن من أكبر منزلة حتى تجد أول رقمين مختلفين.")}
+function G6B_order5tap(){var len=ri(4,5);var ns=[];while(ns.length<5){var d=mkNum(len);var n=numOf(d);if(ns.indexOf(n)<0)ns.push(n)}
+  return ord("رتّب الأعداد الآتية من الأصغر إلى الأكبر بالضغط عليها بالترتيب:",ns,true,
+   "ممتاز! ترتيب تصاعدي صحيح لخمسة أعداد.",
+   "ابدأ بأصغر عدد: قارن من أكبر منزلة حتى أول اختلاف.")}
+function G6B_mistakeOrder(){var len=ri(4,5);var ns=fourNums(len,1);var asc=ns.slice().sort(function(a,b){return a-b});
+  var truthful=Math.random()<.5;var shown=asc.slice();
+  if(!truthful){var i=ri(0,2);var x=shown[i];shown[i]=shown[i+1];shown[i+1]=x}
+  return tf("رتّب سامي الأعداد تصاعديًا هكذا: "+seqStr(shown)+". هل ترتيبه صحيح؟",truthful,
+   truthful?"أحسنت! الترتيب صحيح.":"أحسنت! الترتيب الصحيح: "+seqStr(asc)+".",
+   "الترتيب الصحيح: "+seqStr(asc)+". قارن من أكبر منزلة.")}
+function G6B_roundTo(p,lo,hi){return function(){var n;do{n=ri(lo,hi)}while(n%p===0);var r=roundTo(n,p);
+  var w=[r+p];if(r-p>0)w.push(r-p);w.push(roundTo(n,p*10));
+  var digit=Math.floor((n%(p*10))/p);var pname=p===10?"الآحاد":p===100?"العشرات":"المئات";
+  var pname2=p===10?"العشرات":p===100?"المئات":"الألوف";
+  return mk("قرّب العدد "+ar(n)+" إلى أقرب "+(p===10?"عشرة":p===100?"مئة":"ألف")+":","",ar(r),w.map(ar),
+   "صحيح! رقم "+pname+" "+ar(digit)+(digit>=5?" ≥ ٥ فزدنا "+pname2+" واحدًا.":" < ٥ فأبقينا "+pname2+"."),
+   "انظر إلى رقم "+pname+": "+(digit>=5?"٥ أو أكثر فنزيد "+pname2+": ":"أقل من ٥ فتبقى "+pname2+": ")+ar(r)+".",true)}}
+function G6B_roundToTyped(p,lo,hi){return function(){var n;do{n=ri(lo,hi)}while(n%p===0);var r=roundTo(n,p);
+  var digit=Math.floor((n%(p*10))/p);var pname=p===10?"الآحاد":p===100?"العشرات":"المئات";
+  var pname2=p===10?"العشرات":p===100?"المئات":"الألوف";
+  return inp("قرّب العدد "+ar(n)+" إلى أقرب "+(p===10?"عشرة":p===100?"مئة":"ألف")+":",r,
+   "صحيح! رقم "+pname+" "+ar(digit)+(digit>=5?" ≥ ٥ فزدنا "+pname2+".":" < ٥ فأبقينا "+pname2+"."),
+   "رقم "+pname+" "+ar(digit)+(digit>=5?" ≥ ٥ فنزيد "+pname2+".":" < ٥ فتبقى "+pname2+"."))}}
+function G6B_tfRound(p,lo,hi){return function(){var n;do{n=ri(lo,hi)}while(n%p===0);var r=roundTo(n,p);
+  var truthful=Math.random()<.5;var shown=truthful?r:r+p*(Math.random()<.5?1:-1);
+  return tf("صواب أم خطأ؟ «العدد "+ar(n)+" مقربًا إلى أقرب "+(p===10?"عشرة":p===100?"مئة":"ألف")+" يساوي "+ar(shown)+"».",truthful,
+   truthful?"صح!":"أحسنت! الناتج الصحيح "+ar(r)+" وليس "+ar(shown)+".",
+   "الناتج الصحيح للتقريب هو "+ar(r)+".")}}
+function G6B_whichRounds(p){return function(){var r=ri(10,99)*p;var good=ri(r-Math.floor(p/2)+1,r+Math.floor(p/2)-1);
+  var w=[ri(r-p-Math.floor(p/2),r-p-1),ri(r+p+1,r+p+Math.floor(p/2)),ri(r+p+Math.floor(p/2)+1,r+2*p)];
+  return mk("أي الأعداد الآتية يُقرب إلى "+ar(r)+" عند التقريب إلى أقرب "+(p===10?"عشرة":p===100?"مئة":"ألف")+"؟","",ar(good),w.map(ar),
+   "أحسنت! الأعداد القريبة من "+ar(r)+" بأقل من نصف "+(p===10?"العشرة":p===100?"المئة":"الألف")+" تُقرب إليه.",
+   "العدد يجب أن يكون أقرب إلى "+ar(r)+" من غيره.",true)}}
+function G6B_circle5Ten(){var n;do{n=ri(10000,99999)}while(n%10===0);var r=roundTo(n,10);
+  var w=[roundTo(n,100),roundTo(n,1000),r+10];
+  return mk("حوّط على تقريب العدد "+ar(n)+" إلى أقرب عشرة:","",ar(r),w.map(ar),
+   "صحيح! رقم الآحاد "+ar(n%10)+" هو الحكم.",
+   "لأقرب عشرة ننظر إلى رقم الآحاد "+ar(n%10)+": الناتج "+ar(r)+".",true)}
+function G6B_pairedRound(){var n;do{n=ri(1000,9999)}while(n%100===0);var rh=roundTo(n,100),rt=roundTo(n,1000);
+  var good=ar(rh)+" ، "+ar(rt);
+  var w=[ar(rt)+" ، "+ar(rh),ar(rh+100)+" ، "+ar(rt),ar(rh)+" ، "+ar(rt+1000)];
+  return mk("قرّب العدد "+ar(n)+" إلى أقرب مئة، ثم إلى أقرب ألف:","",good,w,
+   "أحسنت! لأقرب مئة ننظر إلى العشرات، ولأقرب ألف ننظر إلى المئات.",
+   "الصحيح: "+good+". لأقرب مئة ننظر إلى رقم العشرات، ولأقرب ألف ننظر إلى رقم المئات.",true)}
+function G6B_wordRound(p){return function(){var n;do{n=ri(1000,9999)}while(n%p===0);var r=roundTo(n,p);
+  var places=["زار معرض الكتاب","حضر مباراة كرة القدم","سافر عبر مطار مسقط"];
+  var pl=places[ri(0,places.length-1)];
+  var w=[r+p];if(r-p>0)w.push(r-p);w.push(roundTo(n,p*10));
+  return mk(pl+" "+ar(n)+" شخصًا. قرّب العدد إلى أقرب "+(p===100?"مئة":"ألف")+":","",ar(r),w.map(ar),
+   "أحسنت! الناتج "+ar(r)+".",
+   "الناتج الصحيح "+ar(r)+".",true)}}
+function G6B_largestR(p){return function(){var r=ri(10,99)*p;var good=r+Math.floor(p/2)-1;
+  return inp("ما أكبر عدد يُقرب إلى "+ar(r)+" عند التقريب إلى أقرب "+(p===100?"مئة":"ألف")+"؟",good,
+   "أحسنت! أكبر عدد يُقرب إلى "+ar(r)+" هو "+ar(good)+".",
+   "الأعداد التي تُقرب إلى "+ar(r)+" تنتهي عند "+ar(good)+".")}}
+function G6B_smallestR(p){return function(){var r=ri(10,99)*p;var good=r-Math.floor(p/2);
+  return inp("ما أصغر عدد يُقرب إلى "+ar(r)+" عند التقريب إلى أقرب "+(p===100?"مئة":"ألف")+"؟",good,
+   "أحسنت! أصغر عدد يُقرب إلى "+ar(r)+" هو "+ar(good)+" لأن رقمه الفاصل ٥ فيزيد عند التقريب.",
+   "أصغر عدد هو "+ar(good)+": عنده الرقم الفاصل ٥ فيُقرب إلى "+ar(r)+".")}}
+function G6B_missingDigit(){var h=ri(1,8);var t=ri(0,9);var u=ri(1,9);
+  var r=t>=5?8000+(h+1)*100:8000+h*100;
+  return inp("العدد ٨؟"+ar(t)+ar(u)+" مقربًا إلى أقرب مئة يساوي "+ar(r)+". ما الرقم مكان علامة الاستفهام؟ ____",h,
+   "أحسنت! رقم العشرات "+ar(t)+(t>=5?" ≥ ٥ فيزيد المئات واحدًا، فالرقم المخفي "+ar(h)+".":" < ٥ فتبقى المئات "+ar(h)+"."),
+   "رقم العشرات "+ar(t)+(t>=5?" ≥ ٥ فيزيد المئات واحدًا عند التقريب، فالرقم الناقص "+ar(h)+".":" < ٥ فتبقى المئات كما هي، فالرقم الناقص "+ar(h)+"."))}
+function G6B_mistakeR(p){return function(){var n;do{n=ri(1000,9999)}while(n%p===0);var r=roundTo(n,p);
+  var wrongShown=r+(Math.random()<.5?p:-p);
+  var w=[wrongShown,r+p,r-p];
+  return mk("قالت مريم: «"+ar(n)+" مقربًا إلى أقرب "+(p===100?"مئة":"ألف")+" يساوي "+ar(wrongShown)+"». أخطأت! ما الناتج الصحيح؟","",ar(r),w.map(ar),
+   "صحيح! الناتج "+ar(r)+".",
+   "الناتج الصحيح "+ar(r)+".",true)}}
+function G6B_sameRound(){var r=ri(10,99)*100;var a=ri(r-49,r+49),b;do{b=ri(r-49,r+49)}while(b===a);
+  var good=ar(a)+" و"+ar(b);
+  var w=[ar(ri(r-149,r-51))+" و"+ar(a),ar(ri(r+51,r+149))+" و"+ar(b),ar(ri(r-149,r-51))+" و"+ar(ri(r+51,r+149))];
+  return mk("أي عددين لهما التقريب نفسه إلى أقرب مئة؟","",good,w,
+   "أحسنت! كلاهما يُقرب إلى "+ar(r)+".",
+   "العددان "+good+" كلاهما يُقرب إلى "+ar(r)+".",true)}
+function G6B_roundThSmall(){var n=ri(500,999);var r=1000;
+  var w=[0,ri(900,999)*1,n-ri(50,99)];
+  return mk("قرّب العدد "+ar(n)+" إلى أقرب ألف:","",ar(r),w.map(ar),
+   "صحيح! رقم المئات "+ar(Math.floor(n/100))+" ≥ ٥ فنزيد الألوف: "+ar(r)+".",
+   "رقم المئات "+ar(Math.floor(n/100))+"، خمسة أو أكثر فنزيد الألوف واحدًا: "+ar(r)+".",true)}
+function G6B_betweenTh(){var t=ri(1,9);var n=t*1000+ri(1,999);
+  var good=ar(t*1000)+" و"+ar((t+1)*1000);
+  var w=[ar((t-1>=1?t-1:1)*1000)+" و"+ar(t*1000),ar((t+1)*1000)+" و"+ar((t+2)*1000),ar(t*1000)+" و"+ar(t*1000+500)];
+  return mk("العدد "+ar(n)+" يقع بين أي ألفين متتاليين؟","",good,w,
+   "أحسنت! "+ar(n)+" أكبر من "+ar(t*1000)+" وأصغر من "+ar((t+1)*1000)+".",
+   "العدد "+ar(n)+" بين "+good+".",true)}
+function G6B_halfUp(){var r=ri(2,9);var n=r*1000+500;
+  var w=[r*1000,(r+1)*1000-100,(r+1)*1000+100];
+  return mk("قرّب العدد "+ar(n)+" إلى أقرب ألف:","",ar((r+1)*1000),w.map(ar),
+   "صحيح! رقم المئات ٥ فيزيد الألوف واحدًا: "+ar((r+1)*1000)+".",
+   "رقم المئات ٥، فنزيد الألوف واحدًا: الناتج "+ar((r+1)*1000)+".",true)}
+function G6B_tf9950(){var truthful=Math.random()<.5;var n=truthful?9950:9949;
+  return tf("صواب أم خطأ؟ «العدد "+ar(n)+" مقربًا إلى أقرب مئة يساوي "+ar(10000)+"».",truthful,
+   truthful?"أحسنت! رقم العشرات ٥ فنزيد المئات: ٩٩٠٠ + ١٠٠ = ١٠٠٠٠.":"صح! رقم العشرات ٤ < ٥ فتبقى المئات: ٩٩٠٠.",
+   truthful?"رقم العشرات ٥ فيزيد المئات، و٩٩ مئة + مئة = ١٠٠٠٠.":"رقم العشرات ٤ أقل من ٥ فتبقى المئات: الناتج ٩٩٠٠ وليس ١٠٠٠٠.")}
+function G6B_seqRound(){var n;do{n=ri(1111,9999)}while(n%10===0||n%100===0||n%1000===0);
+  var good=ar(roundTo(n,10))+" ، "+ar(roundTo(n,100))+" ، "+ar(roundTo(n,1000));
+  var w=[ar(roundTo(n,1000))+" ، "+ar(roundTo(n,100))+" ، "+ar(roundTo(n,10)),
+         ar(roundTo(n,10))+" ، "+ar(roundTo(n,100)+100)+" ، "+ar(roundTo(n,1000)),
+         ar(roundTo(n,100))+" ، "+ar(roundTo(n,10))+" ، "+ar(roundTo(n,1000))];
+  return mk("قرّب العدد "+ar(n)+" إلى أقرب عشرة، ثم مئة، ثم ألف بالترتيب:","",good,w,
+   "ممتاز! عشرة ثم مئة ثم ألف: "+good+".",
+   "الصحيح: "+good+". لكل منزلة ننظر إلى الرقم الذي يمينها مباشرة.",true)}
+function G6B_tempOrder(desc){return function(){var ns=[];while(ns.length<4){var v=ri(-5,9);if(ns.indexOf(v)<0)ns.push(v)}
+  return ord(desc?"رتّب درجات الحرارة الآتية تنازليًا مبتدئًا بأعلى درجة حرارة:":"رتّب درجات الحرارة الآتية تصاعديًا مبتدئًا بأقل درجة حرارة:",ns,!desc,
+   "أحسنت! راعيت أن كل درجة سالبة أقل من كل موجبة.",
+   "كل سالب أصغر من كل موجب، وفي السالبة الأبعد عن الصفر هو الأصغر.",sgn)}}
+
+// g6 lesson 1-2 new generators: big numbers to million, number line, ministry-style items
+var G6BPL=["الآحاد","العشرات","المئات","آحاد الألوف","عشرات الألوف","مئات الألوف","الملايين"];
+function g6bpn(len,i){return G6BPL[len-1-i]}
+function G6B_greatestBig(){var len=ri(6,7);var ns=fourNums(len,2);var g=Math.max.apply(null,ns);
+  var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأكبر؟","",ar(g),w.map(ar),
+   "أحسنت! قارنت من أكبر منزلة.",
+   "الأكبر هو "+ar(g)+". ابدأ من أكبر منزلة وقارن حتى أول اختلاف.",true)}
+function G6B_smallestBig(){var len=ri(6,7);var ns=fourNums(len,2);var g=Math.min.apply(null,ns);
+  var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأصغر؟","",ar(g),w.map(ar),
+   "أحسنت! قارنت من أكبر منزلة.",
+   "الأصغر هو "+ar(g)+". ابدأ من أكبر منزلة.",true)}
+function G6B_cmpBig(){var len=ri(6,7);var d1=mkNum(len);var d2=d1.slice();var i=ri(0,len-1);
+  var nd;do{nd=ri(0,9)}while(nd===d2[i]||(i===0&&nd===0));d2[i]=nd;
+  var n1=numOf(d1),n2=numOf(d2);var fd=firstDiff(d1,d2);var pn=g6bpn(len,fd);
+  var good=n1>n2?">":"<";
+  return mk("أي علامة تجعل العبارة صحيحة؟",ar(n1)+" .... "+ar(n2),good,[good===">"?"<":">","="],
+   "أحسنت! أول اختلاف في منزلة "+pn+".",
+   "قارن من أكبر منزلة: أول اختلاف في منزلة "+pn+"، لذلك "+ar(n1)+" "+good+" "+ar(n2)+".",true)}
+function G6B_firstPlaceBig(){var len=ri(6,7);var d1=mkNum(len);var d2=d1.slice();var i=ri(0,len-1);
+  var nd;do{nd=ri(0,9)}while(nd===d2[i]||(i===0&&nd===0));d2[i]=nd;
+  var fd=firstDiff(d1,d2);var good=g6bpn(len,fd);
+  var w=G6BPL.filter(function(x,k){return k<len&&x!==good});w=shuffle(w).slice(0,3);
+  return mk("أول منزلة تحسم المقارنة بين العددين هي:",ar(numOf(d1))+" .... "+ar(numOf(d2)),good,w,
+   "أحسنت! أول اختلاف من اليسار في منزلة "+good+".",
+   "قارن رقمًا رقمًا من اليسار: أول رقمين مختلفين في منزلة "+good+".",false)}
+function G6B_orderBig(){var len=ri(6,7);var ns=fourNums(len,2);var asc=Math.random()<.5;
+  return ord(asc?"رتّب الأعداد الآتية من الأصغر إلى الأكبر بالضغط عليها بالترتيب:":"رتّب الأعداد الآتية من الأكبر إلى الأصغر بالضغط عليها بالترتيب:",ns,asc,
+   "ممتاز! ترتيب صحيح.",
+   "قارن من أكبر منزلة حتى تجد أول رقمين مختلفين.")}
+function G6B_round10k(){var n;do{n=ri(10000,999999)}while(n%10000===0);var r=roundTo(n,10000);
+  var w=[r+10000];if(r-10000>0)w.push(r-10000);w.push(roundTo(n,1000));
+  var digit=Math.floor((n%100000)/10000);
+  return mk("قرّب العدد "+ar(n)+" إلى أقرب عشرة آلاف:","",ar(r),w.map(ar),
+   "صحيح! رقم آحاد الألوف "+ar(digit)+(digit>=5?" ≥ ٥ فنزيد.":" < ٥ فنبقي.")+" الناتج "+ar(r)+".",
+   "انظر إلى رقم آحاد الألوف "+ar(digit)+": "+(digit>=5?"٥ أو أكثر فنزيد":"أقل من ٥ فنبقي")+": "+ar(r)+".",true)}
+function G6B_round10kTyped(){var n;do{n=ri(10000,999999)}while(n%10000===0);var r=roundTo(n,10000);
+  return inp("قرّب العدد "+ar(n)+" إلى أقرب عشرة آلاف:",r,
+   "صح! الناتج "+ar(r)+".",
+   "انظر إلى رقم آحاد الألوف: الناتج "+ar(r)+".")}
+function G6B_roundBigTyped(){var p=[100,1000][ri(0,1)];var n;do{n=ri(10000,999999)}while(n%p===0);var r=roundTo(n,p);
+  return inp("قرّب العدد "+ar(n)+" إلى أقرب "+(p===100?"مئة":"ألف")+":",r,
+   "صح! الناتج "+ar(r)+".",
+   "الناتج الصحيح "+ar(r)+".")}
+function G6B_tfRoundBig(){var p=[1000,10000][ri(0,1)];var n;do{n=ri(100000,999999)}while(n%p===0);var r=roundTo(n,p);
+  var truthful=Math.random()<.5;var shown=truthful?r:r+p*(Math.random()<.5?1:-1);
+  return tf("صواب أم خطأ؟ «العدد "+ar(n)+" مقربًا إلى أقرب "+(p===1000?"ألف":"عشرة آلاف")+" يساوي "+ar(shown)+"».",truthful,
+   truthful?"صح!":"أحسنت! الناتج الصحيح "+ar(r)+" وليس "+ar(shown)+".",
+   "الناتج الصحيح "+ar(r)+".")}
+function G6B_tfCloser(){var a=ri(9500,9999);var b=ri(10001,10099);
+  var truthful=Math.abs(10000-a)<Math.abs(b-10000);
+  return tf("صواب أم خطأ؟ «العدد "+ar(a)+" أقرب إلى ١٠٠٠٠ من العدد "+ar(b)+"».",truthful,
+   truthful?"صح! الفرق "+ar(10000-a)+" أقل من "+ar(b-10000)+".":"أحسنت! الفرق "+ar(10000-a)+" أكبر من "+ar(b-10000)+".",
+   "احسب الفرق بين كل عدد و ١٠٠٠٠: "+ar(a)+" يبعد "+ar(10000-a)+"، و"+ar(b)+" يبعد "+ar(b-10000)+".")}
+function G6B_nlPos(){var n=ri(1,9)*1000+ri(1,9)*100;var half=n<5000;var q3=n>=5000&&n<7500;
+  var good=n<2500?"قبل منتصف الخط بقليل من البداية":n<5000?"قبل المنتصف (٥٠٠٠) وبعد ٢٥٠٠":n<7500?"بعد المنتصف (٥٠٠٠) وقبل ٧٥٠٠":"بعد ٧٥٠٠ وقرب النهاية";
+  var opts=["قبل منتصف الخط بقليل من البداية","قبل المنتصف (٥٠٠٠) وبعد ٢٥٠٠","بعد المنتصف (٥٠٠٠) وقبل ٧٥٠٠","بعد ٧٥٠٠ وقرب النهاية"];
+  var w=opts.filter(function(x){return x!==good});
+  return mk("على خط أعداد من ٠ إلى ١٠٠٠٠، أين يقع العدد "+ar(n)+" تقريبًا؟","",good,w,
+   "أحسنت! استخدمت نقاطًا مرجعية: البداية والمنتصف والنهاية.",
+   "حدد البداية والنهاية والمنتصف (٥٠٠٠) أولًا، ثم قدّر الموقع: "+good+".",false)}
+function G6B_nlMid(){var end=[10000,100000,1000000][ri(0,2)];var mid=end/2;
+  return mk("ما العدد الذي يقع في منتصف خط الأعداد من ٠ إلى "+ar(end)+" ؟","",ar(mid),[ar(end/10),ar(mid/2),ar(mid*2)],
+   "صح! المنتصف = النهاية ÷ ٢: "+ar(mid)+".",
+   "منتصف الخط من ٠ إلى "+ar(end)+" هو "+ar(mid)+".",true)}
+function G6B_nlMark(){var n=ri(11,19)*500;
+  var good="بين ٥٠٠٠ و ١٠٠٠٠ وأقرب إلى "+ar(roundTo(n,5000));
+  var w=["قبل المنتصف تمامًا","عند البداية تقريبًا","بين ٠ و ٥٠٠٠ وأقرب إلى ٢٥٠٠"];
+  return mk("على خط أعداد من ٠ إلى ١٠٠٠٠، ضع علامة للعدد "+ar(n)+". أين تكون تقريبًا؟","",good,w,
+   "أحسنت! "+ar(n)+" بعد المنتصف وأقرب إلى "+ar(roundTo(n,5000))+".",
+   "المنتصف ٥٠٠٠، و"+ar(n)+" أكبر منه؛ فتكون العلامة بعد المنتصف وأقرب إلى "+ar(roundTo(n,5000))+".",false)}
+function G6B_twoRound(){var rt=ri(30,90)*1000;var rh=rt+ri(-4,4)*100;if(rh%1000===0)rh+=100;
+  var lo=Math.max(rt-500,rh-50),hi=Math.min(rt+499,rh+49);
+  if(lo>hi)return G6B_twoRound();
+  var good=ri(lo,hi);
+  var w=[ri(rt-900,rt-600),ri(rt+600,rt+900),ri(rh-190,rh-100)];
+  return mk("عدد يُقرب إلى "+ar(rt)+" عند التقريب لأقرب ألف، وإلى "+ar(rh)+" عند التقريب لأقرب مئة. أي عدد مما يأتي يصلح أن يكون هو؟","",ar(good),w.map(ar),
+   "أحسنت! "+ar(good)+" يُقرب إلى "+ar(rt)+" لأقرب ألف وإلى "+ar(rh)+" لأقرب مئة.",
+   "جرّب تقريب كل خيار للألف وللمئة: الوحيد الذي يحقق الشرطين معًا هو "+ar(good)+".",true)}
+function G6B_missDigitBig(){var th=ri(1,9);var h=ri(0,8);var t=ri(0,9);var u=ri(1,9);
+  var r=t>=5?(th*10+h+1)*100:(th*10+h)*100;
+  return inp("العدد "+ar(th)+"؟"+ar(t)+ar(u)+" مقربًا إلى أقرب مئة يساوي "+ar(r)+". ما الرقم مكان علامة الاستفهام؟ ____",h,
+   "أحسنت! الرقم الناقص "+ar(h)+".",
+   "رقم العشرات "+ar(t)+(t>=5?" ≥ ٥ فيزيد المئات، فالرقم الناقص "+ar(h)+".":" < ٥ فتبقى المئات، فالرقم الناقص "+ar(h)+"."))}
+function G6B_tfCmpBig(){var len=ri(6,7);var d1=mkNum(len);var d2=d1.slice();var i=ri(0,len-1);
+  var nd;do{nd=ri(0,9)}while(nd===d2[i]||(i===0&&nd===0));d2[i]=nd;
+  var n1=numOf(d1),n2=numOf(d2);var truthful=Math.random()<.5;
+  var stmt=truthful?(ar(Math.max(n1,n2))+" > "+ar(Math.min(n1,n2))):(ar(Math.min(n1,n2))+" > "+ar(Math.max(n1,n2)));
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+   "أحسنت! قارنت من أكبر منزلة حتى أول اختلاف.",
+   "قارن رقمًا رقمًا من اليسار حتى تجد أول رقمين مختلفين.")}
+function G6B_whichRoundsBig(){var p=[1000,10000][ri(0,1)];var r=ri(10,98)*p;var good=ri(r-Math.floor(p/2)+1,r+Math.floor(p/2)-1);
+  var w=[ri(r-p-Math.floor(p/2),r-p-1),ri(r+p+1,r+p+Math.floor(p/2)),ri(r+p+Math.floor(p/2)+1,r+2*p)];
+  return mk("أي الأعداد الآتية يُقرب إلى "+ar(r)+" عند التقريب إلى أقرب "+(p===1000?"ألف":"عشرة آلاف")+"؟","",ar(good),w.map(ar),
+   "أحسنت! الأعداد القريبة من "+ar(r)+" بأقل من نصف المسافة تُقرب إليه.",
+   "قرّب كل خيار: الوحيد الذي يُقرب إلى "+ar(r)+" هو "+ar(good)+".",true)}
+function G6B_estLine(){var n=ri(2,9)*1000+ri(1,9)*100;
+  return tf("صواب أم خطأ؟ «العدد "+ar(n)+" على خط الأعداد من ٠ إلى ١٠٠٠٠ يقع قبل المنتصف».",n<5000,
+   n<5000?"صح! "+ar(n)+" أقل من المنتصف ٥٠٠٠.":"أحسنت! "+ar(n)+" أكبر من المنتصف ٥٠٠٠ فيقع بعده.",
+   "المنتصف ٥٠٠٠؛ قارن العدد به.")}
+function G6B_wordRoundBig(){var p=[1000,10000][ri(0,1)];var n;do{n=ri(20000,999999)}while(n%p===0);var r=roundTo(n,p);
+  var places=["بلغ عدد سكان مدينة","حضر مهرجانًا ثقافيًا","زر متحفًا خلال العام"];
+  var pl=places[ri(0,places.length-1)];
+  var w=[r+p];if(r-p>0)w.push(r-p);w.push(roundTo(n,p*10));
+  return mk(pl+" "+ar(n)+" نسمة. قرّب العدد إلى أقرب "+(p===1000?"ألف":"عشرة آلاف")+":","",ar(r),w.map(ar),
+   "أحسنت! الناتج "+ar(r)+".",
+   "الناتج الصحيح "+ar(r)+".",true)}
+
+var LEVELS={all:[G6B_orderTap,G6B_order5tap,G6B_orderBig,G6B_mistakeOrder,G6B_cmpTrick,G6B_firstPlaceBig,G6B_round10k,G6B_round10kTyped,G6B_roundBigTyped,G6B_largestR(100),G6B_smallestR(1000),G6B_missingDigit,G6B_missDigitBig,G6B_mistakeR(100),G6B_sameRound,G6B_halfUp,G6B_tf9950,G6B_seqRound,G6B_betweenTh,G6B_tfCloser,G6B_twoRound,G6B_whichRoundsBig,G6B_wordRoundBig]};
+//__GENS_END__
+var LVNAMES={easy:"سهل 🌱",mid:"متوسط ⭐",hard:"صعب 🔥"};
+var Q,idx,score,answered,lv,chosen;
+var main=document.getElementById("main"),qn=document.getElementById("qn"),sc=document.getElementById("sc"),pb=document.getElementById("pb");
+function menu(){
+  qn.textContent="اختر المستوى";sc.textContent="";pb.style.width="0";
+  main.innerHTML='<div class="res"><p style="font-size:1.15rem;margin:6px 0">كم أنت واثق؟ اختر مستواك:</p>'+
+   '<button class="btn lvbtn" data-lv="easy">🌱 سهل، أراجع الأساسيات</button>'+
+   '<button class="btn lvbtn" data-lv="mid">⭐ متوسط، أتحدى نفسي</button>'+
+   '<button class="btn lvbtn" data-lv="hard">🔥 صعب، لعبتها!</button></div>';
+  var bs=main.querySelectorAll(".lvbtn");
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(e){start(e.currentTarget.getAttribute("data-lv"))});
+}
+function start(){
+  var g=shuffle(LEVELS.all.slice());var n=Math.min(12,g.length);
+  Q=[];for(var i=0;i<n;i++)Q.push(g[i]());
+  idx=0;score=0;show();
+}
+function show(){
+  answered=false;chosen=[];var q=Q[idx];
+  qn.textContent="السؤال "+ar(idx+1)+" من "+ar(Q.length);sc.textContent="النقاط: "+ar(score);pb.style.width=(idx/Q.length*100)+"%";
+  var h='<div class="q">';
+  if(q.type==="input"&&q.q.indexOf("____")>=0)h+=q.q.replace("____",'<input class="inp" id="ans" inputmode="numeric" autocomplete="off">');
+  else h+=q.q;
+  h+='</div>'+(q.num?'<div class="num">'+q.num+'</div>':'');
+  if(q.type==="mcq"||q.type==="tf"){
+    var opts=q.type==="tf"?["صواب","خطأ"]:q.opts;
+    h+='<div class="opts">';
+    opts.forEach(function(o,k){h+='<button class="opt'+(q.dir?' dir':'')+'" data-k="'+k+'">'+o+'</button>'});
+    h+='</div>';
+  }else if(q.type==="input"){
+    if(q.q.indexOf("____")<0)h+='<div class="inprow"><input class="inp" id="ans" inputmode="numeric" autocomplete="off">'+(q.unit?'<span class="unit">'+q.unit+'</span>':'')+'</div>';
+    else if(q.unit)h+='<div class="inprow"><span class="unit">'+q.unit+'</span></div>';
+    h+='<button class="btn" id="chk">تحقق</button>';
+  }else if(q.type==="order"){
+    h+='<div class="seq" id="seq"><span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span></div><div class="opts" id="pool">';
+    shuffle(q.items.slice()).forEach(function(o){h+='<button class="opt ord" data-v="'+o+'">'+o+'</button>'});
+    h+='</div><button class="btn" id="chk" disabled>تحقق</button>';
+  }
+  if(q.hint)h+='<button class="hintbtn" id="hintbtn" type="button">💡 تلميح</button><div class="hintbox" id="hintbox" style="display:none"></div>';
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none"></button>';
+  main.innerHTML=h;
+  var i,bs;
+  var hb=document.getElementById("hintbtn");if(hb)hb.addEventListener("click",function(){var x=document.getElementById("hintbox");x.style.display="block";x.textContent=q.hint;hb.disabled=true;});
+  if(q.type==="mcq"||q.type==="tf"){bs=main.querySelectorAll(".opt");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",pick)}
+  else if(q.type==="input"){
+    document.getElementById("chk").addEventListener("click",checkInput);
+    var a=document.getElementById("ans");if(a)a.addEventListener("keydown",function(e){if(e.key==="Enter")checkInput()});
+  }
+  else if(q.type==="order"){bs=main.querySelectorAll(".ord");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",ordTap);document.getElementById("chk").addEventListener("click",checkOrder)}
+}
+function renderSeq(){
+  var seq=document.getElementById("seq");if(!seq)return;
+  seq.innerHTML=chosen.length?"":'<span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span>';
+  chosen.forEach(function(b){seq.appendChild(b._chip)});
+  document.getElementById("chk").disabled=chosen.length<Q[idx].items.length;
+}
+function ordTap(e){
+  if(answered)return;var b=e.currentTarget;b.disabled=true;b.classList.add("used");
+  var s=document.createElement("button");s.className="ordchip";s.type="button";s.textContent=b.getAttribute("data-v");
+  b._chip=s;chosen.push(b);
+  s.addEventListener("click",function(){
+    if(answered)return;var k=chosen.indexOf(b);if(k>=0)chosen.splice(k,1);
+    b.disabled=false;b.classList.remove("used");renderSeq();
+  });
+  renderSeq();
+}
+function checkOrder(){
+  if(answered)return;answered=true;var q=Q[idx];
+  var got=chosen.map(function(b){return b.getAttribute("data-v")}).join("|");
+  var good=got===q.sorted.join("|");var fb=document.getElementById("fb");
+  var ps=main.querySelectorAll(".ord");for(var i=0;i<ps.length;i++)ps[i].disabled=true;
+  chosen.forEach(function(b){b._chip.disabled=true});
+  if(good){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{fb.className="fb bad";fb.innerHTML="❌ "+q.bad+"<br>الترتيب الصحيح: "+q.sorted.join(" ، ")}
+  afterAnswer();
+}
+function checkInput(){
+  if(answered)return;var q=Q[idx];var el=document.getElementById("ans");
+  var raw=el?normDigits(el.value).replace(/[^0-9]/g,""):"";
+  if(raw===""){if(el)el.focus();return}
+  var v=parseInt(raw,10);
+  answered=true;if(el)el.disabled=true;
+  var good=v===q.a;var fb=document.getElementById("fb");
+  if(good){score++;if(el)el.classList.add("ok");fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{if(el)el.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad+" الإجابة الصحيحة: "+q.adisp+(q.unit?" "+q.unit:"")+"."}
+  afterAnswer();
+}
+function pick(e){
+  if(answered)return;answered=true;var q=Q[idx];var b=e.currentTarget;var k=+b.getAttribute("data-k");
+  var ch=q.type==="tf"?(k===0):q.opts[k];
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;var v=q.type==="tf"?(i===0):q.opts[i];if(v===q.a)bs[i].classList.add("ok")}
+  var fb=document.getElementById("fb");
+  if(ch===q.a){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{b.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad}
+  afterAnswer();
+}
+function afterAnswer(){
+  sc.textContent="النقاط: "+ar(score);
+  var chk=document.getElementById("chk");if(chk)chk.style.display="none";
+  var nx=document.getElementById("nx");nx.style.display="block";nx.textContent=idx===Q.length-1?"شاهد النتيجة":"السؤال التالي";
+  nx.addEventListener("click",function(){idx++;if(idx>=Q.length)end();else show()});
+}
+function end(){
+  pb.style.width="100%";qn.textContent="";
+  var p=score/Q.length;var m=p===1?"ممتاز! أتقنت الدرس 🌟":p>=.8?"رائع، قريب جدًا من الإتقان 👏":p>=.5?"جيد، راجع الأخطاء وحاول مرة أخرى 💪":"لا بأس، اقرأ ملخص الدرس ثم أعد المحاولة 📖";
+  main.innerHTML='<div class="res"><div class="big">'+ar(score)+" / "+ar(Q.length)+'</div><p>'+m+'</p><button class="btn" id="again">جولة جديدة بأسئلة جديدة</button></div>';
+  document.getElementById("again").addEventListener("click",start);
+}
+start();
+}catch(e){var m=document.getElementById("main");if(m){m.innerHTML="<p>حدث خطأ في تحميل الاختبار. أعد تحميل الصفحة من فضلك.</p>"}}
+}
+initQuiz(document.body);
+</script></body></html>
