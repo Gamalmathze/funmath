@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبة جمع وطرح الأعداد الصحيحة — الصف السابع</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهمة خط الأعداد الذكي - الصف السابع</title>
 <style>
+
 :root{--ink:#17324d;--bg:#f5f8fb;--card:#fff;--accent:#176b87;--good:#247a4b;--bad:#a33b3b;--muted:#607080}
 *{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:#fff;border-bottom:1px solid #d9e2ea;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -23,11 +24,14 @@ button:disabled{opacity:.55;cursor:not-allowed}.feedback{margin-top:16px;padding
 .score{font-size:18px;font-weight:700}.hidden{display:none}.intro ul{line-height:2}.mini{font-size:14px;color:var(--muted)}
 input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;width:180px;text-align:center}
 @media(max-width:650px){.answers{grid-template-columns:1fr}h1{font-size:24px}.q{font-size:24px}}
+
 </style>
 </head>
 <body>
+
 <header>
-    <div class="sub">الرياضيات • الصف السابع • ١-١أ جمع وطرح الأعداد الصحيحة</div>
+  <div class="brand">الرياضيات • الصف السابع</div>
+  <div class="sub">١-١أ جمع وطرح الأعداد الصحيحة</div>
   <div class="sub">إعداد الأستاذ/ جمال زيد</div>
 </header>
 
@@ -72,7 +76,9 @@ input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;wi
 </section>
 </main>
 
+
 <script>
+
 const qs=[
  {stage:"المرحلة ١ • انطلاق",title:"المعكوس الجمعي",q:"ما المعكوس الجمعي للعدد (−٧)؟",opts:["−٧","٧","٠","١٤"],ans:1,exp:"العدد الذي مجموعُه مع −٧ يساوي صفرًا هو ٧."},
  {stage:"المرحلة ١ • انطلاق",title:"تذكّر الصفر",q:"ما ناتج ٥ + ٠؟",opts:["−٥","٠","٥","١٠"],ans:2,exp:"إضافة الصفر لا تغيّر العدد، إذن الناتج ٥."},
@@ -124,6 +130,9 @@ function finish(){
  let msg=pct>=85?"إتقان جيد جدًا: أنت جاهز للانتقال إلى تطبيقات أكثر تحديًا.":pct>=65?"أداء جيد: راجع خصوصًا تحويل الطرح إلى جمع المعكوس عند الحاجة.":"أعد تدريبك على المعكوس الجمعي ثم اجمع الإشارتين المختلفتين قبل إعادة اللعبة.";
  document.getElementById("review").textContent=msg;
 }
+
+window.begin=begin;window.nextQ=nextQ;
+
 </script>
 </body>
 </html>
