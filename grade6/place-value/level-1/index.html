@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك: القيمة المكانية — المستوى الأول</title><style>html,body{margin:0}body{background:#f4f6f5;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#1d2a27}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;text-align:center;color:#0b6b57;margin:6px 0}
+.bar{height:10px;background:#d9e5e2;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#0b6b57;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#456}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002}
+.q{font-size:1.1rem;margin-bottom:10px}
+.num{font-size:1.7rem;font-weight:bold;letter-spacing:3px;text-align:center;direction:ltr;color:#0b4f8a;margin:8px 0}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #b8cbc7;background:#fff;border-radius:11px;cursor:pointer;min-height:48px}
+.opt.dir{direction:ltr}
+.opt:active{background:#eef6f4}
+.opt.ok{background:#d7f3e1;border-color:#1c9a55}
+.opt.bad{background:#fde0dd;border-color:#d1311f}
+.opt[disabled]{cursor:default}
+.opt.used{opacity:.35}
+.inp{font:inherit;font-size:1.2rem;padding:10px;border:2px solid #b8cbc7;border-radius:10px;width:140px;text-align:center}
+.inp.ok{border-color:#1c9a55;background:#d7f3e1}
+.inp.bad{border-color:#d1311f;background:#fde0dd}
+.inprow{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.unit{font-size:1.05rem;color:#456}
+.seq{min-height:52px;border:2px dashed #b8cbc7;border-radius:11px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.seqph{color:#789;font-size:.95rem}
+.ordchip{font:inherit;font-size:1.1rem;padding:8px 14px;border:2px solid #0b6b57;background:#e7f4f1;border-radius:10px;cursor:pointer}
+.fb{margin-top:12px;padding:10px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#0b6b57;color:#fff;cursor:pointer;min-height:48px}
+.btn[disabled]{opacity:.5}
+.res{text-align:center}
+.res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
+.foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
+.hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a}
+</style></head><body>
+<div class="wrap">
+<h1>🎯 اختبر نفسك: القيمة المكانية — المستوى الأول</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+function initQuiz(rootEl){
+var document={getElementById:function(i){return rootEl.querySelector("#"+i)},createElement:function(t){return rootEl.ownerDocument.createElement(t)}};
+try{
+var NAMES=["الآحاد","العشرات","المئات","آحاد الألوف","عشرات الألوف","مئات الألوف"];
+var AD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){var s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+function mkNum(len){var d=shuffle([0,1,2,3,4,5,6,7,8,9]).filter(function(x){return x!==0}).slice(0,len);
+  if(d[0]===0)d.push(d.shift());return d}
+function numOf(d){return Number(d.join(""))}
+function roundTo(n,p){return Math.round(n/p)*p}
+function normDigits(s){return String(s).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)})}
+function firstDiff(a,b){for(var i=0;i<a.length;i++)if(a[i]!==b[i])return i;return -1}
+function placeName(len,i){return NAMES[len-1-i]}
+function fourNums(len,plen){var base=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,plen);
+  var out=[],seen={};
+  while(out.length<4){var d=base.concat(shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,len-plen));
+    var n=numOf(d);if(!seen[n]){seen[n]=1;out.push(n)}}
+  return out}
+function seqStr(a){return a.map(ar).join(" ، ")}
+function mk(q,numHtml,correct,wrong,fbOk,fbBad,dir){
+  var o=uniq([correct].concat(wrong)).slice(0,4);
+  if(o.indexOf(correct)<0)o[0]=correct;
+  return {type:"mcq",q:q,num:numHtml,opts:shuffle(o.slice()),a:correct,ok:fbOk,bad:fbBad,dir:dir}}
+function tf(q,a,ok,bad){return {type:"tf",q:q,a:a,ok:ok,bad:bad}}
+function inp(q,a,ok,bad,unit){return {type:"input",q:q,a:a,adisp:ar(a),ok:ok,bad:bad,unit:unit||""}}
+function sgn(n){return (n<0?"−":"")+ar(Math.abs(n))}
+function ord(q,nums,asc,ok,bad,fmt){fmt=fmt||ar;var s=nums.slice().sort(function(x,y){return x-y});if(!asc)s.reverse();return {type:"order",q:q,items:nums.map(fmt),sorted:s.map(fmt),ok:ok,bad:bad}}
+//__GENS_START__
+function H(g,h){return function(){var q=g();q.hint=h;return q}}
+// Grade 6 lesson 1-1: القيمة المكانية حتى المليون والأجزاء العشرية حتى جزء من مئة. Engine helpers (g5 template): ar, ri, shuffle, uniq, mk, tf, inp, ord, mkNum, numOf, NAMES.
+var G6PL=["الآحاد","العشرات","المئات","آحاد الألوف","عشرات الألوف","مئات الألوف","الملايين"];
+function g6pn(len,i){return G6PL[len-1-i]}
+function g6dec(x){return ar(String(x)) .replace(".","٫")}
+function g6pow(k){var p=1;for(var i=0;i<k;i++)p*=10;return p}
+function g6num(len){return shuffle([1,2,3,4,5,6,7,8,9]).slice(0,len)}
+function G6A_digitIn(){var len=ri(4,6);var d=g6num(len);var i=ri(0,len-1);var pn=g6pn(len,i);
+  return mk("ما الرقم الموجود في منزلة "+pn+" في العدد "+ar(numOf(d))+" ؟","",ar(d[i]),
+  [ar((d[i]+1)%10),ar((d[i]+2)%10),ar(d[(i+1)%len])],
+  "أحسنت! الرقم في منزلة "+pn+" هو "+ar(d[i])+".",
+  "عدّ المنازل من اليمين: آحاد، عشرات، مئات... الرقم في "+pn+" هو "+ar(d[i])+".",false)}
+function G6A_placeOf(){var len=ri(4,6);var d=g6num(len);var i=ri(0,len-1);var pn=g6pn(len,i);
+  var w=G6PL.filter(function(x){return x!==pn});w=shuffle(w).slice(0,3);
+  return mk("ما منزلة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+" ؟","",pn,w,
+  "أحسنت! الرقم "+ar(d[i])+" في منزلة "+pn+".",
+  "ابدأ العد من اليمين حتى تصل إلى الرقم "+ar(d[i])+": منزلته "+pn+".",false)}
+function G6A_valueSmall(){var len=ri(4,5);var d=g6num(len);var i=ri(0,len-1);var v=d[i]*g6pow(len-1-i);
+  return mk("ما قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+" ؟","",ar(v),
+  [ar(d[i]),ar(d[i]*g6pow(len-2-i<0?0:len-2-i)),ar(d[i]*g6pow(len-i))],
+  "أحسنت! الرقم "+ar(d[i])+" في منزلة "+g6pn(len,i)+" فقيمته "+ar(v)+".",
+  "الرقم "+ar(d[i])+" في منزلة "+g6pn(len,i)+"، فقيمته "+ar(d[i])+" متبوعًا بـ"+ar(len-1-i)+" أصفار: "+ar(v)+".",true)}
+function G6A_tfTen(){var truthful=Math.random()<.5;
+  var stmt=truthful?"كل منزلة إلى اليسار قيمتها ١٠ أمثال المنزلة التي على يمينها.":"كل منزلة إلى اليسار قيمتها ١٠٠ أمثال المنزلة التي على يمينها.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح!":"أحسنت! كل منزلة ١٠ أمثال التي على يمينها فقط.",
+  "القاعدة: كل منزلة إلى اليسار قيمتها ١٠ أمثال المنزلة التي على يمينها.")}
+function G6A_million(){return mk("المليون يساوي:","",ar(1000000),[ar(100000),ar(10000),ar(10000000)],
+  "صح! المليون = ١٠٠٠٠٠٠، فيه ٦ أصفار.",
+  "المليون = ١٠٠٠٠٠٠: واحد وأمامه ٦ أصفار.",true)}
+function G6A_readTenth(){var d=ri(1,9);
+  return mk("العدد "+g6dec("0."+d)+" يُقرأ:","",ar(d)+" أعشار",[ar(d)+" أجزاء من مئة",ar(d)+" عشرات",ar(d)+" آحاد"],
+  "صح! الرقم في أول منزلة بعد الفاصلة يُقرأ أعشارًا.",
+  "أول منزلة عشرية هي الأعشار: "+g6dec("0."+d)+" = "+ar(d)+" أعشار.",false)}
+function G6A_tfTenth(){var d=ri(1,9);var truthful=Math.random()<.5;
+  var stmt=truthful?g6dec("0.0"+d)+" = "+ar(d)+" أجزاء من مئة.":g6dec("0.0"+d)+" = "+ar(d)+" أعشار.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! ثاني منزلة عشرية هي أجزاء من مئة.":"أحسنت! "+g6dec("0.0"+d)+" = "+ar(d)+" أجزاء من مئة وليس أعشارًا.",
+  "الأعشار أول منزلة بعد الفاصلة، وأجزاء من مئة ثاني منزلة.")}
+function G6A_expandEasy(){var a=ri(1,9)*1000,b=ri(1,9)*100,c=ri(1,9)*10,e=ri(1,9);var n=a+b+c+e;
+  return inp(ar(a)+" + "+ar(b)+" + "+ar(c)+" + "+ar(e)+" =",n,
+  "صح! "+ar(n)+".",
+  "اجمع المنازل: "+ar(n)+".")}
+function G6A_valueTyped(){var len=ri(4,5);var d=g6num(len);var i=ri(0,len-1);var v=d[i]*g6pow(len-1-i);
+  return inp("اكتب قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+":",v,
+  "صح! الرقم في منزلة "+g6pn(len,i)+" فقيمته "+ar(v)+".",
+  "منزلة الرقم "+ar(d[i])+" هي "+g6pn(len,i)+"، فقيمته "+ar(v)+".")}
+function G6A_tfDigitVsValue(){var len=ri(4,5);var d=g6num(len);var i=ri(0,len-1);var v=d[i]*g6pow(len-1-i);
+  var truthful=Math.random()<.5;var shown=truthful?v:d[i];
+  return tf("صواب أم خطأ؟ «قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+" هي "+ar(shown)+"»",truthful,
+  truthful?"صح!":"أحسنت! "+ar(d[i])+" هو الرقم، أما قيمته فهي "+ar(v)+" لأنه في منزلة "+g6pn(len,i)+".",
+  "لا تكتب الرقم نفسه؛ حدد منزلته أولًا: "+g6pn(len,i)+" → "+ar(v)+".")}
+function G6A_hundredths(){var a=ri(1,9),b=ri(1,9);if(a===b)b=(b+3)%9+1;var w=a;
+  return mk("في العدد "+ar(ri(1,9))+ar(ri(1,9))+ar(ri(1,9))+"٫"+ar(a)+ar(b)+" ما الرقم الموجود في منزلة الجزء من مئة؟","",ar(b),
+  [ar(a),ar((b+1)%10),ar((b+4)%10)],
+  "أحسنت! الجزء من مئة هو ثاني رقم بعد الفاصلة: "+ar(b)+".",
+  "بعد الفاصلة: الأول أعشار ("+ar(a)+") والثاني أجزاء من مئة ("+ar(b)+").",false)}
+function G6A_expandMcq(){var a=ri(1,9)*100,b=ri(1,9)*10,c=ri(1,9);var n=a+b+c;
+  return mk(ar(a)+" + "+ar(b)+" + "+ar(c)+" = ؟","",ar(n),[ar(a+b+c+ri(1,9)),ar(a*10+b+c),ar(a+b*10+c)],
+  "صح!","اجمع المنازل: "+ar(n)+".",true)}
+function G6A_zeroCount(){var truthful=Math.random()<.5;
+  var stmt=truthful?"العدد مئة ألف فيه ٥ أصفار.":"العدد مئة ألف فيه ٦ أصفار.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! ١٠٠٠٠٠ = مئة ألف، فيه ٥ أصفار.":"أحسنت! مئة ألف = ١٠٠٠٠٠ فيه ٥ أصفار (المليون هو من فيه ٦).",
+  "مئة ألف = ١٠٠٠٠٠: ٥ أصفار.")}
+function G6A_tfValue(){var len=ri(5,6);var d=g6num(len);var i=ri(0,len-1);var v=d[i]*g6pow(len-1-i);
+  var truthful=Math.random()<.5;var shown=truthful?v:d[i]*g6pow(len-2-i<0?0:len-2-i);
+  return tf("صواب أم خطأ؟ «قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+" هي "+ar(shown)+"»",truthful,
+  truthful?"صح!":"أحسنت! الرقم في منزلة "+g6pn(len,i)+" فقيمته "+ar(v)+" وليس "+ar(shown)+".",
+  "حدد المنزلة أولًا: "+g6pn(len,i)+" → "+ar(v)+".")}
+
+// g6 1-1 mid & high
+function G6A_valueBig(){var len=ri(6,7);var d=g6num(len);var i=ri(0,len-1);var v=d[i]*g6pow(len-1-i);
+  return mk("ما قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+" ؟","",ar(v),
+  [ar(d[i]*g6pow(len-2-i<0?0:len-2-i)),ar(d[i]*g6pow(len-i>6?6:len-i)),ar(d[i])],
+  "أحسنت! الرقم في منزلة "+g6pn(len,i)+" فقيمته "+ar(v)+".",
+  "منزلة الرقم "+ar(d[i])+" هي "+g6pn(len,i)+" → قيمته "+ar(v)+".",true)}
+function G6A_inpBig(){var len=ri(6,7);var d=g6num(len);var i=ri(0,len-1);var v=d[i]*g6pow(len-1-i);
+  return inp("اكتب قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+":",v,
+  "صح! منزلة "+g6pn(len,i)+" → "+ar(v)+".",
+  "منزلة الرقم هي "+g6pn(len,i)+" → قيمته "+ar(v)+".")}
+function G6A_expandForm(){var d=g6num(6);var n=numOf(d);
+  var parts=[];for(var i=0;i<6;i++)if(d[i]!==0)parts.push(d[i]*g6pow(5-i));
+  var good=parts.map(ar).join(" + ");
+  var w1=d.map(function(x,i){return x*g6pow(6-i>6?6:6-i)}).filter(function(x){return x>0}).map(ar).join(" + ");
+  var miss=parts.slice();miss.splice(1,1);var w2=miss.map(ar).join(" + ");
+  var w3=[d[0]*g6pow(5)].concat(parts.slice(1)).map(ar).join(" + ");
+  return mk("ما الصيغة التحليلية الصحيحة للعدد "+ar(n)+" ؟","",good,uniq([w1,w2,w3]).filter(function(x){return x!==good}).slice(0,3),
+  "أحسنت! كتبت كل منزلة غير الصفرية بقيمتها.",
+  "اكتب قيمة كل رقم غير صفري: "+good+".",true)}
+function G6A_compose(){var a=ri(1,9),b=ri(1,9);if(b===a)b=(b+2)%9+1;
+  var parts=[a/10,ri(1,9),ri(1,9)*100,ri(1,9)*10000,ri(1,9)*100000];
+  var n=parts.reduce(function(x,y){return x+y},0);
+  var disp=parts.map(function(p){return p<1?g6dec(p.toFixed(1)):ar(p)}).join(" + ");
+  var ndisp=g6dec(n.toFixed(1));
+  var wrongs=[g6dec((n+1000).toFixed(1)),g6dec((n-100).toFixed(1)),g6dec((n+10).toFixed(1))];
+  return mk("اكتب العدد الذي تمثله:",disp,ndisp,wrongs,
+  "أحسنت! جمعت كل المنازل صح.",
+  "رتّب المنازل: مئات الألوف، عشرات الألوف، المئات، الآحاد، ثم الأعشار. الناتج "+ndisp+".",true)}
+function G6A_wordsToNum(){var items=[["ثمانمائة وأربعة آلاف وتسعة، وسبعة وثلاثون من مئة","٨٠٤٠٠٩٫٣٧",["٨٠٤٠٩٫٣٧","٨٠٤٠٠٩٫٧٣","٨٠٤٩٠٠٫٣٧"]],
+  ["خمسمائة واثنا عشر ألفًا وأربعون، وخمسة من مئة","٥١٢٠٤٠٫٠٥",["٥١٢٤٠٠٫٠٥","٥١٢٠٤٠٫٥","٥١٢٠٠٤٫٠٥"]],
+  ["ثلاثمائة ألف وستة، وثلاثة وثمانون من مئة","٣٠٠٠٠٦٫٨٣",["٣٠٠٦٠٠٫٨٣","٣٠٠٠٠٦٫٣٨","٣٠٠٠٦٠٫٨٣"]]];
+  var it=items[ri(0,items.length-1)];
+  return mk("اكتب بالرموز: «"+it[0]+"»","",it[1],it[2],
+  "صح! انتبهت لمواضع الأصفار.",
+  "الناتج "+it[1]+". احذر الأصفار في المنازل الفارغة.",true)}
+function G6A_placeDec(){var a=ri(1,9),b=ri(1,9);if(a===b)b=(b+3)%9+1;
+  var pick=Math.random()<.5;var dig=pick?a:b;var pn=pick?"الأعشار":"أجزاء من مئة";
+  var num=ar(ri(1,9))+ar(ri(1,9))+"٫"+ar(a)+ar(b);
+  return mk("ما منزلة الرقم "+ar(dig)+" في العدد "+num+" ؟","",pn,[pick?"أجزاء من مئة":"الأعشار","الآحاد","العشرات"],
+  "أحسنت! الرقم "+ar(dig)+" في منزلة "+pn+".",
+  "بعد الفاصلة مباشرة تأتي الأعشار ثم أجزاء من مئة.",false)}
+function G6A_tfBig(){var d=[5,8,2,4,1,3];shuffle(d);var i=ri(0,5);var v=d[i]*g6pow(5-i);
+  var truthful=Math.random()<.5;var shown=truthful?v:d[i]*g6pow(4-i<0?0:4-i);
+  return tf("صواب أم خطأ؟ «في العدد "+ar(numOf(d))+" قيمة الرقم "+ar(d[i])+" هي "+ar(shown)+"»",truthful,
+  truthful?"صح!":"أحسنت! القيمة الصحيحة "+ar(v)+" لأن الرقم في منزلة "+g6pn(6,i)+".",
+  "حدد المنزلة أولًا: "+g6pn(6,i)+" → "+ar(v)+".")}
+function G6A_mistake(){var len=ri(5,6);var d=g6num(len);var i=ri(1,len-2);var v=d[i]*g6pow(len-1-i);var wrong=d[i]*g6pow(len-2-i);
+  var good="الصحيح "+ar(v)+" لأن الرقم في منزلة "+g6pn(len,i);
+  return mk("قال سالم: «قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+" هي "+ar(wrong)+"». ما التصحيح؟","",good,
+  ["قوله صحيح","الصحيح "+ar(d[i])+" لأن القيمة هي الرقم نفسه","الصحيح "+ar(d[i]*g6pow(len-i>6?6:len-i))+" لأن الرقم في منزلة "+g6pn(len,i-1)],
+  "أحسنت! حددت المنزلة الصحيحة أولًا.",
+  "منزلة الرقم "+ar(d[i])+" هي "+g6pn(len,i)+" فقيمته "+ar(v)+".",false)}
+function G6A_table(){var len=ri(5,6);var d=g6num(len);var i=ri(0,len-1);
+  return inp("أكمل جدول القيمة المكانية: ما الرقم في منزلة "+g6pn(len,i)+" للعدد "+ar(numOf(d))+"؟",d[i],
+  "صح!","عدّ من اليمين: الرقم في "+g6pn(len,i)+" هو "+ar(d[i])+".")}
+function G6A_valueDec(){var a=ri(1,9);
+  var num=ar(ri(1,9))+ar(ri(1,9))+ar(ri(1,9))+"٫"+ar(ri(1,9))+ar(a);
+  return mk("ما قيمة الرقم "+ar(a)+" في العدد "+num+" ؟","",g6dec((a/100).toFixed(2)),
+  [g6dec((a/10).toFixed(1)),ar(a),ar(a*100)],
+  "أحسنت! الرقم في منزلة أجزاء من مئة فقيمته "+g6dec((a/100).toFixed(2))+".",
+  "الرقم "+ar(a)+" في ثاني منزلة عشرية → قيمته "+ar(a)+" أجزاء من مئة = "+g6dec((a/100).toFixed(2))+".",false)}
+function G6A_composeDec(){var t=ri(1,9),h=ri(1,9);if(t===h)h=(h+3)%9+1;
+  var parts=[h/100,t/10,ri(1,9),ri(1,9)*10,ri(1,9)*1000,ri(1,9)*100000];
+  var n=parts.reduce(function(x,y){return x+y},0);
+  var disp=parts.map(function(p){return p<1?g6dec(p.toFixed(2)):ar(p)}).join(" + ");
+  var ndisp=g6dec(n.toFixed(2));
+  var wrongs=[g6dec((n+10000).toFixed(2)),g6dec((n-1000).toFixed(2)),g6dec((n+0.1).toFixed(2))];
+  return mk("اكتب العدد الذي تمثله:",disp,ndisp,wrongs,
+  "أحسنت! راعيت الأعشار وأجزاء من مئة.",
+  "اجمع المنازل بترتيبها. الناتج "+ndisp+".",true)}
+function G6A_tfSwap(){var len=5;var d=g6num(len);var i=ri(0,len-1);var v=d[i]*g6pow(len-1-i);
+  var truthful=Math.random()<.5;var shown=truthful?v:d[i]*g6pow((len-1-i+2)%6);
+  if(shown===v)shown=v*10===0?10:v*10;if(shown===v)shown=v+1;
+  return tf("صواب أم خطأ؟ «قيمة الرقم "+ar(d[i])+" في العدد "+ar(numOf(d))+" تساوي "+ar(shown)+"»",truthful,
+  truthful?"صح!":"أحسنت! القيمة الصحيحة "+ar(v)+".",
+  "الرقم "+ar(d[i])+" في منزلة "+g6pn(len,i)+" → قيمته "+ar(v)+".")}
+function G6A_zeroTrap(){var items=[["خمسة آلاف وثمانية","٥٠٠٨",["٥٨٠٠","٥٠٠٨٠","٥٠٨"]],["سبعون ألفًا وأربعمائة","٧٠٤٠٠",["٧٤٠٠٠","٧٠٠٤٠","٧٠٠٠٤٠٠"]],["مئتا ألف وثلاثة عشر","٢٠٠٠١٣",["٢٠١٣٠٠","٢٠٠١٣٠","٢٠٠٠٠١٣"]]];
+  var it=items[ri(0,items.length-1)];
+  return mk("اكتب بالرموز: «"+it[0]+"»","",it[1],it[2],
+  "صح!","الناتج "+it[1]+". انتبه للأصفار.",true)}
+function G6A_wordValue(){return mk("ما قيمة الرقم ٢ في عدد «مئتي ألف»؟","",ar(200000),[ar(2000),ar(20000),ar(200)],
+  "صح! مئتا ألف = ٢٠٠٠٠٠، والرقم ٢ في مئات الألوف.",
+  "مئتا ألف تُكتب ٢٠٠٠٠٠؛ الرقم ٢ في مئات الألوف فقيمته ٢٠٠٠٠٠.",true)}
+// high
+function G6A_cards(){var digs=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,6);
+  var evens=digs.filter(function(x){return x%2===0});if(evens.length===0)return G6A_cards();
+  var desc=digs.slice().sort(function(a,b){return b-a});
+  var best=null;
+  for(var e=0;e<evens.length;e++){var last=evens[e];var rest=digs.filter(function(x){return true});
+    rest.splice(digs.indexOf(last),1);rest.sort(function(a,b){return b-a});
+    if(rest[0]===0)continue;var cand=numOf(rest.concat([last]));
+    if(best===null||cand>best)best=cand}
+  if(best===null)return G6A_cards();
+  var w=[best-1,best-100,best+10];
+  return mk("استخدم البطاقات "+digs.map(ar).join(" ، ")+" مرة واحدة لكل بطاقة. ما أكبر عدد زوجي من ستة أرقام يمكن تكوينه؟","",ar(best),w.map(ar),
+  "أحسنت! أكبر الأرقام في المنازل الكبرى، ورقم زوجي في الآحاد.",
+  "رتّب الأرقام تنازليًا مع جعل آخر رقم زوجيًا: "+ar(best)+".",true)}
+function G6A_cardsSmall(){var digs=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,6);
+  var odds=digs.filter(function(x){return x%2===1});if(odds.length===0)return G6A_cardsSmall();
+  var best=null;
+  for(var e=0;e<odds.length;e++){var last=odds[e];var rest=digs.slice();
+    rest.splice(digs.indexOf(last),1);rest.sort(function(a,b){return a-b});
+    if(rest[0]===0){var t=rest[0];rest[0]=rest[1];rest[1]=t}
+    var cand=numOf(rest.concat([last]));
+    if(best===null||cand<best)best=cand}
+  var w=[best+1,best+100,best*10%900000+100000];
+  return mk("استخدم البطاقات "+digs.map(ar).join(" ، ")+" مرة واحدة لكل بطاقة. ما أصغر عدد فردي من ستة أرقام يمكن تكوينه؟","",ar(best),w.map(ar),
+  "أحسنت! أصغر الأرقام في المنازل الكبرى (دون أن يبدأ بصفر)، ورقم فردي في الآحاد.",
+  "رتّب الأرقام تصاعديًا مع عدم البدء بصفر واجعل الآحاد فرديًا: "+ar(best)+".",true)}
+function G6A_times(){var d=ri(1,9);var pairs=[[0,2],[1,3],[0,4],[2,5],[1,5]];
+  var pr=pairs[ri(0,pairs.length-1)];var k=pr[1]-pr[0];var v1=d*g6pow(pr[1]),v2=d*g6pow(pr[0]);
+  return mk("قيمة الرقم "+ar(d)+" في منزلة "+G6PL[pr[1]]+" أكبر من قيمته في منزلة "+G6PL[pr[0]]+" بكم مرة؟","",ar(g6pow(k)),
+  [ar(g6pow(k-1)),ar(g6pow(k+1)),ar(k)],
+  "أحسنت! "+ar(v1)+" ÷ "+ar(v2)+" = "+ar(g6pow(k))+".",
+  "اقسم القيمتين: "+ar(v1)+" ÷ "+ar(v2)+" = "+ar(g6pow(k))+" مرة.",true)}
+function G6A_tfAppend(){var d=ri(1,9);var truthful=Math.random()<.5;
+  var stmt=truthful?g6dec("0."+d)+" = "+g6dec("0."+d+"0"):"العدد "+g6dec("0."+d)+" أكبر من "+g6dec("0."+d+"0");
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! كتابة صفر على يمين الجزء العشري لا تغير القيمة.":"أحسنت! هما متساويان: "+ar(d)+" أعشار = "+ar(d*10)+" أجزاء من مئة.",
+  "كتابة صفر على يمين الجزء العشري لا تغير قيمة العدد: "+ar(d)+" أعشار = "+ar(d*10)+" جزءًا من مئة.")}
+function G6A_mystery(){var d=ri(1,9);var pos=ri(2,5);var target=d*g6pow(pos);
+  var good=g6num(6);good[5-pos]=d;
+  var others=[];while(others.length<3){var o=g6num(6);var oi=ri(0,5);if(oi!==5-pos){o[oi]=d;if(o[5-pos]===d)o[5-pos]=(d+3)%9+1;if(o[5-pos]===d)o[5-pos]=(d+5)%9+1;others.push(o)}}
+  return mk("حوّط العدد الذي تكون فيه القيمة المكانية للرقم "+ar(d)+" هي "+ar(target)+":","",ar(numOf(good)),others.map(numOf).map(ar),
+  "أحسنت! الرقم "+ar(d)+" في منزلة "+G6PL[pos]+" فقيمته "+ar(target)+".",
+  "ابحث عن العدد الذي فيه الرقم "+ar(d)+" بمنزلة "+G6PL[pos]+": "+ar(numOf(good))+".",true)}
+function G6A_expMiss(){var d=g6num(6);var n=numOf(d);var i=ri(1,4);var v=d[i]*g6pow(5-i);
+  var parts=[];for(var k=0;k<6;k++)if(d[k]!==0&&k!==i)parts.push(ar(d[k]*g6pow(5-k)));
+  var eq=ar(n)+" = "+parts.slice(0,2).join(" + ")+" + ____"+(parts.length>2?" + "+parts.slice(2).join(" + "):"");
+  return inp("أكمل الصيغة التحليلية:<br>"+eq,v,
+  "صح! الحد الناقص "+ar(v)+" وهو قيمة الرقم "+ar(d[i])+" في منزلة "+g6pn(6,i)+".",
+  "اطرح الحدود الموجودة من العدد: الباقي "+ar(v)+".")}
+function G6A_decMyst(){var a=ri(1,9);
+  var good=ar(ri(1,9))+ar(ri(1,9))+ar(ri(1,9))+"٫"+ar(ri(1,9))+ar(a);
+  var w=[ar(ri(1,9))+ar(ri(1,9))+ar(ri(1,9))+"٫"+ar(a)+ar(ri(1,9)),
+         ar(a)+ar(ri(1,9))+ar(ri(1,9))+ar(ri(1,9))+"٫"+ar(ri(1,9))+ar(ri(1,9)),
+         ar(ri(1,9))+ar(ri(1,9))+ar(a)+ar(ri(1,9))+"٫"+ar(ri(1,9))+ar(ri(1,9))];
+  return mk("أي عدد مما يأتي قيمة الرقم "+ar(a)+" فيه "+g6dec((a/100).toFixed(2))+" ؟","",good,w,
+  "أحسنت! الرقم "+ar(a)+" في منزلة أجزاء من مئة (ثاني رقم بعد الفاصلة).",
+  "القيمة "+g6dec((a/100).toFixed(2))+" تعني أن الرقم في منزلة أجزاء من مئة: "+good+".",false)}
+function G6A_errDec(){var d=ri(1,9);
+  return tf("قال فهد: «"+g6dec("0."+d)+" تساوي "+ar(d)+" أجزاء من مئة». هل قوله صحيح؟",false,
+  "أحسنت! "+g6dec("0."+d)+" = "+ar(d)+" أعشار، أما "+ar(d)+" أجزاء من مئة فتُكتب "+g6dec("0.0"+d)+".",
+  g6dec("0."+d)+" = "+ar(d)+" أعشار، و"+ar(d)+" أجزاء من مئة = "+g6dec("0.0"+d)+".")}
+function G6A_bigCompose(){var t=ri(1,9),h=ri(1,9);if(t===h)h=(h+2)%9+1;
+  var parts=[ri(1,9)*100000,ri(1,9)*1000,ri(1,9),t/10,h/100];
+  var n=parts.reduce(function(x,y){return x+y},0);
+  var disp=parts.map(function(p){return p<1?g6dec(p.toFixed(p===t/10?1:2)):ar(p)}).join(" + ");
+  var ndisp=g6dec(n.toFixed(2));
+  var wrongs=[g6dec((n+10000).toFixed(2)),g6dec((n-100).toFixed(2)),g6dec((n+0.01).toFixed(2))];
+  return mk("اكتب العدد الذي تمثله:",disp,ndisp,wrongs,
+  "أحسنت! جمعت المنازل الصحيحة والعشرية معًا.",
+  "اجمع بحذر: الناتج "+ndisp+".",true)}
+function G6A_tfZeroMid(){var d=g6num(6);var zi=ri(1,4);d[zi]=0;var n=numOf(d);
+  var truthful=Math.random()<.5;
+  var stmt=truthful?"في الصيغة التحليلية للعدد "+ar(n)+" لا نكتب حدًا لمنزلة "+g6pn(6,zi)+" لأن قيمتها صفر.":"الصفر في العدد "+ar(n)+" لا قيمة له ويُحذف العدد بدونه.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح! المنزلة الصفرية قيمتها صفر فلا تظهر في الصيغة التحليلية.":"أحسنت! الصفر يمسك المنزلة ولا يمكن حذفه من العدد، لكنه لا يظهر في الصيغة التحليلية.",
+  "الصفر ضروري في كتابة العدد (يمسك المنزلة)، لكن حدّه في الصيغة التحليلية يساوي صفرًا فلا يُكتب.")}
+function G6A_sumValues(){var d=g6num(5);var i=ri(0,2),j=ri(3,4);
+  var v1=d[i]*g6pow(4-i),v2=d[j]*g6pow(4-j);var s=v1+v2;
+  return mk("ما مجموع قيمتي الرقمين "+ar(d[i])+" و "+ar(d[j])+" في العدد "+ar(numOf(d))+" ؟","",ar(s),
+  [ar(v1+v2+ g6pow(4-j)),ar(d[i]+d[j]),ar(v1)],
+  "أحسنت! "+ar(v1)+" + "+ar(v2)+" = "+ar(s)+".",
+  "قيمة الأول "+ar(v1)+" وقيمة الثاني "+ar(v2)+" ومجموعهما "+ar(s)+".",true)}
+function G6A_decRead(){var items=[["أربعمائة وثلاثة آلاف وستة وستون، وخمسة وعشرون من مئة","٤٠٣٠٦٦٫٢٥",["٤٠٣٦٦٫٢٥","٤٠٣٠٦٦٫٥٢","٤٠٠٣٠٦٦٫٢٥"]],
+  ["مئة وأحد عشر ألفًا ومئة وواحد، وأربعة من مئة","١١١١٠١٫٠٤",["١١١٠١١٫٠٤","١١١١٠١٫٤","١١٠١٠١٫٠٤"]]];
+  var it=items[ri(0,items.length-1)];
+  return mk("اكتب بالرموز: «"+it[0]+"»","",it[1],it[2],
+  "صح!","الناتج "+it[1]+". انتبه لمواضع الأصفار وللجزء العشري.",true)}
+function G6A_tf999(){var truthful=Math.random()<.5;
+  var stmt=truthful?"أكبر عدد من ستة أرقام هو ٩٩٩٩٩٩.":"أكبر عدد من ستة أرقام هو ١٠٠٠٠٠.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح!":"أحسنت! ١٠٠٠٠٠ هو أصغر عدد من سبعة أرقام.",
+  "أكبر عدد من ستة أرقام ٩٩٩٩٩٩، و١٠٠٠٠٠ أصغر عدد من سبعة أرقام.")}
+function G6A_reason10(){var truthful=Math.random()<.5;
+  var stmt=truthful?"إذا تحرك رقم منزلة واحدة إلى اليسار تتضاعف قيمته ١٠ مرات.":"إذا تحرك رقم منزلة واحدة إلى اليمين تتضاعف قيمته ١٠ مرات.";
+  return tf("صواب أم خطأ؟ «"+stmt+"»",truthful,
+  truthful?"صح!":"أحسنت! الحركة إلى اليمين تقسم القيمة على ١٠، وإلى اليسار تضربها في ١٠.",
+  "كل منزلة إلى اليسار قيمتها ١٠ أمثال التي على يمينها.")}
+
+var LEVELS={all:[H(G6A_digitIn,"عدّ المنازل من اليمين: آحاد، عشرات، مئات..."),H(G6A_placeOf,"ابدأ من اليمين وعدّ حتى تصل إلى الرقم."),H(G6A_valueSmall,"حدد المنزلة أولًا، ثم اكتب الرقم وأمامه أصفار المنزلة."),H(G6A_tfTen,"فكر في العشرات والمئات: كم عشرة في المئة؟"),H(G6A_million,"المليون فيه ٦ أصفار."),H(G6A_readTenth,"أول منزلة بعد الفاصلة هي الأعشار."),H(G6A_tfTenth,"أجزاء من مئة هي ثاني منزلة بعد الفاصلة: ٠٫٠؟"),H(G6A_expandEasy,"اجمع المنازل: الألوف ثم المئات ثم العشرات ثم الآحاد."),H(G6A_valueTyped,"القيمة = الرقم × قيمة منزلته."),H(G6A_tfDigitVsValue,"الرقم غير قيمته: حدد المنزلة قبل الحكم."),H(G6A_hundredths,"بعد الفاصلة: الأول أعشار، الثاني أجزاء من مئة."),H(G6A_expandMcq,"اجمع المنازل مرتبة."),H(G6A_zeroCount,"اكتب مئة ألف بالأرقام وعدّ الأصفار."),H(G6A_tfValue,"حدد منزلة الرقم أولًا ثم احسب قيمته.")]};
+//__GENS_END__
+var LVNAMES={easy:"سهل 🌱",mid:"متوسط ⭐",hard:"صعب 🔥"};
+var Q,idx,score,answered,lv,chosen;
+var main=document.getElementById("main"),qn=document.getElementById("qn"),sc=document.getElementById("sc"),pb=document.getElementById("pb");
+function menu(){
+  qn.textContent="اختر المستوى";sc.textContent="";pb.style.width="0";
+  main.innerHTML='<div class="res"><p style="font-size:1.15rem;margin:6px 0">كم أنت واثق؟ اختر مستواك:</p>'+
+   '<button class="btn lvbtn" data-lv="easy">🌱 سهل، أراجع الأساسيات</button>'+
+   '<button class="btn lvbtn" data-lv="mid">⭐ متوسط، أتحدى نفسي</button>'+
+   '<button class="btn lvbtn" data-lv="hard">🔥 صعب، لعبتها!</button></div>';
+  var bs=main.querySelectorAll(".lvbtn");
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(e){start(e.currentTarget.getAttribute("data-lv"))});
+}
+function start(){
+  var g=shuffle(LEVELS.all.slice());var n=Math.min(12,g.length);
+  Q=[];for(var i=0;i<n;i++)Q.push(g[i]());
+  idx=0;score=0;show();
+}
+function show(){
+  answered=false;chosen=[];var q=Q[idx];
+  qn.textContent="السؤال "+ar(idx+1)+" من "+ar(Q.length);sc.textContent="النقاط: "+ar(score);pb.style.width=(idx/Q.length*100)+"%";
+  var h='<div class="q">';
+  if(q.type==="input"&&q.q.indexOf("____")>=0)h+=q.q.replace("____",'<input class="inp" id="ans" inputmode="numeric" autocomplete="off">');
+  else h+=q.q;
+  h+='</div>'+(q.num?'<div class="num">'+q.num+'</div>':'');
+  if(q.type==="mcq"||q.type==="tf"){
+    var opts=q.type==="tf"?["صواب","خطأ"]:q.opts;
+    h+='<div class="opts">';
+    opts.forEach(function(o,k){h+='<button class="opt'+(q.dir?' dir':'')+'" data-k="'+k+'">'+o+'</button>'});
+    h+='</div>';
+  }else if(q.type==="input"){
+    if(q.q.indexOf("____")<0)h+='<div class="inprow"><input class="inp" id="ans" inputmode="numeric" autocomplete="off">'+(q.unit?'<span class="unit">'+q.unit+'</span>':'')+'</div>';
+    else if(q.unit)h+='<div class="inprow"><span class="unit">'+q.unit+'</span></div>';
+    h+='<button class="btn" id="chk">تحقق</button>';
+  }else if(q.type==="order"){
+    h+='<div class="seq" id="seq"><span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span></div><div class="opts" id="pool">';
+    shuffle(q.items.slice()).forEach(function(o){h+='<button class="opt ord" data-v="'+o+'">'+o+'</button>'});
+    h+='</div><button class="btn" id="chk" disabled>تحقق</button>';
+  }
+  if(q.hint)h+='<button class="hintbtn" id="hintbtn" type="button">💡 تلميح</button><div class="hintbox" id="hintbox" style="display:none"></div>';
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none"></button>';
+  main.innerHTML=h;
+  var i,bs;
+  var hb=document.getElementById("hintbtn");if(hb)hb.addEventListener("click",function(){var x=document.getElementById("hintbox");x.style.display="block";x.textContent=q.hint;hb.disabled=true;});
+  if(q.type==="mcq"||q.type==="tf"){bs=main.querySelectorAll(".opt");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",pick)}
+  else if(q.type==="input"){
+    document.getElementById("chk").addEventListener("click",checkInput);
+    var a=document.getElementById("ans");if(a)a.addEventListener("keydown",function(e){if(e.key==="Enter")checkInput()});
+  }
+  else if(q.type==="order"){bs=main.querySelectorAll(".ord");for(i=0;i<bs.length;i++)bs[i].addEventListener("click",ordTap);document.getElementById("chk").addEventListener("click",checkOrder)}
+}
+function renderSeq(){
+  var seq=document.getElementById("seq");if(!seq)return;
+  seq.innerHTML=chosen.length?"":'<span class="seqph">اضغط الأعداد بالترتيب لتظهر هنا</span>';
+  chosen.forEach(function(b){seq.appendChild(b._chip)});
+  document.getElementById("chk").disabled=chosen.length<Q[idx].items.length;
+}
+function ordTap(e){
+  if(answered)return;var b=e.currentTarget;b.disabled=true;b.classList.add("used");
+  var s=document.createElement("button");s.className="ordchip";s.type="button";s.textContent=b.getAttribute("data-v");
+  b._chip=s;chosen.push(b);
+  s.addEventListener("click",function(){
+    if(answered)return;var k=chosen.indexOf(b);if(k>=0)chosen.splice(k,1);
+    b.disabled=false;b.classList.remove("used");renderSeq();
+  });
+  renderSeq();
+}
+function checkOrder(){
+  if(answered)return;answered=true;var q=Q[idx];
+  var got=chosen.map(function(b){return b.getAttribute("data-v")}).join("|");
+  var good=got===q.sorted.join("|");var fb=document.getElementById("fb");
+  var ps=main.querySelectorAll(".ord");for(var i=0;i<ps.length;i++)ps[i].disabled=true;
+  chosen.forEach(function(b){b._chip.disabled=true});
+  if(good){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{fb.className="fb bad";fb.innerHTML="❌ "+q.bad+"<br>الترتيب الصحيح: "+q.sorted.join(" ، ")}
+  afterAnswer();
+}
+function checkInput(){
+  if(answered)return;var q=Q[idx];var el=document.getElementById("ans");
+  var raw=el?normDigits(el.value).replace(/[^0-9]/g,""):"";
+  if(raw===""){if(el)el.focus();return}
+  var v=parseInt(raw,10);
+  answered=true;if(el)el.disabled=true;
+  var good=v===q.a;var fb=document.getElementById("fb");
+  if(good){score++;if(el)el.classList.add("ok");fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{if(el)el.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad+" الإجابة الصحيحة: "+q.adisp+(q.unit?" "+q.unit:"")+"."}
+  afterAnswer();
+}
+function pick(e){
+  if(answered)return;answered=true;var q=Q[idx];var b=e.currentTarget;var k=+b.getAttribute("data-k");
+  var ch=q.type==="tf"?(k===0):q.opts[k];
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;var v=q.type==="tf"?(i===0):q.opts[i];if(v===q.a)bs[i].classList.add("ok")}
+  var fb=document.getElementById("fb");
+  if(ch===q.a){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{b.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad}
+  afterAnswer();
+}
+function afterAnswer(){
+  sc.textContent="النقاط: "+ar(score);
+  var chk=document.getElementById("chk");if(chk)chk.style.display="none";
+  var nx=document.getElementById("nx");nx.style.display="block";nx.textContent=idx===Q.length-1?"شاهد النتيجة":"السؤال التالي";
+  nx.addEventListener("click",function(){idx++;if(idx>=Q.length)end();else show()});
+}
+function end(){
+  pb.style.width="100%";qn.textContent="";
+  var p=score/Q.length;var m=p===1?"ممتاز! أتقنت الدرس 🌟":p>=.8?"رائع، قريب جدًا من الإتقان 👏":p>=.5?"جيد، راجع الأخطاء وحاول مرة أخرى 💪":"لا بأس، اقرأ ملخص الدرس ثم أعد المحاولة 📖";
+  main.innerHTML='<div class="res"><div class="big">'+ar(score)+" / "+ar(Q.length)+'</div><p>'+m+'</p><button class="btn" id="again">جولة جديدة بأسئلة جديدة</button></div>';
+  document.getElementById("again").addEventListener("click",start);
+}
+start();
+}catch(e){var m=document.getElementById("main");if(m){m.innerHTML="<p>حدث خطأ في تحميل الاختبار. أعد تحميل الصفحة من فضلك.</p>"}}
+}
+initQuiz(document.body);
+</script></body></html>
