@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مهمة الأعداد — الصف السادس</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رتّب، قارن، وقرّب! - الصف السادس</title>
 <style>
+
 :root{
   --ink:#172033; --muted:#667085; --bg:#f5f7fb; --card:#fff;
   --primary:#2463a6; --primary2:#173f6b; --ok:#16834b; --bad:#c53d3d;
@@ -69,9 +70,11 @@ p{line-height:1.75}
  .hero{grid-template-columns:1fr}.rules,.review{grid-template-columns:1fr}.options{grid-template-columns:1fr}
  .screen{padding:18px;border-radius:18px}.app{padding:10px}
 }
+
 </style>
 </head>
 <body>
+
 <div class="app">
   <div class="top">
     <div class="brand">استوديو الرياضيات التفاعلي</div>
@@ -153,7 +156,9 @@ p{line-height:1.75}
   <div class="footer">إعداد الأستاذ/ جمال زيد</div>
 </div>
 
+
 <script>
+
 const E = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const fmt = s => String(s).replace(/\./g, ",").replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 
@@ -283,6 +288,9 @@ function finish(){
   document.getElementById("finalText").textContent=msg;
 }
 function restart(){document.getElementById("result").classList.add("hidden");startGame();}
+
+window.nextQuestion=nextQuestion;window.restart=restart;window.showHint=showHint;window.startGame=startGame;
+
 </script>
 </body>
 </html>
