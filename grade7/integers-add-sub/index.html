@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك: جمع وطرح الأعداد الصحيحة</title><style>html,body{margin:0}body{background:#f4f6f5;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#1d2a27}
+
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;text-align:center;color:#0b6b57;margin:6px 0}
+.bar{height:10px;background:#d9e5e2;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#0b6b57;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#456}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002}
+.q{font-size:1.1rem;margin-bottom:10px}
+.num{font-size:1.7rem;font-weight:bold;letter-spacing:3px;text-align:center;color:#0b4f8a;margin:8px 0}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #b8cbc7;background:#fff;border-radius:11px;cursor:pointer;min-height:48px}
+.opt.dir{direction:ltr}
+.opt:active{background:#eef6f4}
+.opt.ok{background:#d7f3e1;border-color:#1c9a55}
+.opt.bad{background:#fde0dd;border-color:#d1311f}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;padding:10px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#0b6b57;color:#fff;cursor:pointer;min-height:48px}
+.res{text-align:center}
+.res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
+.foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
+</style></head><body>
+<div class="wrap">
+<h1>🎯 اختبر نفسك: جمع وطرح الأعداد الصحيحة</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+function initQuiz(rootEl){
+var document={getElementById:function(i){return rootEl.querySelector("#"+i)}};
+try{
+
+var AD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){var s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+function sgn(n){return (n<0?"−":"")+ar(Math.abs(n))}
+function term(n){return n<0?"("+sgn(n)+")":sgn(n)}
+function nz(a,b){var n;do{n=ri(a,b)}while(n===0);return n}
+function mk(q,numHtml,correct,wrong,fbOk,fbBad,dir){
+  var o=uniq([correct].concat(wrong)).slice(0,4);
+  if(o.indexOf(correct)<0)o[0]=correct;
+  return {q:q,num:numHtml,opts:shuffle(o.slice()),a:correct,ok:fbOk,bad:fbBad,dir:dir}}
+
+var gens=[
+ // 0: add two integers
+ function(){var a=nz(-12,12),b=nz(-12,12);var c=a+b;
+  var w=[-c, (Math.abs(a)+Math.abs(b))*(c>=0?1:-1)+1, a-b, c+2];
+  return mk("ما ناتج: "+term(a)+" + "+term(b)+" ؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+term(a)+" + "+term(b)+" = "+sgn(c)+".",
+   (a<0&&b<0)?"عند جمع عددين سالبين نجمع القيمتين ونبقي الإشارة سالبة: "+sgn(c)+".":"عند جمع عددين مختلفي الإشارة نطرح القيمتين ونأخذ إشارة الأكبر قيمة: "+sgn(c)+".",true)},
+ // 1: additive inverse
+ function(){var a=nz(-14,14);
+  var w=[a, -a+1, -a-1];
+  return mk("المعكوس الجمعي للعدد "+term(a)+" هو:","",sgn(-a),w.map(sgn),
+   "صحيح! المعكوس الجمعي هو العدد الذي إذا جمعناه إليه كان الناتج صفرًا: "+term(a)+" + "+term(-a)+" = ٠.",
+   "المعكوس الجمعي للعدد "+term(a)+" هو "+sgn(-a)+" لأن مجموعهما صفر.",true)},
+ // 2: true/false: subtracting (-k) equals adding k
+ function(){var k=ri(2,12);var truthful=Math.random()<.5;
+  var stmt=truthful?("طرح "+term(-k)+" يكافئ جمع "+sgn(k)):("طرح "+term(-k)+" يكافئ جمع "+term(-k));
+  return mk("صواب أم خطأ؟ «"+stmt+"».","",truthful?"صواب":"خطأ",[truthful?"خطأ":"صواب"],
+   truthful?"صح! طرح عدد سالب يكافئ جمع معكوسه الموجب.":"أحسنت! طرح "+term(-k)+" يكافئ جمع "+sgn(k)+" وليس جمع "+term(-k)+".",
+   "طرح أي عدد يكافئ جمع معكوسه: طرح "+term(-k)+" يعني جمع "+sgn(k)+".",false)},
+ // 3: write as addition only
+ function(){var a=nz(-9,9),b=nz(-9,9);
+  var good=term(a)+" + "+term(-b);
+  var w=[term(a)+" + "+term(b), term(-a)+" + "+term(b), term(a)+" − "+term(-b)];
+  return mk("اكتب في صورة جمع فقط: "+term(a)+" − "+term(b),"",good,w,
+   "ممتاز! طرح "+term(b)+" يعني جمع معكوسه "+term(-b)+".",
+   "الطرح يتحول إلى جمع المعكوس: "+term(a)+" − "+term(b)+" = "+good+".",true)},
+ // 4: subtract integers
+ function(){var a=nz(-12,12),b=nz(-12,12);var c=a-b;
+  var w=[a+b, b-a, -(a-b), c+2];
+  return mk("ما ناتج: "+term(a)+" − "+term(b)+" ؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+term(a)+" − "+term(b)+" = "+term(a)+" + "+term(-b)+" = "+sgn(c)+".",
+   "حوّل الطرح إلى جمع المعكوس: "+term(a)+" − "+term(b)+" = "+term(a)+" + "+term(-b)+" = "+sgn(c)+".",true)},
+ // 5: temperature problem
+ function(){var t=nz(-8,8),r=ri(3,9);var up=Math.random()<.5;var c=up?t+r:t-r;
+  var w=[up?t-r:t+r, -c, c+2, Math.abs(t)+r];
+  return mk("كانت درجة الحرارة "+sgn(t)+"°س، ثم "+(up?"ارتفعت "+ar(r):"انخفضت "+ar(r))+" درجات. ما درجة الحرارة الجديدة؟","",sgn(c),w.map(sgn),
+   "صحيح! "+term(t)+" + "+term(up?r:-r)+" = "+sgn(c)+"°س.",
+   "الارتفاع جمع والانخفاض طرح: "+term(t)+" + "+term(up?r:-r)+" = "+sgn(c)+"°س.",true)},
+ // 6: elevator problem
+ function(){var f=ri(2,7),d=ri(f+1,f+8);var c=f-d;
+  var w=[f+d, d-f, c-1, -f+d+2];
+  return mk("كان مصعد عند الطابق "+ar(f)+"، ثم هبط "+ar(d)+" طوابق. عند أي طابق توقف؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+ar(f)+" − "+ar(d)+" = "+sgn(c)+". الطوابق تحت الأرض أعداد سالبة.",
+   "الهبوط طرح: "+ar(f)+" − "+ar(d)+" = "+sgn(c)+"، أي الطابق "+sgn(c)+" تحت الأرض.",true)},
+ // 7: points lost then gained
+ function(){var x=ri(3,9),y=ri(3,12);var c=y-x;
+  var w=[x+y, x-y, -(y-x)+2, y-x+2];
+  return mk("خسر فريق "+ar(x)+" نقاط ثم كسب "+ar(y)+" نقاط. ما التغير الكلي في رصيده؟","",sgn(c),w.map(sgn),
+   "صحيح! الخسارة "+sgn(-x)+" والكسب +"+ar(y)+"، والمجموع "+sgn(c)+".",
+   "مثّل الخسارة بعدد سالب: "+term(-x)+" + "+ar(y)+" = "+sgn(c)+".",true)},
+ // 8: two-step temperature
+ function(){var t=nz(-5,6),d1=ri(3,8),d2=ri(2,7);var c=t-d1+d2;
+  var w=[t-d1-d2, t+d1+d2, c+1, t+d1-d2];
+  return mk("كانت درجة الحرارة "+sgn(t)+"°س. انخفضت "+ar(d1)+" درجات، ثم ارتفعت "+ar(d2)+" درجات. أوجد درجة الحرارة النهائية.","",sgn(c),w.map(sgn),
+   "ممتاز! "+term(t)+" − "+ar(d1)+" + "+ar(d2)+" = "+sgn(c)+"°س.",
+   "خطوة خطوة: "+term(t)+" − "+ar(d1)+" = "+sgn(t-d1)+"، ثم +"+ar(d2)+" = "+sgn(c)+"°س.",true)},
+ // 9: find the mistake
+ function(){var a=ri(3,12),b=ri(2,a-1+3);var wrongShown=-(a+b);var c=-a+b;
+  var w=[wrongShown, a+b, a-b+2, -a-b+1];
+  return mk("كتب سامي: "+term(-a)+" − "+term(-b)+" = "+sgn(wrongShown)+". أخطأ! ما الناتج الصحيح؟","",sgn(c),w.map(sgn),
+   "أحسنت! "+term(-a)+" − "+term(-b)+" = "+term(-a)+" + "+ar(b)+" = "+sgn(c)+".",
+   "طرح "+term(-b)+" يعني جمع "+ar(b)+": "+term(-a)+" + "+ar(b)+" = "+sgn(c)+".",true)},
+ // 10: greatest of four integers
+ function(){var ns=uniq([nz(-12,12),nz(-12,12),nz(-12,12),nz(-12,12)]);while(ns.length<4)ns.push(nz(-15,15));ns=uniq(ns).slice(0,4);
+  var g=Math.max.apply(null,ns);
+  var w=ns.filter(function(x){return x!==g});
+  return mk("أي الأعداد الآتية هو الأكبر؟","",sgn(g),w.map(sgn),
+   "صحيح! في الأعداد السالبة، الأقرب إلى الصفر هو الأكبر.",
+   "الأكبر هو "+sgn(g)+". تذكر: كل موجب أكبر من كل سالب، وفي السالبة الأصغر قيمة مطلقة هو الأكبر.",true)}
+];
+function build(){var order=[0,1,2,3,4,5,6,7,8,9,10];var pick=shuffle(order.slice()).slice(0,10);var qs=pick.map(function(t){return gens[t]()});return qs}
+var Q,idx,score,answered;
+var main=document.getElementById("main"),qn=document.getElementById("qn"),sc=document.getElementById("sc"),pb=document.getElementById("pb");
+function start(){Q=build();idx=0;score=0;show()}
+function show(){
+  answered=false;var q=Q[idx];
+  qn.textContent="السؤال "+ar(idx+1)+" من "+ar(Q.length);sc.textContent="النقاط: "+ar(score);pb.style.width=(idx/Q.length*100)+"%";
+  var h='<div class="q">'+q.q+'</div>'+(q.num?'<div class="num">'+q.num+'</div>':'')+'<div class="opts">';
+  q.opts.forEach(function(o,k){h+='<button class="opt'+(q.dir?' dir':'')+'" data-k="'+k+'">'+o+'</button>'});
+  h+='</div><div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none"></button>';
+  main.innerHTML=h;
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",pick);
+}
+function pick(e){
+  if(answered)return;answered=true;var q=Q[idx];var b=e.currentTarget;var ch=q.opts[b.getAttribute("data-k")];
+  var bs=main.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(q.opts[i]===q.a)bs[i].classList.add("ok")}
+  var fb=document.getElementById("fb");
+  if(ch===q.a){score++;fb.className="fb ok";fb.innerHTML="✅ "+q.ok}
+  else{b.classList.add("bad");fb.className="fb bad";fb.innerHTML="❌ "+q.bad}
+  sc.textContent="النقاط: "+ar(score);
+  var nx=document.getElementById("nx");nx.style.display="block";nx.textContent=idx===Q.length-1?"شاهد النتيجة":"السؤال التالي";
+  nx.addEventListener("click",function(){idx++;if(idx>=Q.length)end();else show()});
+}
+function end(){
+  pb.style.width="100%";qn.textContent="";
+  var p=score/Q.length;var m=p===1?"ممتاز! أتقنت الدرس 🌟":p>=.8?"رائع، قريب جدًا من الإتقان 👏":p>=.5?"جيد، راجع الأخطاء وحاول مرة أخرى 💪":"لا بأس، اقرأ ملخص الدرس ثم أعد المحاولة 📖";
+  main.innerHTML='<div class="res"><div class="big">'+ar(score)+' / '+ar(Q.length)+'</div><p>'+m+'</p><button class="btn" id="again">جولة جديدة بأسئلة جديدة</button></div>';
+  document.getElementById("again").addEventListener("click",start);
+}
+start();
+
+}catch(e){var m=document.getElementById("main");if(m){m.innerHTML="<p>حدث خطأ في تحميل الاختبار. أعد تحميل الصفحة من فضلك.</p>"}}
+}
+
+initQuiz(document.body);
+</script></body></html>
