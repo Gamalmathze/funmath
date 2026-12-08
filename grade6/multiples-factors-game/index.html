@@ -45,6 +45,7 @@ input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;wi
     <div class="badge" id="stage">المرحلة ١</div>
     <div class="timer" id="timer">١٥:٠٠</div>
     <div class="score" id="score">النقاط: ٠</div>
+    <div class="score" id="lives">المحاولات: ❤️❤️❤️</div>
   </div>
   <div class="progress"><div class="bar" id="bar"></div></div>
   <h2 id="title"></h2>
@@ -66,10 +67,14 @@ input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;wi
 </section>
 </main>
 <script>(function(){
-const qs=[{"stage": "المرحلة ١ • المفاهيم", "title": "تعرّف المضاعف", "q": "أي مما يلي مضاعف للعدد ٦؟", "opts": ["٢٠", "٢٤", "٢٦", "٢٨"], "ans": 1, "exp": "٢٤ = ٦ × ٤، فهو مضاعف للعدد ٦."}, {"stage": "المرحلة ١ • المفاهيم", "title": "تعرّف العامل", "q": "أي مما يلي عامل للعدد ٢٤؟", "opts": ["٥", "٧", "٨", "١٠"], "ans": 2, "exp": "٢٤ ÷ ٨ = ٣ دون باقٍ، فالعدد ٨ عامل للعدد ٢٤."}, {"stage": "المرحلة ١ • المفاهيم", "title": "فرق جوهري", "q": "أي عبارة صحيحة؟", "opts": ["مضاعفات العدد محدودة", "٣ عامل للعدد ٢٠", "١٢ مضاعف للعدد ٤", "٧ عامل للعدد ٥٠"], "ans": 2, "exp": "١٢ = ٤ × ٣ فهو مضاعف للعدد ٤. مضاعفات العدد لا نهائية، و٢٠ ÷ ٣ بها باقٍ، و٥٠ ÷ ٧ بها باقٍ."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "أول مضاعفات", "q": "ما أول أربعة مضاعفات للعدد ٧؟", "opts": ["٧، ١٤، ٢١، ٢٨", "٧، ١٢، ١٧، ٢٢", "٧، ١٤، ٢٠، ٢٨", "١٤، ٢١، ٢٨، ٣٥"], "ans": 0, "exp": "٧ × ١ = ٧، ٧ × ٢ = ١٤، ٧ × ٣ = ٢١، ٧ × ٤ = ٢٨."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "مضاعف ناقص", "q": "أكمل مضاعفات ٩: ٩، ١٨، ___، ٣٦", "opts": ["٢١", "٢٤", "٢٧", "٣٠"], "ans": 2, "exp": "٩ × ٣ = ٢٧."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "تحقق", "q": "العدد ٤٥ مضاعف لأي عدد مما يلي؟", "opts": ["٦", "٧", "٨", "٩"], "ans": 3, "exp": "٤٥ = ٩ × ٥، ولا يساوي ٦ أو ٧ أو ٨ مضروبًا في عدد صحيح."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "كل العوامل", "q": "ما عوامل العدد ١٢ كاملة؟", "opts": ["١، ٢، ٣، ٤، ٦، ١٢", "٢، ٣، ٤، ٦", "١، ٣، ٤، ١٢", "٢، ٤، ٦، ١٢"], "ans": 0, "exp": "١٢ = ١ × ١٢ = ٢ × ٦ = ٣ × ٤، فعوامله: ١، ٢، ٣، ٤، ٦، ١٢."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "كل العوامل", "q": "كم عدد عوامل العدد ١٨؟", "opts": ["٤", "٥", "٦", "٧"], "ans": 2, "exp": "١٨ = ١ × ١٨ = ٢ × ٩ = ٣ × ٦، فعوامله ستة: ١، ٢، ٣، ٦، ٩، ١٨."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "تحقق", "q": "العدد ٦ عامل لأي عدد مما يلي؟", "opts": ["٣٢", "٣٨", "٤٢", "٤٤"], "ans": 2, "exp": "٤٢ ÷ ٦ = ٧ دون باقٍ، أما ٣٢ و٣٨ و٤٤ فتقبل القسمة على ٦ بباقٍ."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "لغز العمر", "q": "عمر سالم الآن مضاعف للعدد ٨، وبعد عام واحد يصبح مضاعفًا للعدد ٧. كم عمره الآن؟", "opts": ["٤٠", "٤٨", "٥٦", "٦٤"], "ans": 1, "exp": "٤٨ مضاعف لـ ٨ (٨ × ٦)، و٤٨ + ١ = ٤٩ = ٧ × ٧ مضاعف لـ ٧."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "مسألة واقعية", "q": "يراد توزيع ٣٦ طالبًا في مجموعات متساوية. أي عدد للطلاب في المجموعة الواحدة يصلح؟", "opts": ["٥", "٧", "٩", "١١"], "ans": 2, "exp": "٩ عامل للعدد ٣٦ (٣٦ ÷ ٩ = ٤)، بينما ٥ و٧ و١١ ليست عوامل له."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "عامل مشترك", "q": "ما أكبر عدد يقسم كلا العددين ١٢ و١٨ دون باقٍ؟", "opts": ["٢", "٣", "٦", "٩"], "ans": 2, "exp": "عوامل ١٢: ١، ٢، ٣، ٤، ٦، ١٢ وعوامل ١٨: ١، ٢، ٣، ٦، ٩، ١٨؛ أكبر عامل مشترك ٦."}];
+const qs0=[{"stage": "المرحلة ١ • المفاهيم", "title": "تعرّف المضاعف", "q": "أي مما يلي مضاعف للعدد ٦؟", "opts": ["٢٠", "٢٤", "٢٦", "٢٨"], "ans": 1, "exp": "٢٤ = ٦ × ٤، فهو مضاعف للعدد ٦."}, {"stage": "المرحلة ١ • المفاهيم", "title": "تعرّف العامل", "q": "أي مما يلي عامل للعدد ٢٤؟", "opts": ["٥", "٧", "٨", "١٠"], "ans": 2, "exp": "٢٤ ÷ ٨ = ٣ دون باقٍ، فالعدد ٨ عامل للعدد ٢٤."}, {"stage": "المرحلة ١ • المفاهيم", "title": "فرق جوهري", "q": "أي عبارة صحيحة؟", "opts": ["مضاعفات العدد محدودة", "٣ عامل للعدد ٢٠", "١٢ مضاعف للعدد ٤", "٧ عامل للعدد ٥٠"], "ans": 2, "exp": "١٢ = ٤ × ٣ فهو مضاعف للعدد ٤. مضاعفات العدد لا نهائية، و٢٠ ÷ ٣ بها باقٍ، و٥٠ ÷ ٧ بها باقٍ."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "أول مضاعفات", "q": "ما أول أربعة مضاعفات للعدد ٧؟", "opts": ["٧، ١٤، ٢١، ٢٨", "٧، ١٢، ١٧، ٢٢", "٧، ١٤، ٢٠، ٢٨", "١٤، ٢١، ٢٨، ٣٥"], "ans": 0, "exp": "٧ × ١ = ٧، ٧ × ٢ = ١٤، ٧ × ٣ = ٢١، ٧ × ٤ = ٢٨."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "مضاعف ناقص", "q": "أكمل مضاعفات ٩: ٩، ١٨، ___، ٣٦", "opts": ["٢١", "٢٤", "٢٧", "٣٠"], "ans": 2, "exp": "٩ × ٣ = ٢٧."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "تحقق", "q": "العدد ٤٥ مضاعف لأي عدد مما يلي؟", "opts": ["٦", "٧", "٨", "٩"], "ans": 3, "exp": "٤٥ = ٩ × ٥، ولا يساوي ٦ أو ٧ أو ٨ مضروبًا في عدد صحيح."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "كل العوامل", "q": "ما عوامل العدد ١٢ كاملة؟", "opts": ["١، ٢، ٣، ٤، ٦، ١٢", "٢، ٣، ٤، ٦", "١، ٣، ٤، ١٢", "٢، ٤، ٦، ١٢"], "ans": 0, "exp": "١٢ = ١ × ١٢ = ٢ × ٦ = ٣ × ٤، فعوامله: ١، ٢، ٣، ٤، ٦، ١٢."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "كل العوامل", "q": "كم عدد عوامل العدد ١٨؟", "opts": ["٤", "٥", "٦", "٧"], "ans": 2, "exp": "١٨ = ١ × ١٨ = ٢ × ٩ = ٣ × ٦، فعوامله ستة: ١، ٢، ٣، ٦، ٩، ١٨."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "تحقق", "q": "العدد ٦ عامل لأي عدد مما يلي؟", "opts": ["٣٢", "٣٨", "٤٢", "٤٤"], "ans": 2, "exp": "٤٢ ÷ ٦ = ٧ دون باقٍ، أما ٣٢ و٣٨ و٤٤ فتقبل القسمة على ٦ بباقٍ."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "لغز العمر", "q": "عمر سالم الآن مضاعف للعدد ٨، وبعد عام واحد يصبح مضاعفًا للعدد ٧. كم عمره الآن؟", "opts": ["٤٠", "٤٨", "٥٦", "٦٤"], "ans": 1, "exp": "٤٨ مضاعف لـ ٨ (٨ × ٦)، و٤٨ + ١ = ٤٩ = ٧ × ٧ مضاعف لـ ٧."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "مسألة واقعية", "q": "يراد توزيع ٣٦ طالبًا في مجموعات متساوية. أي عدد للطلاب في المجموعة الواحدة يصلح؟", "opts": ["٥", "٧", "٩", "١١"], "ans": 2, "exp": "٩ عامل للعدد ٣٦ (٣٦ ÷ ٩ = ٤)، بينما ٥ و٧ و١١ ليست عوامل له."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "عامل مشترك", "q": "ما أكبر عدد يقسم كلا العددين ١٢ و١٨ دون باقٍ؟", "opts": ["٢", "٣", "٦", "٩"], "ans": 2, "exp": "عوامل ١٢: ١، ٢، ٣، ٤، ٦، ١٢ وعوامل ١٨: ١، ٢، ٣، ٦، ٩، ١٨؛ أكبر عامل مشترك ٦."}];
 let i=0,score=0,answered=false,time=900,tick;
+let qs=[],lives=3;
+function shuf(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));const tmp=a[k];a[k]=a[j];a[j]=tmp;}return a;}
+function prepare(){qs=shuf(qs0.slice()).map(q=>{const ord=shuf(q.opts.map((_,k)=>k));const nq=Object.assign({},q);nq.opts=ord.map(k=>q.opts[k]);nq.ans=ord.indexOf(q.ans);return nq;});}
+function paintLives(){document.getElementById("lives").textContent="المحاولات: "+"❤️".repeat(lives)+"🤍".repeat(3-lives);}
 const arab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-function begin(){document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
+function begin(){prepare();lives=3;paintLives();document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
 function renderTimer(){let m=Math.floor(time/60),s=time%60;document.getElementById("timer").textContent=arab(m)+":"+arab(String(s).padStart(2,"0"))}
 function render(){
  const x=qs[i];answered=false;
@@ -90,10 +95,18 @@ function answer(k){
  const x=qs[i], fb=document.getElementById("feedback");
  [...document.querySelectorAll("#answerArea button")].forEach((b,j)=>b.disabled=true);
  if(k===x.ans){score++;fb.className="feedback good";fb.textContent="✓ إجابة صحيحة";}
- else {fb.className="feedback bad";fb.textContent="✗ ليست الإجابة الصحيحة";}
+ else {fb.className="feedback bad";lives--;paintLives();fb.textContent=lives>0?("✗ ليست الإجابة الصحيحة — "+(lives===2?"تبقى محاولتان":"تبقى محاولة واحدة")):"✗ ليست الإجابة الصحيحة — انتهت المحاولات";}
  const p=document.createElement("div");p.className="explain";p.textContent=x.exp;fb.appendChild(p);
+ if(lives<=0){setTimeout(gameOver,2600);return;}
  document.getElementById("nextBtn").disabled=false;
  document.getElementById("score").textContent="النقاط: "+arab(score);
+}
+function gameOver(){
+ clearInterval(tick);document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");
+ document.querySelector("#end h1").textContent="انتهت المحاولات 💔";
+ document.querySelector("#end .badge").textContent="حاول مرة أخرى";
+ document.getElementById("finalText").textContent="رصيدك: "+arab(score)+" نقطة.";
+ document.getElementById("review").textContent="راجع الدرس وحاول من جديد، أنت تقدر! 💪";
 }
 function nextQ(){if(!answered)return;i++;if(i>=qs.length)finish();else render()}
 function finish(){
