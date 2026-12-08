@@ -42,6 +42,11 @@
   footer{position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:11px; color:rgba(255,255,255,.85); pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,.4);}
   #scorePop{position:absolute; font-size:26px; font-weight:900; color:var(--oman-green); opacity:0; pointer-events:none; text-shadow:0 2px 4px rgba(0,0,0,.3);}
   @media (max-width:380px){ #qText{font-size:17px;} .choice{font-size:19px; padding:12px 6px;} }
+
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
 </style></head>
 <body>
 <div id="game" dir="rtl" lang="ar">
@@ -272,7 +277,7 @@ function prepare(){
   });
 }
 function paintLives(){ if(!livesPill)livesPill=document.getElementById('livesPill'); if(livesPill)livesPill.textContent='المحاولات: '+'❤️'.repeat(lives)+'🤍'.repeat(3-lives); }
-var state='menu', qi=0, score=0, streak=0;
+var state='menu', qi=0, score=0, streak=0, LB_t0=0;
 var speed=0, targetSpeed=0, dist=0, gust=0, shake=0;
 var panel=document.getElementById('panel'), qText=document.getElementById('qText'),
     choicesEl=document.getElementById('choices'), fb=document.getElementById('feedback'),
@@ -304,7 +309,8 @@ var WIN={
  "full": "🏆 القلعة بأمان يا حارسها الأمين!",
  "part": "🏰 انتهت المناوبة",
  "fullSub": "فتحت كل الأبراج! أتقنت الأعداد الأولية.",
- "partSub": "راجع الدرس وحاول من جديد، أنت تقدر! 💪"
+ "partSub": "راجع الدرس وحاول من جديد، أنت تقدر! 💪",
+ "praise": "أحسنت! برج آمن 🏰 "
 };
 var t=0,fish=[];
 for(var i=0;i<5;i++)fish.push({x:Math.random(),y:.3+Math.random()*.4,s:.5+Math.random()*.8,v:.0002+Math.random()*.0003});
@@ -349,7 +355,7 @@ function showQ(){
   choicesEl.innerHTML='';
   fb.textContent='';fb.className='';
   Q.opts.forEach(function(op,i){
-    var b=document.createElement('button');b.className='choice';b.textContent=op;
+    var b=document.createElement('button');b.className='choice';b.innerHTML=op;
     b.addEventListener('click',function(){answer(i,b);});
     choicesEl.appendChild(b);
   });
@@ -364,7 +370,7 @@ function answer(i,btn){
     btn.classList.add('correct');
     streak++; score+=10+(streak>=3?5:0);
     sndGood(); gust=1.4; targetSpeed=3.2;
-    fb.textContent=WIN.praise+Q.why; fb.className='good';
+    fb.innerHTML=(WIN.praise||'أحسنت! ')+Q.why; fb.className='good';
     scorePill.textContent='النقاط: '+ar(score);
     pop.style.opacity='1';pop.style.right=(W*.5-20)+'px';pop.style.top=(H*.45)+'px';
     pop.style.transition='none';pop.style.transform='translateY(0)';
@@ -373,9 +379,9 @@ function answer(i,btn){
     btn.classList.add('wrong');
     btns[Q.a].classList.add('correct');
     streak=0; sndBad(); shake=30; targetSpeed=0.3;
-    fb.textContent='الإجابة الصحيحة: '+Q.opts[Q.a]+' — '+Q.why; fb.className='bad';
+    fb.innerHTML='الإجابة الصحيحة: '+Q.opts[Q.a]+' — '+Q.why; fb.className='bad';
   }
-  if(i!==Q.a){lives--;paintLives();if(lives>0){fb.textContent+=(lives===2?' — تبقى محاولتان':' — تبقى محاولة واحدة');}}
+  if(i!==Q.a){lives--;paintLives();if(lives>0){fb.innerHTML+=(lives===2?' — تبقى محاولتان':' — تبقى محاولة واحدة');}}
   setTimeout(function(){ if(i!==Q.a&&lives<=0){gameOver();}else{next();} }, i===Q.a?1500:2600);
 }
 function next(){
@@ -394,6 +400,7 @@ function gameOver(){
     '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
   overlay.classList.remove('hidden');
   document.getElementById('againBtn').addEventListener('click',start);
+  if(window.LB)window.LB.finish(overlay.querySelector('.card'),score,Date.now()-LB_t0);
 }
 function finish(){
   panel.classList.add('hidden');
@@ -407,15 +414,17 @@ function finish(){
     '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
   overlay.classList.remove('hidden');
   document.getElementById('againBtn').addEventListener('click',start);
+  if(window.LB)window.LB.finish(overlay.querySelector('.card'),score,Date.now()-LB_t0);
 }
 function start(){
-  qi=0;score=0;streak=0;lives=3;prepare();paintLives();dist=0;gust=0;
+  qi=0;score=0;streak=0;lives=3;prepare();paintLives();dist=0;gust=0;LB_t0=Date.now();
   scorePill.textContent='النقاط: ٠';
   overlay.classList.add('hidden');
   paintRoute(); ac(); showQ();
 }
 paintLives();
 document.getElementById('startBtn').addEventListener('click',start);
+
 }
 
 startGame();
