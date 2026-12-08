@@ -25,7 +25,23 @@ h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
 .res .big{font-size:2.2rem;font-weight:bold;color:#007A3D}
 .foot{text-align:center;font-size:.85rem;color:#5A6B60;margin-top:14px}
 .hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
-.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style>
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
+
+.lb{margin-top:14px;border-top:1px dashed #cfe3e0;padding-top:10px}
+.lb-title{font-weight:800;text-align:center;margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.lb-table td,.lb-table th{padding:6px 4px;text-align:center;border-bottom:1px solid #eef4f2}
+.lb-me{background:#fff8e1;font-weight:700}
+.lb-rank{text-align:center;font-weight:800;color:#0f766e;margin:6px 0}
+.lb-note{text-align:center;color:#577;padding:8px}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid #bcd5d1;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+.lb-btn{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -42,17 +58,17 @@ var Q0=[
  {
   "q": "اكتب تحليل ١٤٤ إلى عوامل أولية باستخدام الأسس:",
   "opts": [
-   "٢٤ × ٣٢",
-   "٢٢ × ٣٤",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>⁴</sup></span>",
    "١٢ × ١٢",
-   "٢٣ × ٣٣"
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>³</sup></span>"
   ],
   "c": 0,
-  "why": "١٤٤ = ١٢ × ١٢ = (٢٢×٣) × (٢٢×٣) = ٢٤ × ٣٢.",
+  "why": "١٤٤ = ١٢ × ١٢ = (<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span>×٣) × (<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span>×٣) = <span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>.",
   "hint": "حلّل ١٢ أولًا."
  },
  {
-  "q": "ما قيمة ٢٥؟",
+  "q": "ما قيمة <span class=\"pow\"><span class=\"b\">٢</span><sup>⁵</sup></span>؟",
   "opts": [
    "٣٢",
    "١٠",
@@ -60,47 +76,47 @@ var Q0=[
    "١٦"
   ],
   "c": 0,
-  "why": "٢٥ = ٢ × ٢ × ٢ × ٢ × ٢ = ٣٢.",
+  "why": "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁵</sup></span> = ٢ × ٢ × ٢ × ٢ × ٢ = ٣٢.",
   "hint": "اضرب ٢ خمس مرات."
  },
  {
-  "q": "إذا كان ٥٤ = ٢ × ٣٣، و ٩٠ = ٢ × ٣٢ × ٥، فما ع.م.ك؟",
+  "q": "إذا كان ٥٤ = ٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>³</sup></span>، و ٩٠ = ٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> × ٥، فما ع.م.ك؟",
   "opts": [
-   "٢ × ٣٢ = ١٨",
+   "٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ١٨",
    "٢ × ٣ × ٥",
-   "٢ × ٣٣ × ٥",
-   "٣٢ = ٩"
+   "٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>³</sup></span> × ٥",
+   "<span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٩"
   ],
   "c": 0,
-  "why": "التكرار الأصغر للعوامل المشتركة: ٢ × ٣٢ = ١٨.",
+  "why": "التكرار الأصغر للعوامل المشتركة: ٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ١٨.",
   "hint": "خذ أصغر أس لكل عامل مشترك."
  },
  {
-  "q": "إذا كان ٨ = ٢٣، و ١٢ = ٢٢ × ٣، فما م.م.ص؟",
+  "q": "إذا كان ٨ = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span>، و ١٢ = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣، فما م.م.ص؟",
   "opts": [
-   "٢٣ × ٣ = ٢٤",
-   "٢٢ = ٤",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣ = ٢٤",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> = ٤",
    "٢ × ٣ = ٦",
-   "٢٣ = ٨"
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> = ٨"
   ],
   "c": 0,
-  "why": "أكبر أس لكل عامل: ٢٣ × ٣ = ٢٤.",
+  "why": "أكبر أس لكل عامل: <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣ = ٢٤.",
   "hint": "خذ أكبر أس لكل عامل."
  },
  {
   "q": "اكتب تحليل ٢٠٠ باستخدام الأسس:",
   "opts": [
-   "٢٣ × ٥٢",
-   "٢٢ × ٥٣",
-   "٢ × ٥٢",
-   "٢٤ × ٥"
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٥</span><sup>³</sup></span>",
+   "٢ × <span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> × ٥"
   ],
   "c": 0,
-  "why": "٢٠٠ = ٢ × ١٠٠ = ٢ × ٢٢ × ٥٢ = ٢٣ × ٥٢.",
+  "why": "٢٠٠ = ٢ × ١٠٠ = ٢ × <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span> = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span>.",
   "hint": "حلّل ١٠٠ أولًا."
  },
  {
-  "q": "أي خطأ ارتكبه الطالب: كتب ٣٢ = ٦؟",
+  "q": "أي خطأ ارتكبه الطالب: كتب <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٦؟",
   "opts": [
    "قرأ الأس ضربًا؛ الصواب ٣ × ٣ = ٩",
    "لا خطأ",
@@ -108,11 +124,11 @@ var Q0=[
    "جمع بدل الضرب"
   ],
   "c": 0,
-  "why": "الأس يعني تكرار الضرب: ٣٢ = ٣ × ٣ = ٩ وليس ٣ × ٢.",
+  "why": "الأس يعني تكرار الضرب: <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٣ × ٣ = ٩ وليس ٣ × ٢.",
   "hint": "الأس ليس ضربًا في العدد."
  },
  {
-  "q": "ما قيمة ٥٣؟",
+  "q": "ما قيمة <span class=\"pow\"><span class=\"b\">٥</span><sup>³</sup></span>؟",
   "opts": [
    "١٢٥",
    "١٥",
@@ -120,35 +136,35 @@ var Q0=[
    "٧٥"
   ],
   "c": 0,
-  "why": "٥٣ = ٥ × ٥ × ٥ = ١٢٥.",
+  "why": "<span class=\"pow\"><span class=\"b\">٥</span><sup>³</sup></span> = ٥ × ٥ × ٥ = ١٢٥.",
   "hint": "اضرب ٥ ثلاث مرات."
  },
  {
-  "q": "ع.م.ك للعددين ٢٤ (٢٣ × ٣) و ٣٦ (٢٢ × ٣٢) هو:",
+  "q": "ع.م.ك للعددين ٢٤ (<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣) و ٣٦ (<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>) هو:",
   "opts": [
-   "٢٢ × ٣ = ١٢",
-   "٢٣ × ٣٢",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣ = ١٢",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>",
    "٢ × ٣ = ٦",
-   "٢٣ × ٣"
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣"
   ],
   "c": 0,
-  "why": "التكرار الأصغر: ٢٢ × ٣ = ١٢.",
+  "why": "التكرار الأصغر: <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣ = ١٢.",
   "hint": "خذ أصغر أس للعوامل المشتركة."
  },
  {
-  "q": "م.م.ص للعددين ٩ (٣٢) و ١٢ (٢٢ × ٣) هو:",
+  "q": "م.م.ص للعددين ٩ (<span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>) و ١٢ (<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣) هو:",
   "opts": [
-   "٢٢ × ٣٢ = ٣٦",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٣٦",
    "٣ = ٣",
    "٢ × ٣ = ٦",
-   "٣٢ × ٢ = ١٨"
+   "<span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> × ٢ = ١٨"
   ],
   "c": 0,
-  "why": "أكبر أس لكل عامل: ٢٢ × ٣٢ = ٣٦.",
+  "why": "أكبر أس لكل عامل: <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٣٦.",
   "hint": "خذ أكبر أس لكل عامل."
  },
  {
-  "q": "اكتب ٧٢ ÷ ٢٤ باستخدام التحليل (٧٢ = ٢٣ × ٣٢، ٢٤ = ٢٣ × ٣):",
+  "q": "اكتب ٧٢ ÷ ٢٤ باستخدام التحليل (٧٢ = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>، ٢٤ = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣):",
   "opts": [
    "٣",
    "٦",
@@ -156,23 +172,23 @@ var Q0=[
    "٢"
   ],
   "c": 0,
-  "why": "٧٢ ÷ ٢٤ = ٣ (يحذف ٢٣ × ٣ من البسط والمقام).",
+  "why": "٧٢ ÷ ٢٤ = ٣ (يحذف <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣ من البسط والمقام).",
   "hint": "القسمة تحذف العوامل المشتركة."
  },
  {
   "q": "اكتب تحليل ٦٤ باستخدام الأسس:",
   "opts": [
-   "٢٦",
-   "٢٥",
-   "٤٣",
-   "٢ × ٣٢"
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁶</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁵</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٤</span><sup>³</sup></span>",
+   "٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>"
   ],
   "c": 0,
-  "why": "٦٤ = ٢ × ٢ × ٢ × ٢ × ٢ × ٢ = ٢٦.",
+  "why": "٦٤ = ٢ × ٢ × ٢ × ٢ × ٢ × ٢ = <span class=\"pow\"><span class=\"b\">٢</span><sup>⁶</sup></span>.",
   "hint": "اقسم على ٢ باستمرار."
  },
  {
-  "q": "مكعب حجمه ٢٧ سم٣. ما طول ضلعه؟ (الحجم = الضلع³)",
+  "q": "مكعب حجمه ٢٧ <span class=\"pow\"><span class=\"b\">سم</span><sup>³</sup></span>. ما طول ضلعه؟ (الحجم = <span class=\"pow\"><span class=\"b\">الضلع</span><sup>³</sup></span>)",
   "opts": [
    "٣ سم",
    "٩ سم",
@@ -180,11 +196,11 @@ var Q0=[
    "٢٧ سم"
   ],
   "c": 0,
-  "why": "٣٣ = ٢٧؛ إذن الضلع ٣ سم.",
+  "why": "<span class=\"pow\"><span class=\"b\">٣</span><sup>³</sup></span> = ٢٧؛ إذن الضلع ٣ سم.",
   "hint": "ما العدد الذي مكعبه ٢٧؟"
  }
 ];
-var Q=[],i=0,score=0;
+var Q=[],i=0,score=0,LB_t0=Date.now();
 var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
 function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
 function prepare(){
@@ -216,14 +232,14 @@ function show(){
     var pick=Number(b.getAttribute('data-k'));
     for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(Number(btns[j].getAttribute('data-k'))===q.c)btns[j].className='opt ok'}
     var fb=el('fb');
-    if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.textContent='إجابة صحيحة! '+q.why}
-    else{b.className='opt bad';fb.className='fb bad';fb.textContent='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
+    if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.innerHTML='إجابة صحيحة! '+q.why}
+    else{b.className='opt bad';fb.className='fb bad';fb.innerHTML='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
     el('sc').textContent='النقاط: '+arab(score);
     el('pb').style.width=((i+1)/Q.length*100)+'%';
     el('nextbtn').disabled=false;
   })})(btns[k])}
   var hb=el('hintbtn');
-  if(hb)hb.addEventListener('click',function(){var x=el('hintbox');x.style.display='block';x.textContent=q.hint;hb.disabled=true;});
+  if(hb)hb.addEventListener('click',function(){var x=el('hintbox');x.style.display='block';x.innerHTML=q.hint;hb.disabled=true;});
   el('nextbtn').addEventListener('click',function(){i++;show()});
 }
 function finish(){
@@ -232,11 +248,13 @@ function finish(){
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
   el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;LB_t0=Date.now();show()});
+  if(window.LB)window.LB.finish(el('main').querySelector('.res'),score,Date.now()-LB_t0);
 }
 prepare();
 show();
 }
+
 
 initQuiz(document.querySelector('.wrap'));
 </script>
