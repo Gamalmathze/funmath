@@ -33,14 +33,25 @@ h1{font-size:1.2rem;text-align:center;color:#0b6b57;margin:6px 0}
 <script>
 
 function initQuiz(rootEl){
-var Q=[{"q": "صنّف العدد ٢٤:", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٤ ويقبل القسمة على ٢ دون باقٍ.", "hint": "انظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٥٧:", "opts": ["زوجي", "فردي"], "c": 1, "why": "رقم آحاده ٧ ولا يقبل القسمة على ٢ دون باقٍ.", "hint": "انظر إلى رقم الآحاد."}, {"q": "رقم آحاد العدد الزوجي يكون:", "opts": ["١ أو ٣ أو ٥ أو ٧ أو ٩", "٠ أو ٢ أو ٤ أو ٦ أو ٨", "٠ فقط", "أي رقم"], "c": 1, "why": "العدد الزوجي يقبل القسمة على ٢ ورقم آحاده ٠ أو ٢ أو ٤ أو ٦ أو ٨.", "hint": "تذكر الأعداد: ٢، ٤، ٦، ٨، ١٠..."}, {"q": "هل ٤٧٨٦ زوجي أم فردي؟", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٦ ويقبل القسمة على ٢، فهو زوجي.", "hint": "يكفي النظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٦٣٧:", "opts": ["زوجي", "فردي"], "c": 1, "why": "رقم آحاده ٧، فهو فردي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٩٠٠:", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٠، فهو زوجي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "فردي + فردي =", "opts": ["فردي", "زوجي"], "c": 1, "why": "مجموع عددين فرديين زوجي، مثل ٩ + ٧ = ١٦.", "hint": "جرّب بمثال: ٩ + ٧."}, {"q": "زوجي + زوجي =", "opts": ["فردي", "زوجي"], "c": 1, "why": "مجموع عددين زوجيين زوجي، مثل ٤ + ٨ = ١٢.", "hint": "جرّب بمثال: ٤ + ٨."}, {"q": "صنّف العدد ١٢٥:", "opts": ["زوجي", "فردي"], "c": 1, "why": "رقم آحاده ٥، فهو فردي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٧٣٠:", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٠، فهو زوجي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "زوجي + فردي =", "opts": ["فردي", "زوجي"], "c": 0, "why": "مجموع عدد زوجي وعدد فردي فردي، مثل ٤ + ٧ = ١١.", "hint": "جرّب بمثال: ٤ + ٧."}, {"q": "فردي × فردي =", "opts": ["فردي", "زوجي"], "c": 0, "why": "حاصل ضرب عددين فرديين فردي، مثل ٣ × ٥ = ١٥.", "hint": "جرّب بمثال: ٣ × ٥."}];
-var i=0,score=0;
+var Q0=[{"q": "صنّف العدد ٢٤:", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٤ ويقبل القسمة على ٢ دون باقٍ.", "hint": "انظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٥٧:", "opts": ["زوجي", "فردي"], "c": 1, "why": "رقم آحاده ٧ ولا يقبل القسمة على ٢ دون باقٍ.", "hint": "انظر إلى رقم الآحاد."}, {"q": "رقم آحاد العدد الزوجي يكون:", "opts": ["١ أو ٣ أو ٥ أو ٧ أو ٩", "٠ أو ٢ أو ٤ أو ٦ أو ٨", "٠ فقط", "أي رقم"], "c": 1, "why": "العدد الزوجي يقبل القسمة على ٢ ورقم آحاده ٠ أو ٢ أو ٤ أو ٦ أو ٨.", "hint": "تذكر الأعداد: ٢، ٤، ٦، ٨، ١٠..."}, {"q": "هل ٤٧٨٦ زوجي أم فردي؟", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٦ ويقبل القسمة على ٢، فهو زوجي.", "hint": "يكفي النظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٦٣٧:", "opts": ["زوجي", "فردي"], "c": 1, "why": "رقم آحاده ٧، فهو فردي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٩٠٠:", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٠، فهو زوجي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "فردي + فردي =", "opts": ["فردي", "زوجي"], "c": 1, "why": "مجموع عددين فرديين زوجي، مثل ٩ + ٧ = ١٦.", "hint": "جرّب بمثال: ٩ + ٧."}, {"q": "زوجي + زوجي =", "opts": ["فردي", "زوجي"], "c": 1, "why": "مجموع عددين زوجيين زوجي، مثل ٤ + ٨ = ١٢.", "hint": "جرّب بمثال: ٤ + ٨."}, {"q": "صنّف العدد ١٢٥:", "opts": ["زوجي", "فردي"], "c": 1, "why": "رقم آحاده ٥، فهو فردي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "صنّف العدد ٧٣٠:", "opts": ["زوجي", "فردي"], "c": 0, "why": "رقم آحاده ٠، فهو زوجي.", "hint": "انظر إلى رقم الآحاد."}, {"q": "زوجي + فردي =", "opts": ["فردي", "زوجي"], "c": 0, "why": "مجموع عدد زوجي وعدد فردي فردي، مثل ٤ + ٧ = ١١.", "hint": "جرّب بمثال: ٤ + ٧."}, {"q": "فردي × فردي =", "opts": ["فردي", "زوجي"], "c": 0, "why": "حاصل ضرب عددين فرديين فردي، مثل ٣ × ٥ = ١٥.", "hint": "جرّب بمثال: ٣ × ٥."}];
+var Q=[],i=0,score=0;
+var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function prepare(){
+  Q=shuf(Q0.slice()).map(function(q){
+    var ord=shuf(q.opts.map(function(_,k){return k;}));
+    var nq={};for(var key in q)nq[key]=q[key];
+    nq.opts=ord.map(function(k){return q.opts[k];});
+    nq.c=ord.indexOf(q.c);
+    return nq;
+  });
+}
 function el(id){return rootEl.querySelector('#'+id)}
 function show(){
   if(i>=Q.length){finish();return}
   var q=Q[i];
-  el('qn').textContent='السؤال '+(i+1)+' من '+Q.length;
-  el('sc').textContent='النقاط: '+score;
+  el('qn').textContent='السؤال '+arab(i+1)+' من '+arab(Q.length);
+  el('sc').textContent='النقاط: '+arab(score);
   el('pb').style.width=((i)/Q.length*100)+'%';
   var h='<div class="q">'+q.q+'</div><div class="opts">';
   for(var k=0;k<q.opts.length;k++){h+='<button class="opt" type="button" data-k="'+k+'">'+q.opts[k]+'</button>'}
@@ -57,7 +68,7 @@ function show(){
     var fb=el('fb');
     if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.textContent='إجابة صحيحة! '+q.why}
     else{b.className='opt bad';fb.className='fb bad';fb.textContent='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
-    el('sc').textContent='النقاط: '+score;
+    el('sc').textContent='النقاط: '+arab(score);
     el('pb').style.width=((i+1)/Q.length*100)+'%';
     el('nextbtn').disabled=false;
   })})(btns[k])}
@@ -70,9 +81,10 @@ function finish(){
   el('pb').style.width='100%';
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
-  el('main').innerHTML='<div class="res"><div class="big">'+score+' / '+Q.length+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){i=0;score=0;show()});
+  el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
 }
+prepare();
 show();
 }
 
