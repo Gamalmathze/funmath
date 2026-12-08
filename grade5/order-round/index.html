@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدرس (٢-١): ترتيب الأعداد ومقارنتها وتقريبها — درس تفاعلي</title>
+<style>
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --surface-alt:#f2f6f0;
+  --primary:#007A3D; --primary-dark:#01572B; --primary-light:#e2f2e8;
+  --accent:#C8102E; --accent-light:#fbe7ea;
+  --success:#007A3D; --success-light:#d9efe2;
+  --danger:#C8102E; --danger-light:#fbe7ea;
+  --info:#1B6E8C; --info-light:#e3f1f6;
+  --text:#1e293b; --text-muted:#475569; --border:#cbd5e1;
+  --radius:14px; --shadow:0 6px 20px rgba(1,87,43,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;font-weight:700;line-height:1.1;font-size:.95em}
+.frac>.num{border-bottom:2px solid currentColor;padding:0 5px 2px;text-align:center}
+.frac>.den{padding:2px 5px 0;text-align:center}
+.topbar{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:50;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem}
+.brand-badge{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-size:.82rem}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
+.top-btn:hover{background:rgba(255,255,255,.25)}
+.teacher-btn{background:var(--accent);border-color:var(--accent)}
+.progress-wrap{padding:8px 18px 0;background:var(--bg)}
+.progress-meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-muted);margin-bottom:4px}
+.progress-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:8%;transition:width .4s}
+.nav-pills{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;background:var(--bg)}
+.nav-pill{border:1px solid var(--border);background:#fff;color:var(--text-muted);border-radius:999px;padding:4px 12px;font-size:.78rem;cursor:pointer}
+.nav-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.nav-pill.done{background:var(--primary-light);color:var(--primary-dark);border-color:var(--primary)}
+.nav-pill:disabled{opacity:.45;cursor:not-allowed}
+.container{flex:1;max-width:860px;width:100%;margin:0 auto;padding:16px 18px 40px}
+.screen{display:none;animation:fadeIn .3s}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.card h2{color:var(--primary-dark);font-size:1.25rem;margin-bottom:10px}
+.card h3{color:var(--primary);font-size:1.05rem;margin:12px 0 6px}
+.cover-hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:var(--radius);padding:28px 22px;text-align:center;margin-bottom:16px;box-shadow:var(--shadow)}
+.cover-hero .tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 14px;border-radius:999px;font-size:.8rem;margin-bottom:10px}
+.cover-hero h1{font-size:1.5rem;margin-bottom:6px}
+.cover-hero p{opacity:.92;font-size:.95rem}
+.cover-hero .author{margin-top:12px;font-size:.85rem;background:rgba(255,255,255,.14);display:inline-block;padding:4px 14px;border-radius:999px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 16px}
+.meta-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.meta-box strong{display:block;color:var(--primary-dark);font-size:.88rem;margin-bottom:2px}
+.meta-box span{font-size:.83rem;color:var(--text-muted)}
+.q-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0}
+.options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:8px}
+.opt-btn{background:#fff;border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;cursor:pointer;text-align:center;transition:.15s;font-family:inherit}
+.opt-btn:hover{border-color:var(--primary)}
+.opt-btn.selected{border-color:var(--info);background:var(--info-light)}
+.opt-btn.correct{border-color:var(--success);background:var(--success-light);color:var(--primary-dark);font-weight:700}
+.opt-btn.wrong{border-color:var(--danger);background:var(--danger-light)}
+.opt-btn:disabled{opacity:.7;cursor:default}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.9rem}
+.feedback.show{display:block}
+.feedback.ok{background:var(--success-light);color:var(--primary-dark);border:1px solid var(--success)}
+.feedback.err{background:var(--danger-light);color:#7f1d1d;border:1px solid var(--danger)}
+.feedback.hint{background:var(--info-light);color:#0c4a6e;border:1px solid var(--info)}
+.btn{border:none;border-radius:10px;padding:11px 22px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover:not(:disabled){filter:brightness(1.1)}
+.btn-outline{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+.btn-sm{padding:7px 14px;font-size:.85rem}
+.flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.input-field{width:100%;max-width:340px;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:.95rem;font-family:inherit}
+.input-field:focus,.inline-input:focus{outline:none;border-color:var(--primary)}
+.inline-input{width:110px;padding:7px 10px;border:2px solid var(--border);border-radius:8px;font-size:.95rem;text-align:center;font-family:inherit}
+.idea-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.idea-tab{border:2px solid var(--border);background:#fff;border-radius:10px;padding:8px 14px;font-size:.88rem;cursor:pointer;font-family:inherit}
+.idea-tab.active{border-color:var(--primary);background:var(--primary-light);font-weight:700;color:var(--primary-dark)}
+.idea-tab.done{border-color:var(--success);background:var(--success-light)}
+.idea-tab:disabled{opacity:.45;cursor:not-allowed}
+.step{display:none;background:#fff;border-right:4px solid var(--primary);border-radius:10px;padding:10px 14px;margin:8px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.step.visible{display:block;animation:fadeIn .3s}
+.step-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+.step-table th,.step-table td{border:1px solid var(--border);padding:6px 8px;text-align:center}
+.step-table th{background:var(--primary-light);color:var(--primary-dark)}
+.game-stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+.game-stats span{background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:4px 12px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.stat-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat-num{font-size:1.3rem;font-weight:700;color:var(--primary-dark)}
+.stat-lbl{font-size:.78rem;color:var(--text-muted)}
+.quiz-result{border-radius:12px;padding:16px;text-align:center;margin-top:12px;font-size:1.05rem;font-weight:700}
+.rating-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+footer.site-footer{background:var(--primary-dark);color:#fff;text-align:center;padding:14px 18px;font-size:.85rem;line-height:1.9}
+footer.site-footer .phone{direction:ltr;display:inline-block;font-weight:700}
+@media(max-width:600px){.cover-hero h1{font-size:1.2rem}.options-grid{grid-template-columns:1fr 1fr}.container{padding:12px 12px 30px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span>استوديو الرياضيات التفاعلي</span><span class="brand-badge">الصف الخامس الأساسي • الدرس ٢-١</span></div>
+  <div class="top-actions">
+    <span id="studentHeaderName" style="font-size:.86rem;opacity:.9;"></span>
+    <button class="top-btn" id="soundToggleBtn" onclick="toggleSound()">الصوت: مفعّل</button>
+  </div>
+</header>
+<div class="progress-wrap">
+  <div class="progress-meta"><span id="progressLabel"></span><span id="progressPct"></span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<nav class="nav-pills" id="navPills"></nav>
+<main class="container">
+
+<section class="screen active" id="screen-cover">
+  <div class="cover-hero">
+    <div class="tag">استوديو الرياضيات التفاعلي • سلطنة عُمان</div>
+    <h1>الدرس (٢-١): ترتيب الأعداد ومقارنتها وتقريبها</h1>
+    <p>الوحدة الأولى: الأعداد الكاملة — الصف الخامس الأساسي</p>
+    <div class="author">إعداد الأستاذ/ جمال زيد</div>
+  </div>
+  <div class="card">
+    <h2>أهداف التعلم (أنا أستطيع...)</h2>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>المقارنة</strong><span>أقارن بين عددين ابتداءً من أكبر منزلة وأضع العلامة المناسبة < أو >.</span></div><div class="meta-box"><strong>الترتيب</strong><span>أرتب مجموعة أعداد من الأصغر إلى الأكبر وبالعكس.</span></div><div class="meta-box"><strong>التقريب</strong><span>أقرب عددًا إلى أقرب عشرة أو مئة أو ألف.</span></div><div class="meta-box"><strong>الزمن المقدر</strong><span>حصة تفاعلية صفية + تطبيق ذاتي.</span></div>
+    </div>
+    <div class="q-box">
+      <label for="studentNameInput" style="display:block;font-weight:700;margin-bottom:8px;">اكتب اسمك الثلاثي ليظهر في ملف إنجازك:</label>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <input type="text" id="studentNameInput" class="input-field" placeholder="اكتب اسمك هنا">
+        <button class="btn btn-primary" onclick="startLesson()">ابدأ الدرس الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-hook">
+  <div class="card">
+    <h2>التهيئة والتحفيز</h2>
+    <p>في مهرجان مسقط للتسوق حضر اليوم الأول ٤٥٢٧ زائرًا، واليوم الثاني ٤٥٧٢ زائرًا.</p>
+    <div class="q-box">
+      <p style="font-weight:700;">أي اليومين كان أكثر حضورًا؟</p>
+      <div class="options-grid" id="hookOptions">
+        <button class="opt-btn" onclick="answerHook(0)">اليوم الأول (٤٥٢٧)</button><button class="opt-btn" onclick="answerHook(1)">اليوم الثاني (٤٥٧٢)</button><button class="opt-btn" onclick="answerHook(2)">متساويان</button><button class="opt-btn" onclick="answerHook(3)">لا يمكن التحديد</button>
+      </div>
+      <div class="feedback" id="hookFeedback"></div>
+    </div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('cover')">رجوع</button>
+      <button class="btn btn-primary" id="hookNextBtn" disabled onclick="goScreen('pretest')">التالي: التعلم القبلي</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-pretest">
+  <div class="card">
+    <h2>التعلم القبلي: ماذا أتذكر؟</h2>
+    <p>أسئلة سريعة من دروس سابقة تحتاجها اليوم. أجب ثم اقرأ التغذية الراجعة.</p>
+    <div id="pretestContainer"></div>
+    <p id="pretestSummary" style="font-weight:700;color:var(--primary-dark);"></p>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('hook')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('learn')">التالي: بناء المفهوم</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-learn">
+  <div class="card">
+    <h2>بناء المفهوم خطوة بخطوة</h2>
+    <p>اقرأ كل فكرة، اعرض خطواتها بالترتيب، ثم أجب عن سؤال التحقق لفتح الفكرة التالية.</p>
+    <div class="idea-tabs" id="ideaTabs"></div>
+    <div id="ideaContent"></div>
+  </div>
+</section>
+
+<section class="screen" id="screen-errors">
+  <div class="card">
+    <h2>أخطاء شائعة: كن أذكى من الخطأ!</h2>
+    <p>في كل تنبيه اختر التصحيح السليم.</p>
+    <div id="errorsContainer"></div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('learn')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('guided')">التالي: تدريب موجه</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-guided">
+  <div class="card">
+    <h2>تدريب موجه (مع التلميحات)</h2>
+    <div id="guidedContainer"></div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('errors')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('independent')">التالي: تدريب مستقل</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-independent">
+  <div class="card">
+    <h2>تدريب مستقل: وحدك الآن!</h2>
+    <div id="independentContainer"></div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('guided')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('game')">التالي: اللعبة</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-game">
+  <div class="card">
+    <h2>اللعبة: تحدي المراحل الثلاث</h2>
+    <div class="game-stats">
+      <span>المستوى: <b id="gameLevelLabel">١ من ٣</b></span>
+      <span>النقاط: <b id="gameScoreLabel">٠</b></span>
+      <span>السلسلة: <b id="gameStreakLabel">٠</b></span>
+    </div>
+    <div id="gameBoard"></div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('independent')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('differentiation')">التالي: التفريد</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-differentiation">
+  <div class="card">
+    <h2>التفريد: مسارك الخاص</h2>
+    <p id="diffRecommendText" style="font-weight:700;color:var(--primary-dark);"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button class="btn btn-outline btn-sm" onclick="selectDiffTrack('support')">مسار الدعم</button>
+      <button class="btn btn-outline btn-sm" onclick="selectDiffTrack('challenge')">مسار التحدي</button>
+    </div>
+    <div id="diffContainer"></div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('game')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('closing')">التالي: الختامي</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-closing">
+  <div class="card">
+    <h2>المهمة الختامية</h2>
+    <div class="q-box">
+      <p style="font-weight:700;">حضر مهرجان مسقط ٤٧٦٣ زائرًا في يوم واحد. قرّب عدد الزائرين:</p>
+      <p>إلى أقرب مئة = <input type='text' id='close-0' class='inline-input' placeholder='؟'> &nbsp; | &nbsp; إلى أقرب ألف = <input type='text' id='close-1' class='inline-input' placeholder='؟'></p>
+      <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="checkClosing()">تحقق</button>
+      <div class="feedback" id="closingFeedback"></div>
+    </div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('differentiation')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('quiz')">التالي: الاختبار</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-quiz">
+  <div class="card">
+    <h2>الاختبار: ١٠ أسئلة</h2>
+    <p>اختر إجابة كل سؤال ثم اضغط «سلّم الاختبار». يمكنك إعادة الاختبار.</p>
+    <div id="quizContainer"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-primary" id="submitQuizBtn" onclick="submitQuiz()">سلّم الاختبار</button>
+      <button class="btn btn-outline" id="retryQuizBtn" onclick="resetQuiz()">إعادة الاختبار</button>
+    </div>
+    <div id="quizResultBox"></div>
+    <div class="flex-between">
+      <button class="btn btn-outline" onclick="goScreen('closing')">رجوع</button>
+      <button class="btn btn-primary" onclick="goScreen('exit')">التالي: بطاقة الخروج</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-exit">
+  <div class="card">
+    <h2>بطاقة الخروج</h2>
+    <div class="q-box">
+      <p style="font-weight:700;">١) بكلماتك: ما الفكرة الأساسية التي تعلمتها اليوم؟</p>
+      <input type="text" id="exitMainIdea" class="input-field" style="max-width:100%;" placeholder="اكتب الفكرة الأساسية هنا">
+    </div>
+    <div class="q-box">
+      <p style="font-weight:700;">٢) تطبيق سريع: قرّب العدد ٨٣٦٥ إلى أقرب مئة</p>
+      <input type="text" id="exitAppInput" class="inline-input" placeholder="؟">
+    </div>
+    <div class="q-box">
+      <p style="font-weight:700;">٣) كيف تقيّم فهمك للدرس؟</p>
+      <div class="rating-opts" id="exitRatingOpts">
+        <button class="opt-btn" data-r="ممتاز" onclick="setExitRating('ممتاز')">ممتاز 😃</button>
+        <button class="opt-btn" data-r="جيد" onclick="setExitRating('جيد')">جيد 🙂</button>
+        <button class="opt-btn" data-r="أحتاج مراجعة" onclick="setExitRating('أحتاج مراجعة')">أحتاج مراجعة 🤔</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveExitTicket()">احفظ بطاقة الخروج</button>
+    <div class="feedback" id="exitFeedback"></div>
+  </div>
+</section>
+
+<section class="screen" id="screen-teacher">
+  <div class="card">
+    <h2>لوحة تحكم المعلم</h2>
+    <p style="font-size:.85rem;color:var(--text-muted);">ملخص فوري لأداء الطالب على هذا الجهاز.</p>
+    <div class="stat-grid" id="teacherStatsGrid"></div>
+    <div id="teacherSkillReport"></div>
+    <button class="btn btn-accent btn-sm" onclick="resetAll()">إعادة الدرس من البداية</button>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  إعداد الأستاذ/ جمال زيد — للتواصل والاستفسار: <span class="phone">٩٢٦٤٩٢٥٨</span><br>
+  درس تفاعلي لمقرر الرياضيات — الصف الخامس الأساسي • الفصل الدراسي الأول • سلطنة عُمان
+</footer>
+
+<script>
+const L = {"id": "g5-02-order-round", "grade_ar": "الصف الخامس الأساسي", "lesson_no": "٢-١", "title": "الدرس (٢-١): ترتيب الأعداد ومقارنتها وتقريبها", "unit": "الوحدة الأولى: الأعداد الكاملة", "storage": "oman_math_5_1_2_v1", "defaultName": "طالب الصف الخامس", "objectives": [["المقارنة", "أقارن بين عددين ابتداءً من أكبر منزلة وأضع العلامة المناسبة < أو >."], ["الترتيب", "أرتب مجموعة أعداد من الأصغر إلى الأكبر وبالعكس."], ["التقريب", "أقرب عددًا إلى أقرب عشرة أو مئة أو ألف."], ["الزمن المقدر", "حصة تفاعلية صفية + تطبيق ذاتي."]], "hook": {"intro": "في مهرجان مسقط للتسوق حضر اليوم الأول ٤٥٢٧ زائرًا، واليوم الثاني ٤٥٧٢ زائرًا.", "q": "أي اليومين كان أكثر حضورًا؟", "opts": ["اليوم الأول (٤٥٢٧)", "اليوم الثاني (٤٥٧٢)", "متساويان", "لا يمكن التحديد"], "ans": 1, "ok": "أحسنت! ٤٥٧٢ > ٤٥٢٧ لأن أول اختلاف في العشرات: ٧ أكبر من ٢. هذا هو موضوع درسنا: <strong>المقارنة والترتيب والتقريب</strong>.", "hint": "تلميح: قارن من أكبر منزلة (الألوف) ثم انتقل يمينًا حتى تجد رقمين مختلفين."}, "pretest": [{"skill": "قيمة الرقم", "q": "ما قيمة الرقم ٤ في العدد ٤٧٦٣؟", "opts": ["٤", "٤٠", "٤٠٠", "٤٠٠٠"], "ans": 3, "hint": "٤ في منزلة الألوف.", "exp": "صحيح! ٤ في الألوف فقيمته ٤٠٠٠."}, {"skill": "أكبر منزلة", "q": "ما أكبر منزلة في العدد ٥٢٣٤٧؟", "opts": ["الآحاد", "المئات", "آحاد الألوف", "عشرات الألوف"], "ans": 3, "hint": "عدد من ٥ أرقام؛ أكبر منزلة هي الخامسة من اليمين.", "exp": "أحسنت! أكبر منزلة هي عشرات الألوف."}, {"skill": "المقارنة البسيطة", "q": "أي العددين أكبر: ٨٩٩ أم ٩٠١؟", "opts": ["٨٩٩", "٩٠١", "متساويان"], "ans": 1, "hint": "قارن رقم المئات: ٨ أم ٩.", "exp": "ممتاز! ٩٠١ أكبر لأن ٩ مئات أكبر من ٨ مئات."}, {"skill": "المنازل", "q": "ما رقم الآحاد في العدد ٤٧٦٣؟", "opts": ["٤", "٧", "٦", "٣"], "ans": 3, "hint": "الآحاد أول منزلة من اليمين.", "exp": "رائع! رقم الآحاد هو ٣."}, {"skill": "المقارنة", "q": "أي عدد أكبر من ٥٠٠٠؟", "opts": ["٤٩٩٩", "٥٠٠١", "٥٠٠٠", "٤٩٩٨"], "ans": 1, "hint": "ابحث عن عدد يتجاوز الخمسة آلاف.", "exp": "ممتاز! ٥٠٠١ أكبر من ٥٠٠٠."}], "ideas": [{"title": "المقارنة من أكبر منزلة", "steps": ["للمقارنة بين عددين نبدأ من <strong>أكبر منزلة</strong> (أقصى اليسار). إذا تساوى الرقمان ننتقل إلى المنزلة التالية.", "قارن ٥٢٣٤٧ و ٥٢٤٣٧: عشرات الألوف متساوية (٥)، وآحاد الألوف متساوية (٢)، وأول اختلاف في المئات: ٣ أقل من ٤.", "إذن ٥٢٣٤٧ < ٥٢٤٣٧. تذكر: فتحة العلامة دائمًا نحو العدد الأكبر."], "check": {"type": "mcq", "q": "ضع العلامة المناسبة: ٤٥٧٢ ☐ ٤٥٢٧", "opts": [">", "<", "="], "ans": 0, "hint": "الألوف والمئات متساوية؛ انظر إلى العشرات: ٧ أم ٢.", "exp": "٤٥٧٢ > ٤٥٢٧ لأن ٧ عشرات أكبر من ٢ عشرات."}}, {"title": "ترتيب مجموعة أعداد", "steps": ["لترتيب عدة أعداد نقارنها بالطريقة نفسها: نبدأ من أكبر منزلة في كل عدد.", "رتب: ٥٢٣٤ ، ٥٣٤٢ ، ٥٤٢٣ ، ٥٢٤٣. كلها تبدأ بـ ٥ في الألوف، فنقارن المئات: ٢ و٢ و٣ و٤.", "من الأصغر إلى الأكبر: ٥٢٣٤ < ٥٢٤٣ < ٥٣٤٢ < ٥٤٢٣."], "check": {"type": "num", "q": "اكتب أصغر عدد في المجموعة: ٧٠٢٣١ ، ٧٢٠١٣ ، ٧٠١٢٣", "ans": "70123", "hint": "كلها تبدأ بـ ٧؛ قارن منزلة آحاد الألوف: ٠ أم ٢ أم ٠، ثم أكمل.", "exp": "٧٠١٢٣ أصغرها؛ قارن المئات عند تساوي الألوف: ١ أقل من ٢."}}, {"title": "التقريب لأقرب عشرة ومئة", "steps": ["قاعدة التقريب: ننظر إلى الرقم الذي يمين منزلة التقريب مباشرة. إذا كان <strong>٥ أو أكثر</strong> نزيد رقم المنزلة واحدًا، وإذا كان <strong>أقل من ٥</strong> يبقى كما هو.", "ثم نجعل كل الأرقام التي يمين منزلة التقريب أصفارًا.", "مثال: ٤٧٦٣ لأقرب عشرة: الآحاد ٣ (أقل من ٥) → ٤٧٦٠. ولأقرب مئة: العشرات ٦ (٥ أو أكثر) → ٤٨٠٠."], "check": {"type": "num", "q": "قرّب العدد ٦٧٥٢ إلى أقرب مئة", "ans": "6800", "hint": "انظر إلى رقم العشرات: ٥، إذن نزيد المئات واحدًا.", "exp": "العشرات ٥، فنزيد: ٦٧٥٢ ≈ ٦٨٠٠."}}, {"title": "التقريب لأقرب ألف", "steps": ["لأقرب ألف ننظر إلى رقم المئات: ٥ أو أكثر نزيد الألوف، وأقل من ٥ تبقى الألوف كما هي، ثم نصفر المئات والعشرات والآحاد.", "مثال: ٤٧٦٣ لأقرب ألف: المئات ٧ (٥ أو أكثر) → ٥٠٠٠.", "انتبه: العدد نفسه يعطي نواتج مختلفة حسب منزلة التقريب: ٤٧٦٣ ≈ ٤٧٦٠ (عشرة) و ٤٨٠٠ (مئة) و ٥٠٠٠ (ألف)."], "check": {"type": "num", "q": "قرّب العدد ٢٨٤٥٠ إلى أقرب ألف", "ans": "28000", "hint": "انظر إلى رقم المئات: ٤ أقل من ٥.", "exp": "المئات ٤ أقل من ٥، فتبقى الألوف: ٢٨٤٥٠ ≈ ٢٨٠٠٠."}}], "errors": [{"q": "قال طالب: «أقارن من اليمين لأنها أسهل». ما التصحيح؟", "opts": ["صحيح", "خطأ: المقارنة تبدأ دائمًا من أكبر منزلة من اليسار"], "ans": 1, "exp": "البدء من اليمين يعطي نتيجة خاطئة؛ أكبر منزلة هي التي تحسم المقارنة أولًا."}, {"q": "قالت مريم: «٤٤٩٩ مقربًا إلى أقرب ألف يساوي ٥٠٠٠». ما التصحيح؟", "opts": ["صحيح", "خطأ: الناتج ٤٠٠٠ لأن رقم المئات ٤ أقل من ٥"], "ans": 1, "exp": "عند التقريب لأقرب ألف ننظر إلى المئات: ٤ أقل من ٥ فتبقى الألوف كما هي."}, {"q": "قال سالم: «٦٧٥٢ مقربًا لأقرب مئة يساوي ٦٨٥٢». ما التصحيح؟", "opts": ["صحيح", "خطأ: الناتج ٦٨٠٠، ويجب تصفير العشرات والآحاد"], "ans": 1, "exp": "بعد زيادة رقم المئات نجعل ما يمينها أصفارًا: ٦٨٠٠."}], "guided": [{"q": "قرّب العدد ٣٧٦٤ إلى أقرب عشرة", "ans": "3760", "hint": "انظر إلى الآحاد: ٤ أقل من ٥."}, {"q": "قرّب العدد ٣٧٦٤ إلى أقرب مئة", "ans": "3800", "hint": "انظر إلى العشرات: ٦ (٥ أو أكثر)."}, {"q": "قرّب العدد ٣٧٦٤ إلى أقرب ألف", "ans": "4000", "hint": "انظر إلى المئات: ٧ (٥ أو أكثر)."}, {"q": "اكتب أصغر عدد: ٨٧٥٣٤ ، ٨٧٥٤٣ ، ٨٧٤٥٣", "ans": "87453", "hint": "قارن المئات: ٥ و٥ و٤."}, {"q": "قرّب العدد ٩٩٥٠ إلى أقرب ألف", "ans": "10000", "hint": "المئات ٩ (٥ أو أكثر) فنزيد الألوف: ٩ + ١ = ١٠ آلاف."}], "ind": [{"q": "قرّب العدد ٥٢٣٧ إلى أقرب مئة", "ans": "5200", "exp": "العشرات ٣ أقل من ٥، فتبقى المئات: ٥٢٠٠."}, {"q": "قرّب العدد ٢٤٤٩٩ إلى أقرب ألف", "ans": "24000", "exp": "المئات ٤ أقل من ٥: ٢٤٠٠٠."}, {"q": "اكتب أكبر عدد: ٢٣٤٥٦ ، ٢٣٥٦٤ ، ٢٣٤٦٥", "ans": "23564", "exp": "قارن المئات: ٥ أكبر من ٤، فالأكبر ٢٣٥٦٤."}], "game": {"l1": {"q": "سباق التقريب! أكمل:", "parts": [{"label": "٤٥٦ لأقرب عشرة =", "ans": "460"}, {"label": "٤٥٦ لأقرب مئة =", "ans": "500"}], "hint": "للعشرة انظر إلى الآحاد ٦، وللمئة انظر إلى العشرات ٥.", "exp": "٤٥٦ ≈ ٤٦٠ (الآحاد ٦)، و٤٥٦ ≈ ٥٠٠ (العشرات ٥)."}, "l2": {"q": "أي مجموعة مرتبة من الأصغر إلى الأكبر؟", "opts": ["٥٢٣٤ ، ٥٢٤٣ ، ٥٣٤٢", "٥٣٤٢ ، ٥٢٤٣ ، ٥٢٣٤", "٥٢٤٣ ، ٥٢٣٤ ، ٥٣٤٢"], "ans": 0, "hint": "ابدأ بمقارنة المئات بعد تساوي الألوف.", "exp": "٥٢٣٤ < ٥٢٤٣ < ٥٣٤٢ ترتيب صحيح تصاعدي."}, "l3": {"q": "العدد ٦٧٥٢ مقربًا إلى أقرب مئة يساوي:", "opts": ["٦٧٠٠", "٦٧٥٠", "٦٨٠٠", "٧٠٠٠"], "ans": 2, "hint": "رقم العشرات ٥، والقاعدة: ٥ أو أكثر نزيد.", "exp": "٦٧٥٢ ≈ ٦٨٠٠ لأن العشرات ٥ فنزيد المئات."}}, "diff": {"support": {"lead": "تذكر القاعدة: ننظر إلى الرقم يمين منزلة التقريب: ٥ أو أكثر نزيد، أقل من ٥ يبقى.", "q": "قرّب العدد ٧٤ إلى أقرب عشرة", "ans": "70", "hint": "الآحاد ٤ أقل من ٥.", "exp": "٧٤ ≈ ٧٠ لأن الآحاد ٤ أقل من ٥."}, "challenge": {"lead": "عكس التقريب: نعطيك الناتج ونطلب العدد الأصلي. متى يصير التقريب لأقرب ألف يساوي ٨٠٠٠؟", "q": "عدد تقريبه إلى أقرب ألف هو ٨٠٠٠. ما أكبر عدد ممكن يكون؟", "opts": ["٨٤٩٩", "٨٥٠٠", "٧٩٩٩", "٨٤٤٩"], "ans": 0, "hint": "أكبر عدد يبقى ٨ آلاف هو الذي رقم مئاته ٤، وأكبر باقي أرقامه ٩.", "exp": "٨٤٩٩: مئاته ٤ أقل من ٥ فيُقرب إلى ٨٠٠٠، وهو أكبر عدد ممكن."}}, "closing": {"q": "حضر مهرجان مسقط ٤٧٦٣ زائرًا في يوم واحد. قرّب عدد الزائرين:", "parts": [{"label": "إلى أقرب مئة =", "ans": "4800"}, {"label": "إلى أقرب ألف =", "ans": "5000"}], "ok": "لأقرب مئة: العشرات ٦ فنزيد → ٤٨٠٠. ولأقرب ألف: المئات ٧ فنزيد → ٥٠٠٠.", "hint": "للمئة انظر إلى العشرات، وللألف انظر إلى المئات."}, "quiz": [{"cat": "معرفة وفهم", "q": "ضع العلامة المناسبة: ٤٥٧٢ ☐ ٤٥٢٧", "opts": ["<", ">", "="], "ans": 1, "exp": "أول اختلاف في العشرات: ٧ أكبر من ٢، إذن ٤٥٧٢ > ٤٥٢٧."}, {"cat": "معرفة وفهم", "q": "عند التقريب إلى أقرب مئة ننظر إلى رقم:", "opts": ["الآحاد", "العشرات", "المئات", "الألوف"], "ans": 1, "exp": "ننظر إلى الرقم يمين منزلة التقريب، أي العشرات."}, {"cat": "معرفة وفهم", "q": "العدد ٣٧٦٤ مقربًا إلى أقرب عشرة يساوي:", "opts": ["٣٧٦٠", "٣٧٧٠", "٣٨٠٠", "٤٠٠٠"], "ans": 0, "exp": "الآحاد ٤ أقل من ٥: ٣٧٦٠."}, {"cat": "معرفة وفهم", "q": "أي الأعداد الآتية أصغر؟", "opts": ["٥٢٣٤", "٥٢٤٣", "٥٣٢٤", "٥٤٢٣"], "ans": 0, "exp": "كلها تبدأ بـ ٥، وأصغر مئات هي ٢ ثم أصغر عشرات: ٥٢٣٤."}, {"cat": "تطبيق", "q": "ضع العلامة المناسبة: ٧٨٢٥ ☐ ٧٨٥٢", "opts": ["<", ">", "="], "ans": 0, "exp": "العشرات ٢ أقل من ٥: ٧٨٢٥ < ٧٨٥٢."}, {"cat": "تطبيق", "q": "العدد ٢٨٤٥٠ مقربًا إلى أقرب ألف يساوي:", "opts": ["٢٨٠٠٠", "٢٩٠٠٠", "٢٨٥٠٠", "٣٠٠٠٠"], "ans": 0, "exp": "المئات ٤ أقل من ٥: ٢٨٠٠٠."}, {"cat": "تطبيق", "q": "أي ترتيب صحيح من الأكبر إلى الأصغر؟", "opts": ["٧٢٠١٤ ، ٧٠٢٤١ ، ٧٠٢١٤", "٧٠٢١٤ ، ٧٠٢٤١ ، ٧٢٠١٤", "٧٠٢٤١ ، ٧٢٠١٤ ، ٧٠٢١٤"], "ans": 0, "exp": "٧٢٠١٤ أكبرها (٢ في الألوف)، ثم ٧٠٢٤١ ثم ٧٠٢١٤."}, {"cat": "تطبيق", "q": "العدد ٩٩٥٠ مقربًا إلى أقرب ألف يساوي:", "opts": ["٩٠٠٠", "٩٩٠٠", "١٠٠٠٠", "١٠٠٠"], "ans": 2, "exp": "المئات ٩ فنزيد: ٩ آلاف + ١ = ١٠ آلاف."}, {"cat": "استدلال", "q": "عدد تقريبه إلى أقرب مئة هو ٤٧٠٠. أي عدد ممكن أن يكون؟", "opts": ["٤٦٤٩", "٤٧٤٩", "٤٧٥١", "٤٦٤٠"], "ans": 1, "exp": "٤٧٤٩: العشرات ٤ أقل من ٥ فيُقرب إلى ٤٧٠٠. أما ٤٧٥١ فيُقرب إلى ٤٨٠٠."}, {"cat": "استدلال", "q": "قالت مريم: «٤٤٩٩ مقربًا إلى أقرب ألف يساوي ٥٠٠٠». ما التصحيح؟", "opts": ["قولها صحيح", "خطأ: الصحيح ٤٠٠٠ لأن رقم المئات ٤ أقل من ٥"], "ans": 1, "exp": "المئات ٤ أقل من ٥ فتبقى الألوف: ٤٠٠٠."}], "exit": {"appQ": "قرّب العدد ٨٣٦٥ إلى أقرب مئة", "ans": "8400", "ok": "العشرات ٦ (٥ أو أكثر) فنزيد المئات: ٨٤٠٠. تم الحفظ.", "hint": "انظر إلى رقم العشرات: ٦."}};
+
+const AR_DIGITS=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function toAr(v){return String(v).replace(/\d/g,d=>AR_DIGITS[d]).replace(/\./g,'٫').replace(/%/g,'٪');}
+function normNum(s){if(!s)return '';return String(s).trim().replace(/[٠-٩]/g,d=>AR_DIGITS.indexOf(d)).replace(/[٫,]/g,'.').replace(/[٪%]/g,'').replace(/\s+/g,'');}
+function eqNum(a,b){const x=parseFloat(normNum(a)),y=parseFloat(normNum(b));return !isNaN(x)&&!isNaN(y)&&Math.abs(x-y)<1e-6;}
+let audioCtx=null,soundEnabled=true;
+function playTone(f,d,t){if(!soundEnabled)return;try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
+function sfxOk(){playTone(523.25,.12);setTimeout(()=>playTone(659.25,.18),90);}
+function sfxErr(){playTone(220,.22,'triangle');}
+function toggleSound(){soundEnabled=!soundEnabled;document.getElementById('soundToggleBtn').textContent=soundEnabled?'الصوت: مفعّل':'الصوت: صامت';}
+const SCREENS=[
+ {id:'cover',title:'الغلاف'},{id:'hook',title:'التهيئة'},{id:'pretest',title:'التعلم القبلي'},
+ {id:'learn',title:'بناء المفهوم'},{id:'errors',title:'أخطاء شائعة'},{id:'guided',title:'تدريب موجه'},
+ {id:'independent',title:'تدريب مستقل'},{id:'game',title:'اللعبة'},{id:'differentiation',title:'التفريد'},
+ {id:'closing',title:'الختامي'},{id:'quiz',title:'الاختبار'},{id:'exit',title:'بطاقة الخروج'},{id:'teacher',title:'لوحة المعلم'}];
+let state={studentName:'',currentScreen:'cover',visited:['cover'],hookAnswered:false,
+ pretest:{answers:{},score:0},learn:{currentIdea:0,unlocked:0,completedIdeas:[],stepsShown:{}},
+ errorsDone:{},guidedDone:{},independentDone:{},game:{level:1,score:0,streak:0},
+ diffTrack:'support',diffDone:{},closingDone:false,quiz:{answers:{},submitted:false,score:0},
+ exit:{mainIdea:'',appCorrect:false,rating:''},attempts:0};
+function saveState(){try{localStorage.setItem(L.storage,JSON.stringify(state));}catch(e){}}
+function loadState(){try{const r=localStorage.getItem(L.storage);if(r)state=Object.assign(state,JSON.parse(r));}catch(e){}}
+function renderNav(){const n=document.getElementById('navPills');n.innerHTML='';SCREENS.forEach((s,i)=>{const b=document.createElement('button');b.className='nav-pill'+(state.currentScreen===s.id?' active':'')+(state.visited.includes(s.id)&&state.currentScreen!==s.id?' done':'');b.textContent=s.title;b.disabled=!state.visited.includes(s.id);b.onclick=()=>goScreen(s.id);n.appendChild(b);});}
+function updateProgress(){const idx=SCREENS.findIndex(s=>s.id===state.currentScreen);const pct=Math.round(((idx+1)/SCREENS.length)*100);document.getElementById('progressLabel').textContent=`المرحلة ${toAr(idx+1)} من ${toAr(SCREENS.length)}: ${SCREENS[idx].title}`;document.getElementById('progressPct').textContent=toAr(pct)+'٪';document.getElementById('progressFill').style.width=pct+'%';}
+function goScreen(id){if(!state.visited.includes(id))state.visited.push(id);state.currentScreen=id;saveState();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');renderNav();updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='pretest')renderPretest();if(id==='learn'){renderIdeaTabs();renderIdeaBody();}if(id==='errors')renderErrors();
+ if(id==='guided')renderGuided();if(id==='independent')renderIndependent();if(id==='game')renderGame();
+ if(id==='differentiation')renderDiff();if(id==='quiz')renderQuiz();if(id==='teacher')renderTeacher();
+ document.getElementById('studentHeaderName').textContent=state.studentName?('الطالب: '+state.studentName):'';}
+function startLesson(){const v=document.getElementById('studentNameInput').value.trim();if(v)state.studentName=v;else if(!state.studentName)state.studentName=L.defaultName;saveState();goScreen('hook');}
+/* HOOK */
+function answerHook(idx){const btns=document.querySelectorAll('#hookOptions .opt-btn');btns.forEach(b=>b.classList.remove('selected','correct','wrong'));btns[idx].classList.add('selected');const fb=document.getElementById('hookFeedback');state.attempts++;
+ if(idx===L.hook.ans){btns[idx].classList.add('correct');fb.className='feedback show ok';fb.innerHTML=L.hook.ok;state.hookAnswered=true;document.getElementById('hookNextBtn').disabled=false;sfxOk();}
+ else{btns[idx].classList.add('wrong');fb.className='feedback show hint';fb.innerHTML=L.hook.hint;sfxErr();}saveState();}
+/* PRETEST */
+function renderPretest(){document.getElementById('pretestContainer').innerHTML=L.pretest.map((it,i)=>`<div class="q-box"><p style="font-weight:700;">${toAr(i+1)}. ${it.q}</p><div class="options-grid" id="pre-opts-${i}">${it.opts.map((o,oi)=>`<button class="opt-btn" onclick="answerPre(${i},${oi})">${o}</button>`).join('')}</div><div class="feedback" id="pre-fb-${i}"></div></div>`).join('');}
+function answerPre(qi,oi){const it=L.pretest[qi];const btns=document.querySelectorAll(`#pre-opts-${qi} .opt-btn`);const fb=document.getElementById(`pre-fb-${qi}`);state.attempts++;const first=state.pretest.answers[qi]===undefined;btns.forEach(b=>b.classList.remove('selected','correct','wrong'));btns[oi].classList.add('selected');
+ if(oi===it.ans){btns[oi].classList.add('correct');fb.className='feedback show ok';fb.innerHTML=it.exp;if(first)state.pretest.score++;state.pretest.answers[qi]=true;sfxOk();}
+ else{btns[oi].classList.add('wrong');fb.className='feedback show hint';fb.innerHTML='تلميح: '+it.hint;if(first)state.pretest.answers[qi]=false;sfxErr();}
+ document.getElementById('pretestSummary').textContent=`أجبت إجابات صحيحة: ${toAr(state.pretest.score)} من ${toAr(L.pretest.length)}`;saveState();}
+/* LEARN */
+function renderIdeaTabs(){const t=document.getElementById('ideaTabs');t.innerHTML='';L.ideas.forEach((idea,idx)=>{const b=document.createElement('button');b.className='idea-tab'+(state.learn.currentIdea===idx?' active':'')+(state.learn.completedIdeas.includes(idx)?' done':'');b.textContent=idea.title;b.disabled=idx>state.learn.unlocked;b.onclick=()=>{state.learn.currentIdea=idx;saveState();renderIdeaTabs();renderIdeaBody();};t.appendChild(b);});}
+function renderIdeaBody(){const i=state.learn.currentIdea;const idea=L.ideas[i];const shown=state.learn.stepsShown[i]||0;
+ let h=`<h3>${idea.title}</h3>`;
+ idea.steps.forEach((st,si)=>{h+=`<div class="step ${si<shown?'visible':''}" id="step-${i}-${si+1}">${st}</div>`;});
+ if(shown<idea.steps.length)h+=`<button class="btn btn-outline btn-sm" id="stepBtn-${i}" onclick="revealStep(${i})">اعرض الخطوة التالية (${toAr(shown+1)} / ${toAr(idea.steps.length)})</button>`;
+ const c=idea.check;
+ if(c.type==='num'){h+=`<div class="q-box"><p style="font-weight:700;">تحقق من فهمك: ${c.q}</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;"><input type="text" class="inline-input" id="idea-in-${i}" placeholder="؟"><button class="btn btn-primary btn-sm" onclick="chkIdeaNum(${i})">تحقق</button></div><div class="feedback" id="idea-fb-${i}"></div></div>`;}
+ else{h+=`<div class="q-box"><p style="font-weight:700;">تحقق من فهمك: ${c.q}</p><div class="options-grid" id="idea-opts-${i}">${c.opts.map((o,oi)=>`<button class="opt-btn" onclick="chkIdeaMcq(${i},${oi})">${o}</button>`).join('')}</div><div class="feedback" id="idea-fb-${i}"></div></div>`;}
+ h+=`<div class="flex-between"><span></span><button class="btn btn-primary" id="ideaNext-${i}" ${state.learn.completedIdeas.includes(i)?'':'disabled'} onclick="nextIdea(${i})">${i+1<L.ideas.length?'الفكرة التالية':'إنهاء بناء المفهوم'}</button></div>`;
+ document.getElementById('ideaContent').innerHTML=h;}
+function revealStep(i){const cur=state.learn.stepsShown[i]||0;if(cur<L.ideas[i].steps.length){state.learn.stepsShown[i]=cur+1;saveState();renderIdeaBody();}}
+function chkIdeaNum(i){const c=L.ideas[i].check;const fb=document.getElementById('idea-fb-'+i);state.attempts++;
+ if(eqNum(document.getElementById('idea-in-'+i).value,c.ans)){fb.className='feedback show ok';fb.innerHTML='أحسنت! '+c.exp;completeIdea(i);sfxOk();}
+ else{fb.className='feedback show hint';fb.innerHTML='تلميح: '+c.hint;sfxErr();}saveState();}
+function chkIdeaMcq(i,oi){const c=L.ideas[i].check;const btns=document.querySelectorAll(`#idea-opts-${i} .opt-btn`);const fb=document.getElementById('idea-fb-'+i);state.attempts++;btns.forEach(b=>b.classList.remove('correct','wrong'));
+ if(oi===c.ans){btns[oi].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='أحسنت! '+c.exp;completeIdea(i);sfxOk();}
+ else{btns[oi].classList.add('wrong');fb.className='feedback show hint';fb.innerHTML='تلميح: '+c.hint;sfxErr();}saveState();}
+function completeIdea(i){if(!state.learn.completedIdeas.includes(i))state.learn.completedIdeas.push(i);if(state.learn.unlocked<i+1&&i+1<L.ideas.length)state.learn.unlocked=i+1;saveState();renderIdeaTabs();const nb=document.getElementById('ideaNext-'+i);if(nb)nb.disabled=false;}
+function nextIdea(i){if(i+1<L.ideas.length){state.learn.currentIdea=i+1;saveState();renderIdeaTabs();renderIdeaBody();}else goScreen('errors');}
+/* ERRORS */
+function renderErrors(){document.getElementById('errorsContainer').innerHTML=L.errors.map((e,i)=>`<div class="q-box"><p style="font-weight:700;">تنبيه ${toAr(i+1)}: ${e.q}</p><div class="options-grid" id="err-opts-${i}">${e.opts.map((o,oi)=>`<button class="opt-btn" onclick="answerErr(${i},${oi})">${o}</button>`).join('')}</div><div class="feedback" id="err-fb-${i}"></div></div>`).join('');}
+function answerErr(i,oi){const btns=document.querySelectorAll(`#err-opts-${i} .opt-btn`),fb=document.getElementById(`err-fb-${i}`);state.attempts++;btns.forEach(b=>b.classList.remove('correct','wrong'));
+ if(oi===L.errors[i].ans){btns[oi].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='أحسنت! '+L.errors[i].exp;state.errorsDone[i]=true;sfxOk();}
+ else{btns[oi].classList.add('wrong');fb.className='feedback show err';fb.innerHTML='انتبه! '+L.errors[i].exp;sfxErr();}saveState();}
+/* GUIDED */
+function renderGuided(){document.getElementById('guidedContainer').innerHTML=L.guided.map((q,i)=>`<div class="q-box"><p style="font-weight:700;">${toAr(i+1)}. ${q.q}</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;"><input type="text" class="inline-input" id="g-in-${i}" placeholder="الناتج"><button class="btn btn-primary btn-sm" onclick="checkGuided(${i})">تحقق</button><button class="btn btn-outline btn-sm" onclick="showGHint(${i})">تلميح</button></div><div class="feedback" id="g-fb-${i}"></div></div>`).join('');}
+function showGHint(i){const fb=document.getElementById(`g-fb-${i}`);fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.guided[i].hint;}
+function checkGuided(i){const fb=document.getElementById(`g-fb-${i}`);state.attempts++;
+ if(eqNum(document.getElementById(`g-in-${i}`).value,L.guided[i].ans)){fb.className='feedback show ok';fb.textContent='إجابة صحيحة!';state.guidedDone[i]=true;sfxOk();}
+ else{fb.className='feedback show hint';fb.textContent='تلميح: '+L.guided[i].hint;sfxErr();}saveState();}
+/* INDEPENDENT */
+function renderIndependent(){document.getElementById('independentContainer').innerHTML=L.ind.map((q,i)=>`<div class="q-box"><p style="font-weight:700;">${toAr(i+1)}. ${q.q}</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;"><input type="text" class="inline-input" id="ind-in-${i}" placeholder="الناتج"><button class="btn btn-primary btn-sm" onclick="checkInd(${i})">تحقق</button></div><div class="feedback" id="ind-fb-${i}"></div></div>`).join('');}
+function checkInd(i){const fb=document.getElementById(`ind-fb-${i}`);state.attempts++;
+ if(eqNum(document.getElementById(`ind-in-${i}`).value,L.ind[i].ans)){fb.className='feedback show ok';fb.innerHTML='صحيح! '+L.ind[i].exp;state.independentDone[i]=true;sfxOk();}
+ else{fb.className='feedback show err';fb.innerHTML='غير دقيق. '+L.ind[i].exp;sfxErr();}saveState();}
+/* GAME */
+function renderGame(){document.getElementById('gameLevelLabel').textContent=toAr(state.game.level)+' من ٣';document.getElementById('gameScoreLabel').textContent=toAr(state.game.score);document.getElementById('gameStreakLabel').textContent=toAr(state.game.streak);const b=document.getElementById('gameBoard');const g=L.game;
+ if(state.game.level===1){b.innerHTML=`<div class="q-box"><p style="font-weight:700;">المستوى ١: ${g.l1.q}</p><p>${g.l1.parts.map((p,pi)=>`${p.label} <input type="text" id="gm1-${pi}" class="inline-input" placeholder="؟">`).join(' &nbsp; | &nbsp; ')}</p><button class="btn btn-accent btn-sm" style="margin-top:10px;" onclick="chkGm1()">تحقق وانتقل</button><div class="feedback" id="gameFb"></div></div>`;}
+ else if(state.game.level===2){b.innerHTML=`<div class="q-box"><p style="font-weight:700;">المستوى ٢: ${g.l2.q}</p><div class="options-grid">${g.l2.opts.map((o,oi)=>`<button class="opt-btn" onclick="chkGm2(${oi})">${o}</button>`).join('')}</div><div class="feedback" id="gameFb"></div></div>`;}
+ else{b.innerHTML=`<div class="q-box"><p style="font-weight:700;">المستوى ٣ (الأخير): ${g.l3.q}</p><div class="options-grid">${g.l3.opts.map((o,oi)=>`<button class="opt-btn" onclick="chkGm3(${oi})">${o}</button>`).join('')}</div><div class="feedback" id="gameFb"></div></div>`;}}
+function chkGm1(){const ok=L.game.l1.parts.every((p,pi)=>eqNum(document.getElementById('gm1-'+pi).value,p.ans));const fb=document.getElementById('gameFb');state.attempts++;
+ if(ok){state.game.score+=10;state.game.streak++;fb.className='feedback show ok';fb.innerHTML='رائع! +١٠ نقاط. '+L.game.l1.exp;sfxOk();state.game.level=2;saveState();setTimeout(renderGame,1400);}
+ else{state.game.streak=0;fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.game.l1.hint;sfxErr();}saveState();}
+function chkGm2(oi){const fb=document.getElementById('gameFb');state.attempts++;
+ if(oi===L.game.l2.ans){state.game.score+=15;state.game.streak++;fb.className='feedback show ok';fb.innerHTML='ممتاز! +١٥ نقطة. '+L.game.l2.exp;sfxOk();state.game.level=3;saveState();setTimeout(renderGame,1400);}
+ else{state.game.streak=0;fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.game.l2.hint;sfxErr();}saveState();}
+function chkGm3(oi){const fb=document.getElementById('gameFb');state.attempts++;
+ if(oi===L.game.l3.ans){state.game.score+=20;state.game.streak++;fb.className='feedback show ok';fb.innerHTML='بطل! +٢٠ نقطة. '+L.game.l3.exp+' مجموع نقاطك: '+toAr(state.game.score);sfxOk();}
+ else{state.game.streak=0;fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.game.l3.hint;sfxErr();}saveState();}
+/* DIFFERENTIATION */
+function renderDiff(){const wrong=Object.keys(state.pretest.answers).filter(k=>state.pretest.answers[k]===false).length;
+ document.getElementById('diffRecommendText').textContent=wrong>=2?'التوصية التلقائية: ننصحك بمسار الدعم والتأسيس لترسيخ الأساس أولًا.':'التوصية التلقائية: أداؤك ممتاز! يمكنك البدء بمسار التحدي والاستدلال.';selectDiffTrack(state.diffTrack||(wrong>=2?'support':'challenge'));}
+function selectDiffTrack(t){state.diffTrack=t;saveState();const c=document.getElementById('diffContainer');const d=L.diff;
+ if(t==='support'){c.innerHTML=`<div class="q-box"><h3>مسار الدعم والتأسيس</h3><p>${d.support.lead}</p><p style="font-weight:700;">${d.support.q}</p><input type="text" id="diff-s" class="inline-input" placeholder="؟"> <button class="btn btn-primary btn-sm" onclick="chkDiffS()">تحقق</button><div class="feedback" id="diffFb"></div></div>`;}
+ else{c.innerHTML=`<div class="q-box"><h3>مسار التحدي والاستدلال</h3><p>${d.challenge.lead}</p><p style="font-weight:700;">${d.challenge.q}</p><div class="options-grid">${d.challenge.opts.map((o,oi)=>`<button class="opt-btn" onclick="chkDiffC(${oi})">${o}</button>`).join('')}</div><div class="feedback" id="diffFb"></div></div>`;}}
+function chkDiffS(){const fb=document.getElementById('diffFb');if(eqNum(document.getElementById('diff-s').value,L.diff.support.ans)){fb.className='feedback show ok';fb.innerHTML='ممتاز! '+L.diff.support.exp;state.diffDone.s=true;sfxOk();}else{fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.diff.support.hint;sfxErr();}saveState();}
+function chkDiffC(oi){const fb=document.getElementById('diffFb');if(oi===L.diff.challenge.ans){fb.className='feedback show ok';fb.innerHTML='استدلال رائع! '+L.diff.challenge.exp;state.diffDone.c=true;sfxOk();}else{fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.diff.challenge.hint;sfxErr();}saveState();}
+/* CLOSING */
+function checkClosing(){const ok=L.closing.parts.every((p,pi)=>eqNum(document.getElementById('close-'+pi).value,p.ans));const fb=document.getElementById('closingFeedback');state.attempts++;
+ if(ok){fb.className='feedback show ok';fb.innerHTML='أحسنت! '+L.closing.ok;state.closingDone=true;sfxOk();}
+ else{fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.closing.hint;sfxErr();}saveState();}
+/* QUIZ */
+function renderQuiz(){const box=document.getElementById('quizContainer');box.innerHTML='';L.quiz.forEach((it,i)=>{const ch=state.quiz.answers[i];const div=document.createElement('div');div.className='q-box';div.innerHTML=`<div style="font-size:.8rem;color:var(--primary);font-weight:700;margin-bottom:4px;">[${it.cat}]</div><p style="font-weight:700;">${toAr(i+1)}. ${it.q}</p><div class="options-grid" id="quiz-opts-${i}">${it.opts.map((o,oi)=>`<button class="opt-btn ${ch===oi?'selected':''}" ${state.quiz.submitted?'disabled':''} onclick="selectQuizOpt(${i},${oi})">${o}</button>`).join('')}</div><div class="feedback" id="quiz-fb-${i}"></div>`;box.appendChild(div);});if(state.quiz.submitted)showQuizResults();}
+function selectQuizOpt(i,oi){if(state.quiz.submitted)return;state.quiz.answers[i]=oi;saveState();document.querySelectorAll(`#quiz-opts-${i} .opt-btn`).forEach((b,bi)=>b.classList.toggle('selected',bi===oi));}
+function submitQuiz(){let score=0;L.quiz.forEach((it,i)=>{const ch=state.quiz.answers[i];const btns=document.querySelectorAll(`#quiz-opts-${i} .opt-btn`);const fb=document.getElementById(`quiz-fb-${i}`);btns.forEach(b=>b.disabled=true);
+ if(ch===it.ans){score++;btns[ch].classList.add('correct');fb.className='feedback show ok';fb.innerHTML=it.exp;}
+ else{if(ch!==undefined)btns[ch].classList.add('wrong');btns[it.ans].classList.add('correct');fb.className='feedback show err';fb.innerHTML='الصحيح: '+it.opts[it.ans]+' — '+it.exp;}});
+ state.quiz.submitted=true;state.quiz.score=score;saveState();showQuizResults();sfxOk();}
+function showQuizResults(){const s=state.quiz.score,n=L.quiz.length;const pct=Math.round(s/n*100);let msg,cls;
+ if(pct>=90){msg='مذهل! أنت بطل هذا الدرس.';cls='ok';}else if(pct>=70){msg='أحسنت! مستوى قوي.';cls='ok';}
+ else if(pct>=50){msg='جيد، راجع الأفكار وأعد المحاولة.';cls='hint';}else{msg='لا بأس! أعد بناء المفهوم ثم حاول مجددًا.';cls='err';}
+ document.getElementById('quizResultBox').innerHTML=`<div class="quiz-result feedback show ${cls}">${state.studentName?state.studentName+'، ':''}نتيجتك: ${toAr(s)} من ${toAr(n)} (${toAr(pct)}٪)<br>${msg}</div>`;window.scrollTo({top:document.getElementById('quizResultBox').offsetTop-100,behavior:'smooth'});}
+function resetQuiz(){state.quiz={answers:{},submitted:false,score:0};saveState();renderQuiz();document.getElementById('quizResultBox').innerHTML='';}
+/* EXIT TICKET */
+function saveExitTicket(){state.exit.mainIdea=document.getElementById('exitMainIdea').value;const fb=document.getElementById('exitFeedback');
+ if(eqNum(document.getElementById('exitAppInput').value,L.exit.ans)){state.exit.appCorrect=true;fb.className='feedback show ok';fb.innerHTML='ممتاز! '+L.exit.ok;sfxOk();}
+ else{state.exit.appCorrect=false;fb.className='feedback show hint';fb.innerHTML='تلميح: '+L.exit.hint;sfxErr();}saveState();}
+function setExitRating(r){state.exit.rating=r;document.querySelectorAll('#exitRatingOpts .opt-btn').forEach(b=>b.classList.toggle('selected',b.dataset.r===r));saveState();}
+/* TEACHER */
+function renderTeacher(){const qs=state.quiz.submitted?toAr(state.quiz.score)+' / '+toAr(L.quiz.length):'لم يُسلّم بعد';
+ document.getElementById('teacherStatsGrid').innerHTML=`<div class="stat-card"><div class="stat-num" style="font-size:1.05rem;">${state.studentName||'غير مدخل'}</div><div class="stat-lbl">اسم الطالب</div></div>
+ <div class="stat-card"><div class="stat-num">${toAr(state.pretest.score)} / ${toAr(L.pretest.length)}</div><div class="stat-lbl">درجة التعلم القبلي</div></div>
+ <div class="stat-card"><div class="stat-num">${toAr(state.learn.completedIdeas.length)} / ${toAr(L.ideas.length)}</div><div class="stat-lbl">الأفكار المنجزة</div></div>
+ <div class="stat-card"><div class="stat-num">${toAr(state.game.score)}</div><div class="stat-lbl">نقاط اللعبة</div></div>
+ <div class="stat-card"><div class="stat-num">${qs}</div><div class="stat-lbl">درجة الاختبار</div></div>
+ <div class="stat-card"><div class="stat-num">${toAr(state.attempts)}</div><div class="stat-lbl">محاولات الإجابة</div></div>`;
+ const done=Object.keys(state.guidedDone).length+Object.keys(state.independentDone).length+Object.keys(state.errorsDone).length;
+ document.getElementById('teacherSkillReport').innerHTML=`<div class="q-box"><p><strong>ملخص التقدم:</strong> أنجز ${toAr(done)} نشاطًا تدريبيًا، والختامي ${state.closingDone?'مكتمل ✓':'غير مكتمل'}، وبطاقة الخروج ${state.exit.appCorrect?'صحيحة ✓':'بانتظار الإتمام'}.</p><p style="font-size:.85rem;color:var(--text-muted);">كل البيانات محفوظة على جهاز الطالب فقط (لا ترسل لأي خادم).</p></div>`;}
+function resetAll(){if(confirm('هل تريد البدء من جديد؟ سيمحو هذا تقدمك في هذا الدرس.')){try{localStorage.removeItem(L.storage);}catch(e){}location.reload();}}
+loadState();renderNav();updateProgress();goScreen(state.currentScreen||'cover');
+
+</script>
+</body>
+</html>
