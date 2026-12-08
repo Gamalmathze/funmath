@@ -149,10 +149,10 @@
     .stage-card.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    h1 { font-size: clamp(24px, 5.5vw, 34px); line-height: 1.5; margin: 0 0 10px; color: var(--primary-dark); }
-    h2 { font-size: clamp(20px, 5vw, 28px); line-height: 1.5; margin: 0 0 14px; color: var(--primary); }
-    h3 { font-size: clamp(18px, 4.5vw, 24px); line-height: 1.55; margin: 16px 0 10px; color: var(--primary-dark); }
-    .subtitle { color: var(--muted); font-size: clamp(17px, 4.5vw, 21px); margin-bottom: 20px; }
+    h1 { font-size: 34px; margin: 0 0 10px; color: var(--primary-dark); }
+    h2 { font-size: 28px; margin: 0 0 14px; color: var(--primary); }
+    h3 { font-size: 24px; margin: 16px 0 10px; color: var(--primary-dark); }
+    .subtitle { color: var(--muted); font-size: 21px; margin-bottom: 20px; }
 
     /* Buttons */
     .btn {
@@ -180,7 +180,7 @@
       background: linear-gradient(135deg, #123346 0%, #1e4e68 55%, #0d9488 100%);
       color: #fff; border-radius: 20px; padding: 32px; margin-bottom: 24px;
     }
-    .hero-banner h1 { color: #fff; font-size: clamp(23px, 6.5vw, 38px); line-height: 1.55; margin: 0 0 6px; }
+    .hero-banner h1 { color: #fff; font-size: 38px; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 18px; }
     .hero-tag {
       background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
@@ -294,20 +294,16 @@
     }
     @media (max-width: 640px) {
       body { font-size: 19px; }
-      h1 { font-size: clamp(22px, 6vw, 28px); }
-      .hero-banner { padding: 22px 16px; }
-      .hero-banner h1 { font-size: clamp(21px, 6.2vw, 30px); }
-      .hero-tag { font-size: 16px; padding: 5px 12px; }
-      .attribution-pill { font-size: 17px; }
-      .btn { font-size: 18px; }
-      .brand-title { font-size: 18px; }
-      .brand-badge { font-size: 16px; padding: 5px 12px; }
-      .pill-stat { font-size: 15px; padding: 5px 10px; }
-      .topbar { padding: 10px 12px; }
-      h2 { font-size: clamp(19px, 5.4vw, 24px); }
+      h1 { font-size: 28px; }
+      h2 { font-size: 24px; }
       .stage-card { padding: 18px; }
     }
-  </style>
+  
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -319,7 +315,7 @@
       <div class="topbar-controls">
         <span class="pill-stat" id="hudScore">⭐ النقاط: ٠</span>
         <span class="pill-stat" id="hudStage">المرحلة ١ / ٩</span>
-        <button class="icon-btn" id="soundToggleBtn" data-act="sound">🔊 الصوت: يعمل</button>
+        <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت: يعمل</button>
       </div>
     </div>
   </header>
@@ -351,17 +347,17 @@
         </div>
       </div>
       <div style="text-align:center; margin-top:26px;">
-        <button class="btn btn-primary" style="font-size:24px; padding:16px 40px;" data-go="2">🚀 ابدأ التعلم الآن</button>
+        <button class="btn btn-primary" style="font-size:24px; padding:16px 40px;" onclick="goToStage(2)">🚀 ابدأ التعلم الآن</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-2">
       <h2>٢. التعلم القبلي (٤ دقائق)</h2>
       <p class="subtitle">لنراجع معًا المهارات الأساسية قبل الانطلاق في الدرس.</p>
-      <div class="q-block" id="pk0"><div class="q-title">١) أكمل: ٦ × ⬜ = ٤٨</div><div class="options-grid"><button class="opt-btn" data-mcq="pk0" data-ok="1" data-good="ممتاز! ٦ × ٨ = ٤٨." data-hint="اقسم ٤٨ على ٦." data-pts="10">٨</button><button class="opt-btn" data-mcq="pk0" data-ok="0" data-good="ممتاز! ٦ × ٨ = ٤٨." data-hint="اقسم ٤٨ على ٦." data-pts="10">٧</button><button class="opt-btn" data-mcq="pk0" data-ok="0" data-good="ممتاز! ٦ × ٨ = ٤٨." data-hint="اقسم ٤٨ على ٦." data-pts="10">٦</button><button class="opt-btn" data-mcq="pk0" data-ok="0" data-good="ممتاز! ٦ × ٨ = ٤٨." data-hint="اقسم ٤٨ على ٦." data-pts="10">٩</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢) أكمل التحليل: ١٢ = ٢ × ٢ × ⬜</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="pk1" data-ans="٣" data-good="أحسنت! ١٢ = ٢ × ٢ × ٣." data-hint="١٢ ÷ ٤ = ؟" data-pts="10">تحقق</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣) هل العدد ٣١ أولي؟</div><div class="options-grid"><button class="opt-btn" data-mcq="pk2" data-ok="1" data-good="رائع! ٣١ أولي." data-hint="جرّب القسمة على ٢، ٣، ٥." data-pts="10">نعم؛ عوامله ١ و ٣١ فقط</button><button class="opt-btn" data-mcq="pk2" data-ok="0" data-good="رائع! ٣١ أولي." data-hint="جرّب القسمة على ٢، ٣، ٥." data-pts="10">لا؛ يقبل القسمة على ٣</button><button class="opt-btn" data-mcq="pk2" data-ok="0" data-good="رائع! ٣١ أولي." data-hint="جرّب القسمة على ٢، ٣، ٥." data-pts="10">لا؛ يقبل القسمة على ٧</button></div><div class="feedback" id="fb-pk2"></div></div><div class="q-block" id="pk3"><div class="q-title">٤) احسب: ٢ × ٢ × ٢ = ؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="pk3" data-ans="٨" data-good="مبدع! ٢ × ٢ × ٢ = ٨." data-hint="اضرب ٢ ثلاث مرات." data-pts="10">تحقق</button></div><div class="feedback" id="fb-pk3"></div></div>
+      <div class="q-block" id="pk0"><div class="q-title">١) أكمل: ٦ × ⬜ = ٤٨</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("pk0", 1, this, "ممتاز! ٦ × ٨ = ٤٨.", "اقسم ٤٨ على ٦.", 10)'>٨</button><button class="opt-btn" onclick='checkMCQ("pk0", 0, this, "ممتاز! ٦ × ٨ = ٤٨.", "اقسم ٤٨ على ٦.", 10)'>٧</button><button class="opt-btn" onclick='checkMCQ("pk0", 0, this, "ممتاز! ٦ × ٨ = ٤٨.", "اقسم ٤٨ على ٦.", 10)'>٦</button><button class="opt-btn" onclick='checkMCQ("pk0", 0, this, "ممتاز! ٦ × ٨ = ٤٨.", "اقسم ٤٨ على ٦.", 10)'>٩</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢) أكمل التحليل: ١٢ = ٢ × ٢ × ⬜</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("pk1", ["٣"], "أحسنت! ١٢ = ٢ × ٢ × ٣.", "١٢ ÷ ٤ = ؟", 10)'>تحقق</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣) هل العدد ٣١ أولي؟</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("pk2", 1, this, "رائع! ٣١ أولي.", "جرّب القسمة على ٢، ٣، ٥.", 10)'>نعم؛ عوامله ١ و ٣١ فقط</button><button class="opt-btn" onclick='checkMCQ("pk2", 0, this, "رائع! ٣١ أولي.", "جرّب القسمة على ٢، ٣، ٥.", 10)'>لا؛ يقبل القسمة على ٣</button><button class="opt-btn" onclick='checkMCQ("pk2", 0, this, "رائع! ٣١ أولي.", "جرّب القسمة على ٢، ٣، ٥.", 10)'>لا؛ يقبل القسمة على ٧</button></div><div class="feedback" id="fb-pk2"></div></div><div class="q-block" id="pk3"><div class="q-title">٤) احسب: ٢ × ٢ × ٢ = ؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("pk3", ["٨"], "مبدع! ٢ × ٢ × ٢ = ٨.", "اضرب ٢ ثلاث مرات.", 10)'>تحقق</button></div><div class="feedback" id="fb-pk3"></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="1">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="3">التالي: التمهيد والإثارة ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(1)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">التالي: التمهيد والإثارة ➡️</button>
       </div>
     </section>
 
@@ -370,41 +366,41 @@
       <div class="teal-box" style="margin-bottom:18px;">
         <h3>✨ الأس المختصر!</h3>
         <p style="font-size:22px; margin:8px 0;">الأس طريقة مختصرة لكتابة الضرب المتكرر! اختر تعبيرًا واكتشف قيمة الأس.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;"><button class="btn btn-soft" data-hook="0">٢ × ٢ × ٢ × ٢</button><button class="btn btn-soft" data-hook="1">٥ × ٥ × ٥</button><button class="btn btn-soft" data-hook="2">٧ × ٧</button></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;"><button class="btn btn-soft" onclick="runHook(0)">٢ × ٢ × ٢ × ٢</button><button class="btn btn-soft" onclick="runHook(1)">٥ × ٥ × ٥</button><button class="btn btn-soft" onclick="runHook(2)">٧ × ٧</button></div>
       </div>
       <div class="q-block" id="hookPuzzleBox" style="display:none;">
         <div id="hookPromptText" class="q-title"></div>
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
           <input type="text" class="num-input" id="hookAnsIn" placeholder="اكتب الإجابة" />
-          <button class="btn btn-accent" data-act="checkhook">تحقق من الناتج</button>
+          <button class="btn btn-accent" onclick="checkHook()">تحقق من الناتج</button>
         </div>
         <div class="feedback" id="fb-hook"></div>
       </div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="2">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="4">التالي: سير الدرس والتقويم التكويني ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(2)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">التالي: سير الدرس والتقويم التكويني ➡️</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-4">
       <h2>٤. سير الدرس والتقويم التكويني (١٧ دقيقة)</h2>
       <p class="subtitle">تدرّج عبر الأفكار، وجرّب الأمثلة المحلولة والأنشطة التفاعلية قبل الانتقال.</p>
-      <div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" data-idea="1">الفكرة ١: شجرة العوامل</button><button class="tab-btn" data-idea="2">الفكرة ٢: كتابة الأس</button><button class="tab-btn" data-idea="3">الفكرة ٣: ع.م.ك</button><button class="tab-btn" data-idea="4">الفكرة ٤: م.م.ص</button></div>
-      <div class="idea-panel" id="idea-1"><div class="info-box"><h3>الفكرة ١: أحلل العدد المركب إلى عوامل أولية باستخدام شجرة عوامل</h3><p><strong>الفكرة الرئيسة (من الملخص):</strong> نحلل العدد المركب إلى عوامل أولية باستخدام شجرة عوامل. يمكن رسم الشجرة بطرق مختلفة، لكن العوامل الأولية النهائية تبقى نفسها.</p><p style="font-weight:800; color:var(--primary-dark); margin:0;">٧٢ = ٩ × ٨ ، و ٩ = ٣ × ٣ ، و ٨ = ٤ × ٢ ، و ٤ = ٢ × ٢ ؛ إذن النهايات: ٢ ، ٢ ، ٢ ، ٣ ، ٣.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea1_0"><div class="q-title">🧪 تقويم تكويني (١): أكمل تحليل شجرة العوامل: ٨ = ٢ × ٢ × ⬜</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="idea1_0" data-ans="٢" data-good="ممتاز! ٨ = ٢ × ٢ × ٢." data-hint="٨ ÷ ٤ = ؟" data-pts="10">تحقق</button></div><div class="feedback" id="fb-idea1_0"></div></div></div></div><div class="idea-panel" id="idea-2" style="display:none;"><div class="info-box"><h3>الفكرة ٢: أكتب العامل المتكرر باستخدام الأس</h3><p><strong>من الملخص:</strong> الأس يبيّن عدد مرات تكرار العامل في الضرب. مثال: ٢ × ٢ × ٢ = ٢³. لذلك يمكن كتابة ٧٢ = ٢٣ × ٣٢.</p><p><strong>انتبه للخطأ الشائع:</strong> قراءة ٢٣ على أنها ٢ × ٣؛ الصواب ٢ × ٢ × ٢ = ٨.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea2_0"><div class="q-title">🧪 تقويم تكويني (٢): اكتب ٣ × ٣ باستخدام الأس:</div><div class="options-grid"><button class="opt-btn" data-mcq="idea2_0" data-ok="1" data-good="رائع! ٣ × ٣ = ٣²." data-hint="العامل المتكرر هو الأساس وعدد التكرار هو الأس." data-pts="10">٣٢</button><button class="opt-btn" data-mcq="idea2_0" data-ok="0" data-good="رائع! ٣ × ٣ = ٣²." data-hint="العامل المتكرر هو الأساس وعدد التكرار هو الأس." data-pts="10">٢٣</button><button class="opt-btn" data-mcq="idea2_0" data-ok="0" data-good="رائع! ٣ × ٣ = ٣²." data-hint="العامل المتكرر هو الأساس وعدد التكرار هو الأس." data-pts="10">٩</button><button class="opt-btn" data-mcq="idea2_0" data-ok="0" data-good="رائع! ٣ × ٣ = ٣²." data-hint="العامل المتكرر هو الأساس وعدد التكرار هو الأس." data-pts="10">٣ × ٢</button></div><div class="feedback" id="fb-idea2_0"></div></div></div></div><div class="idea-panel" id="idea-3" style="display:none;"><div class="info-box"><h3>الفكرة ٣: أستخدم التحليل لإيجاد ع.م.ك</h3><p><strong>من الملخص:</strong> لع.م.ك نأخذ التكرار الأصغر للعوامل المشتركة. مثال: ٣٦ = ٢² × ٣² و ٦٠ = ٢² × ٣ × ٥؛ إذن ع.م.ك = ٢² × ٣ = ١٢.</p></div><div class="teal-box" style="margin-top:16px;"><h3>✍️ نشاط تفاعلي: أوجد ع.م.ك للعددين ١٢ و ١٨</h3><p>١٢ = ٢² × ٣ و ١٨ = ٢ × ٣². خذ أصغر أس للعوامل المشتركة.</p><div class="q-block" id="lab3"><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>ع.م.ك =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="ع.م.ك" /><button class="btn btn-primary" data-inp="lab3" data-ans="٦" data-good="أحسنت! ع.م.ك = ٢ × ٣ = ٦." data-hint="العوامل المشتركة ٢ و ٣ بأصغر أس." data-pts="10">تحقق</button></div><div class="feedback" id="fb-lab3"></div></div></div><div style="margin-top:16px;"></div></div><div class="idea-panel" id="idea-4" style="display:none;"><div class="info-box"><h3>الفكرة ٤: أستخدم التحليل لإيجاد م.م.ص</h3><p><strong>من الملخص:</strong> لم.م.ص نأخذ التكرار الأكبر لكل عامل. مثال: ٣٦ = ٢² × ٣² و ٦٠ = ٢² × ٣ × ٥؛ إذن م.م.ص = ٢² × ٣² × ٥ = ١٨٠.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea4_0"><div class="q-title">🧪 تقويم تكويني (٣): أوجد م.م.ص للعددين ٤ (٢²) و ٦ (٢ × ٣):</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="idea4_0" data-ans="١٢" data-good="ممتاز! م.م.ص = ٢² × ٣ = ١٢." data-hint="خذ أكبر أس لكل عامل موجود." data-pts="10">تحقق</button></div><div class="feedback" id="fb-idea4_0"></div></div></div></div>
+      <div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" onclick="showIdea(1)">الفكرة ١: شجرة العوامل</button><button class="tab-btn" onclick="showIdea(2)">الفكرة ٢: كتابة الأس</button><button class="tab-btn" onclick="showIdea(3)">الفكرة ٣: ع.م.ك</button><button class="tab-btn" onclick="showIdea(4)">الفكرة ٤: م.م.ص</button></div>
+      <div class="idea-panel" id="idea-1"><div class="info-box"><h3>الفكرة ١: أحلل العدد المركب إلى عوامل أولية باستخدام شجرة عوامل</h3><p><strong>الفكرة الرئيسة (من الملخص):</strong> نحلل العدد المركب إلى عوامل أولية باستخدام شجرة عوامل. يمكن رسم الشجرة بطرق مختلفة، لكن العوامل الأولية النهائية تبقى نفسها.</p><p style="font-weight:800; color:var(--primary-dark); margin:0;">٧٢ = ٩ × ٨ ، و ٩ = ٣ × ٣ ، و ٨ = ٤ × ٢ ، و ٤ = ٢ × ٢ ؛ إذن النهايات: ٢ ، ٢ ، ٢ ، ٣ ، ٣.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea1_0"><div class="q-title">🧪 تقويم تكويني (١): أكمل تحليل شجرة العوامل: ٨ = ٢ × ٢ × ⬜</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("idea1_0", ["٢"], "ممتاز! ٨ = ٢ × ٢ × ٢.", "٨ ÷ ٤ = ؟", 10)'>تحقق</button></div><div class="feedback" id="fb-idea1_0"></div></div></div></div><div class="idea-panel" id="idea-2" style="display:none;"><div class="info-box"><h3>الفكرة ٢: أكتب العامل المتكرر باستخدام الأس</h3><p><strong>من الملخص:</strong> الأس يبيّن عدد مرات تكرار العامل في الضرب. مثال: ٢ × ٢ × ٢ = <span class="pow"><span class="b">٢</span><sup>³</sup></span>. لذلك يمكن كتابة ٧٢ = ٢٣ × ٣٢.</p><p><strong>انتبه للخطأ الشائع:</strong> قراءة ٢٣ على أنها ٢ × ٣؛ الصواب ٢ × ٢ × ٢ = ٨.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea2_0"><div class="q-title">🧪 تقويم تكويني (٢): اكتب ٣ × ٣ باستخدام الأس:</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("idea2_0", 1, this, "رائع! ٣ × ٣ = <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>.", "العامل المتكرر هو الأساس وعدد التكرار هو الأس.", 10)'>٣٢</button><button class="opt-btn" onclick='checkMCQ("idea2_0", 0, this, "رائع! ٣ × ٣ = <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>.", "العامل المتكرر هو الأساس وعدد التكرار هو الأس.", 10)'>٢٣</button><button class="opt-btn" onclick='checkMCQ("idea2_0", 0, this, "رائع! ٣ × ٣ = <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>.", "العامل المتكرر هو الأساس وعدد التكرار هو الأس.", 10)'>٩</button><button class="opt-btn" onclick='checkMCQ("idea2_0", 0, this, "رائع! ٣ × ٣ = <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>.", "العامل المتكرر هو الأساس وعدد التكرار هو الأس.", 10)'>٣ × ٢</button></div><div class="feedback" id="fb-idea2_0"></div></div></div></div><div class="idea-panel" id="idea-3" style="display:none;"><div class="info-box"><h3>الفكرة ٣: أستخدم التحليل لإيجاد ع.م.ك</h3><p><strong>من الملخص:</strong> لع.م.ك نأخذ التكرار الأصغر للعوامل المشتركة. مثال: ٣٦ = <span class="pow"><span class="b">٢</span><sup>²</sup></span> × <span class="pow"><span class="b">٣</span><sup>²</sup></span> و ٦٠ = <span class="pow"><span class="b">٢</span><sup>²</sup></span> × ٣ × ٥؛ إذن ع.م.ك = <span class="pow"><span class="b">٢</span><sup>²</sup></span> × ٣ = ١٢.</p></div><div class="teal-box" style="margin-top:16px;"><h3>✍️ نشاط تفاعلي: أوجد ع.م.ك للعددين ١٢ و ١٨</h3><p>١٢ = <span class="pow"><span class="b">٢</span><sup>²</sup></span> × ٣ و ١٨ = ٢ × <span class="pow"><span class="b">٣</span><sup>²</sup></span>. خذ أصغر أس للعوامل المشتركة.</p><div class="q-block" id="lab3"><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>ع.م.ك =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="ع.م.ك" /><button class="btn btn-primary" onclick='checkInput("lab3", ["٦"], "أحسنت! ع.م.ك = ٢ × ٣ = ٦.", "العوامل المشتركة ٢ و ٣ بأصغر أس.", 10)'>تحقق</button></div><div class="feedback" id="fb-lab3"></div></div></div><div style="margin-top:16px;"></div></div><div class="idea-panel" id="idea-4" style="display:none;"><div class="info-box"><h3>الفكرة ٤: أستخدم التحليل لإيجاد م.م.ص</h3><p><strong>من الملخص:</strong> لم.م.ص نأخذ التكرار الأكبر لكل عامل. مثال: ٣٦ = <span class="pow"><span class="b">٢</span><sup>²</sup></span> × <span class="pow"><span class="b">٣</span><sup>²</sup></span> و ٦٠ = <span class="pow"><span class="b">٢</span><sup>²</sup></span> × ٣ × ٥؛ إذن م.م.ص = <span class="pow"><span class="b">٢</span><sup>²</sup></span> × <span class="pow"><span class="b">٣</span><sup>²</sup></span> × ٥ = ١٨٠.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea4_0"><div class="q-title">🧪 تقويم تكويني (٣): أوجد م.م.ص للعددين ٤ (<span class="pow"><span class="b">٢</span><sup>²</sup></span>) و ٦ (٢ × ٣):</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("idea4_0", ["١٢"], "ممتاز! م.م.ص = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣ = ١٢.", "خذ أكبر أس لكل عامل موجود.", 10)'>تحقق</button></div><div class="feedback" id="fb-idea4_0"></div></div></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="3">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="5">التالي: تفريد التعلم والتمايز ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(3)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(5)">التالي: تفريد التعلم والتمايز ➡️</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-5">
       <h2>٥. تفريد التعلم والتمايز — اختر مسارك (٦ دقائق)</h2>
       <p class="subtitle">مسارات متدرجة تناسب احتياجك دون أي ألقاب محرجة. اختر مسارك وابدأ التدريب:</p>
-      <div class="tabs-bar"><button class="tab-btn active" data-track="1">🌱 مسار البناء والدعم</button><button class="tab-btn" data-track="2">⭐ مسار الإتقان الأساسي</button><button class="tab-btn" data-track="3">🚀 مسار الإثراء والتحدي</button></div>
-      <div class="track-panel" id="track-1"><div class="info-box"><h3>🌱 مسار البناء والدعم</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr1_0"><div class="q-title">١) احسب قيمة ٥²:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr1_0" data-ans="٢٥" data-good="أحسنت! ٥² = ٥ × ٥ = ٢٥." data-hint="الأس ٢ يعني مربع العدد." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">٢) احسب قيمة ٢³:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr1_1" data-ans="٨" data-good="ممتاز! ٢³ = ٢ × ٢ × ٢ = ٨." data-hint="اضرب ٢ ثلاث مرات." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr1_1"></div></div></div></div><div class="track-panel" id="track-2" style="display:none;"><div class="info-box"><h3>⭐ مسار الإتقان الأساسي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr2_0"><div class="q-title">١) في كتابة ٣ × ٣ × ٢ × ٢ باستخدام الأسس (٣² × ٢²)، ما أس العدد ٢؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr2_0" data-ans="٢" data-good="رائع! تكرر ٢ مرتين فأسه ٢." data-hint="عُدّ مرات تكرار العامل ٢." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">٢) أوجد ع.م.ك للعددين ٨ (٢³) و ١٢ (٢² × ٣):</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr2_1" data-ans="٤" data-good="مبدع! ع.م.ك = ٢² = ٤." data-hint="خذ أصغر أس للعامل المشترك ٢." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr2_1"></div></div></div></div><div class="track-panel" id="track-3" style="display:none;"><div class="warn-box"><h3>🚀 مسار الإثراء والتحدي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr3_0"><div class="q-title">١) احسب قيمة ٢٥:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr3_0" data-ans="٣٢" data-good="عبقري! ٢٥ = ٣٢." data-hint="اضرب ٢ خمس مرات." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">٢) أوجد م.م.ص للعددين ٩ (٣²) و ١٢ (٢² × ٣):</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr3_1" data-ans="٣٦" data-good="ممتاز! م.م.ص = ٢² × ٣² = ٣٦." data-hint="خذ أكبر أس لكل عامل." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr3_1"></div></div></div></div>
+      <div class="tabs-bar"><button class="tab-btn active" onclick="showTrack(1)">🌱 مسار البناء والدعم</button><button class="tab-btn" onclick="showTrack(2)">⭐ مسار الإتقان الأساسي</button><button class="tab-btn" onclick="showTrack(3)">🚀 مسار الإثراء والتحدي</button></div>
+      <div class="track-panel" id="track-1"><div class="info-box"><h3>🌱 مسار البناء والدعم</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr1_0"><div class="q-title">١) احسب قيمة <span class="pow"><span class="b">٥</span><sup>²</sup></span>:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr1_0", ["٢٥"], "أحسنت! <span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span> = ٥ × ٥ = ٢٥.", "الأس ٢ يعني مربع العدد.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">٢) احسب قيمة <span class="pow"><span class="b">٢</span><sup>³</sup></span>:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr1_1", ["٨"], "ممتاز! <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> = ٢ × ٢ × ٢ = ٨.", "اضرب ٢ ثلاث مرات.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr1_1"></div></div></div></div><div class="track-panel" id="track-2" style="display:none;"><div class="info-box"><h3>⭐ مسار الإتقان الأساسي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr2_0"><div class="q-title">١) في كتابة ٣ × ٣ × ٢ × ٢ باستخدام الأسس (<span class="pow"><span class="b">٣</span><sup>²</sup></span> × <span class="pow"><span class="b">٢</span><sup>²</sup></span>)، ما أس العدد ٢؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr2_0", ["٢"], "رائع! تكرر ٢ مرتين فأسه ٢.", "عُدّ مرات تكرار العامل ٢.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">٢) أوجد ع.م.ك للعددين ٨ (<span class="pow"><span class="b">٢</span><sup>³</sup></span>) و ١٢ (<span class="pow"><span class="b">٢</span><sup>²</sup></span> × ٣):</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr2_1", ["٤"], "مبدع! ع.م.ك = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> = ٤.", "خذ أصغر أس للعامل المشترك ٢.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr2_1"></div></div></div></div><div class="track-panel" id="track-3" style="display:none;"><div class="warn-box"><h3>🚀 مسار الإثراء والتحدي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr3_0"><div class="q-title">١) احسب قيمة ٢٥:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr3_0", ["٣٢"], "عبقري! ٢٥ = ٣٢.", "اضرب ٢ خمس مرات.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">٢) أوجد م.م.ص للعددين ٩ (<span class="pow"><span class="b">٣</span><sup>²</sup></span>) و ١٢ (<span class="pow"><span class="b">٢</span><sup>²</sup></span> × ٣):</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr3_1", ["٣٦"], "ممتاز! م.م.ص = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٣٦.", "خذ أكبر أس لكل عامل.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr3_1"></div></div></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="4">⬅️ السابق</button>
-        <button class="btn btn-accent" data-go="6">التالي: اللعبة التعليمية 🎮 ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(4)">⬅️ السابق</button>
+        <button class="btn btn-accent" onclick="goToStage(6)">التالي: اللعبة التعليمية 🎮 ➡️</button>
       </div>
     </section>
 
@@ -415,25 +411,25 @@
         <div><strong>🎮 المحطة الحالية:</strong> <span id="gameLevelLabel">المحطة ١ من ٣</span></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="badge-chip" id="gBadge1">🔒 متسلق المخيم</span><span class="badge-chip" id="gBadge2">🔒 متسلق المنحدر</span><span class="badge-chip" id="gBadge3">🔒 بطل القمة</span></div>
       </div>
-      <div class="q-block" id="game-lvl-1"><div class="q-title">المحطة ١ — احسب قيمة ٢٤:</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-accent" data-glevel="1">⚡ تحقق</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none;"><div class="q-title">المحطة ٢ — ما قيمة ٣²؟</div><div class="options-grid"><button class="opt-btn" data-ok="1" data-glevel="2">٩</button><button class="opt-btn" data-ok="0" data-glevel="2">٦</button><button class="opt-btn" data-ok="0" data-glevel="2">٨</button><button class="opt-btn" data-ok="0" data-glevel="2">٥</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none;"><div class="q-title">المحطة ٣ — أوجد ع.م.ك للعددين ٢٤ (٢³ × ٣) و ٣٦ (٢² × ٣²):</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>ع.م.ك =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="ع.م.ك" /><button class="btn btn-accent" data-glevel="3">⚡ تحقق</button></div><div class="feedback" id="fb-g3"></div></div>
+      <div class="q-block" id="game-lvl-1"><div class="q-title">المحطة ١ — احسب قيمة ٢٤:</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-accent" onclick="checkGameLevel(1)">⚡ تحقق</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none;"><div class="q-title">المحطة ٢ — ما قيمة <span class="pow"><span class="b">٣</span><sup>²</sup></span>؟</div><div class="options-grid"><button class="opt-btn" data-ok="1" onclick="checkGameLevel(2, this)">٩</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2, this)">٦</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2, this)">٨</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2, this)">٥</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none;"><div class="q-title">المحطة ٣ — أوجد ع.م.ك للعددين ٢٤ (<span class="pow"><span class="b">٢</span><sup>³</sup></span> × ٣) و ٣٦ (<span class="pow"><span class="b">٢</span><sup>²</sup></span> × <span class="pow"><span class="b">٣</span><sup>²</sup></span>):</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>ع.م.ك =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="ع.م.ك" /><button class="btn btn-accent" onclick="checkGameLevel(3)">⚡ تحقق</button></div><div class="feedback" id="fb-g3"></div></div>
       <div class="info-box" id="game-win" style="display:none; text-align:center; background:var(--success-bg);">
         <h3 style="color:var(--primary-dark);">🏆 رفعت العلم على القمة!</h3>
         <p style="font-size:21px;">أتقنت الأسس والتحليل إلى العوامل الأولية.</p>
-        <button class="btn btn-outline" data-act="resetgame">🔄 إعادة اللعبة</button>
+        <button class="btn btn-outline" onclick="resetGame()">🔄 إعادة اللعبة</button>
       </div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="5">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="7">التالي: بطاقة الخروج ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(5)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(7)">التالي: بطاقة الخروج ➡️</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-7">
       <h2>٧. التقويم الختامي — بطاقة الخروج (دقيقتان)</h2>
       <p class="subtitle">تأمل ما تعلمته اليوم وأجب عن الأسئلة قبل الاختبار القصير.</p>
-      <div class="q-block"><div class="q-title">١) ما أبرز مهارة أتقنتها اليوم؟</div><div class="options-grid"><button class="opt-btn" data-act="exitconcept">شجرة العوامل</button><button class="opt-btn" data-act="exitconcept">كتابة العامل المتكرر بأس</button><button class="opt-btn" data-act="exitconcept">إيجاد ع.م.ك</button><button class="opt-btn" data-act="exitconcept">إيجاد م.م.ص</button></div></div><div class="q-block" id="ex2"><div class="q-title">٢) ما معنى ٢³؟</div><div class="options-grid"><button class="opt-btn" data-mcq="ex2" data-ok="1" data-good="دقيق! الأس يعني تكرار الضرب وليس الضرب في الأس." data-hint="الأس يخبرك كم مرة تضرب العدد في نفسه." data-pts="10">٢ × ٢ × ٢ = ٨</button><button class="opt-btn" data-mcq="ex2" data-ok="0" data-good="دقيق! الأس يعني تكرار الضرب وليس الضرب في الأس." data-hint="الأس يخبرك كم مرة تضرب العدد في نفسه." data-pts="10">٢ × ٣ = ٦</button><button class="opt-btn" data-mcq="ex2" data-ok="0" data-good="دقيق! الأس يعني تكرار الضرب وليس الضرب في الأس." data-hint="الأس يخبرك كم مرة تضرب العدد في نفسه." data-pts="10">٣ × ٣ = ٩</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٣) احسب قيمة ٥²:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="ex3" data-ans="٢٥" data-good="ممتاز! ٥² = ٢٥." data-hint="٥ × ٥ = ؟" data-pts="10">تحقق</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٤) في ٧ × ٧ × ٧ = ٧³، ما الأس؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="ex4" data-ans="٣" data-good="رائع! تكرر ٧ ثلاث مرات." data-hint="عُدّ مرات التكرار." data-pts="10">تحقق</button></div><div class="feedback" id="fb-ex4"></div></div>
+      <div class="q-block"><div class="q-title">١) ما أبرز مهارة أتقنتها اليوم؟</div><div class="options-grid"><button class="opt-btn" onclick="selectExitConcept(this)">شجرة العوامل</button><button class="opt-btn" onclick="selectExitConcept(this)">كتابة العامل المتكرر بأس</button><button class="opt-btn" onclick="selectExitConcept(this)">إيجاد ع.م.ك</button><button class="opt-btn" onclick="selectExitConcept(this)">إيجاد م.م.ص</button></div></div><div class="q-block" id="ex2"><div class="q-title">٢) ما معنى <span class="pow"><span class="b">٢</span><sup>³</sup></span>؟</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("ex2", 1, this, "دقيق! الأس يعني تكرار الضرب وليس الضرب في الأس.", "الأس يخبرك كم مرة تضرب العدد في نفسه.", 10)'>٢ × ٢ × ٢ = ٨</button><button class="opt-btn" onclick='checkMCQ("ex2", 0, this, "دقيق! الأس يعني تكرار الضرب وليس الضرب في الأس.", "الأس يخبرك كم مرة تضرب العدد في نفسه.", 10)'>٢ × ٣ = ٦</button><button class="opt-btn" onclick='checkMCQ("ex2", 0, this, "دقيق! الأس يعني تكرار الضرب وليس الضرب في الأس.", "الأس يخبرك كم مرة تضرب العدد في نفسه.", 10)'>٣ × ٣ = ٩</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٣) احسب قيمة <span class="pow"><span class="b">٥</span><sup>²</sup></span>:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("ex3", ["٢٥"], "ممتاز! <span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span> = ٢٥.", "٥ × ٥ = ؟", 10)'>تحقق</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٤) في ٧ × ٧ × ٧ = <span class="pow"><span class="b">٧</span><sup>³</sup></span>، ما الأس؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("ex4", ["٣"], "رائع! تكرر ٧ ثلاث مرات.", "عُدّ مرات التكرار.", 10)'>تحقق</button></div><div class="feedback" id="fb-ex4"></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="6">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="8">التالي: الاختبار القصير ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(6)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(8)">التالي: الاختبار القصير ➡️</button>
       </div>
     </section>
 
@@ -442,17 +438,17 @@
       <p class="subtitle">أجب عن الأسئلة بدقة. تُمنح شهادة التقدير عند تحقيق معيار الإتقان.</p>
       <div id="quizContainer"></div>
       <div style="text-align:center; margin-top:22px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="submitQuizBtn" data-act="gradequiz">📊 تصحيح الاختبار وحساب الدرجة</button>
-        <button class="btn btn-outline" id="retryQuizBtn" data-act="resetquiz" style="display:none;">🔄 إعادة المحاولة</button>
+        <button class="btn btn-primary" id="submitQuizBtn" onclick="gradeQuiz()">📊 تصحيح الاختبار وحساب الدرجة</button>
+        <button class="btn btn-outline" id="retryQuizBtn" onclick="resetQuiz()" style="display:none;">🔄 إعادة المحاولة</button>
       </div>
       <div class="info-box" id="quizResultBox" style="display:none; margin-top:20px; text-align:center;">
         <h2 id="quizScoreHeadline" style="margin-bottom:8px;"></h2>
         <p id="quizScoreNote" style="font-size:21px; margin:0 0 16px;"></p>
-        <button class="btn btn-accent" data-go="9">التالي: شهادة التقدير ➡️</button>
+        <button class="btn btn-accent" onclick="goToStage(9)">التالي: شهادة التقدير ➡️</button>
       </div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="7">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="9">التالي: شهادة التقدير ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(7)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(9)">التالي: شهادة التقدير ➡️</button>
       </div>
     </section>
 
@@ -462,9 +458,9 @@
         <div class="info-box no-print" style="margin-bottom:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
           <div style="flex:1; min-width:250px;">
             <label for="studentNameInput"><strong>اكتب اسمك ليظهر في الشهادة:</strong></label><br/>
-            <input type="text" class="text-input" id="studentNameInput" placeholder="مثال: الطالب المتميز" data-certin="1" />
+            <input type="text" class="text-input" id="studentNameInput" placeholder="مثال: الطالب المتميز" oninput="updateCertName()" />
           </div>
-          <button class="btn btn-primary" data-act="print">🖨️ طباعة / حفظ الشهادة (PDF)</button>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ الشهادة (PDF)</button>
         </div>
         <div class="certificate-frame">
           <div style="font-size:44px; margin-bottom:6px;">🏆</div>
@@ -487,19 +483,19 @@
         <h2 style="color:#92400e;">فرصة رائعة للمحاولة من جديد!</h2>
         <p id="certLockedMsg" style="font-size:22px;">للحصول على شهادة التقدير، يجب إتمام الاختبار القصير وتحقيق معيار الإتقان.</p>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
-          <button class="btn btn-outline" data-go="4">📖 مراجعة شرح الدرس</button>
-          <button class="btn btn-primary" data-go="8">📝 العودة للاختبار القصير</button>
+          <button class="btn btn-outline" onclick="goToStage(4)">📖 مراجعة شرح الدرس</button>
+          <button class="btn btn-primary" onclick="goToStage(8)">📝 العودة للاختبار القصير</button>
         </div>
       </div>
       <div class="nav-footer no-print">
-        <button class="btn btn-outline" data-go="8">⬅️ العودة للاختبار</button>
-        <button class="btn btn-soft" data-go="1">🏠 العودة للبداية</button>
+        <button class="btn btn-outline" onclick="goToStage(8)">⬅️ العودة للاختبار</button>
+        <button class="btn btn-soft" onclick="goToStage(1)">🏠 العودة للبداية</button>
       </div>
     </section>
   </main>
   <script>
     // ==================== AUDIO & HELPERS ====================
-    var LESSON = {"journey": ["البداية والأهداف", "التعلم القبلي", "التمهيد والإثارة", "سير الدرس والتقويم", "تفريد التعلم", "اللعبة التعليمية", "بطاقة الخروج", "الاختبار القصير", "شهادة التقدير"], "hooks": [{"label": "٢ × ٢ × ٢ × ٢", "prompt": "في ٢ × ٢ × ٢ × ٢ كم مرة تكرر العامل ٢؟ (هذا هو الأس)", "ans": "٤"}, {"label": "٥ × ٥ × ٥", "prompt": "في ٥ × ٥ × ٥ كم مرة تكرر العامل ٥؟", "ans": "٣"}, {"label": "٧ × ٧", "prompt": "في ٧ × ٧ كم مرة تكرر العامل ٧؟", "ans": "٢"}], "hookOk": "اكتشفت السر! الأس يبيّن عدد مرات تكرار العامل في الضرب: ٢ × ٢ × ٢ = ٢³.", "hookHint": "عُدّ عدد مرات ظهور العامل نفسه.", "gameLevels": [{"badge": "متسلق المخيم", "ok": "انطلقت من المخيم! ٢٤ = ١٦.", "hint": "اضرب ٢ أربع مرات.", "ans": ["١٦"]}, {"badge": "متسلق المنحدر", "ok": "صحيح! ٣² = ٣ × ٣ = ٩.", "hint": "مربع العدد ٣.", "opts": true}, {"badge": "بطل القمة", "ok": "وصلت إلى القمة! ع.م.ك = ٢² × ٣ = ١٢.", "hint": "خذ أصغر أس للعوامل المشتركة.", "ans": ["١٢"]}], "quiz": [{"type": "mcq", "cat": "المعرفة", "q": "اكتب تحليل ٣٦ إلى عوامل أولية باستخدام الأسس:", "opts": ["٢٢ × ٣٢", "٢ × ٣٢", "٢٢ × ٣", "٦٢"], "ans": "٢٢ × ٣٢", "explain": "٣٦ = ٢ × ٢ × ٣ × ٣ = ٢٢ × ٣٢."}, {"type": "mcq", "cat": "المعرفة", "q": "اكتب تحليل ٧٢ باستخدام الأسس:", "opts": ["٢٣ × ٣٢", "٢ × ٣٢", "٢٣ × ٣", "٨ × ٩"], "ans": "٢٣ × ٣٢", "explain": "٧٢ = ٢ × ٢ × ٢ × ٣ × ٣ = ٢٣ × ٣٢."}, {"type": "mcq", "cat": "التطبيق", "q": "ما قيمة ٢٤؟", "opts": ["١٦", "٨", "٢٤", "١٢"], "ans": "١٦", "explain": "٢٤ = ٢ × ٢ × ٢ × ٢ = ١٦."}, {"type": "mcq", "cat": "التطبيق", "q": "إذا كان ٤٨ = ٢٤ × ٣، و ٧٢ = ٢٣ × ٣٢، فما ع.م.ك للعددين؟", "opts": ["٢٣ × ٣ = ٢٤", "٢٤ × ٣٢", "٢ × ٣ = ٦", "٢٤ × ٣"], "ans": "٢٣ × ٣ = ٢٤", "explain": "لع.م.ك نأخذ التكرار الأصغر: ٢٣ × ٣ = ٨ × ٣ = ٢٤."}, {"type": "mcq", "cat": "التطبيق", "q": "إذا كان ٣٦ = ٢٢ × ٣٢، و ٦٠ = ٢٢ × ٣ × ٥، فما م.م.ص للعددين؟", "opts": ["٢٢ × ٣٢ × ٥ = ١٨٠", "٢٢ × ٣ = ١٢", "٢ × ٣ × ٥ = ٣٠", "٢٢ × ٣٢ = ٣٦"], "ans": "٢٢ × ٣٢ × ٥ = ١٨٠", "explain": "لم.م.ص نأخذ التكرار الأكبر لكل عامل: ٢٢ × ٣٢ × ٥ = ١٨٠."}, {"type": "mcq", "cat": "الاستدلال", "q": "ما قيمة ١٠٣؟", "opts": ["١٠٠٠", "١٠٠", "٣٠", "١٠٣"], "ans": "١٠٠٠", "explain": "١٠٣ = ١٠ × ١٠ × ١٠ = ١٠٠٠."}, {"type": "input", "cat": "التطبيق", "q": "احسب قيمة ٢٤:", "ans": "١٦", "explain": "٢٤ = ٢ × ٢ × ٢ × ٢ = ١٦."}, {"type": "input", "cat": "التطبيق", "q": "احسب قيمة ٣٣:", "ans": "٢٧", "explain": "٣٣ = ٣ × ٣ × ٣ = ٢٧."}, {"type": "input", "cat": "الاستدلال", "q": "أوجد ع.م.ك للعددين ١٨ (٢ × ٣²) و ٢٤ (٢³ × ٣):", "ans": "٦", "explain": "أصغر أس للعوامل المشتركة: ٢ × ٣ = ٦."}, {"type": "input", "cat": "الاستدلال", "q": "أوجد م.م.ص للعددين ٦ (٢ × ٣) و ٨ (٢³):", "ans": "٢٤", "explain": "أكبر أس لكل عامل: ٢³ × ٣ = ٢٤."}]};
+    var LESSON = {"journey": ["البداية والأهداف", "التعلم القبلي", "التمهيد والإثارة", "سير الدرس والتقويم", "تفريد التعلم", "اللعبة التعليمية", "بطاقة الخروج", "الاختبار القصير", "شهادة التقدير"], "hooks": [{"label": "٢ × ٢ × ٢ × ٢", "prompt": "في ٢ × ٢ × ٢ × ٢ كم مرة تكرر العامل ٢؟ (هذا هو الأس)", "ans": "٤"}, {"label": "٥ × ٥ × ٥", "prompt": "في ٥ × ٥ × ٥ كم مرة تكرر العامل ٥؟", "ans": "٣"}, {"label": "٧ × ٧", "prompt": "في ٧ × ٧ كم مرة تكرر العامل ٧؟", "ans": "٢"}], "hookOk": "اكتشفت السر! الأس يبيّن عدد مرات تكرار العامل في الضرب: ٢ × ٢ × ٢ = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span>.", "hookHint": "عُدّ عدد مرات ظهور العامل نفسه.", "gameLevels": [{"badge": "متسلق المخيم", "ok": "انطلقت من المخيم! ٢٤ = ١٦.", "hint": "اضرب ٢ أربع مرات.", "ans": ["١٦"]}, {"badge": "متسلق المنحدر", "ok": "صحيح! <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٣ × ٣ = ٩.", "hint": "مربع العدد ٣.", "opts": true}, {"badge": "بطل القمة", "ok": "وصلت إلى القمة! ع.م.ك = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣ = ١٢.", "hint": "خذ أصغر أس للعوامل المشتركة.", "ans": ["١٢"]}], "quiz": [{"type": "mcq", "cat": "المعرفة", "q": "اكتب تحليل ٣٦ إلى عوامل أولية باستخدام الأسس:", "opts": ["<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>", "٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>", "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣", "<span class=\"pow\"><span class=\"b\">٦</span><sup>²</sup></span>"], "ans": "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>", "explain": "٣٦ = ٢ × ٢ × ٣ × ٣ = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>."}, {"type": "mcq", "cat": "المعرفة", "q": "اكتب تحليل ٧٢ باستخدام الأسس:", "opts": ["<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>", "٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>", "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣", "٨ × ٩"], "ans": "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>", "explain": "٧٢ = ٢ × ٢ × ٢ × ٣ × ٣ = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>."}, {"type": "mcq", "cat": "التطبيق", "q": "ما قيمة <span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span>؟", "opts": ["١٦", "٨", "٢٤", "١٢"], "ans": "١٦", "explain": "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> = ٢ × ٢ × ٢ × ٢ = ١٦."}, {"type": "mcq", "cat": "التطبيق", "q": "إذا كان ٤٨ = <span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> × ٣، و ٧٢ = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>، فما ع.م.ك للعددين؟", "opts": ["<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣ = ٢٤", "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>", "٢ × ٣ = ٦", "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> × ٣"], "ans": "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣ = ٢٤", "explain": "لع.م.ك نأخذ التكرار الأصغر: <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣ = ٨ × ٣ = ٢٤."}, {"type": "mcq", "cat": "التطبيق", "q": "إذا كان ٣٦ = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>، و ٦٠ = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣ × ٥، فما م.م.ص للعددين؟", "opts": ["<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> × ٥ = ١٨٠", "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣ = ١٢", "٢ × ٣ × ٥ = ٣٠", "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> = ٣٦"], "ans": "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> × ٥ = ١٨٠", "explain": "لم.م.ص نأخذ التكرار الأكبر لكل عامل: <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span> × ٥ = ١٨٠."}, {"type": "mcq", "cat": "الاستدلال", "q": "ما قيمة <span class=\"pow\"><span class=\"b\">١٠</span><sup>³</sup></span>؟", "opts": ["١٠٠٠", "١٠٠", "٣٠", "١٠٣"], "ans": "١٠٠٠", "explain": "<span class=\"pow\"><span class=\"b\">١٠</span><sup>³</sup></span> = ١٠ × ١٠ × ١٠ = ١٠٠٠."}, {"type": "input", "cat": "التطبيق", "q": "احسب قيمة ٢٤:", "ans": "١٦", "explain": "٢٤ = ٢ × ٢ × ٢ × ٢ = ١٦."}, {"type": "input", "cat": "التطبيق", "q": "احسب قيمة ٣٣:", "ans": "٢٧", "explain": "٣٣ = ٣ × ٣ × ٣ = ٢٧."}, {"type": "input", "cat": "الاستدلال", "q": "أوجد ع.م.ك للعددين ١٨ (٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>) و ٢٤ (<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣):", "ans": "٦", "explain": "أصغر أس للعوامل المشتركة: ٢ × ٣ = ٦."}, {"type": "input", "cat": "الاستدلال", "q": "أوجد م.م.ص للعددين ٦ (٢ × ٣) و ٨ (<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span>):", "ans": "٢٤", "explain": "أكبر أس لكل عامل: <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> × ٣ = ٢٤."}]};
     var soundEnabled = true;
     var audioCtx = null;
 
@@ -559,6 +555,15 @@
       return s;
     }
 
+    // live-normalize Latin digits to Arabic-Indic inside numeric inputs
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('num-input')) {
+        var v = t.value.replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+        if (v !== t.value) { var p = t.selectionStart; t.value = v; try { t.setSelectionRange(p, p); } catch(_){} }
+      }
+    });
+
     // ==================== STAGE NAVIGATION & POINTS ====================
     var stageNames = LESSON.journey;
     var totalPoints = 0;
@@ -594,7 +599,7 @@
         if (completedStages[i + 1]) b.classList.add('done');
       });
       document.getElementById('hudStage').textContent = 'المرحلة ' + toArabicDigits(n) + ' / ٩';
-      try { window.scrollTo(0, 0); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       if (n === 9) refreshCertificateView();
     }
 
@@ -607,13 +612,13 @@
       if (isOk) {
         btn.classList.add('correct');
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + okMsg;
+        fb.innerHTML = '✅ ' + okMsg;
         addPoints(blockId, pts || 10);
         playTone('ok');
       } else {
         btn.classList.add('wrong');
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + hintMsg;
+        fb.innerHTML = '💡 ' + hintMsg;
         playTone('err');
       }
     }
@@ -624,16 +629,16 @@
       var allOk = true;
       for (var k = 0; k < ansList.length; k++) {
         var val = normalizeNum(inputs[k] ? inputs[k].value : '');
-        if (val !== String(ansList[k])) { allOk = false; break; }
+        if (val !== normalizeNum(String(ansList[k]))) { allOk = false; break; }
       }
       if (allOk) {
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + okMsg;
+        fb.innerHTML = '✅ ' + okMsg;
         addPoints(blockId, pts || 10);
         playTone('ok');
       } else {
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + hintMsg;
+        fb.innerHTML = '💡 ' + hintMsg;
         playTone('err');
       }
     }
@@ -644,7 +649,7 @@
       playTone('click');
       var h = LESSON.hooks[i];
       hookAns = h.ans;
-      document.getElementById('hookPromptText').textContent = h.prompt;
+      document.getElementById('hookPromptText').innerHTML = h.prompt;
       document.getElementById('hookPuzzleBox').style.display = 'block';
       document.getElementById('hookAnsIn').value = '';
       var fb = document.getElementById('fb-hook');
@@ -654,14 +659,14 @@
     function checkHook() {
       var val = normalizeNum(document.getElementById('hookAnsIn').value);
       var fb = document.getElementById('fb-hook');
-      if (hookAns !== null && val === String(hookAns)) {
+      if (hookAns !== null && val === normalizeNum(String(hookAns))) {
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + LESSON.hookOk;
+        fb.innerHTML = '✅ ' + LESSON.hookOk;
         addPoints('hook', 15);
         playTone('ok');
       } else {
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + LESSON.hookHint;
+        fb.innerHTML = '💡 ' + LESSON.hookHint;
         playTone('err');
       }
     }
@@ -699,16 +704,16 @@
         isOk = true;
         for (var k = 0; k < lv.ans.length; k++) {
           var val = normalizeNum(inputs[k] ? inputs[k].value : '');
-          if (val !== String(lv.ans[k])) { isOk = false; break; }
+          if (val !== normalizeNum(String(lv.ans[k]))) { isOk = false; break; }
         }
       }
       if (isOk) {
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + lv.ok;
+        fb.innerHTML = '✅ ' + lv.ok;
         addPoints('g' + i, 20);
         playTone('ok');
         document.getElementById('gBadge' + i).classList.add('unlocked');
-        document.getElementById('gBadge' + i).textContent = '🏅 ' + lv.badge;
+        document.getElementById('gBadge' + i).innerHTML = '🏅 ' + lv.badge;
         setTimeout(function(){
           block.style.display = 'none';
           if (i < LESSON.gameLevels.length) {
@@ -721,7 +726,7 @@
         }, 900);
       } else {
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + lv.hint;
+        fb.innerHTML = '💡 ' + lv.hint;
         playTone('err');
       }
     }
@@ -733,7 +738,7 @@
         block.querySelectorAll('.opt-btn').forEach(function(b){ b.classList.remove('correct','wrong','selected'); });
         document.getElementById('fb-g' + (i + 1)).className = 'feedback';
         document.getElementById('gBadge' + (i + 1)).classList.remove('unlocked');
-        document.getElementById('gBadge' + (i + 1)).textContent = '🔒 ' + lv.badge;
+        document.getElementById('gBadge' + (i + 1)).innerHTML = '🔒 ' + lv.badge;
         block.style.display = i === 0 ? 'block' : 'none';
       });
       document.getElementById('game-win').style.display = 'none';
@@ -765,11 +770,11 @@
         if (item.type === 'mcq') {
           inner += '<div class="options-grid">';
           item.opts.forEach(function(opt) {
-            inner += '<button class="opt-btn" data-opt="' + opt.replace(/"/g, '&quot;') + '" data-quizopt="\' + idx + \'">' + opt + '</button>';
+            inner += '<button class="opt-btn" data-opt="' + opt.replace(/"/g, '&quot;') + '" onclick="selectQuizOpt(' + idx + ', this)">' + opt + '</button>';
           });
           inner += '</div>';
         } else {
-          inner += '<input type="text" class="num-input" id="qz-in-' + idx + '" placeholder="اكتب الإجابة" data-quizin="\' + idx + \'" />';
+          inner += '<input type="text" class="num-input" id="qz-in-' + idx + '" placeholder="اكتب الإجابة" oninput="quizSelections[' + idx + '] = this.value" />';
         }
         inner += '<div class="feedback" id="qz-fb-' + idx + '"></div>';
         div.innerHTML = inner;
@@ -798,16 +803,16 @@
           });
         } else {
           var val = normalizeNum(document.getElementById('qz-in-' + idx).value);
-          isCorrect = (val === String(item.ans));
+          isCorrect = (val === normalizeNum(String(item.ans)));
           document.getElementById('qz-in-' + idx).disabled = true;
         }
         if (isCorrect) {
           score += 1;
           fb.className = 'feedback show ok';
-          fb.textContent = '✅ إجابة صحيحة! (١ / ١) — ' + item.explain;
+          fb.innerHTML = '✅ إجابة صحيحة! (١ / ١) — ' + item.explain;
         } else {
           fb.className = 'feedback show err';
-          fb.textContent = '❌ الإجابة الصحيحة: ' + toArabicDigits(item.ans) + ' — ' + item.explain;
+          fb.innerHTML = '❌ الإجابة الصحيحة: ' + toArabicDigits(item.ans) + ' — ' + item.explain;
         }
       });
       quizScore = score;
@@ -860,37 +865,75 @@
       document.getElementById('certStudentName').textContent = val || 'الطالب المتميز';
     }
 
+    // expose inline-onclick handlers (file builds wrap run() in a module scope)
+    window.goToStage=goToStage; window.runHook=runHook; window.checkHook=checkHook;
+    window.showIdea=showIdea; window.showTrack=showTrack; window.selectQuizOpt=selectQuizOpt;
+    window.gradeQuiz=gradeQuiz; window.resetQuiz=resetQuiz; window.checkGameLevel=checkGameLevel;
+    window.resetGame=resetGame; window.selectExitConcept=selectExitConcept; window.toggleSound=toggleSound;
+    window.updateCertName=updateCertName; window.checkInput=checkInput; window.checkMCQ=checkMCQ;
+    window.refreshCertificateView=refreshCertificateView;
+
+    // CSP-safe delegation: hosted previews block inline event-handler attributes,
+    // so dispatch them manually from the attribute text.
+    var FN={goToStage:goToStage,runHook:runHook,checkHook:checkHook,showIdea:showIdea,showTrack:showTrack,
+      selectQuizOpt:selectQuizOpt,gradeQuiz:gradeQuiz,resetQuiz:resetQuiz,checkGameLevel:checkGameLevel,
+      resetGame:resetGame,selectExitConcept:selectExitConcept,toggleSound:toggleSound,
+      updateCertName:updateCertName,checkInput:checkInput,checkMCQ:checkMCQ};
+    function parseArgs(s, el){
+      s=s.trim(); if(!s) return [];
+      var args=[], depth=0, cur='', q=null;
+      for(var i=0;i<s.length;i++){
+        var c=s[i];
+        if(q){ cur+=c; if(c===q) q=null; continue; }
+        if(c==='"'||c==="'"){ q=c; cur+=c; continue; }
+        if(c==='[') depth++;
+        if(c===']') depth--;
+        if(c===','&&depth===0){ args.push(cur.trim()); cur=''; continue; }
+        cur+=c;
+      }
+      if(cur.trim()) args.push(cur.trim());
+      return args.map(function(a){
+        if(a==='this') return el;
+        if(/^[0-9.]+$/.test(a)) return Number(a);
+        if(a[0]==='['){ try{ return JSON.parse(a.replace(/'/g,'"')); }catch(_){ return []; } }
+        if((a[0]==='"'&&a[a.length-1]==='"')||(a[0]==="'"&&a[a.length-1]==="'")) return a.slice(1,-1);
+        return a;
+      });
+    }
+    // Attach delegation only where inline handlers are CSP-blocked; otherwise
+    // both would fire and handlers would run twice.
+    var inlineOk=false;
+    try{
+      var probeEl=document.createElement('button');
+      probeEl.setAttribute('onclick','window.__inlOk=1');
+      root.appendChild(probeEl); probeEl.click(); probeEl.remove();
+      inlineOk=!!window.__inlOk; window.__inlOk=undefined;
+    }catch(_){}
+    if(!inlineOk){
+    root.addEventListener('click', function(e){
+      var el=e.target.closest('[onclick]');
+      if(!el||!root.contains(el)) return;
+      var code=el.getAttribute('onclick');
+      if(code==='window.print()'){ window.print(); return; }
+      var m=/^\s*([A-Za-z_$][\w$]*)\s*\(([\s\S]*)\)\s*;?\s*$/.exec(code);
+      if(!m||!FN[m[1]]) return;
+      e.preventDefault();
+      FN[m[1]].apply(el, parseArgs(m[2], el));
+    });
+    root.addEventListener('input', function(e){
+      var el=e.target.closest('[oninput]');
+      if(!el||!root.contains(el)) return;
+      var code=el.getAttribute('oninput');
+      var m=/^\s*([A-Za-z_$][\w$]*)\s*\(([\s\S]*)\)\s*;?\s*$/.exec(code);
+      if(m&&FN[m[1]]){ FN[m[1]].apply(el, parseArgs(m[2], el)); return; }
+      var m2=/quizSelections\[(\d+)\]\s*=\s*this\.value/.exec(code);
+      if(m2) quizSelections[Number(m2[1])]=el.value;
+    });
+    }
+
     // ==================== INIT ====================
     renderStepper();
     renderQuiz();
-
-    // delegated events (no inline handlers: works under strict CSP / in-app webviews)
-    document.addEventListener('click', function(e){
-      var t = e.target && e.target.closest ? e.target.closest('button') : null;
-      if (!t) return;
-      var d = t.dataset || {};
-      if (d.go) return goToStage(+d.go);
-      if (d.act === 'sound') return toggleSound();
-      if (d.act === 'checkhook') return checkHook();
-      if (d.hook !== undefined) return runHook(+d.hook);
-      if (d.idea) return showIdea(+d.idea);
-      if (d.track) return showTrack(+d.track);
-      if (d.glevel) return checkGameLevel(+d.glevel, t.classList.contains('opt-btn') ? t : undefined);
-      if (d.act === 'resetgame') return resetGame();
-      if (d.act === 'gradequiz') return gradeQuiz();
-      if (d.act === 'resetquiz') return resetQuiz();
-      if (d.act === 'print') return window.print();
-      if (d.act === 'exitconcept') return selectExitConcept(t);
-      if (d.mcq) return checkMCQ(d.mcq, d.ok === '1', t, d.good, d.hint, +(d.pts || 10));
-      if (d.inp) return checkInput(d.inp, (d.ans || '').split('\u0001'), d.good, d.hint, +(d.pts || 10));
-      if (d.quizopt !== undefined) return selectQuizOpt(+d.quizopt, t);
-    });
-    document.addEventListener('input', function(e){
-      var t = e.target;
-      if (t && t.dataset && t.dataset.quizin !== undefined) { quizSelections[+t.dataset.quizin] = t.value; return; }
-      if (t && t.dataset && t.dataset.certin !== undefined) updateCertName();
-    });
-
 
   </script>
 </body>
