@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كاشف القسمة - لعبة (الصف السابع)</title><style>
+:root{--ink:#17324d;--bg:#f5f8fb;--card:#fff;--accent:#176b87;--good:#247a4b;--bad:#a33b3b;--muted:#607080}
+*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid #d9e2ea;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700}.sub{font-size:13px;color:var(--muted)}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid #dbe4eb;border-radius:18px;padding:22px;box-shadow:0 5px 18px #17324d12}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{padding:7px 11px;border-radius:999px;background:#e8f2f6;color:var(--accent);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.progress{height:10px;background:#e8edf1;border-radius:10px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:var(--accent);transition:.25s}
+h1{font-size:30px;margin:8px 0 10px} h2{font-size:23px;margin:4px 0 12px}.q{font-size:28px;text-align:center;margin:24px 0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answers button{font-size:21px;padding:15px;border:2px solid #cbd7df;background:#fff;border-radius:13px;cursor:pointer}.answers button:hover{border-color:var(--accent)}
+button.primary,button.next,button.start{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:18px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.feedback{margin-top:16px;padding:13px;border-radius:12px;min-height:48px;font-size:17px}.good{background:#e9f7ef;color:var(--good)}.bad{background:#fff0f0;color:var(--bad)}
+.explain{margin-top:10px;color:#334b60;line-height:1.8}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.score{font-size:18px;font-weight:700}.hidden{display:none}.intro ul{line-height:2}.mini{font-size:14px;color:var(--muted)}
+input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;width:180px;text-align:center}
+@media(max-width:650px){.answers{grid-template-columns:1fr}h1{font-size:24px}.q{font-size:24px}}
+</style></head><body>
+<header>
+  <div class="brand">الرياضيات • الصف السابع</div>
+  <div class="sub">١-٣ العوامل وقابلية القسمة</div>
+  <div class="sub">إعداد الأستاذ جمال زيد</div>
+</header>
+
+<main class="wrap">
+<section id="start" class="card intro">
+  <div class="badge">لعبة تفاعلية • وضع الطالب</div>
+  <h1>مهمة: كاشف القسمة</h1>
+  <p>لعبة فردية قصيرة لتثبيت قواعد قابلية القسمة على ٢ و٣ و٥ و٩ و١٠، مع كشف الإجابة وشرحها بعد كل استجابة.</p>
+  <ul>
+      <li>الزمن المستهدف: <b>١٥ دقيقة</b>.</li>
+    <li>لا تستخدم الآلة الحاسبة.</li>
+    <li>القسمة على <b>٢</b>: رقم الآحاد زوجي. على <b>٥</b>: الآحاد ٠ أو ٥. على <b>١٠</b>: الآحاد ٠.</li>
+    <li>القسمة على <b>٣</b> و<b>٩</b>: مجموع الأرقام يقبل القسمة عليها.</li>
+  </ul>
+  <button class="start" id="startBtn">ابدأ اللعبة</button>
+  <p class="mini">المحتوى مبني على موارد الدرس المعتمدة.</p>
+</section>
+
+<section id="game" class="card hidden">
+  <div class="top">
+    <div class="badge" id="stage">المرحلة ١</div>
+    <div class="timer" id="timer">١٥:٠٠</div>
+    <div class="score" id="score">النقاط: ٠</div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h2 id="title"></h2>
+  <div class="q" id="question"></div>
+  <div id="answerArea" class="answers"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="controls">
+    <span class="mini" id="hint"></span>
+    <button class="next" id="nextBtn" disabled>التالي</button>
+  </div>
+</section>
+
+<section id="end" class="card hidden">
+  <div class="badge">اكتملت المهمة</div>
+  <h1>أحسنت!</h1>
+  <p id="finalText"></p>
+  <div id="review" class="explain"></div>
+  <button class="primary" id="againBtn">إعادة اللعبة</button>
+</section>
+</main>
+<script>(function(){
+const qs=[{"stage": "المرحلة ١ • القاعدة الذهبية", "title": "قابلية القسمة على ٢", "q": "أي عدد مما يلي يقبل القسمة على ٢؟", "opts": ["١٣٥", "٢٤٧", "٣٥٨", "٤٦١"], "ans": 2, "exp": "٣٥٨ رقم آحاده ٨ (زوجي)، فيقبل القسمة على ٢."}, {"stage": "المرحلة ١ • القاعدة الذهبية", "title": "قابلية القسمة على ٥", "q": "أي عدد مما يلي يقبل القسمة على ٥؟", "opts": ["٢٣٤", "٣٤٥", "٤٥٢", "٥٢٣"], "ans": 1, "exp": "٣٤٥ رقم آحاده ٥، فيقبل القسمة على ٥."}, {"stage": "المرحلة ١ • القاعدة الذهبية", "title": "قابلية القسمة على ١٠", "q": "أي عدد مما يلي يقبل القسمة على ١٠؟", "opts": ["٥٥٥", "٦٦٠", "٧٠٥", "٨٠٨"], "ans": 1, "exp": "٦٦٠ رقم آحاده ٠، فيقبل القسمة على ١٠."}, {"stage": "المرحلة ٢ • مجموع الأرقام", "title": "قابلية القسمة على ٣", "q": "أي عدد مما يلي يقبل القسمة على ٣؟", "opts": ["٤٥٥", "٤٥٦", "٤٥٧", "٤٥٨"], "ans": 1, "exp": "٤ + ٥ + ٦ = ١٥ يقبل القسمة على ٣؛ مجموع أرقام الباقي ١٤ و١٦ و١٧ لا يقبل."}, {"stage": "المرحلة ٢ • مجموع الأرقام", "title": "قابلية القسمة على ٩", "q": "أي عدد مما يلي يقبل القسمة على ٩؟", "opts": ["٧١٩", "٧٢٩", "٧٣٩", "٧٤٩"], "ans": 1, "exp": "٧ + ٢ + ٩ = ١٨ يقبل القسمة على ٩؛ مجموع أرقام الباقي ١٧ و١٩ و٢٠ لا يقبل."}, {"stage": "المرحلة ٢ • مجموع الأرقام", "title": "قابلية القسمة على ٣", "q": "أي عدد مما يلي لا يقبل القسمة على ٣؟", "opts": ["١٢٣", "٢٤٦", "٣٥٢", "٥١٣"], "ans": 2, "exp": "٣ + ٥ + ٢ = ١٠ لا يقبل القسمة على ٣، بينما مجموع أرقام الباقي يقبل."}, {"stage": "المرحلة ٣ • اكتشف بنفسك", "title": "اختبار سريع", "q": "العدد ٥٧٠ يقبل القسمة على:", "opts": ["٢ فقط", "٢ و٥ و١٠ معًا", "٥ فقط", "٣ و٥ فقط دون ١٠"], "ans": 1, "exp": "آحاده ٠ فيقبل ٢ و٥ و١٠ معًا (ويقبل ٣ أيضًا لأن ٥+٧+٠=١٢)."}, {"stage": "المرحلة ٣ • اكتشف بنفسك", "title": "اختبار سريع", "q": "العدد ٤٣٢ يقبل القسمة على:", "opts": ["٣ فقط", "٩ فقط", "٣ و٩ معًا", "لا يقبل أيًا منهما"], "ans": 2, "exp": "٤ + ٣ + ٢ = ٩ يقبل القسمة على ٣ وعلى ٩، فيقبل القسمة عليهما معًا."}, {"stage": "المرحلة ٣ • اكتشف بنفسك", "title": "عامل أم لا", "q": "العدد ٣ عامل لأي عدد مما يلي؟", "opts": ["٥١٤", "٥١٥", "٥١٦", "٥١٧"], "ans": 2, "exp": "٥ + ١ + ٦ = ١٢ يقبل القسمة على ٣، فـ ٣ عامل للعدد ٥١٦."}, {"stage": "المرحلة ٤ • تحدٍ", "title": "رقم مفقود", "q": "العدد ٤٧٢□ يقبل القسمة على ٣. ما الرقم الناقص إذا كان أصغر رقم ممكن؟", "opts": ["١", "٢", "٤", "٥"], "ans": 1, "exp": "٤ + ٧ + ٢ = ١٣، وأقرب مضاعف لـ ٣ أكبر منه هو ١٥، فيكون الرقم ٢."}, {"stage": "المرحلة ٤ • تحدٍ", "title": "شرطان معًا", "q": "أي عدد يقبل القسمة على ٥ و٣ معًا؟", "opts": ["٢٤٥", "٣١٥", "٤٢٥", "٥١٥"], "ans": 1, "exp": "٣١٥ آحاده ٥ (يقبل ٥) و٣ + ١ + ٥ = ٩ (يقبل ٣)."}, {"stage": "المرحلة ٤ • تحدٍ", "title": "فكّر وفسّر", "q": "كل عدد يقبل القسمة على ٩ يقبل القسمة على ٣. هل العكس صحيح؟", "opts": ["نعم دائمًا", "لا، مثال: ١٢ يقبل ٣ ولا يقبل ٩", "نعم لأن ٩ = ٣ × ٣", "لا يمكن التحقق"], "ans": 1, "exp": "العكس غير صحيح: ١ + ٢ = ٣ فيقبل ٣، لكن ١٢ ÷ ٩ بها باقٍ، فلا يقبل ٩."}];
+let i=0,score=0,answered=false,time=900,tick;
+const arab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function begin(){document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
+function renderTimer(){let m=Math.floor(time/60),s=time%60;document.getElementById("timer").textContent=arab(m)+":"+arab(String(s).padStart(2,"0"))}
+function render(){
+ const x=qs[i];answered=false;
+ document.getElementById("stage").textContent=x.stage;
+ document.getElementById("title").textContent=x.title;
+ document.getElementById("question").textContent=x.q;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+ document.getElementById("bar").style.width=(i/qs.length*100)+"%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("hint").textContent=i>=6?"تذكّر: قاعدة ٣ و٩ تعتمد على مجموع الأرقام.":"ابدأ دائمًا برقم الآحاد لقواعد ٢ و٥ و١٠.";
+ document.getElementById("nextBtn").disabled=true;
+ const a=document.getElementById("answerArea");a.innerHTML="";
+ x.opts.forEach((o,k)=>{let b=document.createElement("button");b.textContent=o;b.onclick=()=>answer(k);a.appendChild(b)});
+}
+function answer(k){
+ if(answered)return;answered=true;
+ const x=qs[i], fb=document.getElementById("feedback");
+ [...document.querySelectorAll("#answerArea button")].forEach((b,j)=>b.disabled=true);
+ if(k===x.ans){score++;fb.className="feedback good";fb.textContent="✓ إجابة صحيحة";}
+ else {fb.className="feedback bad";fb.textContent="✗ ليست الإجابة الصحيحة";}
+ const p=document.createElement("div");p.className="explain";p.textContent=x.exp;fb.appendChild(p);
+ document.getElementById("nextBtn").disabled=false;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+}
+function nextQ(){if(!answered)return;i++;if(i>=qs.length)finish();else render()}
+function finish(){
+ clearInterval(tick);document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");
+ const pct=Math.round(score/qs.length*100);
+ document.getElementById("finalText").textContent="نتيجتك: "+arab(score)+" من "+arab(qs.length)+" ("+arab(pct)+"٪).";
+ let msg=pct>=85?"إتقان ممتاز: كاشف قسمة محترف!":pct>=65?"أداء جيد: راجع قاعدة مجموع الأرقام لـ ٣ و٩ ثم أعد اللعبة.":"احفظ القواعد: الآحاد لـ ٢ و٥ و١٠، والمجموع لـ ٣ و٩، ثم أعد اللعبة.";
+ document.getElementById("review").textContent=msg;
+}
+const sb=document.getElementById("startBtn"); if(sb) sb.onclick=begin;
+const nb=document.getElementById("nextBtn"); if(nb) nb.onclick=nextQ;
+const ab=document.getElementById("againBtn"); if(ab) ab.onclick=()=>location.reload();
+
+})();</script></body></html>
