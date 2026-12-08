@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبر نفسك: الأسس (١-٥) — المستوى المتقدم | الصف السابع | إعداد الأستاذ/ جمال زيد</title>
+<style>html,body{margin:0}body{background:#FBF7EC;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#20303A}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
+.bar{height:10px;background:#E8D5B0;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#007A3D;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#5A6B60}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002;border-top:4px solid #007A3D}
+.q{font-size:1.15rem;line-height:1.9;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #BFD8C4;background:#fff;border-radius:11px;cursor:pointer;min-height:48px;text-align:right}
+.opt:active{background:#EAF4EC}
+.opt.ok{background:#d7f3e1;border-color:#007A3D}
+.opt.bad{background:#fde0dd;border-color:#C8102E}
+.fb{display:none;margin-top:12px;padding:10px;border-radius:10px;line-height:1.8}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#007A3D;color:#fff;cursor:pointer;min-height:48px}
+.res{text-align:center;padding:18px 6px}
+.res .big{font-size:2.2rem;font-weight:bold;color:#007A3D}
+.foot{text-align:center;font-size:.85rem;color:#5A6B60;margin-top:14px}
+.hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style>
+</head>
+<body>
+<div class="wrap">
+<h1>اختبر نفسك: الأسس (١-٥) — المستوى المتقدم</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+
+function initQuiz(rootEl){
+var Q0=[
+ {
+  "q": "اكتب تحليل ١٤٤ إلى عوامل أولية باستخدام الأسس:",
+  "opts": [
+   "٢٤ × ٣٢",
+   "٢٢ × ٣٤",
+   "١٢ × ١٢",
+   "٢٣ × ٣٣"
+  ],
+  "c": 0,
+  "why": "١٤٤ = ١٢ × ١٢ = (٢٢×٣) × (٢٢×٣) = ٢٤ × ٣٢.",
+  "hint": "حلّل ١٢ أولًا."
+ },
+ {
+  "q": "ما قيمة ٢٥؟",
+  "opts": [
+   "٣٢",
+   "١٠",
+   "٢٥",
+   "١٦"
+  ],
+  "c": 0,
+  "why": "٢٥ = ٢ × ٢ × ٢ × ٢ × ٢ = ٣٢.",
+  "hint": "اضرب ٢ خمس مرات."
+ },
+ {
+  "q": "إذا كان ٥٤ = ٢ × ٣٣، و ٩٠ = ٢ × ٣٢ × ٥، فما ع.م.ك؟",
+  "opts": [
+   "٢ × ٣٢ = ١٨",
+   "٢ × ٣ × ٥",
+   "٢ × ٣٣ × ٥",
+   "٣٢ = ٩"
+  ],
+  "c": 0,
+  "why": "التكرار الأصغر للعوامل المشتركة: ٢ × ٣٢ = ١٨.",
+  "hint": "خذ أصغر أس لكل عامل مشترك."
+ },
+ {
+  "q": "إذا كان ٨ = ٢٣، و ١٢ = ٢٢ × ٣، فما م.م.ص؟",
+  "opts": [
+   "٢٣ × ٣ = ٢٤",
+   "٢٢ = ٤",
+   "٢ × ٣ = ٦",
+   "٢٣ = ٨"
+  ],
+  "c": 0,
+  "why": "أكبر أس لكل عامل: ٢٣ × ٣ = ٢٤.",
+  "hint": "خذ أكبر أس لكل عامل."
+ },
+ {
+  "q": "اكتب تحليل ٢٠٠ باستخدام الأسس:",
+  "opts": [
+   "٢٣ × ٥٢",
+   "٢٢ × ٥٣",
+   "٢ × ٥٢",
+   "٢٤ × ٥"
+  ],
+  "c": 0,
+  "why": "٢٠٠ = ٢ × ١٠٠ = ٢ × ٢٢ × ٥٢ = ٢٣ × ٥٢.",
+  "hint": "حلّل ١٠٠ أولًا."
+ },
+ {
+  "q": "أي خطأ ارتكبه الطالب: كتب ٣٢ = ٦؟",
+  "opts": [
+   "قرأ الأس ضربًا؛ الصواب ٣ × ٣ = ٩",
+   "لا خطأ",
+   "أسقط الأس",
+   "جمع بدل الضرب"
+  ],
+  "c": 0,
+  "why": "الأس يعني تكرار الضرب: ٣٢ = ٣ × ٣ = ٩ وليس ٣ × ٢.",
+  "hint": "الأس ليس ضربًا في العدد."
+ },
+ {
+  "q": "ما قيمة ٥٣؟",
+  "opts": [
+   "١٢٥",
+   "١٥",
+   "٢٥",
+   "٧٥"
+  ],
+  "c": 0,
+  "why": "٥٣ = ٥ × ٥ × ٥ = ١٢٥.",
+  "hint": "اضرب ٥ ثلاث مرات."
+ },
+ {
+  "q": "ع.م.ك للعددين ٢٤ (٢٣ × ٣) و ٣٦ (٢٢ × ٣٢) هو:",
+  "opts": [
+   "٢٢ × ٣ = ١٢",
+   "٢٣ × ٣٢",
+   "٢ × ٣ = ٦",
+   "٢٣ × ٣"
+  ],
+  "c": 0,
+  "why": "التكرار الأصغر: ٢٢ × ٣ = ١٢.",
+  "hint": "خذ أصغر أس للعوامل المشتركة."
+ },
+ {
+  "q": "م.م.ص للعددين ٩ (٣٢) و ١٢ (٢٢ × ٣) هو:",
+  "opts": [
+   "٢٢ × ٣٢ = ٣٦",
+   "٣ = ٣",
+   "٢ × ٣ = ٦",
+   "٣٢ × ٢ = ١٨"
+  ],
+  "c": 0,
+  "why": "أكبر أس لكل عامل: ٢٢ × ٣٢ = ٣٦.",
+  "hint": "خذ أكبر أس لكل عامل."
+ },
+ {
+  "q": "اكتب ٧٢ ÷ ٢٤ باستخدام التحليل (٧٢ = ٢٣ × ٣٢، ٢٤ = ٢٣ × ٣):",
+  "opts": [
+   "٣",
+   "٦",
+   "٩",
+   "٢"
+  ],
+  "c": 0,
+  "why": "٧٢ ÷ ٢٤ = ٣ (يحذف ٢٣ × ٣ من البسط والمقام).",
+  "hint": "القسمة تحذف العوامل المشتركة."
+ },
+ {
+  "q": "اكتب تحليل ٦٤ باستخدام الأسس:",
+  "opts": [
+   "٢٦",
+   "٢٥",
+   "٤٣",
+   "٢ × ٣٢"
+  ],
+  "c": 0,
+  "why": "٦٤ = ٢ × ٢ × ٢ × ٢ × ٢ × ٢ = ٢٦.",
+  "hint": "اقسم على ٢ باستمرار."
+ },
+ {
+  "q": "مكعب حجمه ٢٧ سم٣. ما طول ضلعه؟ (الحجم = الضلع³)",
+  "opts": [
+   "٣ سم",
+   "٩ سم",
+   "٦ سم",
+   "٢٧ سم"
+  ],
+  "c": 0,
+  "why": "٣٣ = ٢٧؛ إذن الضلع ٣ سم.",
+  "hint": "ما العدد الذي مكعبه ٢٧؟"
+ }
+];
+var Q=[],i=0,score=0;
+var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function prepare(){
+  Q=shuf(Q0.slice()).map(function(q){
+    var ord=shuf(q.opts.map(function(_,k){return k;}));
+    var nq={};for(var key in q)nq[key]=q[key];
+    nq.opts=ord.map(function(k){return q.opts[k];});
+    nq.c=ord.indexOf(q.c);
+    return nq;
+  });
+}
+function el(id){return rootEl.querySelector('#'+id)}
+function show(){
+  if(i>=Q.length){finish();return}
+  var q=Q[i];
+  el('qn').textContent='السؤال '+arab(i+1)+' من '+arab(Q.length);
+  el('sc').textContent='النقاط: '+arab(score);
+  el('pb').style.width=((i)/Q.length*100)+'%';
+  var h='<div class="q">'+q.q+'</div><div class="opts">';
+  for(var k=0;k<q.opts.length;k++){h+='<button class="opt" type="button" data-k="'+k+'">'+q.opts[k]+'</button>'}
+  h+='</div>';
+  if(q.hint){h+='<button class="hintbtn" id="hintbtn" type="button">💡 تلميح</button><div class="hintbox" id="hintbox" style="display:none"></div>'}
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nextbtn" type="button" disabled>'+(i+1==Q.length?'النتيجة':'السؤال التالي')+'</button>';
+  el('main').innerHTML=h;
+  var answered=false;
+  var btns=el('main').querySelectorAll('.opt');
+  for(var k=0;k<btns.length;k++){(function(b){b.addEventListener('click',function(){
+    if(answered)return;answered=true;
+    var pick=Number(b.getAttribute('data-k'));
+    for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(Number(btns[j].getAttribute('data-k'))===q.c)btns[j].className='opt ok'}
+    var fb=el('fb');
+    if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.textContent='إجابة صحيحة! '+q.why}
+    else{b.className='opt bad';fb.className='fb bad';fb.textContent='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
+    el('sc').textContent='النقاط: '+arab(score);
+    el('pb').style.width=((i+1)/Q.length*100)+'%';
+    el('nextbtn').disabled=false;
+  })})(btns[k])}
+  var hb=el('hintbtn');
+  if(hb)hb.addEventListener('click',function(){var x=el('hintbox');x.style.display='block';x.textContent=q.hint;hb.disabled=true;});
+  el('nextbtn').addEventListener('click',function(){i++;show()});
+}
+function finish(){
+  el('qn').textContent='انتهى الاختبار';
+  el('pb').style.width='100%';
+  var pct=Math.round(score/Q.length*100);
+  var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
+  el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
+}
+prepare();
+show();
+}
+
+const w = root.querySelector(".wrap"); if (w) initQuiz(w as HTMLElement);
+initQuiz(document.querySelector('.wrap'));
+</script>
+</body>
+</html>
