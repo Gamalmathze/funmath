@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🚀 سباق الصواريخ</title><style>html, body, #root { margin: 0; min-height: 100%; }
+
+  :root{
+    --oman-red:#C8102E; --oman-green:#007A3D; --oman-white:#FFFFFF;
+    --sea:#1B6E8C; --sea-deep:#0F4A63; --sand:#E8D5B0; --sky:#BFE3F0; --ink:#20303A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; overflow:hidden; font-family:'Segoe UI',Tahoma,Arial,sans-serif; background:var(--sky); color:var(--ink);}
+  #game{position:fixed; inset:0;}
+  canvas{display:block; width:100%; height:100%;}
+  .hud{position:absolute; top:0; right:0; left:0; display:flex; justify-content:space-between; align-items:center; padding:8px 10px; pointer-events:none;}
+  .hud>*{pointer-events:auto;}
+  .pill{background:rgba(255,255,255,.92); border:2px solid var(--oman-green); border-radius:999px; padding:6px 14px; font-weight:700; font-size:15px; box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  #muteBtn{background:rgba(255,255,255,.92); border:2px solid var(--oman-red); border-radius:999px; width:44px; height:44px; font-size:20px; cursor:pointer;}
+  #route{display:flex; gap:6px; align-items:center; background:rgba(255,255,255,.9); border-radius:999px; padding:6px 12px; border:2px solid var(--sea);}
+  .stop{width:12px; height:12px; border-radius:50%; background:#cfd8dc; border:2px solid #fff;}
+  .stop.done{background:var(--oman-green);}
+  .stop.now{background:var(--oman-red); transform:scale(1.3);}
+  .stop-label{font-size:12px; font-weight:700; margin-inline-start:4px;}
+  #panel{position:absolute; right:0; left:0; bottom:0; background:rgba(255,255,255,.97); border-top:4px solid var(--oman-red); border-radius:18px 18px 0 0; padding:14px 16px 18px; box-shadow:0 -4px 18px rgba(0,0,0,.2); transition:transform .3s;}
+  #panel.hidden{transform:translateY(110%);}
+  #qText{font-size:19px; font-weight:700; margin-bottom:12px; line-height:1.6;}
+  #qText .seq{font-size:22px; color:var(--sea-deep); letter-spacing:2px;}
+  .choices{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .choice{border:3px solid var(--sea); background:#fff; border-radius:14px; padding:14px 8px; font-size:22px; font-weight:800; color:var(--sea-deep); cursor:pointer;}
+  .choice:active{transform:scale(.97);}
+  .choice.correct{border-color:var(--oman-green); background:var(--oman-green); color:#fff;}
+  .choice.wrong{border-color:var(--oman-red); background:var(--oman-red); color:#fff;}
+  #feedback{margin-top:10px; font-size:15px; font-weight:600; min-height:22px; text-align:center;}
+  #feedback.good{color:var(--oman-green);} #feedback.bad{color:var(--oman-red);}
+  #overlay{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; background:rgba(15,74,99,.55); backdrop-filter:blur(2px); text-align:center; padding:20px;}
+  #overlay.hidden{display:none;}
+  .card{background:#fff; border-radius:20px; border:4px solid var(--oman-green); max-width:420px; width:92%; padding:22px 20px; box-shadow:0 10px 30px rgba(0,0,0,.3);}
+  .card h1{font-size:24px; color:var(--oman-red); margin-bottom:8px;}
+  .card p{font-size:16px; line-height:1.8; margin-bottom:14px;}
+  .bigBtn{background:var(--oman-green); color:#fff; border:none; border-radius:999px; padding:14px 34px; font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 #015c2e;}
+  .bigBtn:active{transform:translateY(2px); box-shadow:0 2px 0 #015c2e;}
+  .flagbar{display:flex; height:8px; border-radius:6px; overflow:hidden; margin:12px 0 4px;}
+  .flagbar span{flex:1;}
+  .flagbar .r{background:var(--oman-red);} .flagbar .w{background:#eee;} .flagbar .g{background:var(--oman-green);}
+  footer{position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:11px; color:rgba(255,255,255,.85); pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,.4);}
+  #scorePop{position:absolute; font-size:26px; font-weight:900; color:var(--oman-green); opacity:0; pointer-events:none; text-shadow:0 2px 4px rgba(0,0,0,.3);}
+  @media (max-width:380px){ #qText{font-size:17px;} .choice{font-size:19px; padding:12px 6px;} }
+</style></head><body>
+<div id="game" dir="rtl" lang="ar">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div id="route"></div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <div class="pill" id="livesPill"></div>
+      <div class="pill" id="scorePill">النقاط: ٠</div>
+      <button id="muteBtn" title="الصوت">🔊</button>
+    </div>
+  </div>
+  <div id="panel" class="hidden">
+    <div id="qText"></div>
+    <div class="choices" id="choices"></div>
+    <div id="feedback"></div>
+  </div>
+  <div id="overlay">
+    <div class="card">
+      <h1>🚀 سباق الصواريخ</h1>
+      <div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>
+      <p>انطلق بصاروخك من الأرض إلى <b>القمر</b>!<br>كل إجابة صحيحة عن المضاعفات تزيد قوة الدفع، والخاطئة تهدّئ الصاروخ.</p>
+      <button class="bigBtn" id="startBtn">ابدأ الإطلاق</button>
+    </div>
+  </div>
+  <div id="scorePop">+١٠</div>
+  <footer>إعداد الأستاذ جمال زيد</footer>
+</div>
+<script>
+function startGame(){
+"use strict";
+var cv=document.getElementById('cv'), ctx=cv && cv.getContext ? cv.getContext('2d') : null;
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);resize();
+
+var AD='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).replace(/[0-9]/g,function(c){return AD[+c];});}
+
+/* ---------------- الصوت ---------------- */
+var AC=null, muted=false; try{ muted=localStorage.getItem('dhowMute')==='1'; }catch(e){}
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function tone(f,t0,dur,type,vol){
+  if(muted)return; var a=ac(); if(!a)return;
+  var o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,a.currentTime+t0);
+  g.gain.linearRampToValueAtTime(vol||0.18,a.currentTime+t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(a.currentTime+t0); o.stop(a.currentTime+t0+dur+0.05);
+}
+function sndGood(){tone(523,0,.14,'sine');tone(659,.09,.14,'sine');tone(784,.18,.22,'sine');}
+function sndBad(){tone(180,0,.28,'sawtooth',.12);tone(140,.05,.3,'sawtooth',.1);}
+function sndCheck(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.1,.16,'triangle');});}
+function sndWin(){[523,659,784,659,784,1047,1319].forEach(function(f,i){tone(f,i*.12,.22,'triangle');});}
+var muteBtn=document.getElementById('muteBtn');
+function paintMute(){muteBtn.textContent=muted?'🔇':'🔊';}
+paintMute();
+muteBtn.addEventListener('click',function(){muted=!muted;try{localStorage.setItem('dhowMute',muted?'1':'0');}catch(e){}paintMute();if(!muted)ac();});
+
+var QUESTIONS=[
+ {q:'المضاعف هو:', seq:'', opts:['ناتج ضرب العدد في عدد كلي','عدد يقسم العدد','العدد نفسه فقط'], a:0, why:'مضاعفات ٧: ٠ ، ٧ ، ١٤ ، ٢١ ...'},
+ {q:'أصغر مضاعف موجب للعدد ١٢ هو:', seq:'', opts:['١٢','١','٢٤','٦'], a:0, why:'أصغر مضاعف موجب لأي عدد هو العدد نفسه.'},
+ {q:'مضاعفات العدد ٧ هي:', seq:'', opts:['٠ ، ٧ ، ١٤ ، ٢١ ...','٧ ، ٨ ، ٩ ، ١٠ ...','١ ، ٧ فقط'], a:0, why:'نواتج ضرب ٧ في الأعداد الكلية.'},
+ {q:'المضاعفات:', seq:'', opts:['لا تنتهي أبدًا','تنتهي عند ١٠٠','عددها ١٠ فقط'], a:0, why:'يمكن الاستمرار بالضرب بلا نهاية.'},
+ {q:'ما المضاعف الخامس للعدد ٦؟', seq:'', opts:['٣٠','٣٦','٢٤','١١'], a:0, why:'٦ × ٥ = ٣٠.'},
+ {q:'هل ٤٨ مضاعف للعدد ٦؟', seq:'', opts:['نعم، ٦ × ٨ = ٤٨','لا، فيه باقٍ','لا، ٤٨ أصغر'], a:0, why:'٤٨ ÷ ٦ = ٨ دون باقٍ.'},
+ {q:'هل ٥٤ مضاعف للعدد ٨؟', seq:'', opts:['لا، ٥٤ ÷ ٨ فيه باقٍ','نعم','نعم، لأن ٥٤ زوجي'], a:0, why:'٨ × ٦ = ٤٨ و٨ × ٧ = ٥٦، و٥٤ بينهما.'},
+ {q:'باص يمر كل ١٥ دقيقة. يمر للمرة الرابعة عند الدقيقة:', seq:'', opts:['٦٠','٤٥','٧٥','٣٠'], a:0, why:'١٥ × ٤ = ٦٠.'},
+ {q:'أي عدد ليس مضاعفًا للعدد ٦؟', seq:'', opts:['٣٤','٢٤','٤٢','٦٠'], a:0, why:'٣٤ ÷ ٦ = ٥ والباقي ٤.'},
+ {q:'ما أصغر مضاعف مشترك موجب للعددين ٤ و ٦؟', seq:'', opts:['١٢','٢٤','٨','٦'], a:0, why:'مضاعفات ٤: ٤،٨،١٢ و٦: ٦،١٢؛ أول مشترك ١٢.'}
+];
+var STOPS=['الانطلاق','السحب','الغلاف الجوي','حافة الفضاء','القمر'];
+/* ---------------- حالة اللعبة ---------------- */
+var lives=3, livesPill=null;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function prepare(){
+  QUESTIONS=shuf(QUESTIONS.slice()).map(function(q){
+    var ord=shuf(q.opts.map(function(_,k){return k;}));
+    var nq={};for(var key in q)nq[key]=q[key];
+    nq.opts=ord.map(function(k){return q.opts[k];});
+    nq.a=ord.indexOf(q.a);
+    return nq;
+  });
+}
+function paintLives(){ if(!livesPill)livesPill=document.getElementById('livesPill'); if(livesPill)livesPill.textContent='المحاولات: '+'❤️'.repeat(lives)+'🤍'.repeat(3-lives); }
+var state='menu', qi=0, score=0, streak=0;
+var speed=0, targetSpeed=0, dist=0, gust=0, shake=0;
+var panel=document.getElementById('panel'), qText=document.getElementById('qText'),
+    choicesEl=document.getElementById('choices'), fb=document.getElementById('feedback'),
+    overlay=document.getElementById('overlay'), scorePill=document.getElementById('scorePill'),
+    routeEl=document.getElementById('route'), pop=document.getElementById('scorePop');
+var TOTAL=QUESTIONS.length, PER_STOP=TOTAL/(STOPS.length-1);
+
+function buildRoute(){
+  routeEl.innerHTML='';
+  for(var i=0;i<STOPS.length;i++){
+    var d=document.createElement('div'); d.className='stop'; d.id='stop'+i;
+    routeEl.appendChild(d);
+    if(i<STOPS.length-1){var line=document.createElement('div');line.style.cssText='width:10px;height:2px;background:#b0bec5;';routeEl.appendChild(line);}
+  }
+  var lbl=document.createElement('span');lbl.className='stop-label';lbl.id='stopLabel';lbl.textContent=STOPS[0];routeEl.appendChild(lbl);
+}
+buildRoute();
+function paintRoute(){
+  var passed=Math.min(STOPS.length-1,Math.floor(qi/PER_STOP));
+  for(var i=0;i<STOPS.length;i++){
+    var el=document.getElementById('stop'+i);
+    el.className='stop'+(i<passed?' done':(i===passed?' now':''));
+  }
+  document.getElementById('stopLabel').textContent=STOPS[Math.min(passed,STOPS.length-1)];
+}
+
+var WIN={full:'🏆 وصلت إلى القمر!',part:'🚀 انتهت الرحلة',fullSub:'رائد فضاء ماهر! أتقنت المضاعفات.',partSub:'وقودك يكفي لمحاولة أخرى — انطلق!',praise:'رائع! دفعة قوية للصاروخ 🚀 '};
+var t=0, stars=[], clouds=[];
+for(var i=0;i<70;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()<.85?1:2,tw:Math.random()*6});
+for(var i=0;i<4;i++)clouds.push({x:Math.random(),y:.55+Math.random()*.2,s:.7+Math.random()*.8,v:.0001});
+function drawCloud(x,y,s,a){ctx.fillStyle='rgba(240,240,255,'+a+')';ctx.beginPath();ctx.arc(x,y,15*s,0,7);ctx.arc(x+16*s,y-7*s,13*s,0,7);ctx.arc(x+34*s,y,14*s,0,7);ctx.fill();}
+function drawFort(x,y,s){
+  ctx.fillStyle='#3D3A50';ctx.fillRect(x,y,70*s,46*s);
+  ctx.fillRect(x,y-28*s,24*s,30*s);
+  ctx.beginPath();ctx.arc(x+12*s,y-28*s,12*s,Math.PI,0);ctx.fill();
+  ctx.beginPath();ctx.arc(x+46*s,y,12*s,Math.PI,0);ctx.fill();
+}
+function drawRocket(x,y,s,flame,tilt){
+  ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+  if(flame>0){
+    var fl=(14+flame*26+Math.random()*8)*s;
+    ctx.fillStyle='rgba(255,150,40,.95)';ctx.beginPath();ctx.moveTo(-7*s,26*s);ctx.quadraticCurveTo(0,26*s+fl,7*s,26*s);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(255,220,90,.95)';ctx.beginPath();ctx.moveTo(-4*s,26*s);ctx.quadraticCurveTo(0,26*s+fl*.6,4*s,26*s);ctx.closePath();ctx.fill();
+  }
+  ctx.fillStyle='#C8102E';ctx.beginPath();ctx.moveTo(-11*s,26*s);ctx.lineTo(-17*s,36*s);ctx.lineTo(-8*s,24*s);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(11*s,26*s);ctx.lineTo(17*s,36*s);ctx.lineTo(8*s,24*s);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#FDF6E3';ctx.beginPath();ctx.moveTo(0,-34*s);ctx.quadraticCurveTo(11*s,-10*s,11*s,26*s);ctx.lineTo(-11*s,26*s);ctx.quadraticCurveTo(-11*s,-10*s,0,-34*s);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#C8102E';ctx.beginPath();ctx.moveTo(0,-34*s);ctx.quadraticCurveTo(8*s,-16*s,8*s,-8*s);ctx.lineTo(-8*s,-8*s);ctx.quadraticCurveTo(-8*s,-16*s,0,-34*s);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#1B6E8C';ctx.beginPath();ctx.arc(0,2*s,5.5*s,0,7);ctx.fill();
+  ctx.fillStyle='#BFE3F0';ctx.beginPath();ctx.arc(-1.5*s,0,2.2*s,0,7);ctx.fill();
+  ctx.fillStyle='#007A3D';ctx.fillRect(-11*s,18*s,22*s,4*s);
+  ctx.restore();
+}
+function render(){
+  t+=0.016;
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0B1030');g.addColorStop(.55,'#232A55');g.addColorStop(.8,'#4A5878');g.addColorStop(1,'#6B7A99');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff';
+  stars.forEach(function(s){ctx.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.5+s.tw));ctx.fillRect(s.x*W,s.y*H,s.s,s.s);});
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#F4F1E4';ctx.beginPath();ctx.arc(W*.78,H*.12,34,0,7);ctx.fill();
+  ctx.fillStyle='rgba(200,195,175,.6)';ctx.beginPath();ctx.arc(W*.78-10,H*.12-6,7,0,7);ctx.arc(W*.78+12,H*.12+9,5,0,7);ctx.arc(W*.78+4,H*.12-13,4,0,7);ctx.fill();
+  var scroll=(dist*90)%(H*1.4);
+  clouds.forEach(function(c){var cy=((c.y*H+scroll)%(H*1.2));drawCloud(c.x*W,cy,c.s,.16);});
+  var groundY=H*.88+Math.min(H*.6,scroll*1.2);
+  if(groundY<H*1.3){
+    ctx.fillStyle='#2A2740';ctx.fillRect(0,groundY,W,H-groundY+80);
+    drawFort(W*.12,groundY-40,1);drawFort(W*.75,groundY-34,0.8);
+    ctx.fillStyle='#3D3A50';ctx.fillRect(W*.5-26,groundY-14,52,14);
+  }
+  if(shake>0)shake--;
+  var bobY=Math.sin(t*2.2)*4, tilt=Math.sin(t*2.2+0.6)*0.04+(shake>0?(Math.random()-.5)*0.08:0);
+  drawRocket(W*.5,H*.58+bobY,Math.min(W,H)/320*(W<400?1.15:1),0.3+Math.min(1.6,speed)*0.7+gust,tilt);
+  if(speed>1.6){ctx.fillStyle='rgba(255,255,255,'+Math.min(.5,(speed-1.6)*.25)+')';
+    for(var i=0;i<6;i++){ctx.beginPath();ctx.arc(W*.5-24+Math.random()*48,H*.58+60+Math.random()*40,1.5+Math.random()*2,0,7);ctx.fill();}}
+  gust*=0.97; speed+=(targetSpeed-speed)*0.03; dist+=speed*0.012;
+  requestAnimationFrame(render);
+}
+render();
+
+/* ---------------- منطق اللعبة ---------------- */
+function showQ(){
+  var Q=QUESTIONS[qi];
+  qText.innerHTML='س'+ar(qi+1)+': '+Q.q+(Q.seq?' <span class="seq">'+Q.seq+'</span>':'');
+  choicesEl.innerHTML='';
+  fb.textContent='';fb.className='';
+  Q.opts.forEach(function(op,i){
+    var b=document.createElement('button');b.className='choice';b.textContent=op;
+    b.addEventListener('click',function(){answer(i,b);});
+    choicesEl.appendChild(b);
+  });
+  panel.classList.remove('hidden');
+  targetSpeed=0.6;
+}
+function answer(i,btn){
+  var Q=QUESTIONS[qi];
+  var btns=choicesEl.querySelectorAll('.choice');
+  for(var k=0;k<btns.length;k++)btns[k].style.pointerEvents='none';
+  if(i===Q.a){
+    btn.classList.add('correct');
+    streak++; score+=10+(streak>=3?5:0);
+    sndGood(); gust=1.4; targetSpeed=3.2;
+    fb.textContent=WIN.praise+Q.why; fb.className='good';
+    scorePill.textContent='النقاط: '+ar(score);
+    pop.style.opacity='1';pop.style.right=(W*.5-20)+'px';pop.style.top=(H*.45)+'px';
+    pop.style.transition='none';pop.style.transform='translateY(0)';
+    requestAnimationFrame(function(){pop.style.transition='all 1s';pop.style.opacity='0';pop.style.transform='translateY(-50px)';});
+  }else{
+    btn.classList.add('wrong');
+    btns[Q.a].classList.add('correct');
+    streak=0; sndBad(); shake=30; targetSpeed=0.3;
+    fb.textContent='الإجابة الصحيحة: '+Q.opts[Q.a]+' — '+Q.why; fb.className='bad';
+  }
+  if(i!==Q.a){lives--;paintLives();if(lives>0){fb.textContent+=(lives===2?' — تبقى محاولتان':' — تبقى محاولة واحدة');}}
+  setTimeout(function(){ if(i!==Q.a&&lives<=0){gameOver();}else{next();} }, i===Q.a?1500:2600);
+}
+function next(){
+  qi++; paintRoute();
+  if(qi%PER_STOP===0 && qi<TOTAL){sndCheck();}
+  if(qi>=TOTAL){finish();return;}
+  showQ();
+}
+function gameOver(){
+  panel.classList.add('hidden');
+  targetSpeed=0;
+  sndBad();
+  overlay.innerHTML='<div class="card"><h1>انتهت المحاولات 💔</h1>'+
+    '<div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>'+
+    '<p>رصيدك: <b>'+ar(score)+'</b> نقطة<br>راجع الدرس وحاول مرة أخرى، أنت تقدر! 💪</p>'+
+    '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
+  overlay.classList.remove('hidden');
+  document.getElementById('againBtn').addEventListener('click',start);
+}
+function finish(){
+  panel.classList.add('hidden');
+  targetSpeed=0;
+  sndWin();
+  var full=score>=TOTAL*10-10;
+  overlay.innerHTML='<div class="card"><h1>'+(full?WIN.full:WIN.part)+'</h1>'+
+    '<div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>'+
+    '<p>رصيدك: <b>'+ar(score)+'</b> نقطة من '+ar(TOTAL*10+20)+'<br>'+
+    (full?WIN.fullSub:WIN.partSub)+'</p>'+
+    '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
+  overlay.classList.remove('hidden');
+  document.getElementById('againBtn').addEventListener('click',start);
+}
+function start(){
+  qi=0;score=0;streak=0;lives=3;prepare();paintLives();dist=0;gust=0;
+  scorePill.textContent='النقاط: ٠';
+  overlay.classList.add('hidden');
+  paintRoute(); ac(); showQ();
+}
+paintLives();
+document.getElementById('startBtn').addEventListener('click',start);
+}
+
+startGame();
+</script></body></html>
