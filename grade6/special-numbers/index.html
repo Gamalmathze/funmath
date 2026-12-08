@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأعداد الخاصة (١٦-١) | الصف السادس - إعداد الأستاذ/ جمال زيد</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-soft: #eef3fb;
+    --primary: #144d7a;
+    --primary-light: #1f6ca8;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --success: #15803d;
+    --success-soft: #dcfce7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 18px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, #0f3a5d 0%, #144d7a 60%, #0f766e 100%);
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill-stat {
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .btn-icon {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: 0.2s;
+  }
+  .btn-icon:hover { background: rgba(255,255,255,0.28); }
+
+  /* Progress Stepper */
+  .stepper-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    overflow-x: auto;
+  }
+  .stepper {
+    display: flex;
+    gap: 8px;
+    max-width: 1180px;
+    margin: 0 auto;
+    min-width: max-content;
+  }
+  .step-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .step-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(20, 77, 122, 0.25);
+  }
+  .step-btn.done {
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: #86efac;
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+  .step-btn.active .step-num { background: rgba(255,255,255,0.22); }
+
+  /* Main Container */
+  .container {
+    max-width: 1100px;
+    margin: 24px auto 48px;
+    padding: 0 18px;
+  }
+  .stage {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .stage.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+  }
+  .card-soft {
+    background: var(--surface-soft);
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  h1, h2, h3 { margin-top: 0; color: var(--primary); }
+  h2 { font-size: 1.55rem; margin-bottom: 12px; }
+  h3 { font-size: 1.22rem; margin-bottom: 10px; }
+
+  .stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--surface-soft);
+  }
+  .time-badge {
+    background: var(--accent-soft);
+    color: #92400e;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #b45309; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: #0d5e58; }
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--surface-soft); }
+  .btn-sm { padding: 8px 14px; font-size: 0.92rem; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f3a5d 0%, #144d7a 55%, #0f766e 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 34px 28px;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(15, 58, 93, 0.24);
+  }
+  .hero h1 { color: #fff; font-size: 2.2rem; margin-bottom: 8px; }
+  .hero-sub { font-size: 1.15rem; opacity: 0.94; margin-bottom: 16px; }
+  .attribution-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.08rem;
+    margin-bottom: 18px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+
+  .obj-item {
+    background: var(--surface-soft);
+    border-right: 5px solid var(--teal);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.98rem;
+  }
+
+  /* Interactive Questions */
+  .q-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .q-title { font-weight: 800; font-size: 1.08rem; margin-bottom: 12px; color: var(--text); }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .opt-btn {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: right;
+    transition: 0.2s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+  .opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+  .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .num-input, .text-input {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 700;
+    min-width: 140px;
+    background: #fff;
+  }
+  .num-input:focus, .text-input:focus { outline: none; border-color: var(--primary); }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.hint { background: var(--accent-soft); color: #92400e; border-right: 4px solid var(--accent); }
+  .feedback.ok { background: var(--success-soft); color: var(--success); border-right: 4px solid var(--success); }
+  .feedback.err { background: var(--danger-soft); color: var(--danger); border-right: 4px solid var(--danger); }
+
+  /* Digit Cards Hook */
+  .digit-bank {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .digit-card {
+    width: 62px;
+    height: 74px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fff 0%, #e2e8f0 100%);
+    border: 2.5px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(20,77,122,0.16);
+    user-select: none;
+    transition: 0.15s;
+  }
+  .digit-card:hover { transform: translateY(-3px); }
+  .digit-card.used { opacity: 0.35; pointer-events: none; }
+
+  .slot-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 12px 0;
+    direction: ltr;
+  }
+  .digit-slot {
+    width: 58px;
+    height: 68px;
+    border: 2.5px dashed var(--teal);
+    border-radius: 12px;
+    background: #fff;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* Tabs inside Stage 4 */
+  .idea-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .idea-tab {
+    flex: 1;
+    min-width: 190px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .idea-tab.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  .idea-panel { display: none; }
+  .idea-panel.active { display: block; }
+
+  /* Sieve 1-100 */
+  .sieve-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(32px, 1fr));
+    gap: 5px;
+    max-width: 620px;
+    margin: 14px auto;
+    direction: ltr;
+  }
+  .sieve-cell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .sieve-cell.one { background: #e2e8f0; color: #64748b; text-decoration: line-through; }
+  .sieve-cell.prime { background: #dcfce7; border-color: #16a34a; color: #15803d; box-shadow: inset 0 0 0 2px #16a34a; }
+  .sieve-cell.composite { background: #fee2e2; color: #991b1b; opacity: 0.55; text-decoration: line-through; }
+
+  /* Square Number Visual */
+  .sq-visual {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .sq-group { text-align: center; }
+  .sq-grid {
+    display: inline-grid;
+    gap: 3px;
+    padding: 6px;
+    background: var(--surface-soft);
+    border-radius: 8px;
+  }
+  .sq-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--primary);
+  }
+
+  /* Tracks */
+  .track-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .track-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .track-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+  .track-panel { display: none; }
+  .track-panel.active { display: block; }
+
+  /* Game */
+  .game-arena {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .game-arena h3 { color: #fbbf24; }
+  .game-hud {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+  .game-tile {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .game-tile:hover:not(:disabled) { background: rgba(255,255,255,0.2); transform: scale(1.03); }
+  .game-tile.picked-ok { background: #16a34a; border-color: #86efac; }
+  .game-tile.picked-bad { background: #dc2626; border-color: #fca5a5; }
+
+  /* Certificate */
+  .cert-frame {
+    border: 10px double #b45309;
+    border-radius: 18px;
+    padding: 36px 28px;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%);
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(180, 83, 9, 0.16);
+    position: relative;
+  }
+  .cert-title { font-size: 2.1rem; color: #92400e; margin-bottom: 8px; }
+  .cert-name {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--primary);
+    border-bottom: 3px solid #d97706;
+    display: inline-block;
+    padding: 4px 28px;
+    margin: 12px 0;
+  }
+
+  @media print {
+    .topbar, .stepper-wrap, .nav-footer, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: none; }
+    .stage { display: none !important; }
+    #stage-9 { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span style="font-size:1.5rem">🔢</span>
+    <div>
+      <div style="font-weight:900;font-size:1.1rem">الأعداد الخاصة (١٦-١) — الصف السادس</div>
+      <div style="font-size:0.85rem;opacity:0.9">إعداد الأستاذ/ جمال زيد</div>
+    </div>
+  </div>
+  <div class="top-controls">
+    <span class="pill-stat">⭐ النقاط: <span id="globalPoints">٠</span></span>
+    <span class="pill-stat">📝 الاختبار: <span id="quizBadge">٠ / ١٠</span></span>
+    <button class="btn-icon" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت: مفعل</button>
+  </div>
+</header>
+
+<nav class="stepper-wrap" aria-label="مراحل الدرس">
+  <div class="stepper" id="stepper">
+    <button class="step-btn active" onclick="goStage(1)"><span class="step-num">١</span> البداية</button>
+    <button class="step-btn" onclick="goStage(2)"><span class="step-num">٢</span> التعلم القبلي</button>
+    <button class="step-btn" onclick="goStage(3)"><span class="step-num">٣</span> التمهيد والإثارة</button>
+    <button class="step-btn" onclick="goStage(4)"><span class="step-num">٤</span> سير الدرس</button>
+    <button class="step-btn" onclick="goStage(5)"><span class="step-num">٥</span> تفريد التعلم</button>
+    <button class="step-btn" onclick="goStage(6)"><span class="step-num">٦</span> اللعبة التعليمية</button>
+    <button class="step-btn" onclick="goStage(7)"><span class="step-num">٧</span> بطاقة الخروج</button>
+    <button class="step-btn" onclick="goStage(8)"><span class="step-num">٨</span> الاختبار القصير</button>
+    <button class="step-btn" onclick="goStage(9)"><span class="step-num">٩</span> الشهادة</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- STAGE 1: START -->
+  <section class="stage active" id="stage-1">
+    <div class="hero">
+      <div class="attribution-pill">إعداد الأستاذ/ جمال زيد</div>
+      <h1>الدرس (١٦-١): الأعداد الخاصة</h1>
+      <div class="hero-sub">مادة الرياضيات • الصف السادس الأساسي • الفصل الدراسي الأول • الوحدة: الأعداد (٢)</div>
+      <button class="btn btn-accent" style="font-size:1.2rem;padding:14px 34px" onclick="goStage(2)">🚀 ابدأ التعلم الآن</button>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2>🎯 أهداف التعلم في هذا الدرس</h2>
+      <div class="grid-2">
+        <div class="obj-item"><strong>٦Nn١٥:</strong> التعرف إلى المتتاليات العددية وإكمالها وتحديد قاعدتها.</div>
+        <div class="obj-item"><strong>٦Nn١٧:</strong> التعرف إلى الأعداد الفردية والزوجية ومضاعفات ٥، ١٠، ٢٥، ٥٠، ١٠٠ حتى ١٠٠٠.</div>
+        <div class="obj-item"><strong>٦Nn١٨:</strong> تكوين عبارات عامة حول الجمع والفرق والمضاعفات للأعداد الزوجية والفردية.</div>
+        <div class="obj-item"><strong>٦Nn١٩:</strong> التعرف إلى الأعداد الأولية حتى ٢٠ وإيجاد كل الأعداد الأولية الأصغر من ١٠٠.</div>
+        <div class="obj-item"><strong>٦Ps٣ &amp; ٦Ps٩:</strong> استخدام الاستدلال المنطقي في حل الألغاز العددية وتكوين الفرضيات وبرهنتها.</div>
+      </div>
+
+      <h3 style="margin-top:20px">🗺️ خريطة رحلة الحصة (٤٠ – ٤٥ دقيقة)</h3>
+      <div class="grid-3">
+        <div class="card-soft"><strong>١–٣. التهيئة والإثارة:</strong> استرجاع المفاهيم وتحدي بطاقات الأرقام الخمس.</div>
+        <div class="card-soft"><strong>٤–٥. المختبر والتفريد:</strong> المتتاليات، غربال الأعداد الأولية، وألغاز الصواب والخطأ.</div>
+        <div class="card-soft"><strong>٦–٩. اللعبة والتقييم:</strong> خزنة الأعداد الخاصة، بطاقة الخروج، اختبار من ١٠ درجات، والشهادة.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: PRIOR LEARNING -->
+  <section class="stage" id="stage-2">
+    <div class="card">
+      <div class="stage-header">
+        <h2>🧠 المرحلة ٢: التعلم القبلي</h2>
+        <span class="time-badge">⏱️ ٤ دقائق تقريباً</span>
+      </div>
+      <p>لنستعد للدرس بمراجعة سريعة للمفاهيم الأساسية: <strong>المتتالية، المضاعف، العامل، والعدد الأولي</strong>.</p>
+
+      <div id="priorContainer"></div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="goStage(1)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goStage(3)">التالي: التمهيد والإثارة ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 3: HOOK & EXCITEMENT -->
+  <section class="stage" id="stage-3">
+    <div class="card">
+      <div class="stage-header">
+        <h2>✨ المرحلة ٣: التمهيد والإثارة — لغز بطاقات الأرقام</h2>
+        <span class="time-badge">⏱️ ٣ دقائق تقريباً</span>
+      </div>
+      <p>أمامك خمس بطاقات أرقام: <strong>١ ، ٥ ، ٨ ، ٦ ، ٣</strong>. اضغط على البطاقات بالترتيب لتكوين الأعداد المطلوبة (اضغط على الخانة لإفراغها):</p>
+
+      <div class="digit-bank" id="hookBank"></div>
+
+      <div class="grid-3">
+        <div class="card-soft" style="text-align:center">
+          <div><strong>التحدي (أ):</strong> أعلى مضاعف للعدد ٢ مكون من ٣ أرقام</div>
+          <div class="slot-row" id="slots-a"></div>
+          <button class="btn btn-teal btn-sm" onclick="checkHookTask('a')">تحقق</button>
+          <div class="feedback" id="hook-fb-a"></div>
+        </div>
+        <div class="card-soft" style="text-align:center">
+          <div><strong>التحدي (ب):</strong> عدد أولي يقع بين ١٠ و ٢٠</div>
+          <div class="slot-row" id="slots-b"></div>
+          <button class="btn btn-teal btn-sm" onclick="checkHookTask('b')">تحقق</button>
+          <div class="feedback" id="hook-fb-b"></div>
+        </div>
+        <div class="card-soft" style="text-align:center">
+          <div><strong>التحدي (ج):</strong> أكبر عدد فردي مكون من ٤ أرقام</div>
+          <div class="slot-row" id="slots-c"></div>
+          <button class="btn btn-teal btn-sm" onclick="checkHookTask('c')">تحقق</button>
+          <div class="feedback" id="hook-fb-c"></div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="goStage(2)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goStage(4)">التالي: سير الدرس والتقويم التكويني ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 4: LESSON & FORMATIVE ASSESSMENT -->
+  <section class="stage" id="stage-4">
+    <div class="card">
+      <div class="stage-header">
+        <h2>📚 المرحلة ٤: سير الدرس والتقويم التكويني</h2>
+        <span class="time-badge">⏱️ ١٧ دقيقة تقريباً</span>
+      </div>
+
+      <div class="idea-tabs">
+        <button class="idea-tab active" onclick="switchIdea(1)">١. المتتاليات العددية الخاصة</button>
+        <button class="idea-tab" onclick="switchIdea(2)">٢. الأعداد الأولية (١ – ١٠٠)</button>
+        <button class="idea-tab" onclick="switchIdea(3)">٣. العبارات العامة وألغاز «من أنا؟»</button>
+      </div>
+
+      <!-- IDEA 1 -->
+      <div class="idea-panel active" id="idea-1">
+        <h3>الفكرة الأولى: وصف المتتاليات العددية وإكمالها (٦Nn١٥، ٦Nn١٧)</h3>
+        <p>لوصف أي متتالية نحدد <strong>الحد الأول</strong> و<strong>القاعدة</strong>، ثم نستنتج الحدود التالية. تأمل التمثيل البصري لمربعات الأعداد الكاملة:</p>
+
+        <div class="sq-visual" id="sqVisual"></div>
+
+        <div class="grid-3" style="margin-top:14px">
+          <div class="card-soft">
+            <strong>مربعات الأعداد:</strong><br>
+            ١ ، ٤ ، ٩ ، ١٦ ، ٢٥ ، <strong>٣٦ ، ٤٩</strong><br>
+            <span style="color:var(--teal)">الحد الأول: ١ | القاعدة: مربعات الأعداد</span>
+          </div>
+          <div class="card-soft">
+            <strong>مضاعفات ٢٥:</strong><br>
+            ٢٥ ، ٥٠ ، ٧٥ ، ١٠٠ ، ١٢٥ ، ١٥٠ ، <strong>١٧٥ ، ٢٠٠</strong><br>
+            <span style="color:var(--teal)">الحد الأول: ٢٥ | القاعدة: + ٢٥</span>
+          </div>
+          <div class="card-soft">
+            <strong>الأعداد الأولية:</strong><br>
+            ٢ ، ٣ ، ٥ ، ٧ ، ١١ ، <strong>١٣ ، ١٧</strong><br>
+            <span style="color:var(--teal)">الحد الأول: ٢ | القاعدة: الأعداد الأولية</span>
+          </div>
+        </div>
+
+        <div class="q-box">
+          <div class="q-title">✍️ نشاط تفاعلي (١): في المتتالية: ٧٥ ، ١٠٠ ، ١٢٥ ، ١٥٠ ، ١٧٥ ، ....</div>
+          <div class="input-row">
+            <label>الحد الأول: <input type="text" class="num-input" id="seqFirst" placeholder="مثال: ٧٥" style="width:95px"></label>
+            <label>الحد التالي: <input type="text" class="num-input" id="seqNext1" placeholder="؟" style="width:95px"></label>
+            <label>الحد الذي يليه: <input type="text" class="num-input" id="seqNext2" placeholder="؟" style="width:95px"></label>
+            <button class="btn btn-teal btn-sm" onclick="checkSeqActivity()">تحقق</button>
+          </div>
+          <div class="feedback" id="seqFb"></div>
+        </div>
+
+        <div id="formative-idea-1"></div>
+      </div>
+
+      <!-- IDEA 2 -->
+      <div class="idea-panel" id="idea-2">
+        <h3>الفكرة الثانية: الأعداد الأولية حتى ١٠٠ (٦Nn١٩)</h3>
+        <div class="card-soft">
+          <strong>تذكّر القاعدة الذهبية:</strong> العدد الأولي له <strong>عاملان مختلفان فقط</strong> (١ والعدد نفسه).
+          <ul style="margin:6px 0">
+            <li><strong>انتبه:</strong> العدد <strong>١ ليس أولياً</strong> لأن له عاملاً واحداً فقط!</li>
+            <li>العدد <strong>٢</strong> هو العدد الأولي <strong>الزوجي الوحيد</strong>.</li>
+          </ul>
+        </div>
+
+        <div style="text-align:center;margin:12px 0">
+          <p><strong>مختبر غربال إراتوستينس التفاعلي (١ – ١٠٠):</strong> اضغط على أي عدد أولي أو استخدم الأزرار لشطب مضاعفاته واكتشاف جميع الأعداد الأولية الأصغر من ١٠٠:</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn btn-primary btn-sm" onclick="sieveHighlight(2)">شطب مضاعفات ٢</button>
+            <button class="btn btn-primary btn-sm" onclick="sieveHighlight(3)">شطب مضاعفات ٣</button>
+            <button class="btn btn-primary btn-sm" onclick="sieveHighlight(5)">شطب مضاعفات ٥</button>
+            <button class="btn btn-primary btn-sm" onclick="sieveHighlight(7)">شطب مضاعفات ٧</button>
+            <button class="btn btn-teal btn-sm" onclick="sieveShowAllPrimes()">إظهار الـ ٢٥ عدداً أولياً</button>
+            <button class="btn btn-outline btn-sm" onclick="sieveReset()">إعادة ضبط</button>
+          </div>
+          <div class="sieve-grid" id="sieveGrid"></div>
+          <div id="sieveStatus" style="font-weight:700;color:var(--primary)">اضغط على الأزرار لاستكشاف الأعداد الأولية الأصغر من ١٠٠.</div>
+        </div>
+
+        <div id="formative-idea-2"></div>
+      </div>
+
+      <!-- IDEA 3 -->
+      <div class="idea-panel" id="idea-3">
+        <h3>الفكرة الثالثة: العبارات العامة وألغاز «من أنا؟» (٦Nn١٨، ٦Ps٣، ٦Ps٩)</h3>
+        <p>لاختبار أي عبارة عامة نبحث عن <strong>مثال مضاد</strong> يثبت خطأها، أو نبرهن صحتها منطقياً:</p>
+
+        <div class="grid-2">
+          <div class="card-soft">
+            <strong>مثال محلول — لغز «من أنا؟» (١):</strong><br>
+            عدد زوجي • مضاعف للرقم ٤ • عامل للعدد ٢٤ • بين ١٠ و ٢٠<br>
+            <span style="color:var(--success);font-weight:700">التصفية:</span> مضاعفات ٤: (٤، ٨، ١٢، ١٦، ٢٠) ← عوامل ٢٤ منها: (٤، ١٢) ← بين ١٠ و ٢٠ = <strong>١٢</strong>.
+          </div>
+          <div class="card-soft">
+            <strong>مثال محلول — لغز «من أنا؟» (٢):</strong><br>
+            أصغر من ٥٠ • مضاعف للرقم ٥ • مجموع أرقامه ٩ • عدد فردي<br>
+            <span style="color:var(--success);font-weight:700">التصفية:</span> مضاعفات ٥ أصغر من ٥٠: (٤٥، ٤٠، ٣٥...) ← مجموع أرقامه ٩: <strong>٤٥</strong> (وآحاده ٥ فهو فردي).
+          </div>
+        </div>
+
+        <div id="formative-idea-3"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="goStage(3)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goStage(5)">التالي: تفريد التعلم ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 5: DIFFERENTIATION -->
+  <section class="stage" id="stage-5">
+    <div class="card">
+      <div class="stage-header">
+        <h2>🌟 المرحلة ٥: تفريد التعلم والتمايز</h2>
+        <span class="time-badge">⏱️ ٦ دقائق تقريباً</span>
+      </div>
+      <p>اختر المسار المناسب لك للتدرب والتعمق (جميع المسارات تمنحك نقاطاً إضافية):</p>
+
+      <div class="track-tabs">
+        <button class="track-btn active" onclick="switchTrack(1)">🌱 مسار أساسيات متينة</button>
+        <button class="track-btn" onclick="switchTrack(2)">📘 مسار إتقان المفاهيم</button>
+        <button class="track-btn" onclick="switchTrack(3)">🚀 مسار تحدي العقول</button>
+      </div>
+
+      <div class="track-panel active" id="track-1"></div>
+      <div class="track-panel" id="track-2"></div>
+      <div class="track-panel" id="track-3"></div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="goStage(4)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goStage(6)">التالي: اللعبة التعليمية ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 6: EDUCATIONAL GAME -->
+  <section class="stage" id="stage-6">
+    <div class="card">
+      <div class="stage-header">
+        <h2>🎮 المرحلة ٦: اللعبة التعليمية — خزنة الأعداد الخاصة</h2>
+        <span class="time-badge">⏱️ ٧ دقائق تقريباً</span>
+      </div>
+
+      <div class="game-arena">
+        <div class="game-hud">
+          <span>🔐 المرحلة: <span id="gameLevelLabel">١ / ٣</span></span>
+          <span>🏆 نقاط اللعبة: <span id="gameScoreLabel">٠</span></span>
+          <span>❤️ المحاولات: <span id="gameLivesLabel">٣</span></span>
+        </div>
+        <div id="gameBody"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="goStage(5)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goStage(7)">التالي: بطاقة الخروج ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 7: EXIT TICKET -->
+  <section class="stage" id="stage-7">
+    <div class="card">
+      <div class="stage-header">
+        <h2>🎫 المرحلة ٧: التقويم الختامي — بطاقة الخروج</h2>
+        <span class="time-badge">⏱️ دقيقتان</span>
+      </div>
+      <div id="exitTicketContainer"></div>
+      <div style="margin-top:14px">
+        <button class="btn btn-teal" onclick="submitExitTicket()">📋 حفظ وتلخيص بطاقة الخروج</button>
+      </div>
+      <div class="feedback" id="exitSummary"></div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="goStage(6)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goStage(8)">التالي: الاختبار القصير (١٠ درجات) ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 8: QUIZ (10 MARKS) -->
+  <section class="stage" id="stage-8">
+    <div class="card">
+      <div class="stage-header">
+        <h2>📝 المرحلة ٨: الاختبار القصير الختامي (١٠ درجات)</h2>
+        <span class="time-badge">⏱️ ٣ دقائق • شرط الشهادة: ٨ / ١٠ فأكثر</span>
+      </div>
+      <p>أجب عن الأسئلة العشرة التالية. يُحتسب كل سؤال مرة واحدة فقط عند إجابته، ويمكنك إعادة المحاولة في أي وقت لتحسين درجتك:</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div style="font-size:1.2rem;font-weight:900">النتيجة الحالية: <span id="quizFinalScore">٠</span> / ١٠</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+          <button class="btn btn-accent" onclick="goStage(9)">🏅 الانتقال إلى الشهادة</button>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="goStage(7)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goStage(9)">التالي: شهادة التقدير ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 9: CERTIFICATE -->
+  <section class="stage" id="stage-9">
+    <div class="card">
+      <div class="stage-header no-print">
+        <h2>🏅 المرحلة ٩: شهادة التقدير الرقمية</h2>
+        <span class="time-badge">إعداد الأستاذ/ جمال زيد</span>
+      </div>
+
+      <div id="certLockedBox" class="card-soft" style="text-align:center;display:none">
+        <h3 style="color:var(--accent)">💪 محاولة طيبة! أنت قريب جداً من التميز</h3>
+        <p>لفتح شهادة التقدير يجب الحصول على <strong>٨ من ١٠ فأعلى</strong> في الاختبار القصير. درجتك الحالية هي <strong id="certCurrentScore">٠ / ١٠</strong>.</p>
+        <button class="btn btn-primary" onclick="goStage(8)">📝 العودة لمراجعة الاختبار والمحاولة مجدداً</button>
+      </div>
+
+      <div id="certUnlockedBox" style="display:none">
+        <div class="card-soft no-print" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center">
+          <label><strong>اكتب اسمك الثلاثي ليظهر على الشهادة:</strong>
+            <input type="text" id="studentNameInput" class="text-input" placeholder="مثال: سالم بن حمد البلوشي" oninput="updateCertName()">
+          </label>
+          <button class="btn btn-accent" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
+        </div>
+
+        <div class="cert-frame">
+          <div style="font-size:2.4rem">🏆</div>
+          <div class="cert-title">شهادة تقدير وتفوق</div>
+          <p style="font-size:1.1rem;color:var(--muted)">يسر معلم مادة الرياضيات تهنئة الطالب/ـة المتميز/ـة</p>
+          <div class="cert-name" id="certStudentName">الطالب المتميز</div>
+          <p style="font-size:1.12rem;max-width:650px;margin:14px auto">
+            لإتمامه بنجاح متطلبات درس <strong>«الأعداد الخاصة (١٦-١)»</strong> في مادة <strong>الرياضيات — الصف السادس الأساسي</strong>، وتحقيقه درجة <strong><span id="certScoreDisplay">١٠</span> من ١٠</strong> في التقييم الختامي.
+          </p>
+          <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:18px;margin-top:26px;font-weight:800">
+            <div>معلم المادة: الأستاذ/ جمال زيد</div>
+            <div>إعداد الأستاذ/ جمال زيد</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer no-print">
+        <button class="btn btn-outline" onclick="goStage(8)">⬅️ العودة للاختبار</button>
+        <button class="btn btn-primary" onclick="goStage(1)">🏠 العودة للبداية</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ========== UTILITIES & AUDIO ==========
+let soundOn = true;
+let audioCtx = null;
+let globalPoints = 0;
+
+function toEnDigits(str) {
+  const ar = "٠١٢٣٤٥٦٧٨٩";
+  return String(str).trim().replace(/[٠-٩]/g, d => ar.indexOf(d)).replace(/\s+/g, "");
+}
+function toArDigits(n) {
+  const ar = "٠١٢٣٤٥٦٧٨٩";
+  return String(n).replace(/[0-9]/g, d => ar[d]);
+}
+function addPoints(pts) {
+  globalPoints += pts;
+  document.getElementById("globalPoints").textContent = toArDigits(globalPoints);
+}
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    if (type === "ok") {
+      o.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      o.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.09);
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      o.start(); o.stop(audioCtx.currentTime + 0.29);
+    } else if (type === "err") {
+      o.type = "triangle";
+      o.frequency.setValueAtTime(220, audioCtx.currentTime);
+      o.frequency.setValueAtTime(175, audioCtx.currentTime + 0.1);
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+      o.start(); o.stop(audioCtx.currentTime + 0.26);
+    } else {
+      o.frequency.setValueAtTime(440, audioCtx.currentTime);
+      g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+      o.start(); o.stop(audioCtx.currentTime + 0.13);
+    }
+  } catch(e) {}
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("soundToggleBtn").textContent = soundOn ? "🔊 الصوت: مفعل" : "🔇 الصوت: مكتوم";
+}
+
+// ========== NAVIGATION ==========
+let currentStage = 1;
+const visitedStages = new Set([1]);
+function goStage(n) {
+  currentStage = n;
+  visitedStages.add(n);
+  document.querySelectorAll(".stage").forEach(el => el.classList.remove("active"));
+  document.getElementById("stage-" + n).classList.add("active");
+  document.querySelectorAll(".step-btn").forEach((btn, idx) => {
+    btn.classList.remove("active", "done");
+    if (idx + 1 === n) btn.classList.add("active");
+    else if (visitedStages.has(idx + 1)) btn.classList.add("done");
+  });
+  if (n === 9) renderCertificateState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  playTone("tap");
+}
+
+// ========== GENERIC MCQ RENDERER (HINT BEFORE ANSWER) ==========
+const questionAttempts = {};
+function renderQuestionList(containerId, list, prefix, ptsPerQ = 5) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = "";
+  list.forEach((q, idx) => {
+    const qid = `${prefix}-${idx}`;
+    const box = document.createElement("div");
+    box.className = "q-box";
+    box.innerHTML = `<div class="q-title">${toArDigits(idx + 1)}. ${q.prompt}</div>`;
+    const grid = document.createElement("div");
+    grid.className = "options-grid";
+    q.options.forEach((opt, oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = opt;
+      btn.onclick = () => handleMCQClick(qid, oIdx, q, grid, fb, ptsPerQ);
+      grid.appendChild(btn);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    box.appendChild(grid);
+    box.appendChild(fb);
+    wrap.appendChild(box);
+  });
+}
+
+function handleMCQClick(qid, chosenIdx, q, grid, fb, ptsPerQ) {
+  if (questionAttempts[qid]?.solved) return;
+  if (!questionAttempts[qid]) questionAttempts[qid] = { tries: 0, solved: false };
+  questionAttempts[qid].tries++;
+
+  const buttons = grid.querySelectorAll(".opt-btn");
+  if (chosenIdx === q.correct) {
+    questionAttempts[qid].solved = true;
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.correct) b.classList.add("correct");
+    });
+    fb.className = "feedback show ok";
+    fb.innerHTML = `✅ أحسنت! ${q.explain}`;
+    addPoints(ptsPerQ);
+    playTone("ok");
+  } else {
+    buttons[chosenIdx].classList.add("wrong");
+    buttons[chosenIdx].disabled = true;
+    playTone("err");
+    if (questionAttempts[qid].tries === 1) {
+      fb.className = "feedback show hint";
+      fb.innerHTML = `💡 تلميح: ${q.hint} — حاول اختيار إجابة أخرى!`;
+    } else {
+      questionAttempts[qid].solved = true;
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correct) b.classList.add("correct");
+      });
+      fb.className = "feedback show err";
+      fb.innerHTML = `📘 الإجابة الصحيحة هي: <strong>${q.options[q.correct]}</strong>. ${q.explain}`;
+    }
+  }
+}
+
+// ========== STAGE 2: PRIOR LEARNING ==========
+const priorQuestions = [
+  {
+    prompt: "أي مما يلي يُعد من مضاعفات العدد ٥؟",
+    options: ["١٢", "٢٥", "١٨", "٢٤"],
+    correct: 1,
+    hint: "مضاعفات العدد ٥ يكون رقم آحادها دائماً ٠ أو ٥.",
+    explain: "العدد ٢٥ آحاده ٥ فهو من مضاعفات ٥ (٥ × ٥ = ٢٥)."
+  },
+  {
+    prompt: "ما الفرق الصحيح بين العامل والمضاعف للعدد ٢٤؟",
+    options: [
+      "العوامل أكبر من ٢٤ والمضاعفات أصغر",
+      "العوامل تقسم ٢٤ دون باقٍ وهي ≤ ٢٤، أما المضاعفات فهي جدول ضرب ٢٤",
+      "لا يوجد فرق بينهما",
+      "العوامل تنتهي بالصفر دائماً"
+    ],
+    correct: 1,
+    hint: "تذكّر أن عوامل ٢٤ مثل (١، ٢، ٣، ٤، ٦، ٨، ١٢، ٢٤) كلها أصغر من أو تساوي ٢٤.",
+    explain: "العوامل أصغر من أو تساوي العدد وتقسمه دون باقٍ، أما المضاعفات فهي نواتج ضرب العدد."
+  },
+  {
+    prompt: "هل العدد ١ يُعد عدداً أولياً؟",
+    options: [
+      "نعم، لأنه فردي",
+      "لا، لأن للعدد ١ عاملاً واحداً فقط وليس عاملين مختلفين",
+      "نعم، لأنه أصغر عدد",
+      "نعم، لأنه يقبل القسمة على ٢"
+    ],
+    correct: 1,
+    hint: "تعريف العدد الأولي: عدد له عاملان مختلفان فقط هما الواحد والعدد نفسه.",
+    explain: "العدد ١ له عامل واحد فقط (١)، لذا ليس أولياً."
+  },
+  {
+    prompt: "أكمل المتتالية: ١٠ ، ٢٠ ، ٣٠ ، ٤٠ ، ....",
+    options: ["٤٥", "٥٠", "٥٥", "٦٠"],
+    correct: 1,
+    hint: "نضيف ١٠ في كل خطوة (مضاعفات العدد ١٠).",
+    explain: "بإضافة ١٠ إلى ٤٠ نحصل على ٥٠."
+  }
+];
+renderQuestionList("priorContainer", priorQuestions, "prior", 5);
+
+// ========== STAGE 3: DIGIT CARDS HOOK ==========
+const hookDigits = [1, 5, 8, 6, 3];
+const hookSlots = { a: [null, null, null], b: [null, null], c: [null, null, null, null] };
+let activeSlotTarget = { task: "a", idx: 0 };
+
+function renderHook() {
+  const bank = document.getElementById("hookBank");
+  bank.innerHTML = "";
+  hookDigits.forEach(d => {
+    const btn = document.createElement("button");
+    btn.className = "digit-card";
+    btn.textContent = toArDigits(d);
+    btn.onclick = () => placeHookDigit(d);
+    bank.appendChild(btn);
+  });
+  ["a", "b", "c"].forEach(task => {
+    const row = document.getElementById("slots-" + task);
+    row.innerHTML = "";
+    hookSlots[task].forEach((val, idx) => {
+      const s = document.createElement("div");
+      s.className = "digit-slot";
+      if (activeSlotTarget.task === task && activeSlotTarget.idx === idx) {
+        s.style.borderColor = "#d97706";
+        s.style.background = "#fffbeb";
+      }
+      s.textContent = val !== null ? toArDigits(val) : "؟";
+      s.onclick = () => {
+        if (val !== null) hookSlots[task][idx] = null;
+        activeSlotTarget = { task, idx };
+        renderHook();
+      };
+      row.appendChild(s);
+    });
+  });
+}
+
+function placeHookDigit(d) {
+  const { task, idx } = activeSlotTarget;
+  // Prevent repeating same card inside the same task
+  if (hookSlots[task].includes(d)) {
+    playTone("err");
+    const fb = document.getElementById("hook-fb-" + task);
+    fb.className = "feedback show hint";
+    fb.textContent = "💡 استخدم كل بطاقة مرة واحدة فقط في نفس العدد!";
+    return;
+  }
+  hookSlots[task][idx] = d;
+  // Move to next empty slot in same task
+  const nextEmpty = hookSlots[task].findIndex(v => v === null);
+  if (nextEmpty !== -1) activeSlotTarget = { task, idx: nextEmpty };
+  renderHook();
+  playTone("tap");
+}
+
+function checkHookTask(task) {
+  const fb = document.getElementById("hook-fb-" + task);
+  if (hookSlots[task].includes(null)) {
+    fb.className = "feedback show hint";
+    fb.textContent = "💡 املأ جميع الخانات أولاً بالضغط على البطاقات.";
+    return;
+  }
+  const num = Number(hookSlots[task].join(""));
+  if (task === "a") {
+    if (num === 856) {
+      fb.className = "feedback show ok";
+      fb.textContent = "✅ ممتاز! ٨٥٦ هو أعلى مضاعف للعدد ٢ من ٣ أرقام بهذه البطاقات.";
+      addPoints(10); playTone("ok");
+    } else {
+      fb.className = "feedback show hint";
+      fb.textContent = "💡 تلميح: ليكون مضاعفاً للعدد ٢ يجب أن يكون زوجياً، ولأعلى قيمة ضع ٨ في المئات و٥ في العشرات و٦ في الآحاد.";
+      playTone("err");
+    }
+  } else if (task === "b") {
+    if (num === 13) {
+      fb.className = "feedback show ok";
+      fb.textContent = "✅ رائع! العدد ١٣ أولي ويقع بين ١٠ و ٢٠.";
+      addPoints(10); playTone("ok");
+    } else {
+      fb.className = "feedback show hint";
+      fb.textContent = "💡 تلميح: بين ١٠ و ٢٠ العشرات ١، وأي البطاقات مع ١ يعطي عدداً أولياً؟ جرّب ٣ في الآحاد.";
+      playTone("err");
+    }
+  } else if (task === "c") {
+    if (num === 8653) {
+      fb.className = "feedback show ok";
+      fb.textContent = "✅ إبداع! ٨٦٥٣ هو أكبر عدد فردي من ٤ أرقام بهذه البطاقات.";
+      addPoints(10); playTone("ok");
+    } else {
+      fb.className = "feedback show hint";
+      fb.textContent = "💡 تلميح: اختر أكبر ٤ أرقام (٨، ٦، ٥، ٣) واجعل الآحاد فردياً (٣) لتكبير الألوف والمئات والعشرات.";
+      playTone("err");
+    }
+  }
+}
+renderHook();
+
+// ========== STAGE 4: IDEAS, VISUALS, SIEVE & FORMATIVE ==========
+function switchIdea(id) {
+  document.querySelectorAll(".idea-tab").forEach((t, i) => t.classList.toggle("active", i + 1 === id));
+  document.querySelectorAll(".idea-panel").forEach((p, i) => p.classList.toggle("active", i + 1 === id));
+}
+
+// Square numbers visual 1..5
+(function buildSquareVisual() {
+  const el = document.getElementById("sqVisual");
+  [1, 2, 3, 4, 5].forEach(n => {
+    const grp = document.createElement("div");
+    grp.className = "sq-group";
+    const grid = document.createElement("div");
+    grid.className = "sq-grid";
+    grid.style.gridTemplateColumns = `repeat(${n}, 14px)`;
+    for (let i = 0; i < n * n; i++) {
+      const dot = document.createElement("div");
+      dot.className = "sq-dot";
+      grid.appendChild(dot);
+    }
+    grp.innerHTML = "";
+    grp.appendChild(grid);
+    const lbl = document.createElement("div");
+    lbl.style.fontWeight = "800";
+    lbl.style.marginTop = "6px";
+    lbl.textContent = `${toArDigits(n)}×${toArDigits(n)} = ${toArDigits(n * n)}`;
+    grp.appendChild(lbl);
+    el.appendChild(grp);
+  });
+})();
+
+let seqTries = 0;
+function checkSeqActivity() {
+  const f = toEnDigits(document.getElementById("seqFirst").value);
+  const n1 = toEnDigits(document.getElementById("seqNext1").value);
+  const n2 = toEnDigits(document.getElementById("seqNext2").value);
+  const fb = document.getElementById("seqFb");
+  if (!f || !n1 || !n2) {
+    fb.className = "feedback show hint";
+    fb.textContent = "💡 اكتب القيم الثلاث أولاً قبل التحقق.";
+    return;
+  }
+  if (f === "75" && n1 === "200" && n2 === "225") {
+    fb.className = "feedback show ok";
+    fb.textContent = "✅ أحسنت! الحد الأول ٧٥، القاعدة (+٢٥)، والحدان التاليان هما ٢٠٠ و ٢٢٥.";
+    addPoints(10); playTone("ok");
+  } else {
+    seqTries++;
+    playTone("err");
+    if (seqTries === 1) {
+      fb.className = "feedback show hint";
+      fb.textContent = "💡 تلميح: كم نضيف للانتقال من ٧٥ إلى ١٠٠؟ أضف نفس المقدار (٢٥) بعد ١٧٥.";
+    } else {
+      fb.className = "feedback show err";
+      fb.textContent = "📘 الحل: الحد الأول ٧٥، والقاعدة إضافة ٢٥، لذا الحدان التاليان هما ٢٠٠ ثم ٢٢٥.";
+    }
+  }
+}
+
+// Sieve of Eratosthenes 1..100
+function isPrime(n) {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+}
+function buildSieve() {
+  const g = document.getElementById("sieveGrid");
+  g.innerHTML = "";
+  for (let n = 1; n <= 100; n++) {
+    const cell = document.createElement("div");
+    cell.className = "sieve-cell" + (n === 1 ? " one" : "");
+    cell.id = "sieve-" + n;
+    cell.textContent = toArDigits(n);
+    cell.onclick = () => {
+      if (n === 1) {
+        document.getElementById("sieveStatus").textContent = "العدد ١ له عامل واحد فقط، لذا ليس أولياً.";
+        playTone("err");
+      } else if (isPrime(n)) {
+        cell.classList.add("prime");
+        document.getElementById("sieveStatus").textContent = `✅ ${toArDigits(n)} عدد أولي! (عوامله ١ و ${toArDigits(n)} فقط).`;
+        playTone("ok");
+      } else {
+        cell.classList.add("composite");
+        document.getElementById("sieveStatus").textContent = `❌ ${toArDigits(n)} عدد غير أولي (مؤلف).`;
+        playTone("err");
+      }
+    };
+    g.appendChild(cell);
+  }
+}
+function sieveHighlight(p) {
+  document.getElementById("sieve-" + p).classList.add("prime");
+  for (let m = p * 2; m <= 100; m += p) {
+    document.getElementById("sieve-" + m).classList.remove("prime");
+    document.getElementById("sieve-" + m).classList.add("composite");
+  }
+  document.getElementById("sieveStatus").textContent = `تم تظليل ${toArDigits(p)} كعدد أولي وشطب مضاعفاته.`;
+  playTone("tap");
+}
+function sieveShowAllPrimes() {
+  let count = 0;
+  for (let n = 2; n <= 100; n++) {
+    const c = document.getElementById("sieve-" + n);
+    c.classList.remove("prime", "composite");
+    if (isPrime(n)) { c.classList.add("prime"); count++; }
+    else c.classList.add("composite");
+  }
+  document.getElementById("sieveStatus").textContent = `🌟 يوجد ${toArDigits(count)} عدداً أولياً أصغر من ١٠٠ (منها ٨ أعداد حتى ٢٠).`;
+  playTone("ok");
+}
+function sieveReset() { buildSieve(); document.getElementById("sieveStatus").textContent = "تمت إعادة الضبط."; }
+buildSieve();
+
+renderQuestionList("formative-idea-1", [
+  {
+    prompt: "في المتتالية: ١ ، ٤ ، ٩ ، ١٦ ، ٢٥ ، .... ما الحدان التاليان؟",
+    options: ["٣٠ ، ٣٥", "٣٦ ، ٤٩", "٣٢ ، ٦٤", "٢٦ ، ٢٧"],
+    correct: 1,
+    hint: "هذه مربعات الأعداد الكاملة: ٥×٥=٢٥، فما ناتج ٦×٦ و ٧×٧؟",
+    explain: "٦×٦ = ٣٦ و ٧×٧ = ٤٩."
+  },
+  {
+    prompt: "ما القاعدة في المتتالية: ٢ ، ٣ ، ٥ ، ٧ ، ١١ ، ١٣ ، ...؟",
+    options: ["الأعداد الفردية", "مضاعفات ٢", "الأعداد الأولية", "إضافة ٢ في كل مرة"],
+    correct: 2,
+    hint: "لاحظ وجود العدد ٢ في البداية ثم القفز من ٧ إلى ١١.",
+    explain: "إنها متتالية الأعداد الأولية مرتبة تصاعدياً."
+  }
+], "f1", 5);
+
+renderQuestionList("formative-idea-2", [
+  {
+    prompt: "أي من الأعداد التالية هو عدد أولي؟",
+    options: ["١", "٩", "١٥", "١٩"],
+    correct: 3,
+    hint: "تذكّر: ١ ليس أولياً، و٩ و١٥ يقبلان القسمة على ٣.",
+    explain: "١٩ لا يقبل القسمة إلا على ١ و ١٩ فقط."
+  },
+  {
+    prompt: "ما عبارة «كل الأعداد الأولية فردية»؟",
+    options: ["صحيحة دائماً", "خاطئة؛ لأن ٢ عدد أولي زوجي", "خاطئة؛ لأن ١ زوجي", "صحيحة للأعداد أصغر من ١٠"],
+    correct: 1,
+    hint: "تحقق من أصغر عدد أولي في المتتالية.",
+    explain: "العدد ٢ أولي وزوجي، وهو المثال المضاد الوحيد."
+  }
+], "f2", 5);
+
+renderQuestionList("formative-idea-3", [
+  {
+    prompt: "أي العبارات التالية صحيحة دائماً؟",
+    options: [
+      "كل مضاعف للرقم ٥ آحاده ٥",
+      "إذا ضاعفت عدداً فردياً يكون الناتج دائماً زوجياً",
+      "نصف أي عدد زوجي هو عدد فردي",
+      "عند قسمة عدد آحاده ٨ على ٢ يكون آحاد الناتج ٤"
+    ],
+    correct: 1,
+    hint: "اختبر ١٠ (مضاعف ٥)، و ٤÷٢=٢، و ١٨÷٢=٩!",
+    explain: "مضاعفة أي عدد فردي تعني (فردي + فردي) والناتج دائماً زوجي."
+  },
+  {
+    prompt: "من أنا؟ (أصغر من ٢٠، عدد أولي، ومكون من رقمين متماثلين):",
+    options: ["١٣", "١٧", "١١", "٢٢"],
+    correct: 2,
+    hint: "رقمان متماثلان أصغر من ٢٠: يوجد عدد واحد فقط هو ١١.",
+    explain: "١١ أولي وأصغر من ٢٠ ورقماه متماثلان."
+  }
+], "f3", 5);
+
+// ========== STAGE 5: DIFFERENTIATED TRACKS ==========
+function switchTrack(t) {
+  document.querySelectorAll(".track-btn").forEach((b, i) => b.classList.toggle("active", i + 1 === t));
+  document.querySelectorAll(".track-panel").forEach((p, i) => p.classList.toggle("active", i + 1 === t));
+}
+renderQuestionList("track-1", [
+  {
+    prompt: "أكمل مضاعفات ٢٥: ٢٥ ، ٥٠ ، ٧٥ ، ....",
+    options: ["٨٠", "٩٠", "١٠٠", "١١٠"],
+    correct: 2,
+    hint: "أضف ٢٥ إلى ٧٥.",
+    explain: "٧٥ + ٢٥ = ١٠٠."
+  },
+  {
+    prompt: "أي عدد مما يلي أولي وأصغر من ١٠؟",
+    options: ["٤", "٧", "٩", "١"],
+    correct: 1,
+    hint: "٤=٢×٢ و ٩=٣×٣ و ١ له عامل واحد فقط.",
+    explain: "العدد ٧ عوامله ١ و ٧ فقط."
+  }
+], "tr1", 5);
+
+renderQuestionList("track-2", [
+  {
+    prompt: "لماذا العبارة «لا يمكن أن يكون الرقم ٣ آحاد لأي من مضاعفات ٤» صحيحة؟",
+    options: [
+      "لأن ٣ أصغر من ٤",
+      "لأن كل مضاعفات ٤ أعداد زوجية، بينما ٣ رقم فردي",
+      "لأن ٤ + ٣ = ٧",
+      "لأن مضاعفات ٤ تنتهي بصفر فقط"
+    ],
+    correct: 1,
+    hint: "هل يمكن لعدد زوجي أن يكون آحاده فردياً؟",
+    explain: "جميع مضاعفات العدد ٤ زوجية، لذا آحادها دائماً زوجي (٠، ٢، ٤، ٦، ٨)."
+  },
+  {
+    prompt: "من أنا؟ (عدد زوجي، مضاعف للعدد ٥، وأكبر من ٢٠ وأصغر من ٣٥):",
+    options: ["٢٥", "٣٠", "٣٥", "٢٠"],
+    correct: 1,
+    hint: "مضاعف ٥ وزوجي يعني آحاده ٠.",
+    explain: "العدد ٣٠ زوجي، من مضاعفات ٥، ويقع بين ٢٠ و ٣٥."
+  }
+], "tr2", 7);
+
+renderQuestionList("track-3", [
+  {
+    prompt: "لماذا العبارة «عند قسمة أي عدد آحاده ٨ على ٢ يكون آحاد الناتج ٤» خاطئة؟",
+    options: [
+      "لأن ٨ لا يقبل القسمة على ٢",
+      "لأن ١٨ ÷ ٢ = ٩ وآحاده ٩ وليس ٤",
+      "لأن ٨ ÷ ٢ = ٢",
+      "العبارة صحيحة دائماً"
+    ],
+    correct: 1,
+    hint: "جرّب عدداً آحاده ٨ وعشراته فردي مثل ١٨ أو ٣٨.",
+    explain: "١٨ ÷ ٢ = ٩ (و٣٨ ÷ ٢ = ١٩)، لذا وجود عشرات فردية يغيّر آحاد الناتج إلى ٩."
+  },
+  {
+    prompt: "عدد أولي بين ٣٠ و ٤٠، وإذا عكست رقميه نتج عدد أولي أيضاً! ما هو؟",
+    options: ["٣١", "٣٧", "٣٣", "٣٩"],
+    correct: 1,
+    hint: "تحقق من ٣١ (معكوسه ١٣ أولي) و ٣٧ (معكوسه ٧٣ أولي) — كلاهما يحقق الشرط! أيّهما أكبر؟ اختبر ٣٧.",
+    explain: "٣٧ أولي ومعكوسه ٧٣ أولي أيضاً (وكذلك ٣١ ومعكوسه ١٣)."
+  }
+], "tr3", 10);
+
+// ========== STAGE 6: EDUCATIONAL GAME (VAULT OF SPECIAL NUMBERS) ==========
+let gameLevel = 1;
+let gameScore = 0;
+let gameLives = 3;
+let gamePrimesPicked = 0;
+
+function updateGameHUD() {
+  document.getElementById("gameLevelLabel").textContent = `${toArDigits(gameLevel)} / ٣`;
+  document.getElementById("gameScoreLabel").textContent = toArDigits(gameScore);
+  document.getElementById("gameLivesLabel").textContent = toArDigits(gameLives);
+}
+
+function renderGame() {
+  updateGameHUD();
+  const body = document.getElementById("gameBody");
+  if (gameLives <= 0) {
+    body.innerHTML = `
+      <div style="text-align:center;padding:20px">
+        <h3>💥 انتهت المحاولات!</h3>
+        <p>جمعت ${toArDigits(gameScore)} نقطة. جرّب مرة أخرى لفتح خزنة الأعداد الخاصة!</p>
+        <button class="btn btn-accent" onclick="restartGame()">🔄 إعادة اللعبة</button>
+      </div>`;
+    return;
+  }
+
+  if (gameLevel === 1) {
+    body.innerHTML = `
+      <h3>🔓 المستوى ١: قفل المتتالية الذهبية</h3>
+      <p>أكمل القفل الرقمي للمتتالية: <strong>١ ، ٤ ، ٩ ، ١٦ ، ٢٥ ، [ ؟ ]</strong></p>
+      <div class="grid-2" style="margin-top:14px">
+        ${[30, 36, 35, 42].map(v => `<button class="game-tile" onclick="gameCheckL1(${v}, this)">${toArDigits(v)}</button>`).join("")}
+      </div>
+      <div class="feedback" id="gameFb"></div>`;
+  } else if (gameLevel === 2) {
+    gamePrimesPicked = 0;
+    const nums = [1, 2, 9, 11, 15, 17, 21, 23];
+    body.innerHTML = `
+      <h3>🛡️ المستوى ٢: مصفاة الأعداد الأولية</h3>
+      <p>اضغط على <strong>جميع الأعداد الأولية الأربعة</strong> في اللوحة لفتح القفل الثاني (احذر من العدد ١ والأعداد المؤلفة!):</p>
+      <div class="grid-2" style="grid-template-columns:repeat(4,1fr);margin-top:14px">
+        ${nums.map(v => `<button class="game-tile" onclick="gameCheckL2(${v}, this)">${toArDigits(v)}</button>`).join("")}
+      </div>
+      <div class="feedback" id="gameFb"></div>`;
+  } else if (gameLevel === 3) {
+    body.innerHTML = `
+      <h3>🕵️ المستوى ٣: رادار الشفرة النهائية «من أنا؟»</h3>
+      <p><strong>الأدلة:</strong> عدد أصغر من ٥٠ • مضاعف للرقم ٥ • مجموع أرقامي ٩ • أنا عدد فردي.</p>
+      <div class="grid-2" style="margin-top:14px">
+        ${[36, 40, 45, 54].map(v => `<button class="game-tile" onclick="gameCheckL3(${v}, this)">${toArDigits(v)}</button>`).join("")}
+      </div>
+      <div class="feedback" id="gameFb"></div>`;
+  } else {
+    body.innerHTML = `
+      <div style="text-align:center;padding:24px">
+        <div style="font-size:3rem">🏆🎉</div>
+        <h3>مبارك! فُتحت خزنة الأعداد الخاصة بنجاح</h3>
+        <p>حصلت على <strong>${toArDigits(gameScore)} نقطة</strong> في تحدي الخزنة!</p>
+        <button class="btn btn-accent" onclick="restartGame()">🔁 اللعب مجدداً</button>
+      </div>`;
+  }
+}
+
+function gameCheckL1(v, btn) {
+  const fb = document.getElementById("gameFb");
+  if (v === 36) {
+    btn.classList.add("picked-ok");
+    gameScore += 15; addPoints(15); playTone("ok");
+    fb.className = "feedback show ok"; fb.textContent = "✅ فُتح القفل الأول! (٦×٦ = ٣٦).";
+    setTimeout(() => { gameLevel = 2; renderGame(); }, 950);
+  } else {
+    btn.classList.add("picked-bad"); btn.disabled = true;
+    gameLives--; updateGameHUD(); playTone("err");
+    fb.className = "feedback show hint"; fb.textContent = "💡 تلميح: هذه مربعات الأعداد، الحد السادس هو ٦ × ٦.";
+    if (gameLives <= 0) setTimeout(renderGame, 700);
+  }
+}
+
+function gameCheckL2(v, btn) {
+  const fb = document.getElementById("gameFb");
+  if (isPrime(v)) {
+    btn.classList.add("picked-ok"); btn.disabled = true;
+    gamePrimesPicked++; gameScore += 10; addPoints(10); playTone("ok");
+    fb.className = "feedback show ok"; fb.textContent = `✅ ممتاز! (${toArDigits(gamePrimesPicked)} / ٤ أعداد أولية).`;
+    if (gamePrimesPicked >= 4) setTimeout(() => { gameLevel = 3; renderGame(); }, 900);
+  } else {
+    btn.classList.add("picked-bad"); btn.disabled = true;
+    gameLives--; updateGameHUD(); playTone("err");
+    fb.className = "feedback show hint";
+    fb.textContent = v === 1 ? "💡 تذكّر: ١ ليس أولياً!" : `💡 ${toArDigits(v)} له أكثر من عاملين.`;
+    if (gameLives <= 0) setTimeout(renderGame, 700);
+  }
+}
+
+function gameCheckL3(v, btn) {
+  const fb = document.getElementById("gameFb");
+  if (v === 45) {
+    btn.classList.add("picked-ok");
+    gameScore += 25; addPoints(25); playTone("ok");
+    fb.className = "feedback show ok"; fb.textContent = "✅ أصبت الشفرة النهائية! ٤٥ يحقق جميع الشروط.";
+    setTimeout(() => { gameLevel = 4; renderGame(); }, 1000);
+  } else {
+    btn.classList.add("picked-bad"); btn.disabled = true;
+    gameLives--; updateGameHUD(); playTone("err");
+    fb.className = "feedback show hint"; fb.textContent = "💡 تلميح: يجب أن يكون آحاده ٥ (فردي ومضاعف ٥) ومجموع رقميه ٩.";
+    if (gameLives <= 0) setTimeout(renderGame, 700);
+  }
+}
+
+function restartGame() { gameLevel = 1; gameScore = 0; gameLives = 3; renderGame(); }
+renderGame();
+
+// ========== STAGE 7: EXIT TICKET ==========
+const exitQuestions = [
+  {
+    prompt: "فهم أساسي: ما العدد الأولي الزوجي الوحيد؟",
+    options: ["٠", "٢", "٤", "٦"],
+    correct: 1,
+    hint: "أي عدد زوجي أكبر من ٢ يقبل القسمة على ٢.",
+    explain: "العدد ٢."
+  },
+  {
+    prompt: "تطبيق: اكتب الحدين التاليين في المتتالية: ٢٥ ، ٥٠ ، ٧٥ ، ١٠٠ ، ....",
+    options: ["١٢٥ ، ١٥٠", "١٠٥ ، ١١٠", "١٥٠ ، ٢٠٠", "١٢٠ ، ١٤٠"],
+    correct: 0,
+    hint: "القاعدة إضافة ٢٥.",
+    explain: "١٠٠ + ٢٥ = ١٢٥ ثم ١٥٠."
+  },
+  {
+    prompt: "استدلال: لماذا لا يمكن أن يكون الرقم ٥٩ مضاعفاً للعدد ٤؟",
+    options: [
+      "لأنه أكبر من ٤٠",
+      "لأنه عدد فردي، وجميع مضاعفات ٤ زوجية",
+      "لأن مجموع أرقامه ١٤",
+      "لأنه من مضاعفات ٥"
+    ],
+    correct: 1,
+    hint: "انظر إلى زوجية وفردية مضاعفات ٤.",
+    explain: "كل مضاعف للعدد ٤ عدد زوجي، والعدد ٥٩ فردي."
+  }
+];
+renderQuestionList("exitTicketContainer", exitQuestions, "exit", 5);
+
+function submitExitTicket() {
+  let solved = 0;
+  exitQuestions.forEach((_, i) => { if (questionAttempts[`exit-${i}`]?.solved) solved++; });
+  const fb = document.getElementById("exitSummary");
+  fb.className = "feedback show ok";
+  fb.innerHTML = `📌 ملخص بطاقة الخروج: أتممت ${toArDigits(solved)} من ${toArDigits(exitQuestions.length)} أسئلة. أنت الآن جاهز للاختبار القصير الختامي!`;
+  playTone("ok");
+}
+
+// ========== STAGE 8: QUIZ (10 MARKS) ==========
+const quizQuestions = [
+  { type: "mcq", prompt: "ما الحدان التاليان في متتالية مربعات الأعداد: ١ ، ٤ ، ٩ ، ١٦ ، ٢٥ ، ...؟", options: ["٣٠ ، ٣٥", "٣٦ ، ٤٩", "٣٦ ، ٤٨", "٢٧ ، ٢٩"], correct: 1, explain: "٦×٦=٣٦ و ٧×٧=٤٩." },
+  { type: "mcq", prompt: "في المتتالية: ٢٥ ، ٥٠ ، ٧٥ ، ١٠٠ ، ١٢٥ ، ... ما القاعدة؟", options: ["مضاعفات ٥٠", "مضاعفات ٢٥ (إضافة ٢٥)", "الأعداد الأولية", "إضافة ٥٠"], correct: 1, explain: "يزيد كل حد بمقدار ٢٥." },
+  { type: "mcq", prompt: "أي مجموعة تحتوي على أعداد أولية فقط؟", options: ["١ ، ٣ ، ٥", "٢ ، ٣ ، ٥ ، ٧", "٢ ، ٤ ، ٦", "٣ ، ٩ ، ١١"], correct: 1, explain: "١ ليس أولياً، و٤ و٦ و٩ مؤلفة." },
+  { type: "num", prompt: "أكمل الحدين التاليين في متتالية الأعداد الأولية: ٢ ، ٣ ، ٥ ، ٧ ، ١١ ، [ ؟ ] ، ١٧ (اكتب العدد المفقود):", answer: "13", explain: "العدد الأولي التالي بعد ١١ هو ١٣." },
+  { type: "mcq", prompt: "من أنا؟ عدد زوجي، مضاعف للرقم ٤، عامل للعدد ٢٤، وأقع بين ١٠ و ٢٠:", options: ["٨", "١٢", "١٦", "١٤"], correct: 1, explain: "١٢ زوجي، من مضاعفات ٤، ويقسم ٢٤، ويقع بين ١٠ و ٢٠." },
+  { type: "num", prompt: "من أنا؟ عدد أصغر من ٥٠، مضاعف للرقم ٥، مجموع أرقامي ٩، وأنا عدد فردي:", answer: "45", explain: "٤٥ < ٥٠، مضاعف ٥، ٤+٥=٩، وفردي." },
+  { type: "mcq", prompt: "ما صحة العبارة: «كل مضاعف للرقم ٥ آحاده ٥»؟", options: ["صحيحة دائماً", "خاطئة؛ لأن بعض مضاعفات ٥ آحادها ٠ (مثل ١٠، ٢٠)", "خاطئة؛ لأن آحادها ٢", "صحيحة للأعداد الزوجية"], correct: 1, explain: "مضاعفات ٥ آحادها ٥ أو ٠." },
+  { type: "mcq", prompt: "ما صحة العبارة: «إذا ضاعفت عدداً فردياً يكون الناتج دائماً عدداً زوجياً»؟", options: ["صحيحة دائماً؛ لأن فردي + فردي = زوجي", "خاطئة؛ لأن ٣×٢=٩", "خاطئة دائماً", "صحيحة فقط للعدد ١"], correct: 0, explain: "مضاعفة أي عدد صحيح تعطي عدداً زوجياً." },
+  { type: "mcq", prompt: "ما المثال المضاد الذي يثبت خطأ: «عند قسمة أي عدد آحاده ٨ على ٢ يكون آحاد الناتج ٤»؟", options: ["٨ ÷ ٢ = ٤", "٢٨ ÷ ٢ = ١٤", "١٨ ÷ ٢ = ٩", "٤٨ ÷ ٢ = ٢٤"], correct: 2, explain: "١٨ آحاده ٨ وعند قسمته على ٢ يكون الناتج ٩ وليس آحاده ٤." },
+  { type: "num", prompt: "كم عدداً أولياً يوجد أصغر من ٢٠؟ (٢، ٣، ٥، ٧، ١١، ١٣، ١٧، ١٩):", answer: "8", explain: "يوجد ٨ أعداد أولية أصغر من ٢٠." }
+];
+
+let quizAnswers = {};
+function renderQuiz() {
+  const wrap = document.getElementById("quizContainer");
+  wrap.innerHTML = "";
+  quizQuestions.forEach((q, idx) => {
+    const box = document.createElement("div");
+    box.className = "q-box";
+    box.innerHTML = `<div class="q-title">سؤال ${toArDigits(idx + 1)}: ${q.prompt}</div>`;
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "qfb-" + idx;
+
+    if (q.type === "mcq") {
+      const grid = document.createElement("div");
+      grid.className = "options-grid";
+      q.options.forEach((opt, oIdx) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = opt;
+        b.onclick = () => scoreQuizMCQ(idx, oIdx, grid, fb);
+        grid.appendChild(b);
+      });
+      box.appendChild(grid);
+    } else {
+      const row = document.createElement("div");
+      row.className = "input-row";
+      const inp = document.createElement("input");
+      inp.type = "text"; inp.className = "num-input"; inp.id = "qinp-" + idx; inp.placeholder = "اكتب العدد...";
+      const btn = document.createElement("button");
+      btn.className = "btn btn-teal btn-sm"; btn.textContent = "تثبيت الإجابة";
+      btn.onclick = () => scoreQuizNum(idx, inp, btn, fb);
+      row.appendChild(inp); row.appendChild(btn);
+      box.appendChild(row);
+    }
+    box.appendChild(fb);
+    wrap.appendChild(box);
+  });
+  updateQuizScoreUI();
+}
+
+function scoreQuizMCQ(idx, oIdx, grid, fb) {
+  if (quizAnswers[idx] !== undefined) return; // Lock after first answer
+  const q = quizQuestions[idx];
+  const isOk = oIdx === q.correct;
+  quizAnswers[idx] = isOk ? 1 : 0;
+  grid.querySelectorAll(".opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) b.classList.add("correct");
+    else if (i === oIdx) b.classList.add("wrong");
+  });
+  fb.className = "feedback show " + (isOk ? "ok" : "err");
+  fb.textContent = (isOk ? "✅ إجابة صحيحة! " : "❌ إجابة غير صحيحة. ") + q.explain;
+  playTone(isOk ? "ok" : "err");
+  updateQuizScoreUI();
+}
+
+function scoreQuizNum(idx, inp, btn, fb) {
+  if (quizAnswers[idx] !== undefined) return;
+  const val = toEnDigits(inp.value);
+  if (!val) {
+    fb.className = "feedback show hint"; fb.textContent = "💡 اكتب إجابتك أولاً."; return;
+  }
+  const q = quizQuestions[idx];
+  const isOk = val === q.answer;
+  quizAnswers[idx] = isOk ? 1 : 0;
+  inp.disabled = true; btn.disabled = true;
+  fb.className = "feedback show " + (isOk ? "ok" : "err");
+  fb.textContent = (isOk ? "✅ إجابة صحيحة! " : `❌ الصحيح هو ${toArDigits(q.answer)}. `) + q.explain;
+  playTone(isOk ? "ok" : "err");
+  updateQuizScoreUI();
+}
+
+function getQuizScore() {
+  return Object.values(quizAnswers).reduce((a, b) => a + b, 0);
+}
+function updateQuizScoreUI() {
+  const s = getQuizScore();
+  document.getElementById("quizFinalScore").textContent = toArDigits(s);
+  document.getElementById("quizBadge").textContent = `${toArDigits(s)} / ١٠`;
+}
+function resetQuiz() {
+  quizAnswers = {};
+  renderQuiz();
+  playTone("tap");
+}
+renderQuiz();
+
+// ========== STAGE 9: CERTIFICATE ==========
+function renderCertificateState() {
+  const s = getQuizScore();
+  document.getElementById("certCurrentScore").textContent = `${toArDigits(s)} / ١٠`;
+  document.getElementById("certScoreDisplay").textContent = toArDigits(s);
+  if (s >= 8) {
+    document.getElementById("certLockedBox").style.display = "none";
+    document.getElementById("certUnlockedBox").style.display = "block";
+  } else {
+    document.getElementById("certLockedBox").style.display = "block";
+    document.getElementById("certUnlockedBox").style.display = "none";
+  }
+}
+function updateCertName() {
+  const v = document.getElementById("studentNameInput").value.trim();
+  document.getElementById("certStudentName").textContent = v || "الطالب المتميز";
+}
+</script>
+</body>
+</html>
