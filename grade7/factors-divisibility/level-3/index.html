@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبر نفسك: العوامل وقابلية القسمة — المستوى الثالث (استدلال)</title><style>html,body{margin:0}body{background:#f4f6f5;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#1d2a27}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.2rem;text-align:center;color:#0b6b57;margin:6px 0}
+.bar{height:10px;background:#d9e5e2;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#0b6b57;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#456}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002}
+.q{font-size:1.15rem;margin-bottom:12px;line-height:1.7}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #b8cbc7;background:#fff;border-radius:11px;cursor:pointer;min-height:48px;text-align:right}
+.opt:active{background:#eef6f4}
+.opt.ok{background:#d7f3e1;border-color:#1c9a55}
+.opt.bad{background:#fde0dd;border-color:#d1311f}
+.opt[disabled]{cursor:default;opacity:.85}
+.fb{margin-top:12px;padding:10px;border-radius:10px;display:none;line-height:1.7}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#0b6b57;color:#fff;cursor:pointer;min-height:48px}
+.btn[disabled]{opacity:.5}
+.res{text-align:center}
+.res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
+.foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
+.hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style></head><body>
+<div class="wrap">
+<h1>اختبر نفسك: العوامل وقابلية القسمة — المستوى الثالث (استدلال)</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+
+function initQuiz(rootEl){
+var Q=[{"q": "العوامل المشتركة للعددين ٢٤ و٣٦ هي:", "opts": ["١، ٢، ٣", "١، ٢، ٣، ٤، ٦، ١٢", "٢، ٤، ٦", "١٢ فقط"], "c": 1, "why": "عوامل ٢٤: ١، ٢، ٣، ٤، ٦، ٨، ١٢، ٢٤ وعوامل ٣٦: ١، ٢، ٣، ٤، ٦، ٩، ١٢، ١٨، ٣٦؛ المشتركة ١، ٢، ٣، ٤، ٦، ١٢."}, {"q": "العامل المشترك الأكبر (ع.م.أك) للعددين ٢٤ و٣٦ هو:", "opts": ["٦", "٤", "١٢", "٢٤"], "c": 2, "why": "أكبر العوامل المشتركة ١، ٢، ٣، ٤، ٦، ١٢ هو ١٢."}, {"q": "ع.م.أك للعددين ١٨ و٣٠ هو:", "opts": ["٣", "٦", "٩", "١٨"], "c": 1, "why": "عوامل ١٨: ١، ٢، ٣، ٦، ٩، ١٨ وعوامل ٣٠: ١، ٢، ٣، ٥، ٦، ١٠، ١٥، ٣٠؛ أكبر مشترك ٦."}, {"q": "ع.م.أك للعددين ٢٠ و٣٠ هو:", "opts": ["٥", "١٠", "٢٠", "٦٠"], "c": 1, "why": "العوامل المشتركة: ١، ٢، ٥، ١٠؛ والأكبر ١٠."}, {"q": "عدد زوجي مكوّن من رقم واحد له ٣ عوامل. ما العدد؟", "opts": ["٦", "٤", "٨", "٢"], "c": 1, "why": "عوامل ٤: ١، ٢، ٤ أي ثلاثة عوامل، وهو زوجي من رقم واحد."}, {"q": "العدد الذي مجموع عوامله ١٤ هو:", "opts": ["١١", "١٣", "١٢", "١٤"], "c": 1, "why": "عوامل ١٣: ١ و١٣ ومجموعهما ١٤. (عوامل ١١ مجموعها ١٢، وعوامل ١٢ مجموعها ٢٨، وعوامل ١٤ مجموعها ٢٤.)"}, {"q": "أي عدد مما يلي يقبل القسمة على ٣ و٥ معًا؟", "opts": ["٣٥١", "٥٣١", "١٣٠", "٣١٥"], "c": 3, "why": "٣١٥ آحاده ٥ فيقبل على ٥، ومجموع أرقامه ٣ + ١ + ٥ = ٩ يقبل على ٣."}, {"q": "هل ٢١٦٢٤ يقبل القسمة على ٨؟", "opts": ["نعم؛ ٦٢٤ ÷ ٨ = ٧٨", "لا", "نعم؛ آحاده ٤", "لا؛ مجموع أرقامه فردي"], "c": 0, "why": "نختبر العدد المكوّن من المئات والعشرات والآحاد: ٦٢٤ ÷ ٨ = ٧٨ دون باقٍ."}, {"q": "كتب طالب عوامل ٣٦ هكذا: ٢، ٣، ٤، ٦، ٩، ١٢، ١٨. ماذا نسي؟", "opts": ["٨", "١ و٣٦", "٥", "٧"], "c": 1, "why": "١ والعدد نفسه عاملان للعدد دائمًا؛ القائمة الصحيحة تبدأ ١، ٢، ٣، ٤، ٦، ٩، ١٢، ١٨، ٣٦."}, {"q": "عدد بين ٤٠ و٦٠ يقبل القسمة على ٢ و٣ و٩، وآحاده ليس ٠ ولا ٥. ما العدد؟", "opts": ["٤٨", "٥٤", "٥٦", "٤٥"], "c": 1, "why": "٥٤ زوجي (على ٢)، مجموع أرقامه ٩ (على ٣ و٩)، بين ٤٠ و٦٠، وآحاده ٤."}, {"q": "هل ٤٥٣٦ يقبل القسمة على ٤ وعلى ٩؟", "opts": ["على ٤ فقط", "على ٩ فقط", "على كليهما", "لا هذا ولا ذاك"], "c": 2, "why": "٣٦ ÷ ٤ = ٩ فيقبل على ٤، ومجموع الأرقام ٤ + ٥ + ٣ + ٦ = ١٨ يقبل على ٩."}, {"q": "هل ٤٣٧٤ يقبل القسمة على ٢ و٣ و٤ و٩؟", "opts": ["على ٢ فقط", "على ٢ و٣ و٩، ولا يقبل على ٤", "على ٢ و٤ فقط", "على الكل"], "c": 1, "why": "آحاده ٤ زوجي فيقبل على ٢؛ مجموع أرقامه ٤ + ٣ + ٧ + ٤ = ١٨ يقبل على ٣ و٩؛ لكن ٧٤ ÷ ٤ فيه باقٌ فلا يقبل على ٤."}];
+var i=0,score=0;
+function el(id){return rootEl.querySelector('#'+id)}
+function show(){
+  if(i>=Q.length){finish();return}
+  var q=Q[i];
+  el('qn').textContent='السؤال '+(i+1)+' من '+Q.length;
+  el('sc').textContent='النقاط: '+score;
+  el('pb').style.width=((i)/Q.length*100)+'%';
+  var h='<div class="q">'+q.q+'</div><div class="opts">';
+  for(var k=0;k<q.opts.length;k++){h+='<button class="opt" type="button" data-k="'+k+'">'+q.opts[k]+'</button>'}
+  h+='</div>';
+  if(q.hint){h+='<button class="hintbtn" id="hintbtn" type="button">💡 تلميح</button><div class="hintbox" id="hintbox" style="display:none"></div>'}
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nextbtn" type="button" disabled>'+(i+1==Q.length?'النتيجة':'السؤال التالي')+'</button>';
+  el('main').innerHTML=h;
+  var answered=false;
+  var btns=el('main').querySelectorAll('.opt');
+  for(var k=0;k<btns.length;k++){(function(b){b.addEventListener('click',function(){
+    if(answered)return;answered=true;
+    var pick=Number(b.getAttribute('data-k'));
+    for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(Number(btns[j].getAttribute('data-k'))===q.c)btns[j].className='opt ok'}
+    var fb=el('fb');
+    if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.textContent='إجابة صحيحة! '+q.why}
+    else{b.className='opt bad';fb.className='fb bad';fb.textContent='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
+    el('sc').textContent='النقاط: '+score;
+    el('pb').style.width=((i+1)/Q.length*100)+'%';
+    el('nextbtn').disabled=false;
+  })})(btns[k])}
+  var hb=el('hintbtn');
+  if(hb)hb.addEventListener('click',function(){var x=el('hintbox');x.style.display='block';x.textContent=q.hint;hb.disabled=true;});
+  el('nextbtn').addEventListener('click',function(){i++;show()});
+}
+function finish(){
+  el('qn').textContent='انتهى الاختبار';
+  el('pb').style.width='100%';
+  var pct=Math.round(score/Q.length*100);
+  var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
+  el('main').innerHTML='<div class="res"><div class="big">'+score+' / '+Q.length+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
+  el('re').addEventListener('click',function(){i=0;score=0;show()});
+}
+show();
+}
+
+if(typeof document!=="undefined"){var w=document.querySelector(".wrap");if(w)initQuiz(w)}
+if(typeof window!=="undefined")window.initQuiz=initQuiz;
+</script></body></html>
