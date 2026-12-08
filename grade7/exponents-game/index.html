@@ -42,6 +42,22 @@
   footer{position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:11px; color:rgba(255,255,255,.85); pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,.4);}
   #scorePop{position:absolute; font-size:26px; font-weight:900; color:var(--oman-green); opacity:0; pointer-events:none; text-shadow:0 2px 4px rgba(0,0,0,.3);}
   @media (max-width:380px){ #qText{font-size:17px;} .choice{font-size:19px; padding:12px 6px;} }
+
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
+
+.lb{margin-top:14px;border-top:1px dashed #cfe3e0;padding-top:10px}
+.lb-title{font-weight:800;text-align:center;margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.lb-table td,.lb-table th{padding:6px 4px;text-align:center;border-bottom:1px solid #eef4f2}
+.lb-me{background:#fff8e1;font-weight:700}
+.lb-rank{text-align:center;font-weight:800;color:#0f766e;margin:6px 0}
+.lb-note{text-align:center;color:#577;padding:8px}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid #bcd5d1;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+.lb-btn{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px}
 </style></head>
 <body>
 <div id="game" dir="rtl" lang="ar">
@@ -112,16 +128,16 @@ var QUESTIONS=[
   "q": "اكتب ٢ × ٢ × ٢ باستخدام الأس:",
   "seq": "",
   "opts": [
-   "٢³",
-   "٣٢",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>",
    "٦",
    "٢ × ٣"
   ],
   "a": 0,
-  "why": "٢ × ٢ × ٢ = ٢³."
+  "why": "٢ × ٢ × ٢ = <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span>."
  },
  {
-  "q": "ما قيمة ٢٤؟",
+  "q": "ما قيمة <span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span>؟",
   "seq": "",
   "opts": [
    "١٦",
@@ -130,22 +146,22 @@ var QUESTIONS=[
    "١٢"
   ],
   "a": 0,
-  "why": "٢٤ = ١٦."
+  "why": "<span class=\"pow\"><span class=\"b\">٢</span><sup>⁴</sup></span> = ١٦."
  },
  {
   "q": "اكتب تحليل ٣٦ باستخدام الأسس:",
   "seq": "",
   "opts": [
-   "٢٢ × ٣٢",
-   "٢ × ٣٢",
-   "٦٢",
-   "٢٢ × ٣"
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>",
+   "٢ × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٦</span><sup>²</sup></span>",
+   "<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣"
   ],
   "a": 0,
-  "why": "٣٦ = ٢٢ × ٣٢."
+  "why": "٣٦ = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>."
  },
  {
-  "q": "ما قيمة ٥٢؟",
+  "q": "ما قيمة <span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span>؟",
   "seq": "",
   "opts": [
    "٢٥",
@@ -154,10 +170,10 @@ var QUESTIONS=[
    "٥٢"
   ],
   "a": 0,
-  "why": "٥٢ = ٢٥."
+  "why": "<span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span> = ٢٥."
  },
  {
-  "q": "الخطأ في ٢٣ = ٦:",
+  "q": "الخطأ في <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> = ٦:",
   "seq": "",
   "opts": [
    "الأس تكرار ضرب؛ الصواب ٨",
@@ -166,7 +182,7 @@ var QUESTIONS=[
    "الصواب ٥"
   ],
   "a": 0,
-  "why": "٢٣ = ٢ × ٢ × ٢ = ٨."
+  "why": "<span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span> = ٢ × ٢ × ٢ = ٨."
  },
  {
   "q": "حلّل ١٢ إلى عوامل أولية:",
@@ -178,7 +194,7 @@ var QUESTIONS=[
    "٢ × ٢ × ٦"
   ],
   "a": 0,
-  "why": "١٢ = ٢٢ × ٣."
+  "why": "١٢ = <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣."
  },
  {
   "q": "ع.م.ك للعددين ١٢ و ١٨:",
@@ -190,7 +206,7 @@ var QUESTIONS=[
    "٣"
   ],
   "a": 0,
-  "why": "١٢=٢٢×٣، ١٨=٢×٣٢؛ أصغر أس: ٢ × ٣ = ٦."
+  "why": "١٢=<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span>×٣، ١٨=٢×<span class=\"pow\"><span class=\"b\">٣</span><sup>²</sup></span>؛ أصغر أس: ٢ × ٣ = ٦."
  },
  {
   "q": "م.م.ص للعددين ٤ و ٦:",
@@ -202,10 +218,10 @@ var QUESTIONS=[
    "٢"
   ],
   "a": 0,
-  "why": "٤=٢٢، ٦=٢×٣؛ أكبر أس: ٢٢ × ٣ = ١٢."
+  "why": "٤=<span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span>، ٦=٢×٣؛ أكبر أس: <span class=\"pow\"><span class=\"b\">٢</span><sup>²</sup></span> × ٣ = ١٢."
  },
  {
-  "q": "ما قيمة ٣٣؟",
+  "q": "ما قيمة <span class=\"pow\"><span class=\"b\">٣</span><sup>³</sup></span>؟",
   "seq": "",
   "opts": [
    "٢٧",
@@ -214,22 +230,22 @@ var QUESTIONS=[
    "٣٣"
   ],
   "a": 0,
-  "why": "٣٣ = ٢٧."
+  "why": "<span class=\"pow\"><span class=\"b\">٣</span><sup>³</sup></span> = ٢٧."
  },
  {
   "q": "اكتب ٥ × ٥ × ٢ × ٢ × ٢ باستخدام الأسس:",
   "seq": "",
   "opts": [
-   "٥٢ × ٢٣",
-   "٥ × ٢٣",
+   "<span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span> × <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span>",
+   "٥ × <span class=\"pow\"><span class=\"b\">٢</span><sup>³</sup></span>",
    "١٠٥",
-   "٥٢ × ٢"
+   "<span class=\"pow\"><span class=\"b\">٥</span><sup>²</sup></span> × ٢"
   ],
   "a": 0,
   "why": "٥ مرتين و ٢ ثلاث مرات."
  },
  {
-  "q": "ما قيمة ١٠٣؟",
+  "q": "ما قيمة <span class=\"pow\"><span class=\"b\">١٠</span><sup>³</sup></span>؟",
   "seq": "",
   "opts": [
    "١٠٠٠",
@@ -238,19 +254,19 @@ var QUESTIONS=[
    "٣٠٠"
   ],
   "a": 0,
-  "why": "١٠٣ = ١٠٠٠."
+  "why": "<span class=\"pow\"><span class=\"b\">١٠</span><sup>³</sup></span> = ١٠٠٠."
  },
  {
   "q": "مكعب ضلعه ٣ سم، حجمه:",
   "seq": "",
   "opts": [
-   "٢٧ سم٣",
-   "٩ سم٣",
-   "٦ سم٣",
-   "١٢ سم٣"
+   "٢٧ <span class=\"pow\"><span class=\"b\">سم</span><sup>³</sup></span>",
+   "٩ <span class=\"pow\"><span class=\"b\">سم</span><sup>³</sup></span>",
+   "٦ <span class=\"pow\"><span class=\"b\">سم</span><sup>³</sup></span>",
+   "١٢ <span class=\"pow\"><span class=\"b\">سم</span><sup>³</sup></span>"
   ],
   "a": 0,
-  "why": "٣٣ = ٣ × ٣ × ٣ = ٢٧."
+  "why": "<span class=\"pow\"><span class=\"b\">٣</span><sup>³</sup></span> = ٣ × ٣ × ٣ = ٢٧."
  }
 ];
 var STOPS=[
@@ -272,7 +288,7 @@ function prepare(){
   });
 }
 function paintLives(){ if(!livesPill)livesPill=document.getElementById('livesPill'); if(livesPill)livesPill.textContent='المحاولات: '+'❤️'.repeat(lives)+'🤍'.repeat(3-lives); }
-var state='menu', qi=0, score=0, streak=0;
+var state='menu', qi=0, score=0, streak=0, LB_t0=0;
 var speed=0, targetSpeed=0, dist=0, gust=0, shake=0;
 var panel=document.getElementById('panel'), qText=document.getElementById('qText'),
     choicesEl=document.getElementById('choices'), fb=document.getElementById('feedback'),
@@ -345,7 +361,7 @@ function showQ(){
   choicesEl.innerHTML='';
   fb.textContent='';fb.className='';
   Q.opts.forEach(function(op,i){
-    var b=document.createElement('button');b.className='choice';b.textContent=op;
+    var b=document.createElement('button');b.className='choice';b.innerHTML=op;
     b.addEventListener('click',function(){answer(i,b);});
     choicesEl.appendChild(b);
   });
@@ -360,7 +376,7 @@ function answer(i,btn){
     btn.classList.add('correct');
     streak++; score+=10+(streak>=3?5:0);
     sndGood(); gust=1.4; targetSpeed=3.2;
-    fb.textContent=WIN.praise+Q.why; fb.className='good';
+    fb.innerHTML=WIN.praise+Q.why; fb.className='good';
     scorePill.textContent='النقاط: '+ar(score);
     pop.style.opacity='1';pop.style.right=(W*.5-20)+'px';pop.style.top=(H*.45)+'px';
     pop.style.transition='none';pop.style.transform='translateY(0)';
@@ -369,9 +385,9 @@ function answer(i,btn){
     btn.classList.add('wrong');
     btns[Q.a].classList.add('correct');
     streak=0; sndBad(); shake=30; targetSpeed=0.3;
-    fb.textContent='الإجابة الصحيحة: '+Q.opts[Q.a]+' — '+Q.why; fb.className='bad';
+    fb.innerHTML='الإجابة الصحيحة: '+Q.opts[Q.a]+' — '+Q.why; fb.className='bad';
   }
-  if(i!==Q.a){lives--;paintLives();if(lives>0){fb.textContent+=(lives===2?' — تبقى محاولتان':' — تبقى محاولة واحدة');}}
+  if(i!==Q.a){lives--;paintLives();if(lives>0){fb.innerHTML+=(lives===2?' — تبقى محاولتان':' — تبقى محاولة واحدة');}}
   setTimeout(function(){ if(i!==Q.a&&lives<=0){gameOver();}else{next();} }, i===Q.a?1500:2600);
 }
 function next(){
@@ -390,6 +406,7 @@ function gameOver(){
     '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
   overlay.classList.remove('hidden');
   document.getElementById('againBtn').addEventListener('click',start);
+  if(window.LB)window.LB.finish(overlay.querySelector('.card'),score,Date.now()-LB_t0);
 }
 function finish(){
   panel.classList.add('hidden');
@@ -403,9 +420,10 @@ function finish(){
     '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
   overlay.classList.remove('hidden');
   document.getElementById('againBtn').addEventListener('click',start);
+  if(window.LB)window.LB.finish(overlay.querySelector('.card'),score,Date.now()-LB_t0);
 }
 function start(){
-  qi=0;score=0;streak=0;lives=3;prepare();paintLives();dist=0;gust=0;
+  qi=0;score=0;streak=0;lives=3;prepare();paintLives();dist=0;gust=0;LB_t0=Date.now();
   scorePill.textContent='النقاط: ٠';
   overlay.classList.add('hidden');
   paintRoute(); ac(); showQ();
