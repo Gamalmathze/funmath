@@ -25,7 +25,12 @@ h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
 .res .big{font-size:2.2rem;font-weight:bold;color:#007A3D}
 .foot{text-align:center;font-size:.85rem;color:#5A6B60;margin-top:14px}
 .hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
-.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style>
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -36,6 +41,7 @@ h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
 <div class="foot">إعداد الأستاذ جمال زيد</div>
 </div>
 <script>
+
 
 function initQuiz(rootEl){
 var Q0=[
@@ -184,7 +190,7 @@ var Q0=[
   "hint": "لا نحتاج تجربة أعداد أكبر من جذره التقريبي."
  }
 ];
-var Q=[],i=0,score=0;
+var Q=[],i=0,score=0,LB_t0=Date.now();
 var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
 function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
 function prepare(){
@@ -216,14 +222,14 @@ function show(){
     var pick=Number(b.getAttribute('data-k'));
     for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(Number(btns[j].getAttribute('data-k'))===q.c)btns[j].className='opt ok'}
     var fb=el('fb');
-    if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.textContent='إجابة صحيحة! '+q.why}
-    else{b.className='opt bad';fb.className='fb bad';fb.textContent='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
+    if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.innerHTML='إجابة صحيحة! '+q.why}
+    else{b.className='opt bad';fb.className='fb bad';fb.innerHTML='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
     el('sc').textContent='النقاط: '+arab(score);
     el('pb').style.width=((i+1)/Q.length*100)+'%';
     el('nextbtn').disabled=false;
   })})(btns[k])}
   var hb=el('hintbtn');
-  if(hb)hb.addEventListener('click',function(){var x=el('hintbox');x.style.display='block';x.textContent=q.hint;hb.disabled=true;});
+  if(hb)hb.addEventListener('click',function(){var x=el('hintbox');x.style.display='block';x.innerHTML=q.hint;hb.disabled=true;});
   el('nextbtn').addEventListener('click',function(){i++;show()});
 }
 function finish(){
@@ -232,11 +238,13 @@ function finish(){
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
   el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;LB_t0=Date.now();show()});
+  if(window.LB)window.LB.finish(el('main').querySelector('.res'),score,Date.now()-LB_t0);
 }
 prepare();
 show();
 }
+
 
 initQuiz(document.querySelector('.wrap'));
 </script>
