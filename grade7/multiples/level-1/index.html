@@ -33,14 +33,25 @@ h1{font-size:1.2rem;text-align:center;color:#0b6b57;margin:6px 0}
 <script>
 
 function initQuiz(rootEl){
-var Q=[{"q": "مضاعفات العدد هي نواتج ضربه في:", "opts": ["١، ٢، ٣، ...", "الصفر فقط", "١٠ فقط", "نفسه فقط"], "c": 0, "why": "مضاعفات العدد نواتج ضربه في ١، ٢، ٣، ... مثل مضاعفات ٦: ٦، ١٢، ١٨، ٢٤.", "hint": "تذكر تعريف المضاعف من الملخص."}, {"q": "اكتب أول مضاعف للعدد ٨:", "opts": ["١", "٨", "١٦", "٤"], "c": 1, "why": "أول مضاعفات العدد هو العدد نفسه: ٨ × ١ = ٨.", "hint": "ابدأ بالعدد × ١."}, {"q": "أكمل النمط: ٤، ٨، ١٢، ...", "opts": ["١٤", "١٥", "١٦", "١٨"], "c": 2, "why": "مضاعفات ٤: ٤، ٨، ١٢، ١٦.", "hint": "أضف ٤ كل مرة."}, {"q": "ما ناتج ٥ × ٦؟", "opts": ["١١", "٣٠", "٣٦", "٥٦"], "c": 1, "why": "٥ × ٦ = ٣٠.", "hint": "تذكر جدول الضرب."}, {"q": "أكمل: ٢٠ = ... × ٤", "opts": ["٤", "٥", "٦", "٨"], "c": 1, "why": "٤ × ٥ = ٢٠.", "hint": "ما العدد الذي يضرب في ٤ فيعطي ٢٠؟"}, {"q": "هل ١٨ مضاعف للعدد ٣؟", "opts": ["نعم", "لا"], "c": 0, "why": "١٨ = ٣ × ٦، فالعدد ١٨ من مضاعفات ٣.", "hint": "اختبر: هل ١٨ ÷ ٣ دون باقٍ؟"}, {"q": "أكمل النمط: ٥، ١٠، ١٥، ...", "opts": ["٢٠", "٢٥", "٣٠", "١٨"], "c": 0, "why": "مضاعفات ٥: ٥، ١٠، ١٥، ٢٠.", "hint": "أضف ٥ كل مرة."}, {"q": "المضاعف الرابع للعدد ٦ هو:", "opts": ["١٠", "٢٤", "٤٦", "٦٤"], "c": 1, "why": "مضاعفات ٦: ٦، ١٢، ١٨، ٢٤؛ الرابع هو ٢٤.", "hint": "اكتب مضاعفات ٦ بالترتيب."}, {"q": "المضاعف الثاني للعدد ١٠ هو:", "opts": ["١٠", "٢٠", "٣٠", "١٢"], "c": 1, "why": "مضاعفات ١٠: ١٠، ٢٠، ٣٠؛ الثاني هو ٢٠.", "hint": "١٠ × ٢ = ؟"}, {"q": "المضاعف العاشر للعدد ٧ هو:", "opts": ["١٧", "٧٠", "٧٧", "٧٠٠"], "c": 1, "why": "المضاعف العاشر = ٧ × ١٠ = ٧٠.", "hint": "اضرب العدد في ١٠."}, {"q": "أي عدد مما يلي من مضاعفات ٩؟", "opts": ["١٥", "٢٧", "٣٥", "٤٤"], "c": 1, "why": "٢٧ = ٩ × ٣، فهو من مضاعفات ٩.", "hint": "أي عدد يقبل القسمة على ٩ دون باقٍ؟"}, {"q": "أي عدد مما يلي من مضاعفات ٢٠؟", "opts": ["٣٠", "٤٠", "٥٠", "٧٠"], "c": 1, "why": "٤٠ = ٢٠ × ٢، فهو من مضاعفات ٢٠.", "hint": "أي عدد يقبل القسمة على ٢٠ دون باقٍ؟"}];
-var i=0,score=0;
+var Q0=[{"q": "مضاعفات العدد هي نواتج ضربه في:", "opts": ["١، ٢، ٣، ...", "الصفر فقط", "١٠ فقط", "نفسه فقط"], "c": 0, "why": "مضاعفات العدد نواتج ضربه في ١، ٢، ٣، ... مثل مضاعفات ٦: ٦، ١٢، ١٨، ٢٤.", "hint": "تذكر تعريف المضاعف من الملخص."}, {"q": "اكتب أول مضاعف للعدد ٨:", "opts": ["١", "٨", "١٦", "٤"], "c": 1, "why": "أول مضاعفات العدد هو العدد نفسه: ٨ × ١ = ٨.", "hint": "ابدأ بالعدد × ١."}, {"q": "أكمل النمط: ٤، ٨، ١٢، ...", "opts": ["١٤", "١٥", "١٦", "١٨"], "c": 2, "why": "مضاعفات ٤: ٤، ٨، ١٢، ١٦.", "hint": "أضف ٤ كل مرة."}, {"q": "ما ناتج ٥ × ٦؟", "opts": ["١١", "٣٠", "٣٦", "٥٦"], "c": 1, "why": "٥ × ٦ = ٣٠.", "hint": "تذكر جدول الضرب."}, {"q": "أكمل: ٢٠ = ... × ٤", "opts": ["٤", "٥", "٦", "٨"], "c": 1, "why": "٤ × ٥ = ٢٠.", "hint": "ما العدد الذي يضرب في ٤ فيعطي ٢٠؟"}, {"q": "هل ١٨ مضاعف للعدد ٣؟", "opts": ["نعم", "لا"], "c": 0, "why": "١٨ = ٣ × ٦، فالعدد ١٨ من مضاعفات ٣.", "hint": "اختبر: هل ١٨ ÷ ٣ دون باقٍ؟"}, {"q": "أكمل النمط: ٥، ١٠، ١٥، ...", "opts": ["٢٠", "٢٥", "٣٠", "١٨"], "c": 0, "why": "مضاعفات ٥: ٥، ١٠، ١٥، ٢٠.", "hint": "أضف ٥ كل مرة."}, {"q": "المضاعف الرابع للعدد ٦ هو:", "opts": ["١٠", "٢٤", "٤٦", "٦٤"], "c": 1, "why": "مضاعفات ٦: ٦، ١٢، ١٨، ٢٤؛ الرابع هو ٢٤.", "hint": "اكتب مضاعفات ٦ بالترتيب."}, {"q": "المضاعف الثاني للعدد ١٠ هو:", "opts": ["١٠", "٢٠", "٣٠", "١٢"], "c": 1, "why": "مضاعفات ١٠: ١٠، ٢٠، ٣٠؛ الثاني هو ٢٠.", "hint": "١٠ × ٢ = ؟"}, {"q": "المضاعف العاشر للعدد ٧ هو:", "opts": ["١٧", "٧٠", "٧٧", "٧٠٠"], "c": 1, "why": "المضاعف العاشر = ٧ × ١٠ = ٧٠.", "hint": "اضرب العدد في ١٠."}, {"q": "أي عدد مما يلي من مضاعفات ٩؟", "opts": ["١٥", "٢٧", "٣٥", "٤٤"], "c": 1, "why": "٢٧ = ٩ × ٣، فهو من مضاعفات ٩.", "hint": "أي عدد يقبل القسمة على ٩ دون باقٍ؟"}, {"q": "أي عدد مما يلي من مضاعفات ٢٠؟", "opts": ["٣٠", "٤٠", "٥٠", "٧٠"], "c": 1, "why": "٤٠ = ٢٠ × ٢، فهو من مضاعفات ٢٠.", "hint": "أي عدد يقبل القسمة على ٢٠ دون باقٍ؟"}];
+var Q=[],i=0,score=0;
+var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function prepare(){
+  Q=shuf(Q0.slice()).map(function(q){
+    var ord=shuf(q.opts.map(function(_,k){return k;}));
+    var nq={};for(var key in q)nq[key]=q[key];
+    nq.opts=ord.map(function(k){return q.opts[k];});
+    nq.c=ord.indexOf(q.c);
+    return nq;
+  });
+}
 function el(id){return rootEl.querySelector('#'+id)}
 function show(){
   if(i>=Q.length){finish();return}
   var q=Q[i];
-  el('qn').textContent='السؤال '+(i+1)+' من '+Q.length;
-  el('sc').textContent='النقاط: '+score;
+  el('qn').textContent='السؤال '+arab(i+1)+' من '+arab(Q.length);
+  el('sc').textContent='النقاط: '+arab(score);
   el('pb').style.width=((i)/Q.length*100)+'%';
   var h='<div class="q">'+q.q+'</div><div class="opts">';
   for(var k=0;k<q.opts.length;k++){h+='<button class="opt" type="button" data-k="'+k+'">'+q.opts[k]+'</button>'}
@@ -57,7 +68,7 @@ function show(){
     var fb=el('fb');
     if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.textContent='إجابة صحيحة! '+q.why}
     else{b.className='opt bad';fb.className='fb bad';fb.textContent='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
-    el('sc').textContent='النقاط: '+score;
+    el('sc').textContent='النقاط: '+arab(score);
     el('pb').style.width=((i+1)/Q.length*100)+'%';
     el('nextbtn').disabled=false;
   })})(btns[k])}
@@ -70,9 +81,10 @@ function finish(){
   el('pb').style.width='100%';
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
-  el('main').innerHTML='<div class="res"><div class="big">'+score+' / '+Q.length+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){i=0;score=0;show()});
+  el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
 }
+prepare();
 show();
 }
 
