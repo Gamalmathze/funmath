@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خبراء المضاعفات والعوامل - لعبة (الصف السادس)</title><style>
+:root{--ink:#17324d;--bg:#f5f8fb;--card:#fff;--accent:#176b87;--good:#247a4b;--bad:#a33b3b;--muted:#607080}
+*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid #d9e2ea;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700}.sub{font-size:13px;color:var(--muted)}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid #dbe4eb;border-radius:18px;padding:22px;box-shadow:0 5px 18px #17324d12}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{padding:7px 11px;border-radius:999px;background:#e8f2f6;color:var(--accent);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.progress{height:10px;background:#e8edf1;border-radius:10px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:var(--accent);transition:.25s}
+h1{font-size:30px;margin:8px 0 10px} h2{font-size:23px;margin:4px 0 12px}.q{font-size:28px;text-align:center;margin:24px 0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answers button{font-size:21px;padding:15px;border:2px solid #cbd7df;background:#fff;border-radius:13px;cursor:pointer}.answers button:hover{border-color:var(--accent)}
+button.primary,button.next,button.start{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:18px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.feedback{margin-top:16px;padding:13px;border-radius:12px;min-height:48px;font-size:17px}.good{background:#e9f7ef;color:var(--good)}.bad{background:#fff0f0;color:var(--bad)}
+.explain{margin-top:10px;color:#334b60;line-height:1.8}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.score{font-size:18px;font-weight:700}.hidden{display:none}.intro ul{line-height:2}.mini{font-size:14px;color:var(--muted)}
+input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;width:180px;text-align:center}
+@media(max-width:650px){.answers{grid-template-columns:1fr}h1{font-size:24px}.q{font-size:24px}}
+</style></head><body>
+<header>
+  <div class="brand">الرياضيات • الصف السادس</div>
+  <div class="sub">١-٢ المضاعفات والعوامل</div>
+  <div class="sub">إعداد الأستاذ جمال زيد</div>
+</header>
+
+<main class="wrap">
+<section id="start" class="card intro">
+  <div class="badge">لعبة تفاعلية • وضع الطالب</div>
+  <h1>مهمة: خبراء المضاعفات والعوامل</h1>
+  <p>لعبة فردية قصيرة لتثبيت المضاعفات والعوامل، مع كشف الإجابة وشرحها بعد كل استجابة.</p>
+  <ul>
+      <li>الزمن المستهدف: <b>١٥ دقيقة</b>.</li>
+    <li>لا تستخدم الآلة الحاسبة.</li>
+    <li><b>المضاعف</b>: ناتج ضرب العدد في ١، ٢، ٣، ...</li>
+    <li><b>العامل</b>: عدد يقسم العدد دون باقٍ.</li>
+  </ul>
+  <button class="start" id="startBtn">ابدأ اللعبة</button>
+  <p class="mini">المحتوى مبني على موارد الدرس المعتمدة.</p>
+</section>
+
+<section id="game" class="card hidden">
+  <div class="top">
+    <div class="badge" id="stage">المرحلة ١</div>
+    <div class="timer" id="timer">١٥:٠٠</div>
+    <div class="score" id="score">النقاط: ٠</div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h2 id="title"></h2>
+  <div class="q" id="question"></div>
+  <div id="answerArea" class="answers"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="controls">
+    <span class="mini" id="hint"></span>
+    <button class="next" id="nextBtn" disabled>التالي</button>
+  </div>
+</section>
+
+<section id="end" class="card hidden">
+  <div class="badge">اكتملت المهمة</div>
+  <h1>أحسنت!</h1>
+  <p id="finalText"></p>
+  <div id="review" class="explain"></div>
+  <button class="primary" id="againBtn">إعادة اللعبة</button>
+</section>
+</main>
+<script>(function(){
+const qs=[{"stage": "المرحلة ١ • المفاهيم", "title": "تعرّف المضاعف", "q": "أي مما يلي مضاعف للعدد ٦؟", "opts": ["٢٠", "٢٤", "٢٦", "٢٨"], "ans": 1, "exp": "٢٤ = ٦ × ٤، فهو مضاعف للعدد ٦."}, {"stage": "المرحلة ١ • المفاهيم", "title": "تعرّف العامل", "q": "أي مما يلي عامل للعدد ٢٤؟", "opts": ["٥", "٧", "٨", "١٠"], "ans": 2, "exp": "٢٤ ÷ ٨ = ٣ دون باقٍ، فالعدد ٨ عامل للعدد ٢٤."}, {"stage": "المرحلة ١ • المفاهيم", "title": "فرق جوهري", "q": "أي عبارة صحيحة؟", "opts": ["مضاعفات العدد محدودة", "٣ عامل للعدد ٢٠", "١٢ مضاعف للعدد ٤", "٧ عامل للعدد ٥٠"], "ans": 2, "exp": "١٢ = ٤ × ٣ فهو مضاعف للعدد ٤. مضاعفات العدد لا نهائية، و٢٠ ÷ ٣ بها باقٍ، و٥٠ ÷ ٧ بها باقٍ."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "أول مضاعفات", "q": "ما أول أربعة مضاعفات للعدد ٧؟", "opts": ["٧، ١٤، ٢١، ٢٨", "٧، ١٢، ١٧، ٢٢", "٧، ١٤، ٢٠، ٢٨", "١٤، ٢١، ٢٨، ٣٥"], "ans": 0, "exp": "٧ × ١ = ٧، ٧ × ٢ = ١٤، ٧ × ٣ = ٢١، ٧ × ٤ = ٢٨."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "مضاعف ناقص", "q": "أكمل مضاعفات ٩: ٩، ١٨، ___، ٣٦", "opts": ["٢١", "٢٤", "٢٧", "٣٠"], "ans": 2, "exp": "٩ × ٣ = ٢٧."}, {"stage": "المرحلة ٢ • أكمل المضاعفات", "title": "تحقق", "q": "العدد ٤٥ مضاعف لأي عدد مما يلي؟", "opts": ["٦", "٧", "٨", "٩"], "ans": 3, "exp": "٤٥ = ٩ × ٥، ولا يساوي ٦ أو ٧ أو ٨ مضروبًا في عدد صحيح."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "كل العوامل", "q": "ما عوامل العدد ١٢ كاملة؟", "opts": ["١، ٢، ٣، ٤، ٦، ١٢", "٢، ٣، ٤، ٦", "١، ٣، ٤، ١٢", "٢، ٤، ٦، ١٢"], "ans": 0, "exp": "١٢ = ١ × ١٢ = ٢ × ٦ = ٣ × ٤، فعوامله: ١، ٢، ٣، ٤، ٦، ١٢."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "كل العوامل", "q": "كم عدد عوامل العدد ١٨؟", "opts": ["٤", "٥", "٦", "٧"], "ans": 2, "exp": "١٨ = ١ × ١٨ = ٢ × ٩ = ٣ × ٦، فعوامله ستة: ١، ٢، ٣، ٦، ٩، ١٨."}, {"stage": "المرحلة ٣ • اصطياد العوامل", "title": "تحقق", "q": "العدد ٦ عامل لأي عدد مما يلي؟", "opts": ["٣٢", "٣٨", "٤٢", "٤٤"], "ans": 2, "exp": "٤٢ ÷ ٦ = ٧ دون باقٍ، أما ٣٢ و٣٨ و٤٤ فتقبل القسمة على ٦ بباقٍ."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "لغز العمر", "q": "عمر سالم الآن مضاعف للعدد ٨، وبعد عام واحد يصبح مضاعفًا للعدد ٧. كم عمره الآن؟", "opts": ["٤٠", "٤٨", "٥٦", "٦٤"], "ans": 1, "exp": "٤٨ مضاعف لـ ٨ (٨ × ٦)، و٤٨ + ١ = ٤٩ = ٧ × ٧ مضاعف لـ ٧."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "مسألة واقعية", "q": "يراد توزيع ٣٦ طالبًا في مجموعات متساوية. أي عدد للطلاب في المجموعة الواحدة يصلح؟", "opts": ["٥", "٧", "٩", "١١"], "ans": 2, "exp": "٩ عامل للعدد ٣٦ (٣٦ ÷ ٩ = ٤)، بينما ٥ و٧ و١١ ليست عوامل له."}, {"stage": "المرحلة ٤ • ألغاز الوزارة", "title": "عامل مشترك", "q": "ما أكبر عدد يقسم كلا العددين ١٢ و١٨ دون باقٍ؟", "opts": ["٢", "٣", "٦", "٩"], "ans": 2, "exp": "عوامل ١٢: ١، ٢، ٣، ٤، ٦، ١٢ وعوامل ١٨: ١، ٢، ٣، ٦، ٩، ١٨؛ أكبر عامل مشترك ٦."}];
+let i=0,score=0,answered=false,time=900,tick;
+const arab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function begin(){document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
+function renderTimer(){let m=Math.floor(time/60),s=time%60;document.getElementById("timer").textContent=arab(m)+":"+arab(String(s).padStart(2,"0"))}
+function render(){
+ const x=qs[i];answered=false;
+ document.getElementById("stage").textContent=x.stage;
+ document.getElementById("title").textContent=x.title;
+ document.getElementById("question").textContent=x.q;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+ document.getElementById("bar").style.width=(i/qs.length*100)+"%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("hint").textContent=i>=6?"تذكّر: العامل يقسم العدد دون باقٍ.":"اضرب العدد في ١، ٢، ٣ للحصول على مضاعفاته.";
+ document.getElementById("nextBtn").disabled=true;
+ const a=document.getElementById("answerArea");a.innerHTML="";
+ x.opts.forEach((o,k)=>{let b=document.createElement("button");b.textContent=o;b.onclick=()=>answer(k);a.appendChild(b)});
+}
+function answer(k){
+ if(answered)return;answered=true;
+ const x=qs[i], fb=document.getElementById("feedback");
+ [...document.querySelectorAll("#answerArea button")].forEach((b,j)=>b.disabled=true);
+ if(k===x.ans){score++;fb.className="feedback good";fb.textContent="✓ إجابة صحيحة";}
+ else {fb.className="feedback bad";fb.textContent="✗ ليست الإجابة الصحيحة";}
+ const p=document.createElement("div");p.className="explain";p.textContent=x.exp;fb.appendChild(p);
+ document.getElementById("nextBtn").disabled=false;
+ document.getElementById("score").textContent="النقاط: "+arab(score);
+}
+function nextQ(){if(!answered)return;i++;if(i>=qs.length)finish();else render()}
+function finish(){
+ clearInterval(tick);document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");
+ const pct=Math.round(score/qs.length*100);
+ document.getElementById("finalText").textContent="نتيجتك: "+arab(score)+" من "+arab(qs.length)+" ("+arab(pct)+"٪).";
+ let msg=pct>=85?"إتقان ممتاز: أنت خبير مضاعفات وعوامل!":pct>=65?"أداء جيد: فرّق دائمًا بين المضاعف (نتيجة الضرب) والعامل (يقسم دون باقٍ) ثم أعد اللعبة.":"تدرّب على كتابة مضاعفات العدد وعوامله على الورق أولًا، ثم أعد اللعبة.";
+ document.getElementById("review").textContent=msg;
+}
+const sb=document.getElementById("startBtn"); if(sb) sb.onclick=begin;
+const nb=document.getElementById("nextBtn"); if(nb) nb.onclick=nextQ;
+const ab=document.getElementById("againBtn"); if(ab) ab.onclick=()=>location.reload();
+
+})();</script></body></html>
