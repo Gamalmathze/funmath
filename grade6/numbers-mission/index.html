@@ -117,6 +117,7 @@ p{line-height:1.75}
       <div>
         <div class="kicker" id="stage"></div>
         <div class="score">النقاط: <span id="score">٠</span></div>
+        <div class="score">المحاولات: <span id="livesPill">❤️❤️❤️</span></div>
       </div>
       <div class="badges">
         <span class="badge">السؤال <span id="qnum">١</span> من <span id="total">١٢</span></span>
@@ -202,13 +203,17 @@ const questions = [
 ];
 
 let i=0, score=0, attempts=0, seconds=900, timerId=null;
+let lives=3;
+function shuf(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));const tmp=a[k];a[k]=a[j];a[j]=tmp;}return a;}
+function prepare(){shuf(questions);questions.forEach(q=>{const ord=shuf(q.opts.map((_,k)=>k));const old=q.opts.slice();q.opts=ord.map(k=>old[k]);q.ans=ord.indexOf(q.ans);});}
+function paintLives(){document.getElementById("livesPill").textContent="❤️".repeat(lives)+"🤍".repeat(3-lives);}
 let stats={comp:0,order:0,round:0};
 
 function startGame(){
   document.getElementById("start").classList.add("hidden");
   document.getElementById("result").classList.add("hidden");
   document.getElementById("game").classList.remove("hidden");
-  i=0; score=0; seconds=900; stats={comp:0,order:0,round:0};
+  i=0; score=0; seconds=900; stats={comp:0,order:0,round:0}; lives=3; prepare(); paintLives();
   clearInterval(timerId);
   timerId=setInterval(tick,1000);
   render();
@@ -259,7 +264,9 @@ function answer(k,btn){
       document.getElementById("feedback").innerHTML=`<div class="feedback bad">ليست الإجابة المطلوبة. حاول مرة أخرى.</div>`;
     }else{
       all.forEach(b=>b.disabled=true);
-      document.getElementById("feedback").innerHTML=`<div class="feedback bad">لم تصب هذه المرة. راجع التلميح ثم انتقل للسؤال التالي.</div>`;
+      lives--;paintLives();
+      if(lives<=0){document.getElementById("feedback").innerHTML=`<div class="feedback bad">لم تصب هذه المرة. انتهت المحاولات.</div>`;setTimeout(gameOver,2200);return;}
+      document.getElementById("feedback").innerHTML=`<div class="feedback bad">لم تصب هذه المرة. راجع التلميح ثم انتقل للسؤال التالي. `+(lives===2?'تبقى محاولتان':'تبقى محاولة واحدة')+`</div>`;
       document.getElementById("hintBtn").classList.remove("hidden");
       document.getElementById("nextBtn").classList.remove("hidden");
     }
@@ -271,6 +278,14 @@ function showHint(){
 }
 function nextQuestion(){
   if(i<questions.length-1){i++;render();}else finish();
+}
+function gameOver(){
+  clearInterval(timerId);
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("finalScore").textContent=E(score);
+  document.getElementById("finalText").textContent="انتهت المحاولات 💔 راجع الدرس وحاول من جديد، أنت تقدر! 💪";
 }
 function finish(){
   clearInterval(timerId);
