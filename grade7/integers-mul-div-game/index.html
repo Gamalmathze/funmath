@@ -55,6 +55,7 @@ input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;wi
     <div class="badge" id="stage">المرحلة ١</div>
     <div class="timer" id="timer">١٥:٠٠</div>
     <div class="score" id="score">النقاط: ٠</div>
+    <div class="score" id="lives">المحاولات: ❤️❤️❤️</div>
   </div>
   <div class="progress"><div class="bar" id="bar"></div></div>
   <h2 id="title"></h2>
@@ -79,7 +80,7 @@ input{font-size:20px;padding:12px;border:2px solid #ccd8e0;border-radius:10px;wi
 
 <script>
 
-const qs=[
+const qs0=[
  {stage:"المرحلة ١ • انطلاق",title:"قاعدة الإشارات",q:"ما إشارة ناتج (−٦) × (−٤)؟",opts:["موجبة","سالبة","صفر","لا يمكن تحديدها"],ans:0,exp:"الإشارتان متماثلتان (سالب × سالب) فالناتج موجب."},
  {stage:"المرحلة ١ • انطلاق",title:"قاعدة الإشارات",q:"ما إشارة ناتج ٨ × (−٥)؟",opts:["موجبة","سالبة","صفر","لا يمكن تحديدها"],ans:1,exp:"الإشارتان مختلفتان (موجب × سالب) فالناتج سالب."},
  {stage:"المرحلة ٢ • الضرب",title:"إشارتان متماثلتان",q:"أوجد الناتج: (−٧) × (−٣)",opts:["−٢١","٢١","−١٠","١٠"],ans:1,exp:"متماثلتان: الناتج موجب، و٧ × ٣ = ٢١."},
@@ -95,8 +96,12 @@ const qs=[
  {stage:"المرحلة ٥ • تحدٍّ",title:"فكّر وفسّر",q:"هل العبارة صحيحة؟ «ناتج قسمة عدد سالب على عدد سالب يكون دائمًا موجبًا».",opts:["صحيحة دائمًا","خاطئة دائمًا","صحيحة فقط إذا تساوى العددان","لا يمكن تحديد ذلك"],ans:0,exp:"العبارة صحيحة: الإشارتان متماثلتان (سالب ÷ سالب) فالناتج موجب دائمًا، مثل (−١٢) ÷ (−٣) = ٤."}
 ];
 let i=0,score=0,answered=false,time=900,tick;
+let qs=[],lives=3;
+function shuf(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));const tmp=a[k];a[k]=a[j];a[j]=tmp;}return a;}
+function prepare(){qs=shuf(qs0.slice()).map(q=>{const ord=shuf(q.opts.map((_,k)=>k));const nq=Object.assign({},q);nq.opts=ord.map(k=>q.opts[k]);nq.ans=ord.indexOf(q.ans);return nq;});}
+function paintLives(){document.getElementById("lives").textContent="المحاولات: "+"❤️".repeat(lives)+"🤍".repeat(3-lives);}
 const arab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-function begin(){document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
+function begin(){prepare();lives=3;paintLives();document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();tick=setInterval(()=>{time--;if(time<=0){time=0;clearInterval(tick);finish();}renderTimer()},1000);renderTimer()}
 function renderTimer(){let m=Math.floor(time/60),s=time%60;document.getElementById("timer").textContent=arab(m)+":"+arab(String(s).padStart(2,"0"))}
 function render(){
  const x=qs[i];answered=false;
@@ -117,10 +122,18 @@ function answer(k){
  const x=qs[i], fb=document.getElementById("feedback");
  [...document.querySelectorAll("#answerArea button")].forEach((b,j)=>b.disabled=true);
  if(k===x.ans){score++;fb.className="feedback good";fb.textContent="✓ إجابة صحيحة";}
- else {fb.className="feedback bad";fb.textContent="✗ ليست الإجابة الصحيحة";}
+ else {fb.className="feedback bad";lives--;paintLives();fb.textContent=lives>0?("✗ ليست الإجابة الصحيحة — تبقى "+arab(lives)+" "+(lives===2?"محاولتان":"محاولات")):"✗ ليست الإجابة الصحيحة — انتهت المحاولات";}
  const p=document.createElement("div");p.className="explain";p.textContent=x.exp;fb.appendChild(p);
+ if(lives<=0){setTimeout(gameOver,2600);return;}
  document.getElementById("nextBtn").disabled=false;
  document.getElementById("score").textContent="النقاط: "+arab(score);
+}
+function gameOver(){
+ clearInterval(tick);document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");
+ document.querySelector("#end h1").textContent="انتهت المحاولات 💔";
+ document.querySelector("#end .badge").textContent="حاول مرة أخرى";
+ document.getElementById("finalText").textContent="رصيدك: "+arab(score)+" نقطة.";
+ document.getElementById("review").textContent="راجع الدرس وحاول من جديد، أنت تقدر! 💪";
 }
 function nextQ(){if(!answered)return;i++;if(i>=qs.length)finish();else render()}
 function finish(){
