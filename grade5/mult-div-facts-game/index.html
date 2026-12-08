@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🐟 صياد السمك — حقائق الضرب والقسمة</title><style>html, body, #root { margin: 0; min-height: 100%; }
+
+  :root{
+    --oman-red:#C8102E; --oman-green:#007A3D; --oman-white:#FFFFFF;
+    --sea:#1B6E8C; --sea-deep:#0F4A63; --sand:#E8D5B0; --sky:#BFE3F0; --ink:#20303A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; overflow:hidden; font-family:'Segoe UI',Tahoma,Arial,sans-serif; background:var(--sky); color:var(--ink);}
+  #game{position:fixed; inset:0;}
+  canvas{display:block; width:100%; height:100%;}
+  .hud{position:absolute; top:0; right:0; left:0; display:flex; justify-content:space-between; align-items:center; padding:8px 10px; pointer-events:none;}
+  .hud>*{pointer-events:auto;}
+  .pill{background:rgba(255,255,255,.92); border:2px solid var(--oman-green); border-radius:999px; padding:6px 14px; font-weight:700; font-size:15px; box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  #muteBtn{background:rgba(255,255,255,.92); border:2px solid var(--oman-red); border-radius:999px; width:44px; height:44px; font-size:20px; cursor:pointer;}
+  #route{display:flex; gap:6px; align-items:center; background:rgba(255,255,255,.9); border-radius:999px; padding:6px 12px; border:2px solid var(--sea);}
+  .stop{width:12px; height:12px; border-radius:50%; background:#cfd8dc; border:2px solid #fff;}
+  .stop.done{background:var(--oman-green);}
+  .stop.now{background:var(--oman-red); transform:scale(1.3);}
+  .stop-label{font-size:12px; font-weight:700; margin-inline-start:4px;}
+  #panel{position:absolute; right:0; left:0; bottom:0; background:rgba(255,255,255,.97); border-top:4px solid var(--oman-red); border-radius:18px 18px 0 0; padding:14px 16px 18px; box-shadow:0 -4px 18px rgba(0,0,0,.2); transition:transform .3s;}
+  #panel.hidden{transform:translateY(110%);}
+  #qText{font-size:19px; font-weight:700; margin-bottom:12px; line-height:1.6;}
+  #qText .seq{font-size:22px; color:var(--sea-deep); letter-spacing:2px;}
+  .choices{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .choice{border:3px solid var(--sea); background:#fff; border-radius:14px; padding:14px 8px; font-size:22px; font-weight:800; color:var(--sea-deep); cursor:pointer;}
+  .choice:active{transform:scale(.97);}
+  .choice.correct{border-color:var(--oman-green); background:var(--oman-green); color:#fff;}
+  .choice.wrong{border-color:var(--oman-red); background:var(--oman-red); color:#fff;}
+  #feedback{margin-top:10px; font-size:15px; font-weight:600; min-height:22px; text-align:center;}
+  #feedback.good{color:var(--oman-green);} #feedback.bad{color:var(--oman-red);}
+  #overlay{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; background:rgba(15,74,99,.55); backdrop-filter:blur(2px); text-align:center; padding:20px;}
+  #overlay.hidden{display:none;}
+  .card{background:#fff; border-radius:20px; border:4px solid var(--oman-green); max-width:420px; width:92%; padding:22px 20px; box-shadow:0 10px 30px rgba(0,0,0,.3);}
+  .card h1{font-size:24px; color:var(--oman-red); margin-bottom:8px;}
+  .card p{font-size:16px; line-height:1.8; margin-bottom:14px;}
+  .bigBtn{background:var(--oman-green); color:#fff; border:none; border-radius:999px; padding:14px 34px; font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 #015c2e;}
+  .bigBtn:active{transform:translateY(2px); box-shadow:0 2px 0 #015c2e;}
+  .flagbar{display:flex; height:8px; border-radius:6px; overflow:hidden; margin:12px 0 4px;}
+  .flagbar span{flex:1;}
+  .flagbar .r{background:var(--oman-red);} .flagbar .w{background:#eee;} .flagbar .g{background:var(--oman-green);}
+  footer{position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:11px; color:rgba(255,255,255,.85); pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,.4);}
+  #scorePop{position:absolute; font-size:26px; font-weight:900; color:var(--oman-green); opacity:0; pointer-events:none; text-shadow:0 2px 4px rgba(0,0,0,.3);}
+  @media (max-width:380px){ #qText{font-size:17px;} .choice{font-size:19px; padding:12px 6px;} }
+</style></head>
+<body>
+<div id="game" dir="rtl" lang="ar">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div id="route"></div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <div class="pill" id="livesPill"></div>
+      <div class="pill" id="scorePill">النقاط: ٠</div>
+      <button id="muteBtn" title="الصوت">🔊</button>
+    </div>
+  </div>
+  <div id="panel" class="hidden">
+    <div id="qText"></div>
+    <div class="choices" id="choices"></div>
+    <div id="feedback"></div>
+  </div>
+  <div id="overlay">
+    <div class="card">
+      <h1>🐟 صياد السمك — حقائق الضرب والقسمة</h1>
+      <div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>
+      <p>أبحِر مع صياد مسقط!<br>كل إجابة صحيحة في درس <b>حقائق الضرب والقسمة (١-٣)</b> تملأ شبكتك بالسمك.</p>
+      <button class="bigBtn" id="startBtn">ابدأ اللعب</button>
+    </div>
+  </div>
+  <div id="scorePop">+١٠</div>
+  <footer>إعداد الأستاذ جمال زيد</footer>
+</div>
+<script>
+function startGame(){
+"use strict";
+var cv=document.getElementById('cv'), ctx=cv && cv.getContext ? cv.getContext('2d') : null;
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);resize();
+var cv=document.getElementById('cv'), ctx=cv && cv.getContext ? cv.getContext('2d') : null;
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);resize();
+
+var AD='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).replace(/[0-9]/g,function(c){return AD[+c];});}
+
+/* ---------------- الصوت ---------------- */
+var AC=null, muted=false; try{ muted=localStorage.getItem('dhowMute')==='1'; }catch(e){}
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function tone(f,t0,dur,type,vol){
+  if(muted)return; var a=ac(); if(!a)return;
+  var o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,a.currentTime+t0);
+  g.gain.linearRampToValueAtTime(vol||0.18,a.currentTime+t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(a.currentTime+t0); o.stop(a.currentTime+t0+dur+0.05);
+}
+function sndGood(){tone(523,0,.14,'sine');tone(659,.09,.14,'sine');tone(784,.18,.22,'sine');}
+function sndBad(){tone(180,0,.28,'sawtooth',.12);tone(140,.05,.3,'sawtooth',.1);}
+function sndCheck(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.1,.16,'triangle');});}
+function sndWin(){[523,659,784,659,784,1047,1319].forEach(function(f,i){tone(f,i*.12,.22,'triangle');});}
+var muteBtn=document.getElementById('muteBtn');
+function paintMute(){muteBtn.textContent=muted?'🔇':'🔊';}
+paintMute();
+muteBtn.addEventListener('click',function(){muted=!muted;try{localStorage.setItem('dhowMute',muted?'1':'0');}catch(e){}paintMute();if(!muted)ac();});
+
+var QUESTIONS=[
+ {
+  "q": "إذا كان ٦ × ٧ = ٤٢، فإن ٤٢ ÷ ٦ = ؟",
+  "seq": "",
+  "opts": [
+   "٧",
+   "٦",
+   "٨",
+   "٩"
+  ],
+  "a": 0,
+  "why": "٤٢ ÷ ٦ = ٧ لأن الضرب والقسمة عمليتان عكسيتان."
+ },
+ {
+  "q": "أوجد العدد المفقود: ⬜ × ٨ = ٦٤",
+  "seq": "",
+  "opts": [
+   "٨",
+   "٧",
+   "٩",
+   "٦"
+  ],
+  "a": 0,
+  "why": "٨ × ٨ = ٦٤."
+ },
+ {
+  "q": "أوجد العدد المفقود: ٥٤ ÷ ⬜ = ٦",
+  "seq": "",
+  "opts": [
+   "٩",
+   "٨",
+   "٧",
+   "٦"
+  ],
+  "a": 0,
+  "why": "٥٤ = ٦ × ٩، إذن ٥٤ ÷ ٩ = ٦."
+ },
+ {
+  "q": "إذا كان ٩ × ٥ = ٤٥، فإن ٤٥ ÷ ٩ = ؟",
+  "seq": "",
+  "opts": [
+   "٥",
+   "٤",
+   "٦",
+   "٩"
+  ],
+  "a": 0,
+  "why": "٤٥ ÷ ٩ = ٥."
+ },
+ {
+  "q": "أعرف أن ٧ × ٧ = ٤٩. إذن ٧ × ٨ = ؟",
+  "seq": "",
+  "opts": [
+   "٥٦",
+   "٤٩",
+   "٦٣",
+   "٤٨"
+  ],
+  "a": 0,
+  "why": "٧ × ٨ = ٤٩ + ٧ = ٥٦."
+ },
+ {
+  "q": "أوجد العدد المفقود: ⬜ ÷ ٦ = ٨",
+  "seq": "",
+  "opts": [
+   "٤٨",
+   "٤٢",
+   "٥٤",
+   "٣٦"
+  ],
+  "a": 0,
+  "why": "٤٨ ÷ ٦ = ٨ لأن ٦ × ٨ = ٤٨."
+ },
+ {
+  "q": "كم حقيقة مترابطة تعطيها ٤ × ٩ = ٣٦؟",
+  "seq": "",
+  "opts": [
+   "٤ حقائق",
+   "حقيقتان",
+   "٣ حقائق",
+   "واحدة"
+  ],
+  "a": 0,
+  "why": "٤×٩=٣٦، ٩×٤=٣٦، ٣٦÷٤=٩، ٣٦÷٩=٤."
+ },
+ {
+  "q": "أوجد العدد المفقود: ⬜ × ٧ = ٥٦",
+  "seq": "",
+  "opts": [
+   "٨",
+   "٧",
+   "٩",
+   "٦"
+  ],
+  "a": 0,
+  "why": "٨ × ٧ = ٥٦."
+ },
+ {
+  "q": "أعرف أن ٨ × ٨ = ٦٤. إذن ٨ × ٩ = ؟",
+  "seq": "",
+  "opts": [
+   "٧٢",
+   "٦٤",
+   "٨١",
+   "٧٤"
+  ],
+  "a": 0,
+  "why": "٨ × ٩ = ٦٤ + ٨ = ٧٢."
+ },
+ {
+  "q": "للتحقق من ٦٣ = ٧ × ٩ نستخدم:",
+  "seq": "",
+  "opts": [
+   "٦٣ ÷ ٧ = ٩",
+   "٦٣ ÷ ٩ = ٨",
+   "٦٣ + ٧",
+   "٦٣ × ٧"
+  ],
+  "a": 0,
+  "why": "التحقق بالعملية العكسية: ٦٣ ÷ ٧ = ٩."
+ },
+ {
+  "q": "أوجد العدد المفقود: ٩٦ ÷ ⬜ = ١٢",
+  "seq": "",
+  "opts": [
+   "٨",
+   "٩",
+   "٧",
+   "٦"
+  ],
+  "a": 0,
+  "why": "٩٦ = ١٢ × ٨، إذن ٩٦ ÷ ٨ = ١٢."
+ },
+ {
+  "q": "صياد وزّع ٧٢ سمكة بالتساوي على ٩ سلال. كم سمكة في السلة؟",
+  "seq": "",
+  "opts": [
+   "٨",
+   "٧",
+   "٩",
+   "٦"
+  ],
+  "a": 0,
+  "why": "٧٢ ÷ ٩ = ٨ لأن ٩ × ٨ = ٧٢."
+ }
+];
+var STOPS=[
+ "الميناء",
+ "المياه الضحلة",
+ "شبكة الصيد",
+ "العودة بالغنيمة"
+];
+/* ---------------- حالة اللعبة ---------------- */
+var lives=3, livesPill=null;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function prepare(){
+  QUESTIONS=shuf(QUESTIONS.slice()).map(function(q){
+    var ord=shuf(q.opts.map(function(_,k){return k;}));
+    var nq={};for(var key in q)nq[key]=q[key];
+    nq.opts=ord.map(function(k){return q.opts[k];});
+    nq.a=ord.indexOf(q.a);
+    return nq;
+  });
+}
+function paintLives(){ if(!livesPill)livesPill=document.getElementById('livesPill'); if(livesPill)livesPill.textContent='المحاولات: '+'❤️'.repeat(lives)+'🤍'.repeat(3-lives); }
+var state='menu', qi=0, score=0, streak=0;
+var speed=0, targetSpeed=0, dist=0, gust=0, shake=0;
+var panel=document.getElementById('panel'), qText=document.getElementById('qText'),
+    choicesEl=document.getElementById('choices'), fb=document.getElementById('feedback'),
+    overlay=document.getElementById('overlay'), scorePill=document.getElementById('scorePill'),
+    routeEl=document.getElementById('route'), pop=document.getElementById('scorePop');
+var TOTAL=QUESTIONS.length, PER_STOP=TOTAL/(STOPS.length-1);
+
+function buildRoute(){
+  routeEl.innerHTML='';
+  for(var i=0;i<STOPS.length;i++){
+    var d=document.createElement('div'); d.className='stop'; d.id='stop'+i;
+    routeEl.appendChild(d);
+    if(i<STOPS.length-1){var line=document.createElement('div');line.style.cssText='width:10px;height:2px;background:#b0bec5;';routeEl.appendChild(line);}
+  }
+  var lbl=document.createElement('span');lbl.className='stop-label';lbl.id='stopLabel';lbl.textContent=STOPS[0];routeEl.appendChild(lbl);
+}
+buildRoute();
+function paintRoute(){
+  var passed=Math.min(STOPS.length-1,Math.floor(qi/PER_STOP));
+  for(var i=0;i<STOPS.length;i++){
+    var el=document.getElementById('stop'+i);
+    el.className='stop'+(i<passed?' done':(i===passed?' now':''));
+  }
+  document.getElementById('stopLabel').textContent=STOPS[Math.min(passed,STOPS.length-1)];
+}
+
+
+var WIN={
+ "full": "🏆 شبكة ممتلئة يا أمهر صياد!",
+ "part": "🐟 انتهى الصيد",
+ "fullSub": "أتقنت حقائق الضرب والقسمة المترابطة!",
+ "partSub": "راجع الدرس وحاول من جديد، أنت تقدر! 💪"
+};
+var t=0,fish=[];
+for(var i=0;i<5;i++)fish.push({x:Math.random(),y:.3+Math.random()*.4,s:.5+Math.random()*.8,v:.0002+Math.random()*.0003});
+function render(){
+ t+=0.016;
+ var g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'#BFE3F0');g.addColorStop(.35,'#5FB2D4');g.addColorStop(.7,'#1B6E8C');g.addColorStop(1,'#0F4A63');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#FFF3C4';ctx.beginPath();ctx.arc(W*.15,H*.14,30,0,7);ctx.fill();
+ var seaY=H*.5;
+ ctx.fillStyle='rgba(255,255,255,.25)';
+ for(var wv=0;wv<3;wv++){ctx.beginPath();
+  for(var x=0;x<=W;x+=30){ctx.lineTo(x,seaY+wv*26+Math.sin(x*0.02+t*2+wv)*7);}
+  ctx.lineTo(W,seaY+wv*26+14);ctx.lineTo(0,seaY+wv*26+14);ctx.closePath();ctx.fill();}
+ fish.forEach(function(f){f.x-=f.v;if(f.x<-.1)f.x=1.1;var fx=f.x*W,fy=seaY+40+f.y*(H-seaY-70)+Math.sin(t*2+f.y*10)*6,fs=f.s;
+  ctx.fillStyle='#FFD75E';ctx.beginPath();ctx.ellipse(fx,fy,10*fs,5*fs,0,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(fx+10*fs,fy);ctx.lineTo(fx+16*fs,fy-5*fs);ctx.lineTo(fx+16*fs,fy+5*fs);ctx.closePath();ctx.fill();});
+ var prog=Math.min(1,qi/TOTAL),bx=W*.15+(W*.7)*prog+Math.sin(dist*8)*4,wob=shake>0?Math.sin(t*30)*4:0;if(shake>0)shake--;
+ dist+=speed*0.012;
+ ctx.save();ctx.translate(bx+wob,seaY-6+Math.sin(t*2)*3);
+ ctx.fillStyle='#8B5A2B';ctx.beginPath();ctx.moveTo(-46,0);ctx.lineTo(46,0);ctx.lineTo(32,20);ctx.lineTo(-32,20);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#C8102E';ctx.fillRect(-4,-46,5,46);
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(1,-46);ctx.lineTo(30,-8);ctx.lineTo(1,-8);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#5a5a5a';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(30,-10);ctx.lineTo(52,18+Math.sin(t*3)*4);ctx.stroke();
+ var caught=Math.floor(prog*5);
+ ctx.fillStyle='#FFD75E';
+ for(var cf=0;cf<caught;cf++){ctx.beginPath();ctx.ellipse(-36+cf*16,10,7,4,0,0,7);ctx.fill();}
+ ctx.restore();
+ speed+=(targetSpeed-speed)*0.03;
+ requestAnimationFrame(render);
+}
+render();
+
+/* ---------------- منطق اللعبة ---------------- */
+function showQ(){
+  var Q=QUESTIONS[qi];
+  qText.innerHTML='س'+ar(qi+1)+': '+Q.q+(Q.seq?' <span class="seq">'+Q.seq+'</span>':'');
+  choicesEl.innerHTML='';
+  fb.textContent='';fb.className='';
+  Q.opts.forEach(function(op,i){
+    var b=document.createElement('button');b.className='choice';b.textContent=op;
+    b.addEventListener('click',function(){answer(i,b);});
+    choicesEl.appendChild(b);
+  });
+  panel.classList.remove('hidden');
+  targetSpeed=0.6;
+}
+function answer(i,btn){
+  var Q=QUESTIONS[qi];
+  var btns=choicesEl.querySelectorAll('.choice');
+  for(var k=0;k<btns.length;k++)btns[k].style.pointerEvents='none';
+  if(i===Q.a){
+    btn.classList.add('correct');
+    streak++; score+=10+(streak>=3?5:0);
+    sndGood(); gust=1.4; targetSpeed=3.2;
+    fb.textContent=WIN.praise+Q.why; fb.className='good';
+    scorePill.textContent='النقاط: '+ar(score);
+    pop.style.opacity='1';pop.style.right=(W*.5-20)+'px';pop.style.top=(H*.45)+'px';
+    pop.style.transition='none';pop.style.transform='translateY(0)';
+    requestAnimationFrame(function(){pop.style.transition='all 1s';pop.style.opacity='0';pop.style.transform='translateY(-50px)';});
+  }else{
+    btn.classList.add('wrong');
+    btns[Q.a].classList.add('correct');
+    streak=0; sndBad(); shake=30; targetSpeed=0.3;
+    fb.textContent='الإجابة الصحيحة: '+Q.opts[Q.a]+' — '+Q.why; fb.className='bad';
+  }
+  if(i!==Q.a){lives--;paintLives();if(lives>0){fb.textContent+=(lives===2?' — تبقى محاولتان':' — تبقى محاولة واحدة');}}
+  setTimeout(function(){ if(i!==Q.a&&lives<=0){gameOver();}else{next();} }, i===Q.a?1500:2600);
+}
+function next(){
+  qi++; paintRoute();
+  if(qi%PER_STOP===0 && qi<TOTAL){sndCheck();}
+  if(qi>=TOTAL){finish();return;}
+  showQ();
+}
+function gameOver(){
+  panel.classList.add('hidden');
+  targetSpeed=0;
+  sndBad();
+  overlay.innerHTML='<div class="card"><h1>انتهت المحاولات 💔</h1>'+
+    '<div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>'+
+    '<p>رصيدك: <b>'+ar(score)+'</b> نقطة<br>راجع الدرس وحاول مرة أخرى، أنت تقدر! 💪</p>'+
+    '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
+  overlay.classList.remove('hidden');
+  document.getElementById('againBtn').addEventListener('click',start);
+}
+function finish(){
+  panel.classList.add('hidden');
+  targetSpeed=0;
+  sndWin();
+  var full=score>=TOTAL*10-10;
+  overlay.innerHTML='<div class="card"><h1>'+(full?WIN.full:WIN.part)+'</h1>'+
+    '<div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>'+
+    '<p>رصيدك: <b>'+ar(score)+'</b> نقطة من '+ar(TOTAL*10+20)+'<br>'+
+    (full?WIN.fullSub:WIN.partSub)+'</p>'+
+    '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
+  overlay.classList.remove('hidden');
+  document.getElementById('againBtn').addEventListener('click',start);
+}
+function start(){
+  qi=0;score=0;streak=0;lives=3;prepare();paintLives();dist=0;gust=0;
+  scorePill.textContent='النقاط: ٠';
+  overlay.classList.add('hidden');
+  paintRoute(); ac(); showQ();
+}
+paintLives();
+document.getElementById('startBtn').addEventListener('click',start);
+}
+
+startGame();
+</script></body></html>
