@@ -149,10 +149,10 @@
     .stage-card.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    h1 { font-size: clamp(24px, 5.5vw, 34px); line-height: 1.5; margin: 0 0 10px; color: var(--primary-dark); }
-    h2 { font-size: clamp(20px, 5vw, 28px); line-height: 1.5; margin: 0 0 14px; color: var(--primary); }
-    h3 { font-size: clamp(18px, 4.5vw, 24px); line-height: 1.55; margin: 16px 0 10px; color: var(--primary-dark); }
-    .subtitle { color: var(--muted); font-size: clamp(17px, 4.5vw, 21px); margin-bottom: 20px; }
+    h1 { font-size: 34px; margin: 0 0 10px; color: var(--primary-dark); }
+    h2 { font-size: 28px; margin: 0 0 14px; color: var(--primary); }
+    h3 { font-size: 24px; margin: 16px 0 10px; color: var(--primary-dark); }
+    .subtitle { color: var(--muted); font-size: 21px; margin-bottom: 20px; }
 
     /* Buttons */
     .btn {
@@ -180,7 +180,7 @@
       background: linear-gradient(135deg, #123346 0%, #1e4e68 55%, #0d9488 100%);
       color: #fff; border-radius: 20px; padding: 32px; margin-bottom: 24px;
     }
-    .hero-banner h1 { color: #fff; font-size: clamp(23px, 6.5vw, 38px); line-height: 1.55; margin: 0 0 6px; }
+    .hero-banner h1 { color: #fff; font-size: 38px; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 18px; }
     .hero-tag {
       background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
@@ -294,20 +294,16 @@
     }
     @media (max-width: 640px) {
       body { font-size: 19px; }
-      h1 { font-size: clamp(22px, 6vw, 28px); }
-      .hero-banner { padding: 22px 16px; }
-      .hero-banner h1 { font-size: clamp(21px, 6.2vw, 30px); }
-      .hero-tag { font-size: 16px; padding: 5px 12px; }
-      .attribution-pill { font-size: 17px; }
-      .btn { font-size: 18px; }
-      .brand-title { font-size: 18px; }
-      .brand-badge { font-size: 16px; padding: 5px 12px; }
-      .pill-stat { font-size: 15px; padding: 5px 10px; }
-      .topbar { padding: 10px 12px; }
-      h2 { font-size: clamp(19px, 5.4vw, 24px); }
+      h1 { font-size: 28px; }
+      h2 { font-size: 24px; }
       .stage-card { padding: 18px; }
     }
-  </style>
+  
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -319,7 +315,7 @@
       <div class="topbar-controls">
         <span class="pill-stat" id="hudScore">⭐ النقاط: ٠</span>
         <span class="pill-stat" id="hudStage">المرحلة ١ / ٩</span>
-        <button class="icon-btn" id="soundToggleBtn" data-act="sound">🔊 الصوت: يعمل</button>
+        <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت: يعمل</button>
       </div>
     </div>
   </header>
@@ -351,17 +347,17 @@
         </div>
       </div>
       <div style="text-align:center; margin-top:26px;">
-        <button class="btn btn-primary" style="font-size:24px; padding:16px 40px;" data-go="2">🚀 ابدأ التعلم الآن</button>
+        <button class="btn btn-primary" style="font-size:24px; padding:16px 40px;" onclick="goToStage(2)">🚀 ابدأ التعلم الآن</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-2">
       <h2>٢. التعلم القبلي (٤ دقائق)</h2>
       <p class="subtitle">لنراجع معًا المهارات الأساسية قبل الانطلاق في الدرس.</p>
-      <div class="q-block" id="pk0"><div class="q-title">١) اكتب جميع عوامل العدد ١٢:</div><div class="options-grid"><button class="opt-btn" data-mcq="pk0" data-ok="1" data-good="ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢." data-hint="العامل يقسم العدد دون باقٍ." data-pts="10">١ ، ٢ ، ٣ ، ٤ ، ٦ ، ١٢</button><button class="opt-btn" data-mcq="pk0" data-ok="0" data-good="ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢." data-hint="العامل يقسم العدد دون باقٍ." data-pts="10">١ ، ٢ ، ٦ ، ١٢</button><button class="opt-btn" data-mcq="pk0" data-ok="0" data-good="ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢." data-hint="العامل يقسم العدد دون باقٍ." data-pts="10">١ ، ٣ ، ٤ ، ١٢</button><button class="opt-btn" data-mcq="pk0" data-ok="0" data-good="ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢." data-hint="العامل يقسم العدد دون باقٍ." data-pts="10">٢ ، ٤ ، ٦</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢) كم عدد عوامل العدد ٧؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="pk1" data-ans="٢" data-good="أحسنت! عوامل ٧ هي ١ و ٧ فقط." data-hint="جرّب القسمة على ٢ و ٣ و ٥." data-pts="10">تحقق</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣) عوامل العدد ١٥ هي:</div><div class="options-grid"><button class="opt-btn" data-mcq="pk2" data-ok="1" data-good="رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥." data-hint="١٥ = ٣ × ٥." data-pts="10">١ ، ٣ ، ٥ ، ١٥</button><button class="opt-btn" data-mcq="pk2" data-ok="0" data-good="رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥." data-hint="١٥ = ٣ × ٥." data-pts="10">١ ، ١٥</button><button class="opt-btn" data-mcq="pk2" data-ok="0" data-good="رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥." data-hint="١٥ = ٣ × ٥." data-pts="10">١ ، ٥ ، ١٥</button><button class="opt-btn" data-mcq="pk2" data-ok="0" data-good="رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥." data-hint="١٥ = ٣ × ٥." data-pts="10">٣ ، ٥</button></div><div class="feedback" id="fb-pk2"></div></div><div class="q-block" id="pk3"><div class="q-title">٤) ما أصغر عامل لأي عدد؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="pk3" data-ans="١" data-good="مبدع! العدد ١ عامل لكل الأعداد." data-hint="أي عدد يقبل القسمة على نفسه وعلى...؟" data-pts="10">تحقق</button></div><div class="feedback" id="fb-pk3"></div></div>
+      <div class="q-block" id="pk0"><div class="q-title">١) اكتب جميع عوامل العدد ١٢:</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("pk0", 1, this, "ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢.", "العامل يقسم العدد دون باقٍ.", 10)'>١ ، ٢ ، ٣ ، ٤ ، ٦ ، ١٢</button><button class="opt-btn" onclick='checkMCQ("pk0", 0, this, "ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢.", "العامل يقسم العدد دون باقٍ.", 10)'>١ ، ٢ ، ٦ ، ١٢</button><button class="opt-btn" onclick='checkMCQ("pk0", 0, this, "ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢.", "العامل يقسم العدد دون باقٍ.", 10)'>١ ، ٣ ، ٤ ، ١٢</button><button class="opt-btn" onclick='checkMCQ("pk0", 0, this, "ممتاز! عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢.", "العامل يقسم العدد دون باقٍ.", 10)'>٢ ، ٤ ، ٦</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢) كم عدد عوامل العدد ٧؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("pk1", ["٢"], "أحسنت! عوامل ٧ هي ١ و ٧ فقط.", "جرّب القسمة على ٢ و ٣ و ٥.", 10)'>تحقق</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣) عوامل العدد ١٥ هي:</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("pk2", 1, this, "رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥.", "١٥ = ٣ × ٥.", 10)'>١ ، ٣ ، ٥ ، ١٥</button><button class="opt-btn" onclick='checkMCQ("pk2", 0, this, "رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥.", "١٥ = ٣ × ٥.", 10)'>١ ، ١٥</button><button class="opt-btn" onclick='checkMCQ("pk2", 0, this, "رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥.", "١٥ = ٣ × ٥.", 10)'>١ ، ٥ ، ١٥</button><button class="opt-btn" onclick='checkMCQ("pk2", 0, this, "رائع! عوامل ١٥ هي ١، ٣، ٥، ١٥.", "١٥ = ٣ × ٥.", 10)'>٣ ، ٥</button></div><div class="feedback" id="fb-pk2"></div></div><div class="q-block" id="pk3"><div class="q-title">٤) ما أصغر عامل لأي عدد؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("pk3", ["١"], "مبدع! العدد ١ عامل لكل الأعداد.", "أي عدد يقبل القسمة على نفسه وعلى...؟", 10)'>تحقق</button></div><div class="feedback" id="fb-pk3"></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="1">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="3">التالي: التمهيد والإثارة ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(1)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">التالي: التمهيد والإثارة ➡️</button>
       </div>
     </section>
 
@@ -370,41 +366,41 @@
       <div class="teal-box" style="margin-bottom:18px;">
         <h3>✨ غربال إراتوستينس!</h3>
         <p style="font-size:22px; margin:8px 0;">عالم قديم اخترع غربالًا يمسك الأعداد الأولية! اختر نطاقًا واكتشف كم عددًا أوليًا يختبئ فيه.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;"><button class="btn btn-soft" data-hook="0">من ١٠ إلى ٢٠</button><button class="btn btn-soft" data-hook="1">من ٢٠ إلى ٣٠</button><button class="btn btn-soft" data-hook="2">من ٣٠ إلى ٤٠</button></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;"><button class="btn btn-soft" onclick="runHook(0)">من ١٠ إلى ٢٠</button><button class="btn btn-soft" onclick="runHook(1)">من ٢٠ إلى ٣٠</button><button class="btn btn-soft" onclick="runHook(2)">من ٣٠ إلى ٤٠</button></div>
       </div>
       <div class="q-block" id="hookPuzzleBox" style="display:none;">
         <div id="hookPromptText" class="q-title"></div>
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
           <input type="text" class="num-input" id="hookAnsIn" placeholder="اكتب الإجابة" />
-          <button class="btn btn-accent" data-act="checkhook">تحقق من الناتج</button>
+          <button class="btn btn-accent" onclick="checkHook()">تحقق من الناتج</button>
         </div>
         <div class="feedback" id="fb-hook"></div>
       </div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="2">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="4">التالي: سير الدرس والتقويم التكويني ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(2)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">التالي: سير الدرس والتقويم التكويني ➡️</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-4">
       <h2>٤. سير الدرس والتقويم التكويني (١٧ دقيقة)</h2>
       <p class="subtitle">تدرّج عبر الأفكار، وجرّب الأمثلة المحلولة والأنشطة التفاعلية قبل الانتقال.</p>
-      <div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" data-idea="1">الفكرة ١: ما العدد الأولي؟</button><button class="tab-btn" data-idea="2">الفكرة ٢: الأعداد الأولية حتى ١٠٠</button><button class="tab-btn" data-idea="3">الفكرة ٣: أتحقق من العوامل</button><button class="tab-btn" data-idea="4">الفكرة ٤: أنماط امتحانية</button></div>
-      <div class="idea-panel" id="idea-1"><div class="info-box"><h3>الفكرة ١: أشرح العدد الأولي</h3><p><strong>الفكرة الأساسية (من الملخص):</strong> العدد الأولي عدد أكبر من ١ له عاملان مختلفان فقط: ١ والعدد نفسه.</p><p>العدد ١ ليس أوليًا؛ لأن له عاملًا واحدًا فقط. والعدد ٢ عدد أولي، وهو العدد الأولي الزوجي الوحيد.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea1_0"><div class="q-title">🧪 تقويم تكويني (١): هل العدد ١ عدد أولي؟</div><div class="options-grid"><button class="opt-btn" data-mcq="idea1_0" data-ok="1" data-good="ممتاز! العدد الأولي يجب أن يكون له عاملان مختلفان بالضبط." data-hint="كم عاملًا مختلفًا للعدد ١؟" data-pts="10">لا؛ يملك عاملًا واحدًا فقط</button><button class="opt-btn" data-mcq="idea1_0" data-ok="0" data-good="ممتاز! العدد الأولي يجب أن يكون له عاملان مختلفان بالضبط." data-hint="كم عاملًا مختلفًا للعدد ١؟" data-pts="10">نعم؛ يقبل القسمة على نفسه</button><button class="opt-btn" data-mcq="idea1_0" data-ok="0" data-good="ممتاز! العدد الأولي يجب أن يكون له عاملان مختلفان بالضبط." data-hint="كم عاملًا مختلفًا للعدد ١؟" data-pts="10">نعم؛ أصغر عدد أولي</button></div><div class="feedback" id="fb-idea1_0"></div></div></div></div><div class="idea-panel" id="idea-2" style="display:none;"><div class="info-box"><h3>الفكرة ٢: أتعرف إلى الأعداد الأولية حتى ١٠٠</h3><p><strong>من الملخص:</strong></p><p style="margin:4px 0;">٢ - ١٩: <strong>٢ ، ٣ ، ٥ ، ٧ ، ١١ ، ١٣ ، ١٧ ، ١٩</strong></p><p style="margin:4px 0;">٢٠ - ٣٩: <strong>٢٣ ، ٢٩ ، ٣١ ، ٣٧</strong></p><p style="margin:4px 0;">٤٠ - ٥٩: <strong>٤١ ، ٤٣ ، ٤٧ ، ٥٣ ، ٥٩</strong></p><p style="margin:4px 0;">٦٠ - ٧٩: <strong>٦١ ، ٦٧ ، ٧١ ، ٧٣ ، ٧٩</strong></p><p style="margin:4px 0;">٨٠ - ١٠٠: <strong>٨٣ ، ٨٩ ، ٩٧</strong></p></div><div style="margin-top:16px;"><div class="q-block" id="idea2_0"><div class="q-title">🧪 تقويم تكويني (٢): الأعداد الأولية الواقعة بين ١٠ و ٢٠ هي:</div><div class="options-grid"><button class="opt-btn" data-mcq="idea2_0" data-ok="1" data-good="رائع! ١١ و ١٣ و ١٧ و ١٩." data-hint="١٥ = ٣ × ٥ ليست أولية." data-pts="10">١١ ، ١٣ ، ١٧ ، ١٩</button><button class="opt-btn" data-mcq="idea2_0" data-ok="0" data-good="رائع! ١١ و ١٣ و ١٧ و ١٩." data-hint="١٥ = ٣ × ٥ ليست أولية." data-pts="10">١١ ، ١٥ ، ١٧</button><button class="opt-btn" data-mcq="idea2_0" data-ok="0" data-good="رائع! ١١ و ١٣ و ١٧ و ١٩." data-hint="١٥ = ٣ × ٥ ليست أولية." data-pts="10">١٣ ، ١٥ ، ١٩</button><button class="opt-btn" data-mcq="idea2_0" data-ok="0" data-good="رائع! ١١ و ١٣ و ١٧ و ١٩." data-hint="١٥ = ٣ × ٥ ليست أولية." data-pts="10">١١ ، ١٤ ، ١٩</button></div><div class="feedback" id="fb-idea2_0"></div></div></div></div><div class="idea-panel" id="idea-3" style="display:none;"><div class="info-box"><h3>الفكرة ٣: أتحقق من العوامل وأكتشف العدد غير الأولي</h3><p><strong>أمثلة محلولة (من الملخص):</strong></p><p>هل ٢٩ عدد أولي؟ عوامله ١ و ٢٩ فقط؛ إذن ٢٩ عدد أولي.</p><p>هل ٣٩ عدد أولي؟ لا؛ لأن ٣٩ = ٣ × ١٣، فله عوامل غير ١ و ٣٩.</p></div><div class="teal-box" style="margin-top:16px;"><h3>✍️ نشاط تفاعلي: افحص العدد ٥١: هل هو أولي؟ اكتب أصغر عامل له غير ١</h3><p>جرّب القسمة على ٢، ٣، ٥، ٧.</p><div class="q-block" id="lab3"><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>العامل =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="العامل" /><button class="btn btn-primary" data-inp="lab3" data-ans="٣" data-good="أحسنت! ٥١ = ٣ × ١٧؛ ليس أوليًا." data-hint="مجموع رقمي ٥١ هو ٦ يقبل القسمة على ٣." data-pts="10">تحقق</button></div><div class="feedback" id="fb-lab3"></div></div></div><div style="margin-top:16px;"></div></div><div class="idea-panel" id="idea-4" style="display:none;"><div class="info-box"><h3>الفكرة ٤: أستخدم الشرط والاستدلال</h3><p><strong>نمط امتحاني (من الملخص):</strong> عدد أولي بين ٣٠ و ٦٠، ومجموع رقميه ٨. ما العدد؟</p><p style="font-weight:800; color:var(--primary-dark); margin:0;">الحل: ٥٣؛ وهو أولي ومجموع رقميه ٥ + ٣ = ٨.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea4_0"><div class="q-title">🧪 تقويم تكويني (٣): عدد أولي بين ٤٠ و ٥٠ مجموع رقميه ٧. ما العدد؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="idea4_0" data-ans="٤٣" data-good="ممتاز! ٤٣ أولي و ٤ + ٣ = ٧." data-hint="جرّب الأعداد الفردية واجمع رقميها." data-pts="10">تحقق</button></div><div class="feedback" id="fb-idea4_0"></div></div></div></div>
+      <div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" onclick="showIdea(1)">الفكرة ١: ما العدد الأولي؟</button><button class="tab-btn" onclick="showIdea(2)">الفكرة ٢: الأعداد الأولية حتى ١٠٠</button><button class="tab-btn" onclick="showIdea(3)">الفكرة ٣: أتحقق من العوامل</button><button class="tab-btn" onclick="showIdea(4)">الفكرة ٤: أنماط امتحانية</button></div>
+      <div class="idea-panel" id="idea-1"><div class="info-box"><h3>الفكرة ١: أشرح العدد الأولي</h3><p><strong>الفكرة الأساسية (من الملخص):</strong> العدد الأولي عدد أكبر من ١ له عاملان مختلفان فقط: ١ والعدد نفسه.</p><p>العدد ١ ليس أوليًا؛ لأن له عاملًا واحدًا فقط. والعدد ٢ عدد أولي، وهو العدد الأولي الزوجي الوحيد.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea1_0"><div class="q-title">🧪 تقويم تكويني (١): هل العدد ١ عدد أولي؟</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("idea1_0", 1, this, "ممتاز! العدد الأولي يجب أن يكون له عاملان مختلفان بالضبط.", "كم عاملًا مختلفًا للعدد ١؟", 10)'>لا؛ يملك عاملًا واحدًا فقط</button><button class="opt-btn" onclick='checkMCQ("idea1_0", 0, this, "ممتاز! العدد الأولي يجب أن يكون له عاملان مختلفان بالضبط.", "كم عاملًا مختلفًا للعدد ١؟", 10)'>نعم؛ يقبل القسمة على نفسه</button><button class="opt-btn" onclick='checkMCQ("idea1_0", 0, this, "ممتاز! العدد الأولي يجب أن يكون له عاملان مختلفان بالضبط.", "كم عاملًا مختلفًا للعدد ١؟", 10)'>نعم؛ أصغر عدد أولي</button></div><div class="feedback" id="fb-idea1_0"></div></div></div></div><div class="idea-panel" id="idea-2" style="display:none;"><div class="info-box"><h3>الفكرة ٢: أتعرف إلى الأعداد الأولية حتى ١٠٠</h3><p><strong>من الملخص:</strong></p><p style="margin:4px 0;">٢ - ١٩: <strong>٢ ، ٣ ، ٥ ، ٧ ، ١١ ، ١٣ ، ١٧ ، ١٩</strong></p><p style="margin:4px 0;">٢٠ - ٣٩: <strong>٢٣ ، ٢٩ ، ٣١ ، ٣٧</strong></p><p style="margin:4px 0;">٤٠ - ٥٩: <strong>٤١ ، ٤٣ ، ٤٧ ، ٥٣ ، ٥٩</strong></p><p style="margin:4px 0;">٦٠ - ٧٩: <strong>٦١ ، ٦٧ ، ٧١ ، ٧٣ ، ٧٩</strong></p><p style="margin:4px 0;">٨٠ - ١٠٠: <strong>٨٣ ، ٨٩ ، ٩٧</strong></p></div><div style="margin-top:16px;"><div class="q-block" id="idea2_0"><div class="q-title">🧪 تقويم تكويني (٢): الأعداد الأولية الواقعة بين ١٠ و ٢٠ هي:</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("idea2_0", 1, this, "رائع! ١١ و ١٣ و ١٧ و ١٩.", "١٥ = ٣ × ٥ ليست أولية.", 10)'>١١ ، ١٣ ، ١٧ ، ١٩</button><button class="opt-btn" onclick='checkMCQ("idea2_0", 0, this, "رائع! ١١ و ١٣ و ١٧ و ١٩.", "١٥ = ٣ × ٥ ليست أولية.", 10)'>١١ ، ١٥ ، ١٧</button><button class="opt-btn" onclick='checkMCQ("idea2_0", 0, this, "رائع! ١١ و ١٣ و ١٧ و ١٩.", "١٥ = ٣ × ٥ ليست أولية.", 10)'>١٣ ، ١٥ ، ١٩</button><button class="opt-btn" onclick='checkMCQ("idea2_0", 0, this, "رائع! ١١ و ١٣ و ١٧ و ١٩.", "١٥ = ٣ × ٥ ليست أولية.", 10)'>١١ ، ١٤ ، ١٩</button></div><div class="feedback" id="fb-idea2_0"></div></div></div></div><div class="idea-panel" id="idea-3" style="display:none;"><div class="info-box"><h3>الفكرة ٣: أتحقق من العوامل وأكتشف العدد غير الأولي</h3><p><strong>أمثلة محلولة (من الملخص):</strong></p><p>هل ٢٩ عدد أولي؟ عوامله ١ و ٢٩ فقط؛ إذن ٢٩ عدد أولي.</p><p>هل ٣٩ عدد أولي؟ لا؛ لأن ٣٩ = ٣ × ١٣، فله عوامل غير ١ و ٣٩.</p></div><div class="teal-box" style="margin-top:16px;"><h3>✍️ نشاط تفاعلي: افحص العدد ٥١: هل هو أولي؟ اكتب أصغر عامل له غير ١</h3><p>جرّب القسمة على ٢، ٣، ٥، ٧.</p><div class="q-block" id="lab3"><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>العامل =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="العامل" /><button class="btn btn-primary" onclick='checkInput("lab3", ["٣"], "أحسنت! ٥١ = ٣ × ١٧؛ ليس أوليًا.", "مجموع رقمي ٥١ هو ٦ يقبل القسمة على ٣.", 10)'>تحقق</button></div><div class="feedback" id="fb-lab3"></div></div></div><div style="margin-top:16px;"></div></div><div class="idea-panel" id="idea-4" style="display:none;"><div class="info-box"><h3>الفكرة ٤: أستخدم الشرط والاستدلال</h3><p><strong>نمط امتحاني (من الملخص):</strong> عدد أولي بين ٣٠ و ٦٠، ومجموع رقميه ٨. ما العدد؟</p><p style="font-weight:800; color:var(--primary-dark); margin:0;">الحل: ٥٣؛ وهو أولي ومجموع رقميه ٥ + ٣ = ٨.</p></div><div style="margin-top:16px;"><div class="q-block" id="idea4_0"><div class="q-title">🧪 تقويم تكويني (٣): عدد أولي بين ٤٠ و ٥٠ مجموع رقميه ٧. ما العدد؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("idea4_0", ["٤٣"], "ممتاز! ٤٣ أولي و ٤ + ٣ = ٧.", "جرّب الأعداد الفردية واجمع رقميها.", 10)'>تحقق</button></div><div class="feedback" id="fb-idea4_0"></div></div></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="3">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="5">التالي: تفريد التعلم والتمايز ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(3)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(5)">التالي: تفريد التعلم والتمايز ➡️</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-5">
       <h2>٥. تفريد التعلم والتمايز — اختر مسارك (٦ دقائق)</h2>
       <p class="subtitle">مسارات متدرجة تناسب احتياجك دون أي ألقاب محرجة. اختر مسارك وابدأ التدريب:</p>
-      <div class="tabs-bar"><button class="tab-btn active" data-track="1">🌱 مسار البناء والدعم</button><button class="tab-btn" data-track="2">⭐ مسار الإتقان الأساسي</button><button class="tab-btn" data-track="3">🚀 مسار الإثراء والتحدي</button></div>
-      <div class="track-panel" id="track-1"><div class="info-box"><h3>🌱 مسار البناء والدعم</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr1_0"><div class="q-title">١) كم عاملًا للعدد ١٣؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr1_0" data-ans="٢" data-good="أحسنت! عوامل ١٣ هي ١ و ١٣ فقط؛ أولي." data-hint="جرّب القسمة على ٢ و ٣." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">٢) هل العدد ٩ أولي؟ اكتب أصغر عامل له غير ١:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr1_1" data-ans="٣" data-good="ممتاز! ٩ = ٣ × ٣؛ ليس أوليًا." data-hint="٩ ÷ ٣ = ؟" data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr1_1"></div></div></div></div><div class="track-panel" id="track-2" style="display:none;"><div class="info-box"><h3>⭐ مسار الإتقان الأساسي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr2_0"><div class="q-title">١) كم عددًا أوليًا بين ٢٠ و ٤٠؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr2_0" data-ans="٤" data-good="رائع! ٢٣ ، ٢٩ ، ٣١ ، ٣٧." data-hint="افحص الأعداد الفردية." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">٢) اكتب أكبر عدد أولي أصغر من ٥٠:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr2_1" data-ans="٤٧" data-good="مبدع! ٤٩ = ٧ × ٧ ليس أوليًا، أما ٤٧ فأولي." data-hint="ابدأ من ٤٩ وانزل." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr2_1"></div></div></div></div><div class="track-panel" id="track-3" style="display:none;"><div class="warn-box"><h3>🚀 مسار الإثراء والتحدي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr3_0"><div class="q-title">١) عدد أولي مجموع رقميه ١٠ ويقع بين ٥٠ و ٨٠. ما العدد؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr3_0" data-ans="٧٣" data-good="عبقري! ٧٣ أولي و ٧ + ٣ = ١٠." data-hint="جرّب ٦٤ ، ٧٣ (٥٥ ليست أولية)." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">٢) كم عددًا أوليًا بين ٦٠ و ٨٠؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="tr3_1" data-ans="٥" data-good="ممتاز! ٦١ ، ٦٧ ، ٧١ ، ٧٣ ، ٧٩." data-hint="افحص الأعداد الفردية واحدًا واحدًا." data-pts="10">تحقق</button></div><div class="feedback" id="fb-tr3_1"></div></div></div></div>
+      <div class="tabs-bar"><button class="tab-btn active" onclick="showTrack(1)">🌱 مسار البناء والدعم</button><button class="tab-btn" onclick="showTrack(2)">⭐ مسار الإتقان الأساسي</button><button class="tab-btn" onclick="showTrack(3)">🚀 مسار الإثراء والتحدي</button></div>
+      <div class="track-panel" id="track-1"><div class="info-box"><h3>🌱 مسار البناء والدعم</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr1_0"><div class="q-title">١) كم عاملًا للعدد ١٣؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr1_0", ["٢"], "أحسنت! عوامل ١٣ هي ١ و ١٣ فقط؛ أولي.", "جرّب القسمة على ٢ و ٣.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">٢) هل العدد ٩ أولي؟ اكتب أصغر عامل له غير ١:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr1_1", ["٣"], "ممتاز! ٩ = ٣ × ٣؛ ليس أوليًا.", "٩ ÷ ٣ = ؟", 10)'>تحقق</button></div><div class="feedback" id="fb-tr1_1"></div></div></div></div><div class="track-panel" id="track-2" style="display:none;"><div class="info-box"><h3>⭐ مسار الإتقان الأساسي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr2_0"><div class="q-title">١) كم عددًا أوليًا بين ٢٠ و ٤٠؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr2_0", ["٤"], "رائع! ٢٣ ، ٢٩ ، ٣١ ، ٣٧.", "افحص الأعداد الفردية.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">٢) اكتب أكبر عدد أولي أصغر من ٥٠:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr2_1", ["٤٧"], "مبدع! ٤٩ = ٧ × ٧ ليس أوليًا، أما ٤٧ فأولي.", "ابدأ من ٤٩ وانزل.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr2_1"></div></div></div></div><div class="track-panel" id="track-3" style="display:none;"><div class="warn-box"><h3>🚀 مسار الإثراء والتحدي</h3></div><div style="margin-top:14px;"><div class="q-block" id="tr3_0"><div class="q-title">١) عدد أولي مجموع رقميه ١٠ ويقع بين ٥٠ و ٨٠. ما العدد؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr3_0", ["٧٣"], "عبقري! ٧٣ أولي و ٧ + ٣ = ١٠.", "جرّب ٦٤ ، ٧٣ (٥٥ ليست أولية).", 10)'>تحقق</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">٢) كم عددًا أوليًا بين ٦٠ و ٨٠؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("tr3_1", ["٥"], "ممتاز! ٦١ ، ٦٧ ، ٧١ ، ٧٣ ، ٧٩.", "افحص الأعداد الفردية واحدًا واحدًا.", 10)'>تحقق</button></div><div class="feedback" id="fb-tr3_1"></div></div></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="4">⬅️ السابق</button>
-        <button class="btn btn-accent" data-go="6">التالي: اللعبة التعليمية 🎮 ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(4)">⬅️ السابق</button>
+        <button class="btn btn-accent" onclick="goToStage(6)">التالي: اللعبة التعليمية 🎮 ➡️</button>
       </div>
     </section>
 
@@ -415,25 +411,25 @@
         <div><strong>🎮 المحطة الحالية:</strong> <span id="gameLevelLabel">المحطة ١ من ٣</span></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="badge-chip" id="gBadge1">🔒 حارس البوابة</span><span class="badge-chip" id="gBadge2">🔒 فارس القلعة</span><span class="badge-chip" id="gBadge3">🔒 أمين البرج</span></div>
       </div>
-      <div class="q-block" id="game-lvl-1"><div class="q-title">المحطة ١ — كم عددًا أوليًا بين ١ و ١٠؟</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>العدد =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="العدد" /><button class="btn btn-accent" data-glevel="1">⚡ تحقق</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none;"><div class="q-title">المحطة ٢ — أي عدد يفتح البوابة الثانية؟ (يجب أن يكون أوليًا)</div><div class="options-grid"><button class="opt-btn" data-ok="0" data-glevel="2">٢٧</button><button class="opt-btn" data-ok="1" data-glevel="2">٢٩</button><button class="opt-btn" data-ok="0" data-glevel="2">٣٣</button><button class="opt-btn" data-ok="0" data-glevel="2">٣٥</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none;"><div class="q-title">المحطة ٣ — اكتب أكبر عدد أولي أصغر من ١٠٠:</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>العدد =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="العدد" /><button class="btn btn-accent" data-glevel="3">⚡ تحقق</button></div><div class="feedback" id="fb-g3"></div></div>
+      <div class="q-block" id="game-lvl-1"><div class="q-title">المحطة ١ — كم عددًا أوليًا بين ١ و ١٠؟</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>العدد =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="العدد" /><button class="btn btn-accent" onclick="checkGameLevel(1)">⚡ تحقق</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none;"><div class="q-title">المحطة ٢ — أي عدد يفتح البوابة الثانية؟ (يجب أن يكون أوليًا)</div><div class="options-grid"><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2, this)">٢٧</button><button class="opt-btn" data-ok="1" onclick="checkGameLevel(2, this)">٢٩</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2, this)">٣٣</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2, this)">٣٥</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none;"><div class="q-title">المحطة ٣ — اكتب أكبر عدد أولي أصغر من ١٠٠:</div><div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><label><strong>العدد =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="العدد" /><button class="btn btn-accent" onclick="checkGameLevel(3)">⚡ تحقق</button></div><div class="feedback" id="fb-g3"></div></div>
       <div class="info-box" id="game-win" style="display:none; text-align:center; background:var(--success-bg);">
         <h3 style="color:var(--primary-dark);">🏆 فتحت القلعة!</h3>
         <p style="font-size:21px;">أتقنت الأعداد الأولية وفتحت كل البوابات.</p>
-        <button class="btn btn-outline" data-act="resetgame">🔄 إعادة اللعبة</button>
+        <button class="btn btn-outline" onclick="resetGame()">🔄 إعادة اللعبة</button>
       </div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="5">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="7">التالي: بطاقة الخروج ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(5)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(7)">التالي: بطاقة الخروج ➡️</button>
       </div>
     </section>
 
     <section class="stage-card" id="stage-7">
       <h2>٧. التقويم الختامي — بطاقة الخروج (دقيقتان)</h2>
       <p class="subtitle">تأمل ما تعلمته اليوم وأجب عن الأسئلة قبل الاختبار القصير.</p>
-      <div class="q-block"><div class="q-title">١) ما أبرز مهارة أتقنتها اليوم؟</div><div class="options-grid"><button class="opt-btn" data-act="exitconcept">تعريف العدد الأولي</button><button class="opt-btn" data-act="exitconcept">الأعداد الأولية حتى ١٠٠</button><button class="opt-btn" data-act="exitconcept">التحقق من العوامل</button><button class="opt-btn" data-act="exitconcept">حل الأنماط الامتحانية</button></div></div><div class="q-block" id="ex2"><div class="q-title">٢) لماذا العدد ٢ أولي رغم أنه زوجي؟</div><div class="options-grid"><button class="opt-btn" data-mcq="ex2" data-ok="1" data-good="دقيق! ٢ العدد الأولي الزوجي الوحيد." data-hint="عُدّ عوامل العدد ٢." data-pts="10">لأن له عاملان فقط: ١ و ٢، وهو الاستثناء الوحيد</button><button class="opt-btn" data-mcq="ex2" data-ok="0" data-good="دقيق! ٢ العدد الأولي الزوجي الوحيد." data-hint="عُدّ عوامل العدد ٢." data-pts="10">لأنه صغير</button><button class="opt-btn" data-mcq="ex2" data-ok="0" data-good="دقيق! ٢ العدد الأولي الزوجي الوحيد." data-hint="عُدّ عوامل العدد ٢." data-pts="10">خطأ؛ ٢ ليس أوليًا</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٣) كم عاملًا مختلفًا للعدد ١؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="ex3" data-ans="١" data-good="ممتاز! لذلك ١ ليس أوليًا." data-hint="العدد ١ يقبل القسمة على نفسه فقط." data-pts="10">تحقق</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٤) اكتب العدد الأولي الزوجي الوحيد:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" data-inp="ex4" data-ans="٢" data-good="رائع! ٢ هو الوحيد." data-hint="أصغر عدد أولي." data-pts="10">تحقق</button></div><div class="feedback" id="fb-ex4"></div></div>
+      <div class="q-block"><div class="q-title">١) ما أبرز مهارة أتقنتها اليوم؟</div><div class="options-grid"><button class="opt-btn" onclick="selectExitConcept(this)">تعريف العدد الأولي</button><button class="opt-btn" onclick="selectExitConcept(this)">الأعداد الأولية حتى ١٠٠</button><button class="opt-btn" onclick="selectExitConcept(this)">التحقق من العوامل</button><button class="opt-btn" onclick="selectExitConcept(this)">حل الأنماط الامتحانية</button></div></div><div class="q-block" id="ex2"><div class="q-title">٢) لماذا العدد ٢ أولي رغم أنه زوجي؟</div><div class="options-grid"><button class="opt-btn" onclick='checkMCQ("ex2", 1, this, "دقيق! ٢ العدد الأولي الزوجي الوحيد.", "عُدّ عوامل العدد ٢.", 10)'>لأن له عاملان فقط: ١ و ٢، وهو الاستثناء الوحيد</button><button class="opt-btn" onclick='checkMCQ("ex2", 0, this, "دقيق! ٢ العدد الأولي الزوجي الوحيد.", "عُدّ عوامل العدد ٢.", 10)'>لأنه صغير</button><button class="opt-btn" onclick='checkMCQ("ex2", 0, this, "دقيق! ٢ العدد الأولي الزوجي الوحيد.", "عُدّ عوامل العدد ٢.", 10)'>خطأ؛ ٢ ليس أوليًا</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٣) كم عاملًا مختلفًا للعدد ١؟</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("ex3", ["١"], "ممتاز! لذلك ١ ليس أوليًا.", "العدد ١ يقبل القسمة على نفسه فقط.", 10)'>تحقق</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٤) اكتب العدد الأولي الزوجي الوحيد:</div><div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><label><strong>الناتج =</strong></label> <input type="text" class="num-input num-input-sm" placeholder="الناتج" /><button class="btn btn-primary" onclick='checkInput("ex4", ["٢"], "رائع! ٢ هو الوحيد.", "أصغر عدد أولي.", 10)'>تحقق</button></div><div class="feedback" id="fb-ex4"></div></div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="6">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="8">التالي: الاختبار القصير ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(6)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(8)">التالي: الاختبار القصير ➡️</button>
       </div>
     </section>
 
@@ -442,17 +438,17 @@
       <p class="subtitle">أجب عن الأسئلة بدقة. تُمنح شهادة التقدير عند تحقيق معيار الإتقان.</p>
       <div id="quizContainer"></div>
       <div style="text-align:center; margin-top:22px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="submitQuizBtn" data-act="gradequiz">📊 تصحيح الاختبار وحساب الدرجة</button>
-        <button class="btn btn-outline" id="retryQuizBtn" data-act="resetquiz" style="display:none;">🔄 إعادة المحاولة</button>
+        <button class="btn btn-primary" id="submitQuizBtn" onclick="gradeQuiz()">📊 تصحيح الاختبار وحساب الدرجة</button>
+        <button class="btn btn-outline" id="retryQuizBtn" onclick="resetQuiz()" style="display:none;">🔄 إعادة المحاولة</button>
       </div>
       <div class="info-box" id="quizResultBox" style="display:none; margin-top:20px; text-align:center;">
         <h2 id="quizScoreHeadline" style="margin-bottom:8px;"></h2>
         <p id="quizScoreNote" style="font-size:21px; margin:0 0 16px;"></p>
-        <button class="btn btn-accent" data-go="9">التالي: شهادة التقدير ➡️</button>
+        <button class="btn btn-accent" onclick="goToStage(9)">التالي: شهادة التقدير ➡️</button>
       </div>
       <div class="nav-footer">
-        <button class="btn btn-outline" data-go="7">⬅️ السابق</button>
-        <button class="btn btn-primary" data-go="9">التالي: شهادة التقدير ➡️</button>
+        <button class="btn btn-outline" onclick="goToStage(7)">⬅️ السابق</button>
+        <button class="btn btn-primary" onclick="goToStage(9)">التالي: شهادة التقدير ➡️</button>
       </div>
     </section>
 
@@ -462,9 +458,9 @@
         <div class="info-box no-print" style="margin-bottom:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
           <div style="flex:1; min-width:250px;">
             <label for="studentNameInput"><strong>اكتب اسمك ليظهر في الشهادة:</strong></label><br/>
-            <input type="text" class="text-input" id="studentNameInput" placeholder="مثال: الطالب المتميز" data-certin="1" />
+            <input type="text" class="text-input" id="studentNameInput" placeholder="مثال: الطالب المتميز" oninput="updateCertName()" />
           </div>
-          <button class="btn btn-primary" data-act="print">🖨️ طباعة / حفظ الشهادة (PDF)</button>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ الشهادة (PDF)</button>
         </div>
         <div class="certificate-frame">
           <div style="font-size:44px; margin-bottom:6px;">🏆</div>
@@ -487,13 +483,13 @@
         <h2 style="color:#92400e;">فرصة رائعة للمحاولة من جديد!</h2>
         <p id="certLockedMsg" style="font-size:22px;">للحصول على شهادة التقدير، يجب إتمام الاختبار القصير وتحقيق معيار الإتقان.</p>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
-          <button class="btn btn-outline" data-go="4">📖 مراجعة شرح الدرس</button>
-          <button class="btn btn-primary" data-go="8">📝 العودة للاختبار القصير</button>
+          <button class="btn btn-outline" onclick="goToStage(4)">📖 مراجعة شرح الدرس</button>
+          <button class="btn btn-primary" onclick="goToStage(8)">📝 العودة للاختبار القصير</button>
         </div>
       </div>
       <div class="nav-footer no-print">
-        <button class="btn btn-outline" data-go="8">⬅️ العودة للاختبار</button>
-        <button class="btn btn-soft" data-go="1">🏠 العودة للبداية</button>
+        <button class="btn btn-outline" onclick="goToStage(8)">⬅️ العودة للاختبار</button>
+        <button class="btn btn-soft" onclick="goToStage(1)">🏠 العودة للبداية</button>
       </div>
     </section>
   </main>
@@ -559,6 +555,15 @@
       return s;
     }
 
+    // live-normalize Latin digits to Arabic-Indic inside numeric inputs
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('num-input')) {
+        var v = t.value.replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+        if (v !== t.value) { var p = t.selectionStart; t.value = v; try { t.setSelectionRange(p, p); } catch(_){} }
+      }
+    });
+
     // ==================== STAGE NAVIGATION & POINTS ====================
     var stageNames = LESSON.journey;
     var totalPoints = 0;
@@ -594,7 +599,7 @@
         if (completedStages[i + 1]) b.classList.add('done');
       });
       document.getElementById('hudStage').textContent = 'المرحلة ' + toArabicDigits(n) + ' / ٩';
-      try { window.scrollTo(0, 0); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       if (n === 9) refreshCertificateView();
     }
 
@@ -607,13 +612,13 @@
       if (isOk) {
         btn.classList.add('correct');
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + okMsg;
+        fb.innerHTML = '✅ ' + okMsg;
         addPoints(blockId, pts || 10);
         playTone('ok');
       } else {
         btn.classList.add('wrong');
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + hintMsg;
+        fb.innerHTML = '💡 ' + hintMsg;
         playTone('err');
       }
     }
@@ -624,16 +629,16 @@
       var allOk = true;
       for (var k = 0; k < ansList.length; k++) {
         var val = normalizeNum(inputs[k] ? inputs[k].value : '');
-        if (val !== String(ansList[k])) { allOk = false; break; }
+        if (val !== normalizeNum(String(ansList[k]))) { allOk = false; break; }
       }
       if (allOk) {
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + okMsg;
+        fb.innerHTML = '✅ ' + okMsg;
         addPoints(blockId, pts || 10);
         playTone('ok');
       } else {
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + hintMsg;
+        fb.innerHTML = '💡 ' + hintMsg;
         playTone('err');
       }
     }
@@ -644,7 +649,7 @@
       playTone('click');
       var h = LESSON.hooks[i];
       hookAns = h.ans;
-      document.getElementById('hookPromptText').textContent = h.prompt;
+      document.getElementById('hookPromptText').innerHTML = h.prompt;
       document.getElementById('hookPuzzleBox').style.display = 'block';
       document.getElementById('hookAnsIn').value = '';
       var fb = document.getElementById('fb-hook');
@@ -654,14 +659,14 @@
     function checkHook() {
       var val = normalizeNum(document.getElementById('hookAnsIn').value);
       var fb = document.getElementById('fb-hook');
-      if (hookAns !== null && val === String(hookAns)) {
+      if (hookAns !== null && val === normalizeNum(String(hookAns))) {
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + LESSON.hookOk;
+        fb.innerHTML = '✅ ' + LESSON.hookOk;
         addPoints('hook', 15);
         playTone('ok');
       } else {
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + LESSON.hookHint;
+        fb.innerHTML = '💡 ' + LESSON.hookHint;
         playTone('err');
       }
     }
@@ -699,16 +704,16 @@
         isOk = true;
         for (var k = 0; k < lv.ans.length; k++) {
           var val = normalizeNum(inputs[k] ? inputs[k].value : '');
-          if (val !== String(lv.ans[k])) { isOk = false; break; }
+          if (val !== normalizeNum(String(lv.ans[k]))) { isOk = false; break; }
         }
       }
       if (isOk) {
         fb.className = 'feedback show ok';
-        fb.textContent = '✅ ' + lv.ok;
+        fb.innerHTML = '✅ ' + lv.ok;
         addPoints('g' + i, 20);
         playTone('ok');
         document.getElementById('gBadge' + i).classList.add('unlocked');
-        document.getElementById('gBadge' + i).textContent = '🏅 ' + lv.badge;
+        document.getElementById('gBadge' + i).innerHTML = '🏅 ' + lv.badge;
         setTimeout(function(){
           block.style.display = 'none';
           if (i < LESSON.gameLevels.length) {
@@ -721,7 +726,7 @@
         }, 900);
       } else {
         fb.className = 'feedback show hint';
-        fb.textContent = '💡 ' + lv.hint;
+        fb.innerHTML = '💡 ' + lv.hint;
         playTone('err');
       }
     }
@@ -733,7 +738,7 @@
         block.querySelectorAll('.opt-btn').forEach(function(b){ b.classList.remove('correct','wrong','selected'); });
         document.getElementById('fb-g' + (i + 1)).className = 'feedback';
         document.getElementById('gBadge' + (i + 1)).classList.remove('unlocked');
-        document.getElementById('gBadge' + (i + 1)).textContent = '🔒 ' + lv.badge;
+        document.getElementById('gBadge' + (i + 1)).innerHTML = '🔒 ' + lv.badge;
         block.style.display = i === 0 ? 'block' : 'none';
       });
       document.getElementById('game-win').style.display = 'none';
@@ -765,11 +770,11 @@
         if (item.type === 'mcq') {
           inner += '<div class="options-grid">';
           item.opts.forEach(function(opt) {
-            inner += '<button class="opt-btn" data-opt="' + opt.replace(/"/g, '&quot;') + '" data-quizopt="\' + idx + \'">' + opt + '</button>';
+            inner += '<button class="opt-btn" data-opt="' + opt.replace(/"/g, '&quot;') + '" onclick="selectQuizOpt(' + idx + ', this)">' + opt + '</button>';
           });
           inner += '</div>';
         } else {
-          inner += '<input type="text" class="num-input" id="qz-in-' + idx + '" placeholder="اكتب الإجابة" data-quizin="\' + idx + \'" />';
+          inner += '<input type="text" class="num-input" id="qz-in-' + idx + '" placeholder="اكتب الإجابة" oninput="quizSelections[' + idx + '] = this.value" />';
         }
         inner += '<div class="feedback" id="qz-fb-' + idx + '"></div>';
         div.innerHTML = inner;
@@ -798,16 +803,16 @@
           });
         } else {
           var val = normalizeNum(document.getElementById('qz-in-' + idx).value);
-          isCorrect = (val === String(item.ans));
+          isCorrect = (val === normalizeNum(String(item.ans)));
           document.getElementById('qz-in-' + idx).disabled = true;
         }
         if (isCorrect) {
           score += 1;
           fb.className = 'feedback show ok';
-          fb.textContent = '✅ إجابة صحيحة! (١ / ١) — ' + item.explain;
+          fb.innerHTML = '✅ إجابة صحيحة! (١ / ١) — ' + item.explain;
         } else {
           fb.className = 'feedback show err';
-          fb.textContent = '❌ الإجابة الصحيحة: ' + toArabicDigits(item.ans) + ' — ' + item.explain;
+          fb.innerHTML = '❌ الإجابة الصحيحة: ' + toArabicDigits(item.ans) + ' — ' + item.explain;
         }
       });
       quizScore = score;
@@ -860,37 +865,75 @@
       document.getElementById('certStudentName').textContent = val || 'الطالب المتميز';
     }
 
+    // expose inline-onclick handlers (file builds wrap run() in a module scope)
+    window.goToStage=goToStage; window.runHook=runHook; window.checkHook=checkHook;
+    window.showIdea=showIdea; window.showTrack=showTrack; window.selectQuizOpt=selectQuizOpt;
+    window.gradeQuiz=gradeQuiz; window.resetQuiz=resetQuiz; window.checkGameLevel=checkGameLevel;
+    window.resetGame=resetGame; window.selectExitConcept=selectExitConcept; window.toggleSound=toggleSound;
+    window.updateCertName=updateCertName; window.checkInput=checkInput; window.checkMCQ=checkMCQ;
+    window.refreshCertificateView=refreshCertificateView;
+
+    // CSP-safe delegation: hosted previews block inline event-handler attributes,
+    // so dispatch them manually from the attribute text.
+    var FN={goToStage:goToStage,runHook:runHook,checkHook:checkHook,showIdea:showIdea,showTrack:showTrack,
+      selectQuizOpt:selectQuizOpt,gradeQuiz:gradeQuiz,resetQuiz:resetQuiz,checkGameLevel:checkGameLevel,
+      resetGame:resetGame,selectExitConcept:selectExitConcept,toggleSound:toggleSound,
+      updateCertName:updateCertName,checkInput:checkInput,checkMCQ:checkMCQ};
+    function parseArgs(s, el){
+      s=s.trim(); if(!s) return [];
+      var args=[], depth=0, cur='', q=null;
+      for(var i=0;i<s.length;i++){
+        var c=s[i];
+        if(q){ cur+=c; if(c===q) q=null; continue; }
+        if(c==='"'||c==="'"){ q=c; cur+=c; continue; }
+        if(c==='[') depth++;
+        if(c===']') depth--;
+        if(c===','&&depth===0){ args.push(cur.trim()); cur=''; continue; }
+        cur+=c;
+      }
+      if(cur.trim()) args.push(cur.trim());
+      return args.map(function(a){
+        if(a==='this') return el;
+        if(/^[0-9.]+$/.test(a)) return Number(a);
+        if(a[0]==='['){ try{ return JSON.parse(a.replace(/'/g,'"')); }catch(_){ return []; } }
+        if((a[0]==='"'&&a[a.length-1]==='"')||(a[0]==="'"&&a[a.length-1]==="'")) return a.slice(1,-1);
+        return a;
+      });
+    }
+    // Attach delegation only where inline handlers are CSP-blocked; otherwise
+    // both would fire and handlers would run twice.
+    var inlineOk=false;
+    try{
+      var probeEl=document.createElement('button');
+      probeEl.setAttribute('onclick','window.__inlOk=1');
+      root.appendChild(probeEl); probeEl.click(); probeEl.remove();
+      inlineOk=!!window.__inlOk; window.__inlOk=undefined;
+    }catch(_){}
+    if(!inlineOk){
+    root.addEventListener('click', function(e){
+      var el=e.target.closest('[onclick]');
+      if(!el||!root.contains(el)) return;
+      var code=el.getAttribute('onclick');
+      if(code==='window.print()'){ window.print(); return; }
+      var m=/^\s*([A-Za-z_$][\w$]*)\s*\(([\s\S]*)\)\s*;?\s*$/.exec(code);
+      if(!m||!FN[m[1]]) return;
+      e.preventDefault();
+      FN[m[1]].apply(el, parseArgs(m[2], el));
+    });
+    root.addEventListener('input', function(e){
+      var el=e.target.closest('[oninput]');
+      if(!el||!root.contains(el)) return;
+      var code=el.getAttribute('oninput');
+      var m=/^\s*([A-Za-z_$][\w$]*)\s*\(([\s\S]*)\)\s*;?\s*$/.exec(code);
+      if(m&&FN[m[1]]){ FN[m[1]].apply(el, parseArgs(m[2], el)); return; }
+      var m2=/quizSelections\[(\d+)\]\s*=\s*this\.value/.exec(code);
+      if(m2) quizSelections[Number(m2[1])]=el.value;
+    });
+    }
+
     // ==================== INIT ====================
     renderStepper();
     renderQuiz();
-
-    // delegated events (no inline handlers: works under strict CSP / in-app webviews)
-    document.addEventListener('click', function(e){
-      var t = e.target && e.target.closest ? e.target.closest('button') : null;
-      if (!t) return;
-      var d = t.dataset || {};
-      if (d.go) return goToStage(+d.go);
-      if (d.act === 'sound') return toggleSound();
-      if (d.act === 'checkhook') return checkHook();
-      if (d.hook !== undefined) return runHook(+d.hook);
-      if (d.idea) return showIdea(+d.idea);
-      if (d.track) return showTrack(+d.track);
-      if (d.glevel) return checkGameLevel(+d.glevel, t.classList.contains('opt-btn') ? t : undefined);
-      if (d.act === 'resetgame') return resetGame();
-      if (d.act === 'gradequiz') return gradeQuiz();
-      if (d.act === 'resetquiz') return resetQuiz();
-      if (d.act === 'print') return window.print();
-      if (d.act === 'exitconcept') return selectExitConcept(t);
-      if (d.mcq) return checkMCQ(d.mcq, d.ok === '1', t, d.good, d.hint, +(d.pts || 10));
-      if (d.inp) return checkInput(d.inp, (d.ans || '').split('\u0001'), d.good, d.hint, +(d.pts || 10));
-      if (d.quizopt !== undefined) return selectQuizOpt(+d.quizopt, t);
-    });
-    document.addEventListener('input', function(e){
-      var t = e.target;
-      if (t && t.dataset && t.dataset.quizin !== undefined) { quizSelections[+t.dataset.quizin] = t.value; return; }
-      if (t && t.dataset && t.dataset.certin !== undefined) updateCertName();
-    });
-
 
   </script>
 </body>
