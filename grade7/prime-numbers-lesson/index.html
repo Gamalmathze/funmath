@@ -902,6 +902,7 @@
     }
     // Attach delegation only where inline handlers are CSP-blocked; otherwise
     // both would fire and handlers would run twice.
+    if(typeof root==='undefined'){ var root=document.body; }
     var inlineOk=false;
     try{
       var probeEl=document.createElement('button');
