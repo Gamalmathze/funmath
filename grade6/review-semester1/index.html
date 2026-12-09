@@ -128,6 +128,9 @@ function norm(s){
   s=s.replace(/\s+/g,"");
   return s;
 }
+function flex(s){
+  return norm(s).replace(/[\u00B2\u02C6]/g,"2").replace(/\^2/g,"2").replace(/مربع/g,"2").replace(/\*/g,"×");
+}
 function nums(s){
   s=toAsciiDigits(String(s)).replace(/٫/g,".").replace(/[−–—]/g,"-");
   var m=s.match(/-?\d+(?:\.\d+)?/g);
@@ -561,7 +564,7 @@ function checkField(f,val){
     return a.length>=2 && b.length>=2 && close(a[0],b[0]) && close(a[1],b[1]);
   }
   // text
-  var nv=norm(val), w=norm(f.answer);
+  var nv=flex(val), w=flex(f.answer);
   return nv===w || nv.indexOf(w)>=0 || w.indexOf(nv)>=0 && nv.length>1;
 }
 
@@ -705,9 +708,9 @@ function renderText(q,body,fb,rec){
   if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
   d.appendChild(inp); body.appendChild(d);
   function match(v){
-    var nv=norm(v); if(!nv) return false;
+    var nv=flex(v); if(!nv) return false;
     for(var i=0;i<q.accept.length;i++){
-      var a=norm(q.accept[i]);
+      var a=flex(q.accept[i]);
       if(nv===a || nv.indexOf(a)===0 || nv.indexOf(a)>=0) return true;
     }
     return false;
