@@ -20,7 +20,18 @@ h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
 .res .big{font-size:2.2rem;font-weight:bold;color:#007A3D}
 .foot{text-align:center;font-size:.85rem;color:#5A6B60;margin-top:14px}
 .hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
-.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style></head><body>
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}.lb{margin-top:14px;border-top:1px dashed #cfe3e0;padding-top:10px}
+.lb-title{font-weight:800;text-align:center;margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.lb-table td,.lb-table th{padding:6px 4px;text-align:center;border-bottom:1px solid #eef4f2}
+.lb-me{background:#fff8e1;font-weight:700}
+.lb-rank{text-align:center;font-weight:800;color:#0f766e;margin:6px 0}
+.lb-note{text-align:center;color:#577;padding:8px}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid #bcd5d1;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+.lb-btn{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px}
+
+</style></head><body>
 <div class="wrap">
 <h1>اختبر نفسك: الأعداد الخاصة — المستوى الثالث</h1>
 <div class="meta"><span id="qn"></span><span id="sc"></span></div>
@@ -32,7 +43,7 @@ h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
 
 function initQuiz(rootEl){
 var Q0=[{"q": "لماذا العبارة «عند قسمة أي عدد آحاده ٨ على ٢ يكون آحاد الناتج ٤» خاطئة؟", "opts": ["لأن ٨ لا يقبل القسمة على ٢", "لأن ١٨ ÷ ٢ = ٩ وآحاده ٩ وليس ٤", "لأن ٨ ÷ ٢ = ٢", "العبارة صحيحة دائمًا"], "c": 1, "why": "١٨ ÷ ٢ = ٩ (و٣٨ ÷ ٢ = ١٩)، فوجود عشرات فردية يغيّر آحاد الناتج.", "hint": "جرّب عددًا آحاده ٨ وعشراته فردية."}, {"q": "لماذا لا يمكن أن يكون العدد ٥٩ مضاعفًا للعدد ٤؟", "opts": ["لأنه أكبر من ٤٠", "لأنه عدد فردي، وجميع مضاعفات ٤ زوجية", "لأن مجموع أرقامه ١٤", "لأنه من مضاعفات ٥"], "c": 1, "why": "كل مضاعف للعدد ٤ عدد زوجي، والعدد ٥٩ فردي.", "hint": "فكّر في زوجية مضاعفات ٤."}, {"q": "من أنا؟ عدد زوجي، مضاعف للعدد ٤، عامل للعدد ٢٤، وأقع بين ١٠ و ٢٠:", "opts": ["٨", "١٢", "١٦", "١٤"], "c": 1, "why": "١٢ زوجي، من مضاعفات ٤، ويقسم ٢٤، ويقع بين ١٠ و ٢٠.", "hint": "عوامل ٢٤ بين ١٠ و ٢٠ هي ١٢ فقط."}, {"q": "ما المثال المضاد الذي يثبت خطأ: «عند قسمة أي عدد آحاده ٨ على ٢ يكون آحاد الناتج ٤»؟", "opts": ["٨ ÷ ٢ = ٤", "٢٨ ÷ ٢ = ١٤", "١٨ ÷ ٢ = ٩", "٤٨ ÷ ٢ = ٢٤"], "c": 2, "why": "١٨ آحاده ٨ وعند قسمته على ٢ يكون الناتج ٩ وليس ٤.", "hint": "المثال المضاد يحقق الشرط وينقض النتيجة."}, {"q": "ما الحدان التاليان في متتالية مربعات الأعداد: ٤٩ ، ٦٤ ، ٨١ ، ...؟", "opts": ["٩٩ ، ١٢٠", "١٠٠ ، ١٢١", "١٠٠ ، ١٢٠", "٩٠ ، ١٠٠"], "c": 1, "why": "١٠ × ١٠ = ١٠٠ و ١١ × ١١ = ١٢١.", "hint": "أكمل: ٨١ = ٩ × ٩ ثم ماذا؟"}, {"q": "ما أكبر عدد أولي أصغر من ٥٠؟", "opts": ["٤٩", "٤٧", "٤٨", "٤٥"], "c": 1, "why": "٤٩ = ٧ × ٧ ليس أوليًا، أما ٤٧ فأولي.", "hint": "٤٩ يقبل القسمة على ٧."}, {"q": "من أنا؟ عدد أولي بين ٤٠ و ٥٠، مجموع رقميّ ٧:", "opts": ["٤١", "٤٣", "٤٧", "٤٩"], "c": 1, "why": "٤٣ أولي و ٤ + ٣ = ٧. (٤٩ ليس أوليًا، و ٤ + ١ = ٥، و ٤ + ٧ = ١١).", "hint": "احسب مجموع رقمي كل عدد أولي في الخيارات."}, {"q": "أكمل متتالية الأعداد المثلثة: ١ ، ٣ ، ٦ ، ١٠ ، ١٥ ، ....", "opts": ["٢٠", "٢١", "٢٢", "٢٥"], "c": 1, "why": "الفروق تزيد واحدًا: +٢، +٣، +٤، +٥، +٦؛ ١٥ + ٦ = ٢١.", "hint": "انظر إلى الفرق بين كل حدين."}, {"q": "كم عاملًا للعدد ٧٧؟", "opts": ["٢", "٣", "٤", "٥"], "c": 2, "why": "٧٧ = ٧ × ١١، فعوامله: ١، ٧، ١١، ٧٧؛ أي ٤ عوامل.", "hint": "حلل ٧٧ إلى عاملين أوليين."}, {"q": "أي عدد مما يلي ليس مربعًا لعدد صحيح؟", "opts": ["٦٤", "٨١", "١٠٠", "٥٠"], "c": 3, "why": "٥٠ ليست ناتج ضرب عدد في نفسه؛ ٦٤ = ٨ × ٨، ٨١ = ٩ × ٩، ١٠٠ = ١٠ × ١٠.", "hint": "٧ × ٧ = ٤٩ و ٨ × ٨ = ٦٤، فأين ٥٠؟"}, {"q": "أي مضاعف مشترك للعددين ٤ و ٦ يقع بين ٢٠ و ٣٠؟", "opts": ["٢٢", "٢٤", "٢٦", "٢٨"], "c": 1, "why": "مضاعفات ٤: ٢٠، ٢٤، ٢٨ ومضاعفات ٦: ١٨، ٢٤، ٣٠؛ المشترك هو ٢٤.", "hint": "اكتب مضاعفات كل منهما وابحث عن المشترك."}, {"q": "فلاح في الباطنة رتب نخيله في ٦ صفوف، في كل صف ٦ نخلات، ثم أضاف صفًا سابعًا مماثلًا. كم نخلة صار عنده؟", "opts": ["٣٦ نخلة", "٤٢ نخلة", "٤٩ نخلة", "٤٨ نخلة"], "c": 1, "why": "كان ٦ × ٦ = ٣٦ نخلة، وبعد الصف السابع: ٣٦ + ٦ = ٤٢ نخلة.", "hint": "احسب ٦ × ٦ ثم أضف ٦."}];
-var Q=[],i=0,score=0;
+var Q=[],i=0,score=0,LB_t0=Date.now();
 var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
 function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
 function prepare(){
@@ -80,11 +91,65 @@ function finish(){
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
   el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;LB_t0=Date.now();show()});
+  if(window.LB)window.LB.finish(el('main').querySelector('.res'),score,Date.now()-LB_t0);
 }
 prepare();
 show();
 }
 
 const w = document.querySelector(".wrap"); if (w) initQuiz(w);
+
+/* leaderboard (FUNMATH) - plain JS, embedded in quiz/game pages */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME='grade6-special-numbers-q3';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return ar(m)+':'+ar(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-rank">ترتيبك: '+ar(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&me.grade===e.grade?' class="lb-me"':'')+'><td>'+ar(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+ar(e.grade)+'</td><td>'+ar(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed){
+    if(!API||!mount)return;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:GAME,score:score,timeMs:elapsed})})
+        .then(function(r){return r.json();}).then(function(res){
+          body.innerHTML=boardHtml(res.board,me,res.rank);
+        }).catch(function(){body.innerHTML='<div class="lb-note">تعذّر التسجيل، حاول لاحقًا</div>';});
+      });
+    }
+    fetch(API+'/api/board?game='+GAME).then(function(r){return r.json();}).then(function(data){
+      body.innerHTML=boardHtml(data.board,me);
+      showForm();
+    }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+  }
+  return {finish:finish};
+})();
+
 </script></body></html>
