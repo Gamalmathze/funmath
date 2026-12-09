@@ -20,7 +20,18 @@ h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
 .res .big{font-size:2.2rem;font-weight:bold;color:#007A3D}
 .foot{text-align:center;font-size:.85rem;color:#5A6B60;margin-top:14px}
 .hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
-.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style></head><body>
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}.lb{margin-top:14px;border-top:1px dashed #cfe3e0;padding-top:10px}
+.lb-title{font-weight:800;text-align:center;margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.lb-table td,.lb-table th{padding:6px 4px;text-align:center;border-bottom:1px solid #eef4f2}
+.lb-me{background:#fff8e1;font-weight:700}
+.lb-rank{text-align:center;font-weight:800;color:#0f766e;margin:6px 0}
+.lb-note{text-align:center;color:#577;padding:8px}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid #bcd5d1;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+.lb-btn{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px}
+
+</style></head><body>
 <div class="wrap">
 <h1>اختبر نفسك: الأعداد الخاصة — المستوى الثاني</h1>
 <div class="meta"><span id="qn"></span><span id="sc"></span></div>
@@ -32,7 +43,7 @@ h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
 
 function initQuiz(rootEl){
 var Q0=[{"q": "ما الفرق الصحيح بين العامل والمضاعف للعدد ٢٤؟", "opts": ["العوامل أكبر من ٢٤ والمضاعفات أصغر", "العوامل تقسم ٢٤ دون باقٍ والمضاعفات نواتج ضرب ٢٤ في الأعداد", "لا يوجد فرق بينهما", "العوامل تنتهي بالصفر دائمًا"], "c": 1, "why": "العوامل أصغر من العدد أو تساويه وتقسمه دون باقٍ، والمضاعفات نواتج ضربه.", "hint": "عوامل ٢٤: ١، ٢، ٣، ٤، ٦، ٨، ١٢، ٢٤."}, {"q": "ما صحة العبارة: «كل الأعداد الأولية فردية»؟", "opts": ["صحيحة دائمًا", "خاطئة؛ لأن ٢ عدد أولي زوجي", "خاطئة؛ لأن ١ زوجي", "صحيحة للأعداد أصغر من ١٠ فقط"], "c": 1, "why": "العدد ٢ أولي وزوجي، وهو المثال المضاد الوحيد.", "hint": "ابحث عن مثال مضاد."}, {"q": "من أنا؟ (أصغر من ٢٠، عدد أولي، ومكوّن من رقمين متماثلين):", "opts": ["١٣", "١٧", "١١", "٢٢"], "c": 2, "why": "١١ أولي وأصغر من ٢٠ ورقماه متماثلان.", "hint": "الرقمان المتماثلان يعنيان ١١ أو ٢٢."}, {"q": "لماذا العبارة «لا يمكن أن يكون الرقم ٣ آحادَ لأي من مضاعفات ٤» صحيحة؟", "opts": ["لأن ٣ أصغر من ٤", "لأن كل مضاعفات ٤ أعداد زوجية", "لأن ٤ + ٣ = ٧", "لأن مضاعفات ٤ تنتهي بصفر فقط"], "c": 1, "why": "جميع مضاعفات العدد ٤ زوجية، لذا آحادها دائمًا زوجي (٠، ٢، ٤، ٦، ٨).", "hint": "هل مضاعفات ٤ زوجية أم فردية؟"}, {"q": "من أنا؟ (عدد زوجي، مضاعف للعدد ٥، وأكبر من ٢٠ وأصغر من ٣٥):", "opts": ["٢٥", "٣٠", "٣٥", "٢٠"], "c": 1, "why": "العدد ٣٠ زوجي ومن مضاعفات ٥ ويقع بين ٢٠ و ٣٥.", "hint": "مضاعفات ٥ الزوجية آحادها ٠."}, {"q": "عدد أولي بين ٣٠ و ٤٠، مجموع رقميه ١٠. ما هو؟", "opts": ["٣١", "٣٧", "٣٩", "٢٩"], "c": 1, "why": "٣٧ أولي (لا يقبل القسمة إلا على ١ ونفسه) و ٣ + ٧ = ١٠.", "hint": "استبعد غير الأولية أولًا ثم احسب مجموع الرقمين."}, {"q": "في المتتالية: ٢٥ ، ٥٠ ، ٧٥ ، ١٠٠ ، ١٢٥ ، ... ما القاعدة؟", "opts": ["مضاعفات ٥٠", "مضاعفات ٢٥ (إضافة ٢٥)", "الأعداد الأولية", "إضافة ٥٠"], "c": 1, "why": "يزيد كل حد بمقدار ٢٥.", "hint": "اطرح كل حد من الذي يليه."}, {"q": "ما صحة العبارة: «إذا ضاعفت عددًا فرديًا يكون الناتج دائمًا عددًا زوجيًا»؟", "opts": ["صحيحة دائمًا؛ لأن فردي + فردي = زوجي", "خاطئة؛ لأن ٣ × ٢ = ٩", "خاطئة دائمًا", "صحيحة فقط للعدد ١"], "c": 0, "why": "مضاعفة أي عدد صحيح تعطي عددًا زوجيًا.", "hint": "الضعف يعني الضرب في ٢."}, {"q": "أي العبارات التالية صحيحة دائمًا؟", "opts": ["كل مضاعف للرقم ٥ آحاده ٥", "إذا ضاعفت عددًا فرديًا يكون الناتج زوجيًا", "نصف أي عدد زوجي عدد فردي", "عند قسمة عدد آحاده ٨ على ٢ يكون آحاد الناتج ٤"], "c": 1, "why": "مضاعفة أي عدد فردي تعني (فردي + فردي) والناتج دائمًا زوجي.", "hint": "افحص كل عبارة بمثال."}, {"q": "أكمل الحد التالي في متتالية الأعداد الأولية: ٢ ، ٣ ، ٥ ، ٧ ، ١١ ، ....", "opts": ["١٢", "١٣", "١٤", "١٥"], "c": 1, "why": "العدد الأولي التالي بعد ١١ هو ١٣.", "hint": "١٢ يقبل القسمة على ٢ و ٣."}, {"q": "من أنا؟ عدد أصغر من ٥٠، مضاعف للعدد ٥، مجموع رقميّ ٩، وأنا عدد فردي:", "opts": ["٣٥", "٤٥", "٤٠", "٢٧"], "c": 1, "why": "٤٥ < ٥٠، مضاعف ٥، و ٤ + ٥ = ٩، وفردي.", "hint": "مضاعفات ٥ الفردية آحادها ٥."}, {"q": "كم عددًا أوليًا يوجد أصغر من ٢٠؟", "opts": ["٧", "٨", "٩", "١٠"], "c": 1, "why": "الأعداد الأولية أصغر من ٢٠ هي: ٢، ٣، ٥، ٧، ١١، ١٣، ١٧، ١٩؛ أي ٨ أعداد.", "hint": "اكتبها كلها ثم عدّها."}];
-var Q=[],i=0,score=0;
+var Q=[],i=0,score=0,LB_t0=Date.now();
 var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
 function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
 function prepare(){
@@ -80,11 +91,65 @@ function finish(){
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
   el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;LB_t0=Date.now();show()});
+  if(window.LB)window.LB.finish(el('main').querySelector('.res'),score,Date.now()-LB_t0);
 }
 prepare();
 show();
 }
 
 const w = document.querySelector(".wrap"); if (w) initQuiz(w);
+
+/* leaderboard (FUNMATH) - plain JS, embedded in quiz/game pages */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME='grade6-special-numbers-q2';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return ar(m)+':'+ar(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-rank">ترتيبك: '+ar(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&me.grade===e.grade?' class="lb-me"':'')+'><td>'+ar(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+ar(e.grade)+'</td><td>'+ar(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed){
+    if(!API||!mount)return;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:GAME,score:score,timeMs:elapsed})})
+        .then(function(r){return r.json();}).then(function(res){
+          body.innerHTML=boardHtml(res.board,me,res.rank);
+        }).catch(function(){body.innerHTML='<div class="lb-note">تعذّر التسجيل، حاول لاحقًا</div>';});
+      });
+    }
+    fetch(API+'/api/board?game='+GAME).then(function(r){return r.json();}).then(function(data){
+      body.innerHTML=boardHtml(data.board,me);
+      showForm();
+    }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+  }
+  return {finish:finish};
+})();
+
 </script></body></html>
