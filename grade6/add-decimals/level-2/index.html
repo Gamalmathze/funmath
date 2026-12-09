@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبر نفسك: جمع الأعداد العشرية (١-٤) — المستوى الثاني | الصف السادس | إعداد الأستاذ/ جمال زيد</title>
+<style>html,body{margin:0}body{background:#FBF7EC;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;color:#20303A}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.2rem;text-align:center;color:#007A3D;margin:6px 0}
+.bar{height:10px;background:#E8D5B0;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#007A3D;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#5A6B60}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 1px 6px #0002;border-top:4px solid #007A3D}
+.q{font-size:1.15rem;line-height:1.9;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:1.1rem;padding:13px;border:2px solid #BFD8C4;background:#fff;border-radius:11px;cursor:pointer;min-height:48px;text-align:right}
+.opt:active{background:#EAF4EC}
+.opt.ok{background:#d7f3e1;border-color:#007A3D}
+.opt.bad{background:#fde0dd;border-color:#C8102E}
+.fb{display:none;margin-top:12px;padding:10px;border-radius:10px;line-height:1.8}
+.fb.ok{display:block;background:#e5f7ec}
+.fb.bad{display:block;background:#fdeceb}
+.btn{font:inherit;font-size:1.05rem;width:100%;padding:13px;margin-top:12px;border:0;border-radius:11px;background:#007A3D;color:#fff;cursor:pointer;min-height:48px}
+.res{text-align:center;padding:18px 6px}
+.res .big{font-size:2.2rem;font-weight:bold;color:#007A3D}
+.foot{text-align:center;font-size:.85rem;color:#5A6B60;margin-top:14px}
+.hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>اختبر نفسك: جمع الأعداد العشرية (١-٤) — المستوى الثاني</h1>
+<div class="meta"><span id="qn"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="main" class="card"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div>
+<script>
+
+
+function initQuiz(rootEl){
+var Q0=[
+ {
+  "q": "احسب: ٦٫٨ + ٣٫٧ = ؟",
+  "opts": [
+   "١٠٫٥",
+   "٩٫٥",
+   "١٠٫١٥",
+   "٩٫١٥"
+  ],
+  "c": 0,
+  "why": "٦٫٨ + ٣٫٧ = ١٠٫٥؛ ٨ + ٧ = ١٥ نحمل ١، و ٦ + ٣ + ١ = ١٠.",
+  "hint": "انتبه لحمل العدد مرتين."
+ },
+ {
+  "q": "احسب: ١٢٫٥ + ٧٫٧٥ = ؟",
+  "opts": [
+   "٢٠٫٢٥",
+   "١٩٫٢٥",
+   "٢٠٫٧٥",
+   "١٩٫٧٥"
+  ],
+  "c": 0,
+  "why": "١٢٫٥٠ + ٧٫٧٥ = ٢٠٫٢٥.",
+  "hint": "أكمل الصفر ثم اجمع."
+ },
+ {
+  "q": "احسب: ٤٫٧٥ + ٢٫٥ = ؟",
+  "opts": [
+   "٧٫٢٥",
+   "٤٫٩٧",
+   "٧٫٧٥",
+   "٦٫٢٥"
+  ],
+  "c": 0,
+  "why": "٤٫٧٥ + ٢٫٥٠ = ٧٫٢٥.",
+  "hint": "أكمل ٢٫٥ إلى منزلتين."
+ },
+ {
+  "q": "احسب: ٩٫٩٩ + ٠٫٠١ = ؟",
+  "opts": [
+   "١٠",
+   "٩٫١",
+   "٩٩٫١",
+   "١٠٫٩٩"
+  ],
+  "c": 0,
+  "why": "٩٫٩٩ + ٠٫٠١ = ١٠٫٠٠.",
+  "hint": "٩٩ + ١ = ١٠٠ في المنازل العشرية."
+ },
+ {
+  "q": "احسب: ١٥٫٢٥ + ٤٫٥ = ؟",
+  "opts": [
+   "١٩٫٧٥",
+   "١٥٫٧٠",
+   "٢٠٫٢٥",
+   "١٩٫٢٥"
+  ],
+  "c": 0,
+  "why": "١٥٫٢٥ + ٤٫٥٠ = ١٩٫٧٥.",
+  "hint": "أكمل الصفر."
+ },
+ {
+  "q": "قدّر الناتج أولًا: ٧٫٨ + ٥٫٢ ≈ ؟",
+  "opts": [
+   "١٣",
+   "١٢",
+   "١٤",
+   "١٥"
+  ],
+  "c": 0,
+  "why": "٧٫٨ ≈ ٨ و ٥٫٢ ≈ ٥؛ ٨ + ٥ = ١٣.",
+  "hint": "قرّب كل عدد لأقرب صحيح."
+ },
+ {
+  "q": "اشترت فاطمة ١٫٥ كيلو ليمون و ٢٫٧٥ كيلو زنجبيل. الوزن الكلي:",
+  "opts": [
+   "٤٫٢٥ كيلو",
+   "٤٫٧٥ كيلو",
+   "٣٫٢٥ كيلو",
+   "٤٫٢ كيلو"
+  ],
+  "c": 0,
+  "why": "١٫٥٠ + ٢٫٧٥ = ٤٫٢٥.",
+  "hint": "أكمل الصفر ثم اجمع."
+ },
+ {
+  "q": "احسب: ٨٫٦٥ + ١٫٣٥ = ؟",
+  "opts": [
+   "١٠",
+   "٩٫٩",
+   "١٠٫١",
+   "٩٫١٠"
+  ],
+  "c": 0,
+  "why": "٨٫٦٥ + ١٫٣٥ = ١٠٫٠٠.",
+  "hint": "٦٥ + ٣٥ = ١٠٠."
+ },
+ {
+  "q": "احسب: ٢٫٥ + ٣٫٧٥ + ١٫٢٥ = ؟",
+  "opts": [
+   "٧٫٥",
+   "٦٫٥",
+   "٧٫٢٥",
+   "٨٫٥"
+  ],
+  "c": 0,
+  "why": "٢٫٥٠ + ٣٫٧٥ + ١٫٢٥ = ٧٫٥٠.",
+  "hint": "اجمع ٣٫٧٥ + ١٫٢٥ أولًا."
+ },
+ {
+  "q": "الناتج الدقيق لـ ٦٫٤٨ + ٣٫٥٢ هو:",
+  "opts": [
+   "١٠",
+   "٩٫٩",
+   "١٠٫١",
+   "٩٫١٠٠"
+  ],
+  "c": 0,
+  "why": "٦٫٤٨ + ٣٫٥٢ = ١٠٫٠٠.",
+  "hint": "٤٨ + ٥٢ = ١٠٠."
+ },
+ {
+  "q": "احسب: ٠٫٧٥ + ٠٫٢٥ + ٢٫٥ = ؟",
+  "opts": [
+   "٣٫٥",
+   "٢٫٧٥",
+   "٣٫٢٥",
+   "٤٫٥"
+  ],
+  "c": 0,
+  "why": "٠٫٧٥ + ٠٫٢٥ = ١؛ ١ + ٢٫٥ = ٣٫٥.",
+  "hint": "اجمع العددين العشريين أولًا."
+ },
+ {
+  "q": "احسب: ١٣٫٠٥ + ٢٫٩٥ = ؟",
+  "opts": [
+   "١٦",
+   "١٥٫٩",
+   "١٦٫١",
+   "١٥٫١"
+  ],
+  "c": 0,
+  "why": "١٣٫٠٥ + ٢٫٩٥ = ١٦٫٠٠.",
+  "hint": "٠٥ + ٩٥ = ١٠٠ نحمل ١."
+ }
+];
+var Q=[],i=0,score=0,LB_t0=Date.now();
+var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function prepare(){
+  Q=shuf(Q0.slice()).map(function(q){
+    var ord=shuf(q.opts.map(function(_,k){return k;}));
+    var nq={};for(var key in q)nq[key]=q[key];
+    nq.opts=ord.map(function(k){return q.opts[k];});
+    nq.c=ord.indexOf(q.c);
+    return nq;
+  });
+}
+function el(id){return rootEl.querySelector('#'+id)}
+function show(){
+  if(i>=Q.length){finish();return}
+  var q=Q[i];
+  el('qn').textContent='السؤال '+arab(i+1)+' من '+arab(Q.length);
+  el('sc').textContent='النقاط: '+arab(score);
+  el('pb').style.width=((i)/Q.length*100)+'%';
+  var h='<div class="q">'+q.q+'</div><div class="opts">';
+  for(var k=0;k<q.opts.length;k++){h+='<button class="opt" type="button" data-k="'+k+'">'+q.opts[k]+'</button>'}
+  h+='</div>';
+  if(q.hint){h+='<button class="hintbtn" id="hintbtn" type="button">💡 تلميح</button><div class="hintbox" id="hintbox" style="display:none"></div>'}
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nextbtn" type="button" disabled>'+(i+1==Q.length?'النتيجة':'السؤال التالي')+'</button>';
+  el('main').innerHTML=h;
+  var answered=false;
+  var btns=el('main').querySelectorAll('.opt');
+  for(var k=0;k<btns.length;k++){(function(b){b.addEventListener('click',function(){
+    if(answered)return;answered=true;
+    var pick=Number(b.getAttribute('data-k'));
+    for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(Number(btns[j].getAttribute('data-k'))===q.c)btns[j].className='opt ok'}
+    var fb=el('fb');
+    if(pick===q.c){score++;b.className='opt ok';fb.className='fb ok';fb.innerHTML='إجابة صحيحة! '+q.why}
+    else{b.className='opt bad';fb.className='fb bad';fb.innerHTML='الإجابة الصحيحة: '+q.opts[q.c]+'. '+q.why}
+    el('sc').textContent='النقاط: '+arab(score);
+    el('pb').style.width=((i+1)/Q.length*100)+'%';
+    el('nextbtn').disabled=false;
+  })})(btns[k])}
+  var hb=el('hintbtn');
+  if(hb)hb.addEventListener('click',function(){var x=el('hintbox');x.style.display='block';x.innerHTML=q.hint;hb.disabled=true;});
+  el('nextbtn').addEventListener('click',function(){i++;show()});
+}
+function finish(){
+  el('qn').textContent='انتهى الاختبار';
+  el('pb').style.width='100%';
+  var pct=Math.round(score/Q.length*100);
+  var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
+  el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;LB_t0=Date.now();show()});
+  if(window.LB)window.LB.finish(el('main').querySelector('.res'),score,Date.now()-LB_t0);
+}
+prepare();
+show();
+}
+
+
+initQuiz(document.querySelector('.wrap'));
+</script>
+</body>
+</html>
