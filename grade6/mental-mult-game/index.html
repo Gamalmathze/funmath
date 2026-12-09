@@ -47,6 +47,17 @@
 .pow{direction:rtl;unicode-bidi:isolate}
 .pow .b{unicode-bidi:isolate}
 .pow sup{unicode-bidi:isolate;font-size:.65em}
+
+.lb{margin-top:14px;border-top:1px dashed #cfe3e0;padding-top:10px}
+.lb-title{font-weight:800;text-align:center;margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.lb-table td,.lb-table th{padding:6px 4px;text-align:center;border-bottom:1px solid #eef4f2}
+.lb-me{background:#fff8e1;font-weight:700}
+.lb-rank{text-align:center;font-weight:800;color:#0f766e;margin:6px 0}
+.lb-note{text-align:center;color:#577;padding:8px}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid #bcd5d1;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+.lb-btn{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px}
 </style></head>
 <body>
 <div id="game" dir="rtl" lang="ar">
@@ -420,6 +431,57 @@ function start(){
 }
 paintLives();
 document.getElementById('startBtn').addEventListener('click',start);
+/* leaderboard (FUNMATH) - plain JS, embedded in quiz/game pages */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME='grade6-mental-mult-game';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return ar(m)+':'+ar(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-rank">ترتيبك: '+ar(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&me.grade===e.grade?' class="lb-me"':'')+'><td>'+ar(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+ar(e.grade)+'</td><td>'+ar(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed){
+    if(!API||!mount)return;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:GAME,score:score,timeMs:elapsed})})
+        .then(function(r){return r.json();}).then(function(res){
+          body.innerHTML=boardHtml(res.board,me,res.rank);
+        }).catch(function(){body.innerHTML='<div class="lb-note">تعذّر التسجيل، حاول لاحقًا</div>';});
+      });
+    }
+    fetch(API+'/api/board?game='+GAME).then(function(r){return r.json();}).then(function(data){
+      body.innerHTML=boardHtml(data.board,me);
+      showForm();
+    }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+  }
+  return {finish:finish};
+})();
 
 }
 
