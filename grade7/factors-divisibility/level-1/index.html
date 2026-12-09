@@ -22,7 +22,18 @@ h1{font-size:1.2rem;text-align:center;color:#0b6b57;margin:6px 0}
 .res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
 .foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
 .hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
-.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style></head><body>
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}.lb{margin-top:14px;border-top:1px dashed #cfe3e0;padding-top:10px}
+.lb-title{font-weight:800;text-align:center;margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.lb-table td,.lb-table th{padding:6px 4px;text-align:center;border-bottom:1px solid #eef4f2}
+.lb-me{background:#fff8e1;font-weight:700}
+.lb-rank{text-align:center;font-weight:800;color:#0f766e;margin:6px 0}
+.lb-note{text-align:center;color:#577;padding:8px}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid #bcd5d1;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+.lb-btn{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px}
+
+</style></head><body>
 <div class="wrap">
 <h1>اختبر نفسك: العوامل وقابلية القسمة — المستوى الأول</h1>
 <div class="meta"><span id="qn"></span><span id="sc"></span></div>
@@ -34,7 +45,7 @@ h1{font-size:1.2rem;text-align:center;color:#0b6b57;margin:6px 0}
 
 function initQuiz(rootEl){
 var Q0=[{"q": "العامل هو عدد صحيح:", "opts": ["يقسم عددًا آخر دون باقٍ", "أكبر من العدد دائمًا", "فردي فقط", "يقسم على ١٠ فقط"], "c": 0, "why": "العامل عدد صحيح يقسم عددًا آخر دون باقٍ.", "hint": "تذكر تعريف العامل من الملخص."}, {"q": "عوامل العدد ٨ هي:", "opts": ["٢، ٤ فقط", "١، ٢، ٤، ٨", "١، ٨ فقط", "٨، ١٦، ٢٤"], "c": 1, "why": "٨ = ١ × ٨ = ٢ × ٤، فالعوامل ١، ٢، ٤، ٨.", "hint": "اكتب أزواج الضرب التي ناتجها ٨."}, {"q": "عوامل العدد ٩ هي:", "opts": ["١، ٩", "٣، ٩", "١، ٣، ٩", "١، ٣، ٦، ٩"], "c": 2, "why": "٩ = ١ × ٩ = ٣ × ٣، وعند تكرار العامل يُكتب مرة واحدة: ١، ٣، ٩.", "hint": "تذكر: العامل المكرر يُكتب مرة واحدة."}, {"q": "يقبل العدد القسمة على ٢ إذا كان رقم آحاده:", "opts": ["فرديًا", "زوجيًا", "صفرًا فقط", "٥"], "c": 1, "why": "يقبل القسمة على ٢ إذا كان آحاده زوجيًا (٠، ٢، ٤، ٦، ٨).", "hint": "تذكر اختبار القسمة على ٢."}, {"q": "يقبل العدد القسمة على ٥ إذا كان رقم آحاده:", "opts": ["٠ أو ٥", "٠ فقط", "٥ فقط", "زوجيًا"], "c": 0, "why": "يقبل القسمة على ٥ إذا كان آحاده ٠ أو ٥.", "hint": "تذكر اختبار القسمة على ٥."}, {"q": "يقبل العدد القسمة على ١٠ إذا كان رقم آحاده:", "opts": ["٠", "٥", "٠ أو ٥", "زوجيًا"], "c": 0, "why": "يقبل القسمة على ١٠ إذا كان آحاده ٠.", "hint": "تذكر اختبار القسمة على ١٠."}, {"q": "عوامل العدد ١٢ هي:", "opts": ["١، ٢، ٣، ٤، ٦، ١٢", "٢، ٣، ٤، ٦", "١، ١٢", "١، ٢، ٣، ٤، ٥، ٦"], "c": 0, "why": "١٢ = ١ × ١٢ = ٢ × ٦ = ٣ × ٤.", "hint": "اكتب أزواج الضرب بالترتيب."}, {"q": "عوامل العدد ١٦ هي:", "opts": ["١، ٢، ٤، ٨، ١٦", "١، ١٦", "٢، ٤، ٨", "١، ٢، ٤، ٦، ٨، ١٦"], "c": 0, "why": "١٦ = ١ × ١٦ = ٢ × ٨ = ٤ × ٤، والعامل المكرر يُكتب مرة: ١، ٢، ٤، ٨، ١٦.", "hint": "اكتب أزواج الضرب التي ناتجها ١٦."}, {"q": "هل ٦٥٧٧٤ يقبل القسمة على ٢؟", "opts": ["نعم؛ آحاده ٤ زوجي", "لا", "نعم؛ لأنه كبير", "لا؛ آحاده ٤"], "c": 0, "why": "رقم الآحاد ٤ عدد زوجي، فيقبل القسمة على ٢.", "hint": "انظر إلى رقم الآحاد."}, {"q": "عوامل العدد ٢٥ هي:", "opts": ["١، ٥، ٢٥", "٥، ٢٥", "١، ٢٥", "١، ٥، ١٠، ٢٥"], "c": 0, "why": "٢٥ = ١ × ٢٥ = ٥ × ٥، والعامل المكرر يُكتب مرة: ١، ٥، ٢٥.", "hint": "اكتب أزواج الضرب التي ناتجها ٢٥."}, {"q": "أي عدد مما يلي يقبل القسمة على ٥؟", "opts": ["٤٢١", "٢٢٢", "٥٩٤", "١٢٣٤٥"], "c": 3, "why": "١٢٣٤٥ آحاده ٥، فيقبل القسمة على ٥.", "hint": "ابحث عن آحاد ٠ أو ٥."}, {"q": "العدد ١ وعامل العدد نفسه:", "opts": ["عاملان لكل عدد دائمًا", "عاملان للأعداد الزوجية فقط", "ليسا عاملين", "عاملان للأعداد الكبيرة فقط"], "c": 0, "why": "١ والعدد نفسه عاملان للعدد دائمًا؛ نبدأ بهما عند كتابة العوامل.", "hint": "تذكر الخطأ المتوقع في الملخص."}];
-var Q=[],i=0,score=0;
+var Q=[],i=0,score=0,LB_t0=Date.now();
 var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
 function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
 function prepare(){
@@ -82,7 +93,8 @@ function finish(){
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
   el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;LB_t0=Date.now();show()});
+  if(window.LB)window.LB.finish(el('main').querySelector('.res'),score,Date.now()-LB_t0);
 }
 prepare();
 show();
@@ -90,4 +102,57 @@ show();
 
 if(typeof document!=="undefined"){var w=document.querySelector(".wrap");if(w)initQuiz(w)}
 if(typeof window!=="undefined")window.initQuiz=initQuiz;
+
+/* leaderboard (FUNMATH) - plain JS, embedded in quiz/game pages */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME='grade7-factors-divisibility-q1';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return ar(m)+':'+ar(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-rank">ترتيبك: '+ar(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&me.grade===e.grade?' class="lb-me"':'')+'><td>'+ar(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+ar(e.grade)+'</td><td>'+ar(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed){
+    if(!API||!mount)return;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:GAME,score:score,timeMs:elapsed})})
+        .then(function(r){return r.json();}).then(function(res){
+          body.innerHTML=boardHtml(res.board,me,res.rank);
+        }).catch(function(){body.innerHTML='<div class="lb-note">تعذّر التسجيل، حاول لاحقًا</div>';});
+      });
+    }
+    fetch(API+'/api/board?game='+GAME).then(function(r){return r.json();}).then(function(data){
+      body.innerHTML=boardHtml(data.board,me);
+      showForm();
+    }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+  }
+  return {finish:finish};
+})();
+
 </script></body></html>
