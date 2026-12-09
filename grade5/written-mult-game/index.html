@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🧺 سوق الحصاد — طرق الضرب الكتابية</title><style>html, body, #root { margin: 0; min-height: 100%; }
+
+  :root{
+    --oman-red:#C8102E; --oman-green:#007A3D; --oman-white:#FFFFFF;
+    --sea:#1B6E8C; --sea-deep:#0F4A63; --sand:#E8D5B0; --sky:#BFE3F0; --ink:#20303A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; overflow:hidden; font-family:'Segoe UI',Tahoma,Arial,sans-serif; background:var(--sky); color:var(--ink);}
+  #game{position:fixed; inset:0;}
+  canvas{display:block; width:100%; height:100%;}
+  .hud{position:absolute; top:0; right:0; left:0; display:flex; justify-content:space-between; align-items:center; padding:8px 10px; pointer-events:none;}
+  .hud>*{pointer-events:auto;}
+  .pill{background:rgba(255,255,255,.92); border:2px solid var(--oman-green); border-radius:999px; padding:6px 14px; font-weight:700; font-size:15px; box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  #muteBtn{background:rgba(255,255,255,.92); border:2px solid var(--oman-red); border-radius:999px; width:44px; height:44px; font-size:20px; cursor:pointer;}
+  #route{display:flex; gap:6px; align-items:center; background:rgba(255,255,255,.9); border-radius:999px; padding:6px 12px; border:2px solid var(--sea);}
+  .stop{width:12px; height:12px; border-radius:50%; background:#cfd8dc; border:2px solid #fff;}
+  .stop.done{background:var(--oman-green);}
+  .stop.now{background:var(--oman-red); transform:scale(1.3);}
+  .stop-label{font-size:12px; font-weight:700; margin-inline-start:4px;}
+  #panel{position:absolute; right:0; left:0; bottom:0; background:rgba(255,255,255,.97); border-top:4px solid var(--oman-red); border-radius:18px 18px 0 0; padding:14px 16px 18px; box-shadow:0 -4px 18px rgba(0,0,0,.2); transition:transform .3s;}
+  #panel.hidden{transform:translateY(110%);}
+  #qText{font-size:19px; font-weight:700; margin-bottom:12px; line-height:1.6;}
+  #qText .seq{font-size:22px; color:var(--sea-deep); letter-spacing:2px;}
+  .choices{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .choice{border:3px solid var(--sea); background:#fff; border-radius:14px; padding:14px 8px; font-size:22px; font-weight:800; color:var(--sea-deep); cursor:pointer;}
+  .choice:active{transform:scale(.97);}
+  .choice.correct{border-color:var(--oman-green); background:var(--oman-green); color:#fff;}
+  .choice.wrong{border-color:var(--oman-red); background:var(--oman-red); color:#fff;}
+  #feedback{margin-top:10px; font-size:15px; font-weight:600; min-height:22px; text-align:center;}
+  #feedback.good{color:var(--oman-green);} #feedback.bad{color:var(--oman-red);}
+  #overlay{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; background:rgba(15,74,99,.55); backdrop-filter:blur(2px); text-align:center; padding:20px;}
+  #overlay.hidden{display:none;}
+  .card{background:#fff; border-radius:20px; border:4px solid var(--oman-green); max-width:420px; width:92%; padding:22px 20px; box-shadow:0 10px 30px rgba(0,0,0,.3);}
+  .card h1{font-size:24px; color:var(--oman-red); margin-bottom:8px;}
+  .card p{font-size:16px; line-height:1.8; margin-bottom:14px;}
+  .bigBtn{background:var(--oman-green); color:#fff; border:none; border-radius:999px; padding:14px 34px; font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 #015c2e;}
+  .bigBtn:active{transform:translateY(2px); box-shadow:0 2px 0 #015c2e;}
+  .flagbar{display:flex; height:8px; border-radius:6px; overflow:hidden; margin:12px 0 4px;}
+  .flagbar span{flex:1;}
+  .flagbar .r{background:var(--oman-red);} .flagbar .w{background:#eee;} .flagbar .g{background:var(--oman-green);}
+  footer{position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:11px; color:rgba(255,255,255,.85); pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,.4);}
+  #scorePop{position:absolute; font-size:26px; font-weight:900; color:var(--oman-green); opacity:0; pointer-events:none; text-shadow:0 2px 4px rgba(0,0,0,.3);}
+  @media (max-width:380px){ #qText{font-size:17px;} .choice{font-size:19px; padding:12px 6px;} }
+
+/* LTR-isolated exponent: base right, exponent upper-left */
+.pow{direction:rtl;unicode-bidi:isolate}
+.pow .b{unicode-bidi:isolate}
+.pow sup{unicode-bidi:isolate;font-size:.65em}
+</style></head>
+<body>
+<div id="game" dir="rtl" lang="ar">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div id="route"></div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <div class="pill" id="livesPill"></div>
+      <div class="pill" id="scorePill">النقاط: ٠</div>
+      <button id="muteBtn" title="الصوت">🔊</button>
+    </div>
+  </div>
+  <div id="panel" class="hidden">
+    <div id="qText"></div>
+    <div class="choices" id="choices"></div>
+    <div id="feedback"></div>
+  </div>
+  <div id="overlay">
+    <div class="card">
+      <h1>🧺 سوق الحصاد — طرق الضرب الكتابية</h1>
+      <div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>
+      <p>موسم الحصاد في السوق العماني!<br>كل إجابة صحيحة في درس <b>طرق الضرب الكتابية (٣-٢)</b> تملأ سلتك بالمزيد من التمر.</p>
+      <button class="bigBtn" id="startBtn">ابدأ اللعب</button>
+    </div>
+  </div>
+  <div id="scorePop">+١٠</div>
+  <footer>إعداد الأستاذ جمال زيد</footer>
+</div>
+<script>
+function startGame(){
+"use strict";
+var cv=document.getElementById('cv'), ctx=cv && cv.getContext ? cv.getContext('2d') : null;
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);resize();
+var cv=document.getElementById('cv'), ctx=cv && cv.getContext ? cv.getContext('2d') : null;
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);resize();
+
+var AD='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).replace(/[0-9]/g,function(c){return AD[+c];});}
+
+/* ---------------- الصوت ---------------- */
+var AC=null, muted=false; try{ muted=localStorage.getItem('dhowMute')==='1'; }catch(e){}
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function tone(f,t0,dur,type,vol){
+  if(muted)return; var a=ac(); if(!a)return;
+  var o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,a.currentTime+t0);
+  g.gain.linearRampToValueAtTime(vol||0.18,a.currentTime+t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(a.currentTime+t0); o.stop(a.currentTime+t0+dur+0.05);
+}
+function sndGood(){tone(523,0,.14,'sine');tone(659,.09,.14,'sine');tone(784,.18,.22,'sine');}
+function sndBad(){tone(180,0,.28,'sawtooth',.12);tone(140,.05,.3,'sawtooth',.1);}
+function sndCheck(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.1,.16,'triangle');});}
+function sndWin(){[523,659,784,659,784,1047,1319].forEach(function(f,i){tone(f,i*.12,.22,'triangle');});}
+var muteBtn=document.getElementById('muteBtn');
+function paintMute(){muteBtn.textContent=muted?'🔇':'🔊';}
+paintMute();
+muteBtn.addEventListener('click',function(){muted=!muted;try{localStorage.setItem('dhowMute',muted?'1':'0');}catch(e){}paintMute();if(!muted)ac();});
+
+var QUESTIONS=[
+ {
+  "q": "احسب: ٢٣ × ٤ = ؟",
+  "seq": "",
+  "opts": [
+   "٩٢",
+   "٨٦",
+   "٢٧",
+   "٨٢"
+  ],
+  "a": 0,
+  "why": "٨٠ + ١٢ = ٩٢."
+ },
+ {
+  "q": "احسب: ١٤ × ٣ = ؟",
+  "seq": "",
+  "opts": [
+   "٤٢",
+   "١٧",
+   "٣٢",
+   "٥٢"
+  ],
+  "a": 0,
+  "why": "٣٠ + ١٢ = ٤٢."
+ },
+ {
+  "q": "احسب: ٣٥ × ٦ = ؟",
+  "seq": "",
+  "opts": [
+   "٢١٠",
+   "١٨٠",
+   "٢١٦",
+   "١٩٥"
+  ],
+  "a": 0,
+  "why": "١٨٠ + ٣٠ = ٢١٠."
+ },
+ {
+  "q": "احسب: ٢٦ × ٥ = ؟",
+  "seq": "",
+  "opts": [
+   "١٣٠",
+   "١٠٥",
+   "١٢٥",
+   "١٣٥"
+  ],
+  "a": 0,
+  "why": "١٠٠ + ٣٠ = ١٣٠."
+ },
+ {
+  "q": "بالتوزيع: ٢٣ × ٤ = (٢٠ × ٤) + ⬜",
+  "seq": "",
+  "opts": [
+   "٣ × ٤ = ١٢",
+   "٢ × ٤ = ٨",
+   "٢٣ × ١",
+   "٤ × ٤"
+  ],
+  "a": 0,
+  "why": "٢٣ = ٢٠ + ٣."
+ },
+ {
+  "q": "احسب: ٢٣ × ١٤ = ؟",
+  "seq": "",
+  "opts": [
+   "٣٢٢",
+   "٢٩٢",
+   "٩٢",
+   "٣٦٢"
+  ],
+  "a": 0,
+  "why": "٢٣٠ + ٩٢ = ٣٢٢."
+ },
+ {
+  "q": "احسب: ٢٤ × ١٢ = ؟",
+  "seq": "",
+  "opts": [
+   "٢٨٨",
+   "٢٤٨",
+   "٢٦٨",
+   "٣٠٨"
+  ],
+  "a": 0,
+  "why": "٢٤٠ + ٤٨ = ٢٨٨."
+ },
+ {
+  "q": "قدّر: ٢٨ × ٦ ≈ ؟",
+  "seq": "",
+  "opts": [
+   "١٨٠",
+   "١٢٠",
+   "٢٤٠",
+   "١٦٠"
+  ],
+  "a": 0,
+  "why": "٣٠ × ٦ = ١٨٠."
+ },
+ {
+  "q": "احسب: ١٥ × ١٥ = ؟",
+  "seq": "",
+  "opts": [
+   "٢٢٥",
+   "٢٠٠",
+   "٢٥٠",
+   "١٥٠"
+  ],
+  "a": 0,
+  "why": "١٥٠ + ٧٥ = ٢٢٥."
+ },
+ {
+  "q": "احسب: ١٢٥ × ٤ = ؟",
+  "seq": "",
+  "opts": [
+   "٥٠٠",
+   "٤٠٠",
+   "٤٥٠",
+   "٦٠٠"
+  ],
+  "a": 0,
+  "why": "٤٠٠ + ٨٠ + ٢٠ = ٥٠٠."
+ },
+ {
+  "q": "بائع باع ١٦ كيسًا في كل كيس ١٢ كيلو تمر. المجموع:",
+  "seq": "",
+  "opts": [
+   "١٩٢ كيلو",
+   "١٨٢ كيلو",
+   "٢٨ كيلو",
+   "١٢٢ كيلو"
+  ],
+  "a": 0,
+  "why": "١٦٠ + ٣٢ = ١٩٢."
+ },
+ {
+  "q": "احسب: ٤٥ × ٢٢ = ؟",
+  "seq": "",
+  "opts": [
+   "٩٩٠",
+   "٨٩٠",
+   "٩٠٠",
+   "١٠٩٠"
+  ],
+  "a": 0,
+  "why": "٩٠٠ + ٩٠ = ٩٩٠."
+ }
+];
+var STOPS=[
+ "النخلة",
+ "طريق السوق",
+ "الدكان",
+ "السلة الممتلئة"
+];
+/* ---------------- حالة اللعبة ---------------- */
+var lives=3, livesPill=null;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function prepare(){
+  QUESTIONS=shuf(QUESTIONS.slice()).map(function(q){
+    var ord=shuf(q.opts.map(function(_,k){return k;}));
+    var nq={};for(var key in q)nq[key]=q[key];
+    nq.opts=ord.map(function(k){return q.opts[k];});
+    nq.a=ord.indexOf(q.a);
+    return nq;
+  });
+}
+function paintLives(){ if(!livesPill)livesPill=document.getElementById('livesPill'); if(livesPill)livesPill.textContent='المحاولات: '+'❤️'.repeat(lives)+'🤍'.repeat(3-lives); }
+var state='menu', qi=0, score=0, streak=0, LB_t0=0;
+var speed=0, targetSpeed=0, dist=0, gust=0, shake=0;
+var panel=document.getElementById('panel'), qText=document.getElementById('qText'),
+    choicesEl=document.getElementById('choices'), fb=document.getElementById('feedback'),
+    overlay=document.getElementById('overlay'), scorePill=document.getElementById('scorePill'),
+    routeEl=document.getElementById('route'), pop=document.getElementById('scorePop');
+var TOTAL=QUESTIONS.length, PER_STOP=TOTAL/(STOPS.length-1);
+
+function buildRoute(){
+  routeEl.innerHTML='';
+  for(var i=0;i<STOPS.length;i++){
+    var d=document.createElement('div'); d.className='stop'; d.id='stop'+i;
+    routeEl.appendChild(d);
+    if(i<STOPS.length-1){var line=document.createElement('div');line.style.cssText='width:10px;height:2px;background:#b0bec5;';routeEl.appendChild(line);}
+  }
+  var lbl=document.createElement('span');lbl.className='stop-label';lbl.id='stopLabel';lbl.textContent=STOPS[0];routeEl.appendChild(lbl);
+}
+buildRoute();
+function paintRoute(){
+  var passed=Math.min(STOPS.length-1,Math.floor(qi/PER_STOP));
+  for(var i=0;i<STOPS.length;i++){
+    var el=document.getElementById('stop'+i);
+    el.className='stop'+(i<passed?' done':(i===passed?' now':''));
+  }
+  document.getElementById('stopLabel').textContent=STOPS[Math.min(passed,STOPS.length-1)];
+}
+
+
+var WIN={
+ "full": "🏆 امتلأت السلة بالتمر!",
+ "part": "🧺 انتهى يوم الحصاد",
+ "fullSub": "بعت كل المحصول! أتقنت طرق الضرب الكتابية.",
+ "partSub": "راجع الدرس وحاول من جديد، أنت تقدر! 💪",
+ "praise": "أحسنت! دفعة جديدة في السلة 🧺 "
+};
+var t=0,fish=[];
+for(var i=0;i<5;i++)fish.push({x:Math.random(),y:.3+Math.random()*.4,s:.5+Math.random()*.8,v:.0002+Math.random()*.0003});
+function render(){
+ t+=0.016;
+ var g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'#FDEBC8');g.addColorStop(.6,'#E8B45A');g.addColorStop(1,'#B5782E');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#FFDF80';ctx.beginPath();ctx.arc(W*.5,H*.16,36,0,7);ctx.fill();
+ ctx.fillStyle='#A0522D';
+ for(var st=0;st<3;st++){var sx=W*(0.18+st*0.32),sy=H*.42;
+  ctx.fillRect(sx-52,sy,104,10);ctx.fillRect(sx-46,sy+10,8,40);ctx.fillRect(sx+38,sy+10,8,40);
+  ctx.fillStyle='#C8102E';ctx.beginPath();ctx.moveTo(sx-58,sy);ctx.lineTo(sx+58,sy);ctx.lineTo(sx+44,sy-24);ctx.lineTo(sx-44,sy-24);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#A0522D';}
+ var groundY=H*.82;
+ ctx.fillStyle='#8B5A2B';ctx.fillRect(0,groundY,W,H-groundY);
+ var prog=Math.min(1,qi/TOTAL),wob=shake>0?Math.sin(t*30)*4:0;if(shake>0)shake--;
+ dist+=speed*0.012;
+ var bx=W*.5+wob,by=groundY-10;
+ ctx.save();ctx.translate(bx,by);
+ ctx.fillStyle='#B5782E';ctx.beginPath();ctx.moveTo(-40,0);ctx.lineTo(40,0);ctx.lineTo(28,-34);ctx.lineTo(-28,-34);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#7A4A1B';ctx.lineWidth=3;
+ for(var wb=0;wb<4;wb++){ctx.beginPath();ctx.moveTo(-36+wb*24,-4);ctx.lineTo(-26+wb*17,-30);ctx.stroke();}
+ var goods=Math.floor(prog*6);
+ for(var gd=0;gd<goods;gd++){var gx=-26+gd*11,gy=-36-Math.floor(gd/3)*10;
+  ctx.fillStyle=gd%2?'#007A3D':'#C8102E';ctx.beginPath();ctx.arc(gx,gy,7,0,7);ctx.fill();}
+ ctx.restore();
+ speed+=(targetSpeed-speed)*0.03;
+ requestAnimationFrame(render);
+}
+render();
+
+/* ---------------- منطق اللعبة ---------------- */
+function showQ(){
+  var Q=QUESTIONS[qi];
+  qText.innerHTML='س'+ar(qi+1)+': '+Q.q+(Q.seq?' <span class="seq">'+Q.seq+'</span>':'');
+  choicesEl.innerHTML='';
+  fb.textContent='';fb.className='';
+  Q.opts.forEach(function(op,i){
+    var b=document.createElement('button');b.className='choice';b.innerHTML=op;
+    b.addEventListener('click',function(){answer(i,b);});
+    choicesEl.appendChild(b);
+  });
+  panel.classList.remove('hidden');
+  targetSpeed=0.6;
+}
+function answer(i,btn){
+  var Q=QUESTIONS[qi];
+  var btns=choicesEl.querySelectorAll('.choice');
+  for(var k=0;k<btns.length;k++)btns[k].style.pointerEvents='none';
+  if(i===Q.a){
+    btn.classList.add('correct');
+    streak++; score+=10+(streak>=3?5:0);
+    sndGood(); gust=1.4; targetSpeed=3.2;
+    fb.innerHTML=(WIN.praise||'أحسنت! ')+Q.why; fb.className='good';
+    scorePill.textContent='النقاط: '+ar(score);
+    pop.style.opacity='1';pop.style.right=(W*.5-20)+'px';pop.style.top=(H*.45)+'px';
+    pop.style.transition='none';pop.style.transform='translateY(0)';
+    requestAnimationFrame(function(){pop.style.transition='all 1s';pop.style.opacity='0';pop.style.transform='translateY(-50px)';});
+  }else{
+    btn.classList.add('wrong');
+    btns[Q.a].classList.add('correct');
+    streak=0; sndBad(); shake=30; targetSpeed=0.3;
+    fb.innerHTML='الإجابة الصحيحة: '+Q.opts[Q.a]+' — '+Q.why; fb.className='bad';
+  }
+  if(i!==Q.a){lives--;paintLives();if(lives>0){fb.innerHTML+=(lives===2?' — تبقى محاولتان':' — تبقى محاولة واحدة');}}
+  setTimeout(function(){ if(i!==Q.a&&lives<=0){gameOver();}else{next();} }, i===Q.a?1500:2600);
+}
+function next(){
+  qi++; paintRoute();
+  if(qi%PER_STOP===0 && qi<TOTAL){sndCheck();}
+  if(qi>=TOTAL){finish();return;}
+  showQ();
+}
+function gameOver(){
+  panel.classList.add('hidden');
+  targetSpeed=0;
+  sndBad();
+  overlay.innerHTML='<div class="card"><h1>انتهت المحاولات 💔</h1>'+
+    '<div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>'+
+    '<p>رصيدك: <b>'+ar(score)+'</b> نقطة<br>راجع الدرس وحاول مرة أخرى، أنت تقدر! 💪</p>'+
+    '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
+  overlay.classList.remove('hidden');
+  document.getElementById('againBtn').addEventListener('click',start);
+  if(window.LB)window.LB.finish(overlay.querySelector('.card'),score,Date.now()-LB_t0);
+}
+function finish(){
+  panel.classList.add('hidden');
+  targetSpeed=0;
+  sndWin();
+  var full=score>=TOTAL*10-10;
+  overlay.innerHTML='<div class="card"><h1>'+(full?WIN.full:WIN.part)+'</h1>'+
+    '<div class="flagbar"><span class="r"></span><span class="w"></span><span class="g"></span></div>'+
+    '<p>رصيدك: <b>'+ar(score)+'</b> نقطة من '+ar(TOTAL*10+20)+'<br>'+
+    (full?WIN.fullSub:WIN.partSub)+'</p>'+
+    '<button class="bigBtn" id="againBtn">العب من جديد</button></div>';
+  overlay.classList.remove('hidden');
+  document.getElementById('againBtn').addEventListener('click',start);
+  if(window.LB)window.LB.finish(overlay.querySelector('.card'),score,Date.now()-LB_t0);
+}
+function start(){
+  qi=0;score=0;streak=0;lives=3;prepare();paintLives();dist=0;gust=0;LB_t0=Date.now();
+  scorePill.textContent='النقاط: ٠';
+  overlay.classList.add('hidden');
+  paintRoute(); ac(); showQ();
+}
+paintLives();
+document.getElementById('startBtn').addEventListener('click',start);
+
+}
+
+startGame();
+</script></body></html>
