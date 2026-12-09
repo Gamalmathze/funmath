@@ -22,7 +22,18 @@ h1{font-size:1.2rem;text-align:center;color:#0b6b57;margin:6px 0}
 .res .big{font-size:2.2rem;font-weight:bold;color:#0b6b57}
 .foot{text-align:center;font-size:.85rem;color:#567;margin-top:14px}
 .hintbtn{font:inherit;font-size:.95rem;padding:9px 14px;margin-top:10px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer;min-height:44px}
-.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}</style></head><body>
+.hintbox{margin-top:8px;padding:10px;border-radius:10px;background:#fff8e1;border:1px solid #e5cf8a;line-height:1.7}.lb{margin-top:14px;border-top:1px dashed #cfe3e0;padding-top:10px}
+.lb-title{font-weight:800;text-align:center;margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.lb-table td,.lb-table th{padding:6px 4px;text-align:center;border-bottom:1px solid #eef4f2}
+.lb-me{background:#fff8e1;font-weight:700}
+.lb-rank{text-align:center;font-weight:800;color:#0f766e;margin:6px 0}
+.lb-note{text-align:center;color:#577;padding:8px}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid #bcd5d1;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+.lb-btn{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px}
+
+</style></head><body>
 <div class="wrap">
 <h1>اختبر نفسك: العوامل وقابلية القسمة — المستوى الثالث (استدلال)</h1>
 <div class="meta"><span id="qn"></span><span id="sc"></span></div>
@@ -34,7 +45,7 @@ h1{font-size:1.2rem;text-align:center;color:#0b6b57;margin:6px 0}
 
 function initQuiz(rootEl){
 var Q0=[{"q": "العوامل المشتركة للعددين ٢٤ و٣٦ هي:", "opts": ["١، ٢، ٣", "١، ٢، ٣، ٤، ٦، ١٢", "٢، ٤، ٦", "١٢ فقط"], "c": 1, "why": "عوامل ٢٤: ١، ٢، ٣، ٤، ٦، ٨، ١٢، ٢٤ وعوامل ٣٦: ١، ٢، ٣، ٤، ٦، ٩، ١٢، ١٨، ٣٦؛ المشتركة ١، ٢، ٣، ٤، ٦، ١٢."}, {"q": "العامل المشترك الأكبر (ع.م.أك) للعددين ٢٤ و٣٦ هو:", "opts": ["٦", "٤", "١٢", "٢٤"], "c": 2, "why": "أكبر العوامل المشتركة ١، ٢، ٣، ٤، ٦، ١٢ هو ١٢."}, {"q": "ع.م.أك للعددين ١٨ و٣٠ هو:", "opts": ["٣", "٦", "٩", "١٨"], "c": 1, "why": "عوامل ١٨: ١، ٢، ٣، ٦، ٩، ١٨ وعوامل ٣٠: ١، ٢، ٣، ٥، ٦، ١٠، ١٥، ٣٠؛ أكبر مشترك ٦."}, {"q": "ع.م.أك للعددين ٢٠ و٣٠ هو:", "opts": ["٥", "١٠", "٢٠", "٦٠"], "c": 1, "why": "العوامل المشتركة: ١، ٢، ٥، ١٠؛ والأكبر ١٠."}, {"q": "عدد زوجي مكوّن من رقم واحد له ٣ عوامل. ما العدد؟", "opts": ["٦", "٤", "٨", "٢"], "c": 1, "why": "عوامل ٤: ١، ٢، ٤ أي ثلاثة عوامل، وهو زوجي من رقم واحد."}, {"q": "العدد الذي مجموع عوامله ١٤ هو:", "opts": ["١١", "١٣", "١٢", "١٤"], "c": 1, "why": "عوامل ١٣: ١ و١٣ ومجموعهما ١٤. (عوامل ١١ مجموعها ١٢، وعوامل ١٢ مجموعها ٢٨، وعوامل ١٤ مجموعها ٢٤.)"}, {"q": "أي عدد مما يلي يقبل القسمة على ٣ و٥ معًا؟", "opts": ["٣٥١", "٥٣١", "١٣٠", "٣١٥"], "c": 3, "why": "٣١٥ آحاده ٥ فيقبل على ٥، ومجموع أرقامه ٣ + ١ + ٥ = ٩ يقبل على ٣."}, {"q": "هل ٢١٦٢٤ يقبل القسمة على ٨؟", "opts": ["نعم؛ ٦٢٤ ÷ ٨ = ٧٨", "لا", "نعم؛ آحاده ٤", "لا؛ مجموع أرقامه فردي"], "c": 0, "why": "نختبر العدد المكوّن من المئات والعشرات والآحاد: ٦٢٤ ÷ ٨ = ٧٨ دون باقٍ."}, {"q": "كتب طالب عوامل ٣٦ هكذا: ٢، ٣، ٤، ٦، ٩، ١٢، ١٨. ماذا نسي؟", "opts": ["٨", "١ و٣٦", "٥", "٧"], "c": 1, "why": "١ والعدد نفسه عاملان للعدد دائمًا؛ القائمة الصحيحة تبدأ ١، ٢، ٣، ٤، ٦، ٩، ١٢، ١٨، ٣٦."}, {"q": "عدد بين ٤٠ و٦٠ يقبل القسمة على ٢ و٣ و٩، وآحاده ليس ٠ ولا ٥. ما العدد؟", "opts": ["٤٨", "٥٤", "٥٦", "٤٥"], "c": 1, "why": "٥٤ زوجي (على ٢)، مجموع أرقامه ٩ (على ٣ و٩)، بين ٤٠ و٦٠، وآحاده ٤."}, {"q": "هل ٤٥٣٦ يقبل القسمة على ٤ وعلى ٩؟", "opts": ["على ٤ فقط", "على ٩ فقط", "على كليهما", "لا هذا ولا ذاك"], "c": 2, "why": "٣٦ ÷ ٤ = ٩ فيقبل على ٤، ومجموع الأرقام ٤ + ٥ + ٣ + ٦ = ١٨ يقبل على ٩."}, {"q": "هل ٤٣٧٤ يقبل القسمة على ٢ و٣ و٤ و٩؟", "opts": ["على ٢ فقط", "على ٢ و٣ و٩، ولا يقبل على ٤", "على ٢ و٤ فقط", "على الكل"], "c": 1, "why": "آحاده ٤ زوجي فيقبل على ٢؛ مجموع أرقامه ٤ + ٣ + ٧ + ٤ = ١٨ يقبل على ٣ و٩؛ لكن ٧٤ ÷ ٤ فيه باقٌ فلا يقبل على ٤."}];
-var Q=[],i=0,score=0;
+var Q=[],i=0,score=0,LB_t0=Date.now();
 var arab=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
 function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
 function prepare(){
@@ -82,7 +93,8 @@ function finish(){
   var pct=Math.round(score/Q.length*100);
   var msg=pct>=90?'ممتاز! 🌟':(pct>=70?'جيد جدًا! 👏':(pct>=50?'جيد، راجع الدرس وحاول مرة أخرى 💪':'راجع الملخص ثم أعد المحاولة 📚'));
   el('main').innerHTML='<div class="res"><div class="big">'+arab(score)+' / '+arab(Q.length)+'</div><p>'+msg+'</p><button class="btn" id="re" type="button">إعادة الاختبار</button></div>';
-  el('re').addEventListener('click',function(){prepare();i=0;score=0;show()});
+  el('re').addEventListener('click',function(){prepare();i=0;score=0;LB_t0=Date.now();show()});
+  if(window.LB)window.LB.finish(el('main').querySelector('.res'),score,Date.now()-LB_t0);
 }
 prepare();
 show();
@@ -90,4 +102,57 @@ show();
 
 if(typeof document!=="undefined"){var w=document.querySelector(".wrap");if(w)initQuiz(w)}
 if(typeof window!=="undefined")window.initQuiz=initQuiz;
+
+/* leaderboard (FUNMATH) - plain JS, embedded in quiz/game pages */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME='grade7-factors-divisibility-q3';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return ar(m)+':'+ar(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-rank">ترتيبك: '+ar(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&me.grade===e.grade?' class="lb-me"':'')+'><td>'+ar(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+ar(e.grade)+'</td><td>'+ar(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed){
+    if(!API||!mount)return;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:GAME,score:score,timeMs:elapsed})})
+        .then(function(r){return r.json();}).then(function(res){
+          body.innerHTML=boardHtml(res.board,me,res.rank);
+        }).catch(function(){body.innerHTML='<div class="lb-note">تعذّر التسجيل، حاول لاحقًا</div>';});
+      });
+    }
+    fetch(API+'/api/board?game='+GAME).then(function(r){return r.json();}).then(function(data){
+      body.innerHTML=boardHtml(data.board,me);
+      showForm();
+    }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+  }
+  return {finish:finish};
+})();
+
 </script></body></html>
