@@ -340,7 +340,7 @@ function renderSection(){
 }
 
 /* ---------- question rendering ---------- */
-function lessonLabel(L){ var p=L.split("-"); return "الدرس "+fmt(p[0])+"-"+fmt(p[1])+" · "+DATA.lessons[L]; }
+function lessonLabel(L){ var p=L.split("-"); return (p.length>1? "الدرس "+fmt(p[0])+"-"+fmt(p[1]) : "الوحدة "+fmt(p[0]))+" · "+DATA.lessons[L]; }
 
 function questionCard(q){
   var card=el("div","card");
@@ -348,7 +348,7 @@ function questionCard(q){
   head.innerHTML='<div class="row"><b>السؤال '+fmt(q.dn===undefined?q.n:q.dn)+'</b>'+
     '<span class="chip lvl-'+q.level+'">'+esc(q.level)+'</span>'+
     '<span class="chip mark">'+fmt(q.marks)+' درجة</span></div>'+
-    '<span class="chip">'+esc(lessonLabel(q.lesson))+'</span>';
+    '<span class="chip">'+esc(lessonLabel(q.sub||q.lesson))+'</span>';
   card.appendChild(head);
 
   var p=el("div","prompt",esc(q.prompt)); card.appendChild(p);
