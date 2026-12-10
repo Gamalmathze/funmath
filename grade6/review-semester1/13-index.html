@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#007A3D">
+<title>المراجعة النهائية التفاعلية — رياضيات الصف السادس</title>
+<style>
+:root{
+  --bg:#f4f7f4; --surface:#ffffff; --surface-alt:#eef6f0;
+  --primary:#007A3D; --primary-dark:#01572B; --primary-light:#e2f2e8;
+  --gold:#f0a500; --gold-light:#fff6e0; --red:#c0392b; --red-light:#fdeceb;
+  --ink:#16241c; --muted:#5d6f64; --border:#dbe7de;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg); color:var(--ink); font-family:Tahoma,"Segoe UI",Arial,sans-serif; font-size:17px; line-height:1.7}
+button,input,select,textarea{font-family:inherit; font-size:1rem}
+.wrap{max-width:720px; margin:0 auto; padding:12px 12px 40px}
+.hdr{background:linear-gradient(160deg,var(--primary-dark),var(--primary)); color:#fff; border-radius:18px; padding:16px; box-shadow:0 6px 18px #01572b22}
+.hdr h1{font-size:1.15rem; margin:0 0 4px}
+.hdr .sub{font-size:.82rem; color:#d6f0e0}
+.hdr .who{font-size:.8rem; color:#c3e6d1; margin-top:6px}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px}
+.stat{background:#ffffff1f; border:1px solid #ffffff33; border-radius:12px; padding:8px 4px; text-align:center}
+.stat b{display:block; font-size:1.05rem}
+.stat span{font-size:.7rem; color:#d6f0e0}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:12px; box-shadow:0 2px 8px #16241c0a}
+.card h2{font-size:1rem; margin:0 0 8px}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.btn{display:inline-block; border:0; border-radius:12px; padding:12px 16px; font-weight:bold; cursor:pointer; min-height:46px; color:#fff; background:var(--primary)}
+.btn.alt{background:var(--primary-light); color:var(--primary-dark)}
+.btn.ghost{background:#eef2ef; color:#31453a}
+.btn.gold{background:var(--gold); color:#3a2a00}
+.btn:disabled{opacity:.5}
+.btn.wide{width:100%}
+.prog{height:10px; background:#e2ebe5; border-radius:99px; overflow:hidden; margin:8px 0}
+.prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--primary),#4bbd7d); transition:width .25s}
+.tiny{font-size:.8rem; color:var(--muted)}
+.sections{display:grid; grid-template-columns:1fr; gap:8px}
+.sec{display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px 12px; cursor:pointer}
+.sec:active{background:var(--surface-alt)}
+.sec .t{font-weight:bold; font-size:.95rem}
+.sec .m{font-size:.75rem; color:var(--muted)}
+.sec .done{font-size:.75rem; font-weight:bold; color:var(--primary-dark); background:var(--primary-light); border-radius:99px; padding:4px 9px; white-space:nowrap}
+.sec.finished .done{background:var(--primary); color:#fff}
+.qhead{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap}
+.chip{font-size:.72rem; border-radius:99px; padding:4px 9px; background:#eef2ef; color:#31453a; white-space:nowrap}
+.chip.lvl-معرفة{background:#e7f1ff; color:#1d4f8f}
+.chip.lvl-تطبيق{background:#e6f7ec; color:#1a6b3c}
+.chip.lvl-استدلال{background:#fff2dd; color:#8a5a00}
+.chip.mark{background:var(--gold-light); color:#7a5200; font-weight:bold}
+.prompt{font-size:1.05rem; margin:10px 0; font-weight:bold; line-height:1.85}
+.fig{text-align:center; margin:8px 0}
+.fig img{max-width:100%; height:auto; border:1px solid var(--border); border-radius:10px; background:#fff}
+.opts{display:grid; gap:8px; margin-top:8px}
+.opt{border:2px solid var(--border); background:#fff; border-radius:12px; padding:12px; text-align:right; cursor:pointer; min-height:48px; color:var(--ink); font-weight:normal}
+.opt:active{background:var(--surface-alt)}
+.opt.sel{border-color:var(--primary); background:var(--primary-light)}
+.opt.ok{border-color:#1a9e58; background:#dff5e7; font-weight:bold}
+.opt.bad{border-color:var(--red); background:var(--red-light)}
+.opt[disabled]{opacity:1}
+.stmt{display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px}
+.stmt .tx{flex:1; font-size:.95rem}
+.tf{display:flex; gap:6px}
+.tf button{border:2px solid var(--border); background:#fff; border-radius:10px; padding:8px 10px; min-width:52px; cursor:pointer; color:var(--ink)}
+.tf button.sel{border-color:var(--primary); background:var(--primary-light)}
+.tf button.ok{border-color:#1a9e58; background:#dff5e7}
+.tf button.bad{border-color:var(--red); background:var(--red-light)}
+input[type=text],textarea,select{width:100%; border:2px solid var(--border); border-radius:12px; padding:11px; background:#fff; color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none; border-color:var(--primary)}
+.fld{margin:8px 0}
+.fld label{display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px}
+.unit{display:flex; gap:6px; align-items:center}
+.unit .u{font-size:.85rem; color:var(--muted); white-space:nowrap}
+.fb{margin-top:12px; border-radius:12px; padding:11px; display:none}
+.fb.show{display:block}
+.fb.good{background:#e3f8ec; border:1px solid #9ad9b5}
+.fb.bad{background:var(--red-light); border:1px solid #eab3ad}
+.fb .head{font-weight:bold; margin-bottom:4px}
+.fb .ans{font-size:.92rem; margin-top:4px}
+.fb .ans .ltrnum{direction:ltr; unicode-bidi:isolate; display:inline-block; text-align:left}
+input.ltrnum{direction:ltr; unicode-bidi:isolate; text-align:left}
+.nav{display:flex; gap:8px; margin-top:14px}
+.nav .btn{flex:1}
+.qstrip{display:flex; gap:6px; overflow-x:auto; padding:6px 0; -webkit-overflow-scrolling:touch}
+.qdot{flex:0 0 auto; width:34px; height:34px; border-radius:10px; border:1px solid var(--border); background:#fff; font-size:.8rem; color:var(--muted); cursor:pointer}
+.qdot.cur{border-color:var(--primary); background:var(--primary); color:#fff; font-weight:bold}
+.qdot.ok{background:#dff5e7; border-color:#9ad9b5; color:#14663a}
+.qdot.no{background:var(--red-light); border-color:#eab3ad; color:#8c2b20}
+.big{font-size:2rem; font-weight:bold; color:var(--primary-dark); text-align:center}
+table.sum{width:100%; border-collapse:collapse; font-size:.85rem}
+table.sum th,table.sum td{border-bottom:1px solid var(--border); padding:7px 4px; text-align:right}
+table.sum th{color:var(--muted); font-weight:normal; font-size:.78rem}
+.foot{text-align:center; font-size:.78rem; color:var(--muted); margin-top:18px; line-height:1.9}
+.badge-ok{color:#1a6b3c; font-weight:bold}
+.badge-no{color:var(--red); font-weight:bold}
+.note{background:var(--gold-light); border:1px solid #f0d79a; border-radius:12px; padding:10px; font-size:.85rem; margin-top:8px}
+@media(min-width:640px){ .sections{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var DATA = {"meta": {"title": "المراجعة النهائية التفاعلية — رياضيات الصف السادس", "subtitle": "الفصل الدراسي الأول • ٣٥ درسًا • ١٢٦ سؤالًا • ٢٢٠ درجة", "teacher": "إعداد الأستاذ جمال زيد", "phone": "92649258", "blog": "https://funmathforus.blogspot.com"}, "lessons": {"1-1": "القيمة المكانية", "1-2": "ترتيب ومقارنة وتقريب الأعداد", "2-1": "المضاعفات والعوامل", "2-2": "الأعداد الفردية والأعداد الزوجية", "2-3": "الأعداد الأولية", "3-1": "الضرب في، والقسمة على ١٠ و١٠٠ و١٠٠٠", "3-2": "إستراتيجيات ذهنية للضرب (١)", "4-1": "جمع الأعداد العشرية", "4-2": "القسمة (١)", "4-3": "المتتاليات العددية", "5-1": "التعامل مع الطول", "5-2": "رسم الخطوط", "6-1": "الجداول الزمنية", "6-2": "التقويمات", "7-1": "المساحة والمحيط (١)", "8-1": "تمييز المضلعات", "8-2": "خصائص الأشكال ثلاثية الأبعاد ومقاطعها العرضية", "8-3": "الشبكات", "9-1": "الزوايا في المثلثات", "10-1": "وصف الانسحاب", "10-2": "انعكاس الأشكال", "10-3": "الدوران على الشبكة", "11-1": "نظام الأعداد (١)", "11-2": "تاريخ الأعداد", "12-1": "النظام العشري", "12-2": "العمليات على الأعداد العشرية", "12-3": "تطبيقات على الأعداد العشرية", "13-1": "الأعداد الموجبة والأعداد السالبة", "14-1": "المضاعفات المشتركة", "14-2": "إستراتيجيات ذهنية للجمع والطرح", "14-3": "إستراتيجيات ذهنية للضرب (٢)", "15-1": "قواعد قابلية القسمة", "15-2": "الضرب", "15-3": "القسمة (٢)", "16-1": "الأعداد الخاصة"}, "questions": [{"n": 1, "lesson": "1-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط المنزلة التي فيها الرقم ٨ في العدد ٤٨٢٩٣٠٦", "options": ["عشرات الآلاف", "مئات الآلاف", "الآلاف", "الماليين"], "answer": "مئات الآلاف"}, {"n": 2, "lesson": "1-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط أكبر الأعداد الآتية.", "options": ["٥٦٩٨٠", "٥٦٠٩٨", "٥٦٨٩٠", "٥٦٨٠٩"], "answer": "٥٦٩٨٠"}, {"n": 3, "lesson": "12-2", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوّط ناتج ٠٫٤ × ٠٫٥.", "options": ["٠٫٢", "٠٫٠٢", "٢", "٠٫٩"], "answer": "٠٫٢"}, {"n": 4, "lesson": "2-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العدد الذي يمثل أحد عوامل العدد ١٨.", "options": ["٤", "٩", "٥", "١٢"], "answer": "٩"}, {"n": 5, "lesson": "2-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العبارة الصحيحة: مجموع أي عددين فرديين هو عدد ......", "options": ["زوجي", "فردي", "أولي", "مكعب"], "answer": "زوجي"}, {"n": 6, "lesson": "4-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوّط ناتج ٣٫٤٥ + ٢٫٥.", "options": ["٥٫٩٠", "٥٫٩٥", "٦٫٩٥", "٣٫٧٠"], "answer": "٥٫٩٥"}, {"n": 7, "lesson": "2-3", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط أصغر عدد أولي.", "options": ["١", "٢", "٣", "٥"], "answer": "٢"}, {"n": 8, "lesson": "3-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط ناتج ٣٫٤ × ١٠٠.", "options": ["٣٤", "٣٤٠", "٣٤٠٠", "٠٫٣٤"], "answer": "٣٤٠"}, {"n": 9, "lesson": "1-2", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوّط العدد الأقرب إلى ١٠٠٠٠.", "options": ["٩٩٧٠", "١٠٠٧٠", "٩٠٠٧", "١٠٧٠٠"], "answer": "٩٩٧٠"}, {"n": 10, "lesson": "5-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط ما يساوي ٣ سم بالمليمتر.", "options": ["٣", "٣٠", "٣٠٠", "٣٠٠٠"], "answer": "٣٠"}, {"n": 11, "lesson": "12-3", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوّط ثمن ٤ دفاتر سعر الدفتر الواحد ٠٫٢٥٠ ريالاً.", "options": ["٠٫١٠٠ ريال", "١٫٠٠٠ ريال", "٤٫٢٥٠ ريال", "٠٫٦٢٥ ريال"], "answer": "١٫٠٠٠ ريال"}, {"n": 12, "lesson": "6-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط ما يوافق الساعة ١٥:٢٠ بنظام ١٢ ساعة.", "options": ["٣:٢٠ صباحاً", "٣:٢٠ مساءً", "٥:٢٠ مساءً", "١:٢٠ مساءً"], "answer": "٣:٢٠ مساءً"}, {"n": 13, "lesson": "6-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط عدد أيام الأسبوع.", "options": ["٥", "٦", "٧", "١٠"], "answer": "٧"}, {"n": 14, "lesson": "8-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط عدد أضلاع المضلع الثماني.", "options": ["٦", "٧", "٨", "١٠"], "answer": "٨"}, {"n": 15, "lesson": "8-3", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوّط الشبكة التي تُطوى لتكون مكعباً مغلقاً.", "options": ["مربعات في صف واحد", "٤ مربعات متصلة", "٥ مربعات متصلة", "٦ مربعات متصلة اتصالاً صحيحاً"], "answer": "٦ مربعات متصلة اتصالاً صحيحاً"}, {"n": 16, "lesson": "8-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط عدد أحرف (أضلاع) المكعب.", "options": ["٦", "٨", "١٢", "٢٤"], "answer": "١٢"}, {"n": 17, "lesson": "9-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط قياس كل زاوية في المثلث المتساوي الأضلاع.", "options": ["٤٥°", "٦٠°", "٩٠°", "١٢٠°"], "answer": "٦٠°"}, {"n": 18, "lesson": "10-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "وُصف انسحاب شكل بأنه «٤ وحدات لليسار و٣ وحدات لأسفل». حوّط الوصف الذي يعيد الشكل إلى موضعه الأول.", "options": ["٣ وحدات لليمين و٤ لأعلى", "٤ وحدات لليمين و٣ لأعلى", "٤ وحدات لليمين و٣ لأسفل", "٤ وحدات لليسار و٣ لأعلى"], "answer": "٤ وحدات لليمين و٣ لأعلى"}, {"n": 19, "lesson": "12-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط ما يمثله الرقم ٥ في العدد ٣٫٤٥.", "options": ["٥ آحاد", "٥ أعشار", "٥ أجزاء من مئة", "٥ أجزاء من ألف"], "answer": "٥ أجزاء من مئة"}, {"n": 20, "lesson": "13-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط القيمة التي تعبّر عن درجة حرارة تحت الصفر.", "options": ["+٥°", "٠°", "−٤°", "١٢°"], "answer": "−٤°"}, {"n": 21, "lesson": "10-2", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوّط صورة النقطة (٢ ، ٣) بالانعكاس حول المحور السيني.", "options": ["(٢ ، −٣)", "(−٢ ، ٣)", "(−٢ ، −٣)", "(٣ ، ٢)"], "answer": "(٢ ، −٣)"}, {"n": 22, "lesson": "14-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط أصغر مضاعف مشترك للعددين ٣ و ٤.", "options": ["١", "٧", "١٢", "٢٤"], "answer": "١٢"}, {"n": 23, "lesson": "11-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العدد ٩ مكتوباً بالأرقام الرومانية.", "options": ["IV", "IX", "XI", "VIIII"], "answer": "IX"}, {"n": 24, "lesson": "15-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العدد الذي يقبل القسمة على ٢ وعلى ٥ معاً.", "options": ["١٥", "٢٤", "٣٠", "٣٥"], "answer": "٣٠"}, {"n": 25, "lesson": "4-3", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط قاعدة المتتالية ٣ ، ٨ ، ١٣ ، ١٨.", "options": ["+٣", "+٥", "×٢", "+٨"], "answer": "+٥"}, {"n": 26, "lesson": "5-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط الأداتين المناسبتين لرسم خط عمودي على مستقيم معلوم.", "options": ["المسطرة والمنقلة فقط", "المسطرة والمثلث القائم", "الفرجار", "الورق الشفاف فقط"], "answer": "المسطرة والمثلث القائم"}, {"n": 27, "lesson": "11-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العدد «أربعة ماليين وخمسون ألفاً وثلاث مئة» مكتوباً بالأرقام.", "options": ["٤٠٥٠٣٠٠", "٤٥٠٠٣٠٠", "٤٠٠٥٠٣٠", "٤٠٠٥٠٣٠٠"], "answer": "٤٠٥٠٣٠٠"}, {"n": 28, "lesson": "16-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العدد المثلثي مما يأتي.", "options": ["٤", "٦", "٨", "٩"], "answer": "٦"}, {"n": 29, "lesson": "10-3", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "نقطة تقع يمين مركز الدوران بمقدار وحدتين. حوّط موضعها بعد دورانها ٩٠° عكس عقارب الساعة.", "options": ["يمين المركز بوحدتين", "فوق المركز بوحدتين", "تحت المركز بوحدتين", "يسار المركز بوحدتين"], "answer": "فوق المركز بوحدتين"}, {"n": 30, "lesson": "1-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط تقريب العدد ٢٥٤٨٦ إلى أقرب ألف.", "options": ["٢٥٠٠٠", "٢٥٥٠٠", "٢٦٠٠٠", "٣٠٠٠٠"], "answer": "٢٥٠٠٠"}, {"n": 31, "lesson": "2-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العدد الذي يمثل مضاعفاً للعدد ٧.", "options": ["١٥", "١٤", "١٨", "٢٢"], "answer": "١٤"}, {"n": 32, "lesson": "6-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط عدد الدقائق في ساعتين وربع ساعة.", "options": ["١٢٥", "١٣٠", "١٣٥", "١٥٠"], "answer": "١٣٥"}, {"n": 33, "lesson": "11-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط العدد الذي يمثله رمز الحبل الملفوف في النظام المصري القديم.", "options": ["١", "١٠", "١٠٠", "١٠٠٠"], "answer": "١٠٠", "img": "fig_q33", "imgSrc": "data:image/png;base64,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"}, {"n": 34, "lesson": "11-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط الأساس الذي اعتمده النظام البابلي القديم في ترقيمه.", "options": ["١٠", "٢٠", "٦٠", "١٠٠"], "answer": "٦٠"}, {"n": 35, "lesson": "8-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط اسم المضلع الذي له خمسة أضلاع.", "options": ["رباعي", "خماسي", "سداسي", "ثماني"], "answer": "خماسي"}, {"n": 36, "lesson": "8-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط المضلع الرباعي الذي فيه كل ضلعين متقابلين متوازيين ومتساويين.", "options": ["شبه المنحرف", "متوازي الأضلاع", "المثلث", "الثماني"], "answer": "متوازي الأضلاع"}, {"n": 37, "lesson": "8-3", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط عدد المربعات المتطابقة في شبكة المكعب.", "options": ["٤", "٥", "٦", "٨"], "answer": "٦"}, {"n": 38, "lesson": "10-3", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط مقدار الدوران الذي يساوي ربع دورة كاملة.", "options": ["٤٥°", "٩٠°", "١٨٠°", "٣٦٠°"], "answer": "٩٠°"}, {"n": 39, "lesson": "8-2", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوّط المجسم الذي له سطح منحنٍ وسطوح مسطّحة.", "options": ["الأسطوانة", "المخروط", "الكرة", "الهرم الرباعي"], "answer": "الأسطوانة"}, {"n": 40, "lesson": "2-2", "level": "معرفة", "marks": 3, "type": "tf", "prompt": "ضع علامة (✓) في العمود المناسب بجانب كل عبارة. (درجة لكل عبارة)", "statements": [{"t": "مجموع عددين فرديين عدد زوجي.", "a": true, "note": ""}, {"t": "العدد ١ عدد أولي.", "a": false, "note": "العدد ١ ليس أولياً"}, {"t": "العدد ٤٣٢٦ يقبل القسمة على ٣.", "a": true, "note": "٤+٣+٢+٦ = ١٥ يقبل القسمة على ٣"}]}, {"n": 41, "lesson": "8-2", "level": "معرفة", "marks": 3, "type": "tf", "prompt": "ضع علامة (✓) في العمود المناسب بجانب كل عبارة. (درجة لكل عبارة)", "statements": [{"t": "المكعب له ٦ أوجه متطابقة.", "a": true, "note": ""}, {"t": "الهرم الرباعي له ٨ حروف و ٥ رؤوس.", "a": true, "note": ""}, {"t": "المضلع السداسي له ٨ أضلاع.", "a": false, "note": "السداسي له ٦ أضلاع"}]}, {"n": 42, "lesson": "5-1", "level": "معرفة", "marks": 3, "type": "tf", "prompt": "ضع علامة (✓) في العمود المناسب بجانب كل عبارة. (درجة لكل عبارة)", "statements": [{"t": "١ كم = ١٠٠ م.", "a": false, "note": "١ كم = ١٠٠٠ م"}, {"t": "الساعة الواحدة تساوي ١٠٠ دقيقة.", "a": false, "note": "الساعة ٦٠ دقيقة"}, {"t": "السنة فيها ٥٢ أسبوعاً.", "a": true, "note": ""}]}, {"n": 43, "lesson": "10-1", "level": "معرفة", "marks": 3, "type": "tf", "prompt": "ضع علامة (✓) في العمود المناسب بجانب كل عبارة. (درجة لكل عبارة)", "statements": [{"t": "الانسحاب يغيّر حجم الشكل.", "a": false, "note": "الانسحاب يحافظ على الحجم"}, {"t": "بُعد النقطة عن خط الانعكاس يساوي بُعد صورتها عنه من الجهة الأخرى.", "a": true, "note": ""}, {"t": "للدوران نحتاج مركزاً وزاوية واتجاهاً.", "a": true, "note": ""}]}, {"n": 44, "lesson": "12-1", "level": "معرفة", "marks": 3, "type": "tf", "prompt": "ضع علامة (✓) في العمود المناسب بجانب كل عبارة. (درجة لكل عبارة)", "statements": [{"t": "في العدد ٣٫٤٥ الرقم ٤ في منزلة الأعشار.", "a": true, "note": ""}, {"t": "ضرب عدد عشري في ١٠ ينقل الفاصلة منزلة واحدة إلى اليسار.", "a": false, "note": "الضرب في ١٠ ينقل الفاصلة إلى اليمين"}, {"t": "مجموع زوايا المثلث ١٨٠°.", "a": true, "note": ""}]}, {"n": 45, "lesson": "5-2", "level": "معرفة", "marks": 3, "type": "tf", "prompt": "ضع علامة (✓) في العمود المناسب بجانب كل عبارة. (درجة لكل عبارة)", "statements": [{"t": "المستقيمان المتوازيان لا يتقاطعان أبداً.", "a": true, "note": ""}, {"t": "المستقيمان المتعامدان يتقاطعان بزاوية قياسها ٦٠°.", "a": false, "note": "يتقاطعان بزاوية ٩٠°"}, {"t": "العدد ١٦ عدد مربع.", "a": true, "note": ""}]}, {"n": 46, "lesson": "11-2", "level": "معرفة", "marks": 3, "type": "tf", "prompt": "ضع علامة (✓) في العمود المناسب بجانب كل عبارة. (درجة لكل عبارة)", "statements": [{"t": "رمز العصا في الترقيم المصري القديم يمثل العدد ١.", "a": true, "note": ""}, {"t": "كل مضلع رباعي هو متوازي أضلاع.", "a": false, "note": "ليس كل مضلع رباعي متوازي أضلاع"}, {"t": "تتكون شبكة الأسطوانة من دائرتين ومستطيل.", "a": true, "note": ""}]}, {"n": 47, "lesson": "8-1", "level": "معرفة", "marks": 2, "type": "match", "prompt": "صل كل وصف بالشكل المناسب. (لكل سؤال درجتان)", "pairs": [["مضلع رباعي فيه كل ضلعين متقابلين متوازيين وكل زواياه قائمة", "مستطيل"], ["مجسم له ٦ أوجه مربعة متطابقة", "مكعب"], ["مضلع له ٥ أضلاع", "خماسي"]]}, {"n": 48, "lesson": "15-1", "level": "معرفة", "marks": 2, "type": "match", "prompt": "صل كل عدد بقاعدة القسمة التي يحققها. (لكل سؤال درجتان)", "pairs": [["٤٣١٠", "يقبل القسمة على ٥"], ["٥١٩٣", "يقبل القسمة على ٩"], ["٣١٢", "يقبل القسمة على ٤"]]}, {"n": 49, "lesson": "5-1", "level": "تطبيق", "marks": 2, "type": "match", "prompt": "صل كل قياس بما يساويه. (لكل سؤال درجتان)", "pairs": [["٢٫٥ كم", "٢٥٠٠ م"], ["٤٠ ملم", "٤ سم"], ["٣ م", "٣٠٠ سم"]]}, {"n": 50, "lesson": "3-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "أكمل: ٣٥ × ١٠٠ = ......", "answer": 3500, "model": "٣٥ × ١٠٠ = ٣٥٠٠"}, {"n": 51, "lesson": "3-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "أكمل: ٤٥٠٠ = ٤٥ × ......", "answer": 100, "model": "٤٥٠٠ = ٤٥ × ١٠٠"}, {"n": 52, "lesson": "1-2", "level": "معرفة", "marks": 1, "type": "num", "prompt": "أكمل بالرمز المناسب (< أو >): ٧٨٠٨٧ ...... ٧٨٠٧٨", "answer": [">", "اكبر", "أكبر"], "model": "٧٨٠٨٧ > ٧٨٠٧٨"}, {"n": 53, "lesson": "4-3", "level": "معرفة", "marks": 1, "type": "num", "prompt": "أكمل المتتالية: ٣ ، ٨ ، ١٣ ، ١٨ ، ......", "answer": 23, "model": "القاعدة +٥ فالحد التالي ٢٣"}, {"n": 54, "lesson": "13-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "أكمل: العدد الذي يزيد عن −٣ بمقدار ٥ هو ......", "answer": 2, "model": "−٣ + ٥ = ٢"}, {"n": 55, "lesson": "1-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "أكمل: في العدد ٦٤٣٠٩ قيمة الرقم ٤ هي ......", "answer": 4000, "model": "الرقم ٤ في منزلة الآلاف فقيمته ٤٠٠٠"}, {"n": 56, "lesson": "3-2", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "أكمل الاستراتيجية: ١٧ × ٩ = ١٧ × ١٠ − ......", "answer": 17, "model": "١٧ × ٩ = ١٧ × ١٠ − ١٧"}, {"n": 57, "lesson": "14-3", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "أكمل بالتجزئة: ٢٣ × ١٢ = ٢٣ × ١٠ + ٢٣ × ......", "answer": 2, "model": "٢٣ × ١٢ = ٢٣ × ١٠ + ٢٣ × ٢"}, {"n": 58, "lesson": "14-2", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "أكمل بالتعويض: ١٩٧ + ٤١٥٦ = ٢٠٠ + ٤١٥٦ − ......", "answer": 3, "model": "٢٠٠ − ٣ = ١٩٧ فالناقص ٣"}, {"n": 59, "lesson": "3-1", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "مستخدماً العملية ١٨ × ٣٥ = ٦٣٠، أكمل: ٩ × ٧٠ = ......", "answer": 630, "model": "٩ × ٧٠ = ٦٣٠"}, {"n": 60, "lesson": "4-2", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "اكتب العدد المناسب: ...... ÷ ٣ = ١٢ والباقي ١", "answer": 37, "model": "٣ × ١٢ + ١ = ٣٧"}, {"n": 61, "lesson": "15-2", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "أكمل: ٢٤٥ × ١٢ = ٢٤٥ × ١٠ + ٢٤٥ × ......", "answer": 2, "model": "٢٤٥ × ١٢ = ٢٤٥ × ١٠ + ٢٤٥ × ٢"}, {"n": 62, "lesson": "15-3", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "قدّر ناتج ٦١٢ ÷ ١٩ ≈ ......", "answer": 30, "model": "٦٠٠ ÷ ٢٠ = ٣٠"}, {"n": 63, "lesson": "12-2", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "أكمل: ٠٫٧ × ٠٫٤ = ......", "answer": "٠٫٢٨", "model": "٧ × ٤ = ٢٨ ومنزلتان عشريتان ← ٠٫٢٨"}, {"n": 64, "lesson": "4-1", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "أكمل: العدد الذي يُضاف إلى ٠٫٧٦ ليصبح الناتج ١ هو ......", "answer": "٠٫٢٤", "model": "١ − ٠٫٧٦ = ٠٫٢٤"}, {"n": 65, "lesson": "6-1", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "أكمل: ساعتان و١٥ دقيقة = ...... دقيقة", "answer": 135, "model": "٢ × ٦٠ + ١٥ = ١٣٥ دقيقة"}, {"n": 66, "lesson": "1-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "اكتب العدد الذي يتكون من ٥ آلاف و٣ مئات و٧ آحاد.", "answer": 5307, "model": "٥٣٠٧"}, {"n": 67, "lesson": "11-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "اكتب العدد «مليونان وثالث مئة ألف» بالأرقام.", "answer": 2300000, "model": "٢٣٠٠٠٠٠"}, {"n": 68, "lesson": "11-2", "level": "معرفة", "marks": 1, "type": "text", "prompt": "اكتب العدد ١٤ بالأرقام الرومانية.", "accept": ["XIV", "xiv"], "model": "XIV", "placeholder": "اكتب الإجابة"}, {"n": 69, "lesson": "11-2", "level": "معرفة", "marks": 1, "type": "num", "prompt": "اكتب العدد الذي تمثله الرموز الرومانية XIX.", "answer": 19, "model": "XIX = ١٩"}, {"n": 70, "lesson": "4-3", "level": "معرفة", "marks": 1, "type": "num", "prompt": "اكتب الحد التالي في المتتالية: ٥ ، ٩ ، ١٣ ، ١٧ ، ....", "answer": 21, "model": "القاعدة +٤ فالحد التالي ٢١"}, {"n": 71, "lesson": "1-2", "level": "معرفة", "marks": 1, "type": "seq", "prompt": "رتّب تصاعدياً: ٣٤٩٩٩ ، ٣٤٦٥٠ ، ٣٥٠١٠", "answer": [34650, 34999, 35010], "hint": "اكتب الأعداد بالترتيب مفصولة بفواصل"}, {"n": 72, "lesson": "5-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "٣٫٥ كم = ...... م", "answer": 3500, "model": "٣٫٥ × ١٠٠٠ = ٣٥٠٠ م", "unit": "م"}, {"n": 73, "lesson": "6-2", "level": "معرفة", "marks": 1, "type": "num", "prompt": "كم شهراً في السنة؟", "answer": 12, "model": "١٢ شهراً", "unit": "شهراً"}, {"n": 74, "lesson": "2-3", "level": "معرفة", "marks": 1, "type": "seq", "prompt": "اكتب الأعداد الأولية الواقعة بين ١٠ و ٢٠.", "answer": [11, 13, 17, 19], "hint": "اكتب الأعداد بالترتيب مفصولة بفواصل"}, {"n": 75, "lesson": "16-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "اكتب العدد المربع التالي في: ١ ، ٤ ، ٩ ، ١٦ ، ....", "answer": 25, "model": "٢٥ = ٥ × ٥"}, {"n": 76, "lesson": "14-1", "level": "معرفة", "marks": 1, "type": "seq", "prompt": "اكتب أول مضاعفين مشتركين للعددين ٢ و ٣.", "answer": [6, 12], "hint": "اكتب الأعداد بالترتيب مفصولة بفواصل"}, {"n": 77, "lesson": "13-1", "level": "معرفة", "marks": 1, "type": "num", "prompt": "أي العددين أصغر: −٥ أم −٢؟", "answer": -5, "model": "−٥ أصغر من −٢"}, {"n": 78, "lesson": "10-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "للوصف الكامل لانسحاب شكل نذكر أمرين، اكتبهما.", "accept": ["المسافة والاتجاه", "الاتجاه والمسافة", "المسافه والاتجاه"], "model": "المسافة والاتجاه", "placeholder": "اكتب الإجابة"}, {"n": 79, "lesson": "8-3", "level": "معرفة", "marks": 1, "type": "text", "prompt": "ما المجسم الذي ينتج عن طي شبكة مكونة من ٦ مربعات متطابقة متصلة اتصالاً صحيحاً؟", "accept": ["مكعب"], "model": "مكعب", "placeholder": "اكتب الإجابة"}, {"n": 80, "lesson": "15-3", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "احسب ناتج ٦٧٢ ÷ ٢١.", "answer": 32, "model": "٦٧٢ ÷ ٢١ = ٣٢"}, {"n": 81, "lesson": "15-2", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "احسب بالضرب الطويل: ٢١٣ × ٤", "answer": 852, "model": "٢١٣ × ٤ = ٨٥٢"}, {"n": 82, "lesson": "4-2", "level": "تطبيق", "marks": 1.0, "type": "fields", "prompt": "احسب ناتج ٨٥٧ ÷ ٦ واكتب الباقي.", "fields": [{"label": "ناتج القسمة", "kind": "num", "answer": 142, "marks": 0.5}, {"label": "الباقي", "kind": "num", "answer": 5, "marks": 0.5}], "model": "٨٥٧ ÷ ٦ = ١٤٢ والباقي ٥"}, {"n": 83, "lesson": "12-3", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "احسب: ١٢٫٥٠٠ + ٨٫٧٥٠", "answer": "٢١٫٢٥", "model": "١٢٫٥٠٠ + ٨٫٧٥٠ = ٢١٫٢٥٠"}, {"n": 84, "lesson": "6-1", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "من الساعة ٨:٥٠ إلى الساعة ٩:٣٥ كم دقيقة؟", "answer": 45, "model": "٤٥ دقيقة", "unit": "دقيقة"}, {"n": 85, "lesson": "7-1", "level": "تطبيق", "marks": 1, "type": "num", "prompt": "مستطيل طوله ١٥ سم وعرضه ٨ سم. اكتب محيطه.", "answer": 46, "model": "(١٥ + ٨) × ٢ = ٤٦ سم", "unit": "سم"}, {"n": 86, "lesson": "4-1", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "لدى فارس حبلان: طول الأول ٧٫٣ أمتار وطول الثاني ٢٫٨ متر. احسب إجمالي طول الحبلين. (وضّح خطوات الحل)", "model": "٧٫٣ + ٢٫٨ = ١٠٫١ م", "answer": "١٠٫١", "unit": "م"}, {"n": 87, "lesson": "12-3", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "استخدمت سعاد ١٫٥ كغم من كيس طحين سعته ٥ كغم. احسب الكمية المتبقية في الكيس. (وضّح خطوات الحل)", "model": "٥ − ١٫٥ = ٣٫٥ كجم", "answer": "٣٫٥", "unit": "كجم"}, {"n": 88, "lesson": "6-1", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "تبدأ فاطمة ممارسة الرياضة يومياً الساعة ٨:٢٠ مساءً وتنتهي الساعة ١٠:٤٠ مساءً. اكتب المدة التي تستغرقها بالساعات والدقائق. (وضّح خطوات الحل)", "model": "من ٨:٢٠ إلى ١٠:٤٠ = ساعتان و٢٠ دقيقة", "kind": "time", "answer": "٢:٢٠", "unit": "ساعة:دقيقة"}, {"n": 89, "lesson": "7-1", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "غرفة مستطيلة الشكل طولها ٦ م وعرضها ٤ م. احسب مساحتها. (وضّح خطوات الحل)", "model": "٦ × ٤ = ٢٤ م²", "answer": 24, "unit": "م²"}, {"n": 90, "lesson": "15-2", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "في مدرسة ٢٤ صفاً، وفي كل صف ٢٨ طالباً. كم طالباً في المدرسة؟ (وضّح خطوات الحل)", "model": "٢٤ × ٢٨ = ٦٧٢ طالباً", "answer": 672, "unit": "طالباً"}, {"n": 91, "lesson": "4-2", "level": "تطبيق", "marks": 2, "type": "fields", "prompt": "وُزّعت ١٣٥ قلماً بالتساوي على ٦ طلاب. كم قلماً لكل طالب، وكم قلماً يبقى؟", "fields": [{"label": "لكل طالب", "kind": "num", "answer": 22, "marks": 1}, {"label": "الباقي", "kind": "num", "answer": 3, "marks": 1}], "model": "١٣٥ ÷ ٦ = ٢٢ قلماً لكل طالب ويبقى ٣ أقلام"}, {"n": 92, "lesson": "15-3", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "رحلة مدرسية فيها ٢٧٥ طالباً، والحافلة الواحدة تتسع لـ ٢٤ راكباً. كم حافلة يلزم لنقل جميع الطلاب؟ (وضّح خطوات الحل)", "model": "٢٧٥ ÷ ٢٤ ≈ ١١٫٥ أي ١٢ حافلة", "answer": 12, "unit": "حافلة"}, {"n": 93, "lesson": "12-2", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "شريط طوله ٤٫٥ م، قُطع منه ١٫٢٥ م ثم ٠٫٧٥ م. احسب طول الجزء المتبقي. (وضّح خطوات الحل)", "model": "٤٫٥ − ١٫٢٥ − ٠٫٧٥ = ٢٫٥ م", "answer": "٢٫٥", "unit": "م"}, {"n": 94, "lesson": "5-1", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "قطعة قماش طولها ٣ م و٤٠ سم، قُصّ منها ١٫٢٥ م. اكتب طول الجزء المتبقي بالسنتيمتر. (وضّح خطوات الحل)", "model": "٣ م و٤٠ سم = ٣٤٠ سم، والباقي ٣٤٠ − ١٢٥ = ٢١٥ سم", "answer": 215, "unit": "سم"}, {"n": 95, "lesson": "1-2", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "عدد سكان مدينة (أ) ٤٥٦٧٠ نسمة ومدينة (ب) ٤٥٦٠٧ نسمة. أي المدينتين أكثر سكاناً وبكم؟ (وضّح خطوات الحل)", "model": "المدينة (أ) أكثر بـ ٦٣ نسمة", "answer": 63, "unit": "نسمة"}, {"n": 96, "lesson": "14-1", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "يومض مصباحان معاً الآن: الأول كل ٦ ثوانٍ والثاني كل ٨ ثوانٍ. بعد كم ثانية يومضان معاً مرة أخرى؟ (وضّح خطوات الحل)", "model": "م.م.أ للعددين ٦ و ٨ = ٢٤ ثانية", "answer": 24, "unit": "ثانية"}, {"n": 97, "lesson": "9-1", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "في مثلث قياس زاويتين منه ٦٥° و ٧٥°. أوجد قياس الزاوية الثالثة. (وضّح خطوات الحل)", "model": "١٨٠ − (٦٥ + ٧٥) = ٤٠°", "answer": 40, "unit": "°"}, {"n": 98, "lesson": "3-2", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "اشترى أحمد ٩ كراسات سعر الواحدة ٠٫٤٥٠ ريالاً. احسب ذهنياً المبلغ الذي دفعه. (وضّح خطوات الحل)", "model": "٩ × ٠٫٤٥٠ = ٤٫٠٥٠ ريال", "answer": "٤٫٠٥", "unit": "ريال"}, {"n": 99, "lesson": "4-3", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "يدخر سالم أسبوعياً على نمط: ٢ ريال، ثم ٤ ريالات، ثم ٦ ريالات، ... كم يدخر في الأسبوع الثامن؟ (وضّح خطوات الحل)", "model": "٢ ، ٤ ، ٦ ، ... الأسبوع الثامن = ١٦ ريالاً", "answer": 16, "unit": "ريال"}, {"n": 100, "lesson": "13-1", "level": "تطبيق", "marks": 2, "type": "work", "prompt": "في الشتاء تكون درجة الحرارة في نزوى ٢٤° وعلى الجبل الأخضر −٣°. ما الفرق في درجة الحرارة بينهما؟ (وضّح خطوات الحل)", "model": "٢٤ − (−٣) = ٢٧°", "answer": 27, "unit": "°"}, {"n": 101, "lesson": "7-1", "level": "تطبيق", "marks": 2, "type": "fields", "prompt": "مزرعة مربعة الشكل طول ضلعها ٢٥ متراً. احسب طول السياج الذي يحيط بها، ثم احسب مساحتها.", "fields": [{"label": "طول السياج (م)", "kind": "num", "answer": 100, "marks": 1}, {"label": "المساحة (م²)", "kind": "num", "answer": 625, "marks": 1}], "model": "المحيط = ٢٥ × ٤ = ١٠٠ م، والمساحة = ٢٥ × ٢٥ = ٦٢٥ م²"}, {"n": 102, "lesson": "10-1", "level": "تطبيق", "marks": 3, "type": "self", "prompt": "ارسم صورة الشكل الآتي بعد انسحابه ٤ وحدات إلى اليمين ووحدتين إلى أعلى.", "img": "fig_q102", "model": "ينقل الشكل ٤ وحدات لليمين ووحدتين لأعلى مع بقاء شكله وحجمه", "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZgAAAGYBAMAAACNFelmAAAAGFBMVEX////9/f309PTr6+vNzc3IyMiUlJRubm6bVh9/AAADTElEQVR42u3cT05TURTA4fOOjzqtRuYVFyDGBeiEOboCmLAZd8DEHbgTdAfCCtCxicVBmZXaexv/nNd8Z0JyaUm+9yt3QE6IMOavzxCzs32xXOY+lcn9+qDNLh4gvp/e2ewifMxgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGAqzxgRR2unwzC9s3G11PBtL7IM88sxIq7Wv3H8ZXJn49sYI+Lr+m/Sy+mdzdxmMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwtcceQMmxB1D1zB4ADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxM8bEHUHLsAVQ9swcAAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNTfOwBlBx7AFXP7AHAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAUH3sAJcceQNUzewAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDDFxx5AybEHUPXMHgAMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzMv8GMiz3CnI/zvcHM5sO76pjmPYCTiMOjhtdNYQ9geB4Ry5vCWTr2AE4iIoarra+bwh7AbB4RMbz5uOV1MYU9gPPVl8PaF1o2XmURd98jil9o2Rzm9rp8mmwOc7Msnyabw0SUT5PNYSLKp8n2MPXTZHuY+mmyI0z5NNkRpnya7AlTPU32hKmeJrvCFE+TXWGKp8m+MLXTZF+Y2mmyM0zpNNkZpnSa7A1TOU32hqmcJrvDFE6T3WEKp8n+MHXTZH+YumlyhzBl0+QOYcqmyV3CVE2Tu4SpmiZ3ClM0Te4Upmia3C1MzTQbMOOWMPdpTieBebItzCrNsylgtoe5T7OYAOZ8e5hVmlq7AbnLVVb1t+bBPYCDljAR168inpbZDdi0B5CLuPvc8CRezAutBmzaAzhYxLLl/TfH8XPtzdX2AB63P4/l2pv9P4B/8AcNGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGJjfzbjh/NFrZf5/mQf3AFofxhT2AFpnEnsArVN/D2DW/jxuK+0BPHib/fhw+mn9BzSeuc1gYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGD+3AwxO9sXy6WPmTF98wsBVl5b/mOTqgAAAABJRU5ErkJggg=="}, {"n": 103, "lesson": "10-2", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "ارسم صورة الشكل الآتي بعد انعكاسه حول الخط المنقط.", "img": "fig_q103", "model": "تُرسم صورة الشكل على الجهة الأخرى من الخط المنقط بالمسافة نفسها", "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZgAAAGYBAMAAACNFelmAAAAGFBMVEX////+/v709PTQ0NDMzMzIyMigoKBmZmYzQeMdAAAEcUlEQVR42u3dMW4TQRiG4d+7G9cBClpnG1pLXIAjWCD6VDkCd+AKOQQ3QeIEUVoKCBcgokCiSDzr+cdO9H3DO+VESfRkX89GyS9vBIv15GsV68teLNdDT1dm6Cu09dUe4nu/vfVVkBkYMGDAgAEDBgwYMBKY4cOrTTeYcX65JTMwYMCAAQMGDBgwYMCAAQMGzKnWFBHznv2T7o0Rw/zE3yOmv0MNd11cltX59RQRXx9/ZPvNbm96F1NE3Dx+JW399tacZmDAgAEDBgwYMGDAiGCYAyAzMGDAgAEDBgwYMGDAgAEDBkxhMQcguZgDUN1jDgAMGDBgwIABAwYMGBUMcwBkBgYMGDBgwIABAwYMGDBgwIApLOYAJBdzAKp7zAGAAQMGDBgwYMCAAaOCYQ6AzMCAAQMGDBgwYMCAAQMGDBgwhcUcgORiDkB1jzkAMGDAgAEDBgwYMGBUMMwBkBkYMGDAgAEDBkx2nfeE2XWEGXu6MkNPr5lNR5ixp9Ns7giz2nWEmcRumkfNAZxV/n/fYg5gjri/VbksR84BjHPE769tnxtqcwBvIuL+pu1z1eYA1M6yozBqZ9lRmLkjjF5lR2D0KjsCM3eEEaysHTNFxK9eMHNE3HaCWe0i7nvJbIqIu14wipW1YiQra8VIVtaKyVWmPQeQrEx7DkCzskaM5FnWiNE8yxoxopW1YUQra8KoVtaEUa2sCaNaWQtGtrIWjGxlLRjZyhowupU1YHQra8DoVpbHCFeWxwhXlscIV5bGKFeWxihXlsYoV5aeA3hYmfMcwOoi4se/KzNurecAzi4eVGY8B7D69PAsM54DkD7LshjpsyyJkb5jZjHileUw4pWlMOqVpTDqlaUw6pWlMOqVZTCjemUZzKBeWQazUa8sgdGvLIGRP8sSmGPumHJzAMfcMeXmAAwqq8bI/16Wwcj/XpbBOFRWi7GorBZjUVktxqKySoxHZZUYj8oqMR6V1WFMKqvDmFRWhzGprArjUlkVxqWyKoxLZTUYm8pqMDaV1WBsKqvA+FRWMQew/PcyszmAYbP3n+sRjnMAHxcr85oDOFs+y7zmAHzOssMYo7PsMMbnjlmBcarsEMaqskMYq8oOYawqO4DxquwAxquyAxivypYxZpUtY8wqW8aYVbaIcatsEXOyyhTmAE5WmcAcgF1lSxi3s2wR43aWLWH8KlvA+FW2gPGrrIwxrKyMMaysjDGsrIhxrKyIcaysiHGsrIhxrKyEGR0rK2EGx8pKmI1jZQWMZ2UFjOVZVnhv39UuIt52cmWm8Fx75wDOEj8M+TmAxFsxy88BjAmM/BzA68TP46fSHMC+1/r3z8Puy+MvULkn+TcAwwUGDBgwYMCAAQPmP8NoPxcgubSfC8BrBgwYMGDAgAEDBgwYMGDAgHFb2ecCNO2JPhdAeOWfCyC8l34ugPLemtMMDBgwYMCAAQMGDBgRDHMAZAYGDBgwYMCAAQMGDBgwYMCAKaxVrC+f/ru8eJZ35Lh+njdluCMzVjfrD3uHb86zIXqoAAAAAElFTkSuQmCC"}, {"n": 104, "lesson": "10-2", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "ارسم صورة الشكل الآتي بعد انعكاسه حول الخط الأفقي المنقط.", "img": "fig_q104", "model": "تُرسم صورة الشكل أسفل الخط الأفقي المنقط، على المسافة نفسها منه", "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZgAAAGYBAMAAACNFelmAAAAGFBMVEX////5+fn09PTR0dHIyMi/v7+QkJAvLy+tkmeMAAAEXklEQVR42u3dwW0aQRiG4Z+PZc8YN7Ay91xoAFkpxCeK4pRK0kFSQWSogFBAYnLAxJFZtDMjJflm9c7BisYQ6RH7MpH3D45gsf76mkT7NBbLVmN6ZTSuC63d9BAf69trN8FlBgYMGDBgwIABAwYMGDBgwIABAwYMGDBgwIABAwYMGOfVRMRDz359e815qOF5HNdYt20iogfT7avba7rox6irb6/l3QwMGDBgwIABAwYMGDBgwIABAwYMGDBgwIABAwYMGDDeizkAz2uMOQDTPeYAwIABAwYMGDBgwIABAwYMGDBgwIABAwYMGDAREfMRYaZjwizuRoRZT8eDmXSTbjSYJmLtjkmeA5hF3D8kPC5qmANYzuP01foay5gDWEVMDsfhx9UwBzCLiPjwafBxVcwBLH5/GcG72frybjECzPmMcT9pEjFNxOlof9IoPZmjfTRKTuaws49GycmcTvbRKDmZ/Yt9NMpIxj4aJScTYR+NkpOJsI9GyclE2Eej9GT8TxqlJ+MfjdKT8Y9G6cn4R6OMZOyjUUYy9tEoIxn7aJSRjH00yknGPRrlJOMejXKScY9GOcm4R6OsZMyjUVYy5tEoKxnzaJSVjHk0ykvGOxrlJeMdjfKS8Y5Gecl4R6PMZKyjUWYy1tEoMxnraJSZjHU0A3MAs6tkIo7zPyYCrOYABjDLq2Qidl1MDTGKGJgDWF0lc47mMhFQ0xzA7DqZiJfj/DIRUNUcwKInGeOTRpmnjPVJo8xTxvqkUeYpY33SKD8Z32iUn4xvNMpPxjca5SfjG40KkrGNRgXJ2EajgmRso1FBMrbRqCQZ12hUkoxrNCpJxjUalSTjGo2KkjGNRkXJmEajomRMo1FRMqbRqCwZz2hUloxnNCpLxjMalSXjGY0Kk7GMRoXJWEZzCzOUjGU0NzDToWQso9Ht7ePAU48Rd1VgusFkInYR0yow88FkztHMK8AkJHOOpgbMIiEZw2hUeMpYRtPc+ofZ/ceUp0+6vfsrk3Gyr91emb7/+5+6fD4j4NYcwDIdM7XB3JoDWKVjfD4j4MYcwPR7xnX68v7Z/3EOoK/1n1utP1//BYl7jj8DqHGBAQMGDBgwYMCAAQMGDBgwYMCAAQMGDBgwYMCA+beriYi3O/7f9q9/WKq+vTPm7X7sj8s3Fov69t7f01z03KWuZa8ZE0bvMYfLHelVfXuvcwBfrmLSYVfdXhsR0W563rAf69trNxyaYMCAAQMGDBgwYMCAAQMGDBgwYMCAAQMGDBgwYMCMDzPwUfoV7TURk2ifnsdxjXXbgd8LUNHe4O8FqGmv5d0MDBgwYMCAAQMGDBgwYMCAAQMGDBgwYMCAAQMGDBgw3os5AM9rjDkA0z3mAMCAAQMGDBgwYMCAAQMGDBgwYMCAAQMGDBgwYMCAAWO+mAPwvMaYAzDdYw4ADBgwYMCAAQMGDBgwYMCAAQMGDBgwYMCAAQMGDBgw5msS7dNYLFsuMxYrb/0CVBjllII4sksAAAAASUVORK5CYII="}, {"n": 105, "lesson": "10-3", "level": "تطبيق", "marks": 3, "type": "self", "prompt": "ارسم صورة الشكل الآتي بعد دورانه ربع دورة (٩٠°) مع عقارب الساعة حول النقطة السوداء.", "img": "fig_q105", "model": "يُدار الشكل ربع دورة (٩٠°) مع عقارب الساعة حول النقطة السوداء", "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZgAAAGYBAMAAACNFelmAAAAGFBMVEX////8/Pz09PTQ0NDMzMzIyMiWlpZ3d3dkcFZTAAADZ0lEQVR42u3dsWoUURQG4DNh2S44BNIvQdIakPSptA2C1mlMbeNLKOQBUgi+gE/gKyipFcRaQXcFq2jWwgSb3TAzOzLnDt/fXmbYb+6du+zwLxMh8t9TxfRkLJbzrTHNzNa4Ftr0dJ3zUVED09OwzGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgcmUSEXvrBosamPytNX4fxbRU9fkkIt6tGT64KGlgchSTiPi05nY6KGpgajeDgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgckWTcCU0QTUBLSbwcDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCUlIMRYXaPRoOpHtejWWbVk9kto4U1AQ9nEVt76yRlNQF36oi4+rx60gprAh7WERG/V3/espqAN/fL1epDimoC3n7vl7WbNbAUg7m2LC9GgLmxvB/BzDSzlIFpaCkC09RSAqaxpQBMc0t+TAtLekwbS3ZMK0tyTDtLbkxLS2pMW0tmTGtLYkx7S2JMe0tMslp269aWrDNz/ayvnSUppsP9khbT0ZIS09WSEdPZkhDT3ZIPs4ElHWYTSzbMRpZkmM0suTAbWlJhNrVkwmxsSYTZ3JIH04MlDaYPSxZML5YkmH4sQ2PqqPuzDIyp57Goe7MMjPnx9O69RW+WQZ/OVNXziIfVfl+WQTHL/YiIB9GXZdBltnP8z9WHZUhM9bNny5DLbDn757ofhc9MfdT3GYdsAtYdr3/KJuBet8NSNgEPO16DjE3A/VlHzLe1TcDhdrMPL6bPIiLi8mwV//jNmuuybmDgL81f11e67uuEA2KW2xcREcvX8xFgYvE2IuLLnRgDZrl9FvG1v4kZ9vfM4vLlx1f9TcywmGVVRz0fCSaW8+jR4m9aMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAd4u3AKePtwN4ObDeDgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgWkYTcCU0QTUBLSbwcDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0jCZgymgCagLazWBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgGqaK6clYLOeWmUi7/AFJrBn+EDQPNQAAAABJRU5ErkJggg=="}, {"n": 106, "lesson": "9-1", "level": "تطبيق", "marks": 2, "type": "num", "prompt": "في المثلث المقابل قياس زاويتين منه ٤٨° و ٦٢°. أوجد قياس الزاوية الثالثة.", "img": "fig_q106", "answer": 70, "unit": "°", "model": "١٨٠ − (٤٨ + ٦٢) = ٧٠°", "imgSrc": "data:image/png;base64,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"}, {"n": 107, "lesson": "7-1", "level": "تطبيق", "marks": 4, "type": "fields", "prompt": "اكتب مساحة الشكل المظلل ومحيطه بالوحدات. (كل مربع في الشبكة طول ضلعه وحدة واحدة)", "img": "fig_q107", "fields": [{"label": "المساحة (وحدة مربعة)", "kind": "num", "answer": 24, "marks": 2}, {"label": "المحيط (وحدة)", "kind": "num", "answer": 20, "marks": 2}], "model": "المساحة ٢٤ وحدة مربعة، والمحيط ٢٠ وحدة (الشكل ٤ × ٦ مربعات)", "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAAE1BAMAAAAc7ipKAAAAGFBMVEX////7+/v09PTu7u7Nzc3IyMiJiYlUVFSRjUUzAAACtUlEQVR42u3dQWrbQBQA0D+Kk13AqbMNDSlZFhsKPkhP0BLorQK9UHAv0NATtN4XOV0kFKxR8dgdmyh5f/n9/zBPGsuLj3CEEP8VKWJyOdjdrxYxing3GyygXUQz9CM0erwRnWhWWeHlj4JUUV+9xScXj4CHu+4n17+77c3brKgnVdRXb/H5RQz/CAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwuRhERV93suO3CUsqKelJFffUWj4hIEfPpcqBXP53ePk4ps3napO2a0iwbZfakivrqLX7+/ukI3Xdrj/JB4jQr6kkV9dVb/NxTCAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCXGJWVnXwef+nmUp46e1hWKkrjT19rAmIcZ3kyT6WzWkVb3YHN87Tjw5+NN1ebNvUX0Hx4jl+Vo827Sk+AgiHf8eXBAe3dpk1tM+Q7Ofwd+Hm/aVNxvsWXOKL9dsjzM/NDBgAAAAAAAAAAAAAAAAAAAAAAAAAAAADwrzDk21sY8q3F8x3yeQoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwuDPn2FoZ8a2HI5ykEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAtDPn2FoZ8a2HI5ykEAAAAAAAAAAAAAAAAAAAAAAAAAAAA8Hyi/O+8CkY+7sCud8CUch9hSrkWJ8vxr8yfp/r+9HO3ojQunFJGxPwm019nF7z5GAWpor56i89v/JABAAAAAAAAAAAAAAAAAAAAAAAAAAAAvEZA4ZAvUsqKelJFffUWj4hIEfPpcqBXP53elg75Is0WsTlV1Fdv8S2GfNFMs6KeVFFfvcW9iggAAAAAAAAAAAAAAAAAAAAAAAAAAADwOgGjiEjZG1vNatJN5UW79lVcPIpfhIuISVGqXlFJX/syjtD3drC7X4UQrz7+AIQu3+mndEVwAAAAAElFTkSuQmCC"}, {"n": 108, "lesson": "5-2", "level": "معرفة", "marks": 3, "type": "fields", "prompt": "اكتب العلاقة بين المستقيمين في كل شكل من الأشكال الآتية:", "img": "fig_q108", "fields": [{"label": "الشكل الأول", "kind": "text", "answer": "متوازي", "marks": 1}, {"label": "الشكل الثاني", "kind": "text", "answer": "متعامد", "marks": 1}, {"label": "الشكل الثالث", "kind": "text", "answer": "متقاطع", "marks": 1}], "model": "متوازيان ، متعامدان ، متقاطعان", "imgSrc": "data:image/png;base64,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"}, {"n": 109, "lesson": "8-2", "level": "معرفة", "marks": 4, "type": "fields", "prompt": "اكتب اسم كل مجسم من المجسمات الآتية:", "img": "fig_q109", "fields": [{"label": "المجسم الأول", "kind": "text", "answer": "مكعب", "marks": 1}, {"label": "المجسم الثاني", "kind": "text", "answer": "هرم", "marks": 1}, {"label": "المجسم الثالث", "kind": "text", "answer": "اسطوانه", "marks": 1}, {"label": "المجسم الرابع", "kind": "text", "answer": "مخروط", "marks": 1}], "model": "مكعب ، هرم رباعي ، أسطوانة ، مخروط", "imgSrc": "data:image/png;base64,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"}, {"n": 110, "lesson": "8-1", "level": "معرفة", "marks": 5, "type": "fields", "prompt": "اكتب اسم كل مضلع من المضلعات الآتية:", "img": "fig_q110", "fields": [{"label": "المضلع الأول", "kind": "text", "answer": "مثلث", "marks": 1}, {"label": "المضلع الثاني", "kind": "text", "answer": "متوازي", "marks": 1}, {"label": "المضلع الثالث", "kind": "text", "answer": "شبه", "marks": 1}, {"label": "المضلع الرابع", "kind": "text", "answer": "خماسي", "marks": 1}, {"label": "المضلع الخامس", "kind": "text", "answer": "سداسي", "marks": 1}], "model": "مثلث ، متوازي أضلاع ، شبه منحرف ، خماسي ، سداسي", "imgSrc": "data:image/png;base64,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"}, {"n": 111, "lesson": "8-3", "level": "استدلال", "marks": 4, "type": "fields", "prompt": "حوّط الشبكة التي لا يمكن طيها لتكوين مكعب مغلق، ثم فسّر إجابتك.", "img": "fig_q111", "fields": [{"label": "الشبكة (أ / ب / ج / د)", "kind": "text", "answer": "ج", "marks": 2}], "model": "ج — لأن المربعين في الجهة نفسها فلا يقابلهما وجه آخر عند الطي", "self": {"marks": 2, "label": "فسّرت إجابتي", "model": "ج — لأن المربعين في الجهة نفسها فلا يقابلهما وجه آخر عند الطي"}, "imgSrc": "data:image/png;base64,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"}, {"n": 112, "lesson": "11-2", "level": "تطبيق", "marks": 6, "type": "fields", "prompt": "استخدم المصريون القدامى رموزهم للتعبير عن الأعداد (جدول الرموز في السؤال ٣٣). أ) اكتب العدد الذي تمثله الرموز الآتية:", "img": "fig_q112a", "fields": [{"label": "أ) العدد", "kind": "num", "answer": 234, "marks": 3}], "model": "أ) ٢٣٤ — ب) زهرة لوتس واحدة + حبلان ملفوفان + ثلاثة أقواس + خمس عصي", "self": {"marks": 3, "label": "ب) رسمت العدد ١٢٣٥ بالرموز المصرية", "model": "زهرة لوتس واحدة + حبلان ملفوفان + ثلاثة أقواس + خمس عصي"}, "imgSrc": "data:image/png;base64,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"}, {"n": 113, "lesson": "2-3", "level": "تطبيق", "marks": 2, "type": "text", "prompt": "يقول عمار: «هناك عددان أوليان يقعان بين ١٠ و ٢٠ مجموعهما ٢٨.» اكتب العددين الأوليين.", "accept": ["١١ و١٧", "١١،١٧", "١٧ و١١", "١٧،١١"], "model": "١١ و١٧", "placeholder": "اكتب العددين"}, {"n": 114, "lesson": "14-1", "level": "تطبيق", "marks": 2, "type": "num", "prompt": "يفكر أسعد في عدد: أكبر من ٤٠ وأصغر من ٧٠ وهو مضاعف مشترك للعددين ٨ و ١٢. اكتب العدد.", "answer": 48, "model": "٤٨"}, {"n": 115, "lesson": "1-2", "level": "تطبيق", "marks": 2, "type": "num", "prompt": "عند تقريب عدد ما إلى أقرب جزء من عشرة كان الناتج ١٢٫٨. اكتب أكبر عدد يمكن تكوينه ويتضمن منزلتين عشريتين.", "answer": "١٢٫٨٤", "model": "١٢٫٨٤"}, {"n": 116, "lesson": "12-1", "level": "تطبيق", "marks": 2, "type": "num", "prompt": "العدد ٢٫٥ يساوي ١٠ أمثال العدد المطلوب. اكتب العدد المطلوب.", "answer": "٠٫٢٥", "model": "٢٫٥ ÷ ١٠ = ٠٫٢٥"}, {"n": 117, "lesson": "2-3", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال سالم: «العدد ٥١ عدد أولي لأنه لا يقبل القسمة على ٢ ولا على ٥.» هل سالم على صواب؟", "verdict": false, "model": "لا — ٣ × ١٧ = ٥١ فهو ليس أولياً"}, {"n": 118, "lesson": "7-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قالت سارة: «المستطيلان المتساويان في المحيط متساويان في المساحة». هل ما تقوله سارة صحيح؟ (استعن بمستطيلين محيط كل منهما ٢٤ سم: أبعاد أحدهما ٨ سم و ٤ سم وأبعاد الآخر ٩ سم و ٣ سم)", "verdict": false, "model": "لا — الأول محيطه ٢٤ سم ومساحته ٣٢ سم²، والثاني محيطه ٢٤ سم ومساحته ٢٧ سم²"}, {"n": 119, "lesson": "9-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال طالب: «في المثلث متساوي الساقين الذي قياس زاوية رأسه ٤٠° يكون قياس كل زاوية من زاويتي القاعدة ٧٠°.» هل هو على صواب؟", "verdict": true, "model": "نعم — (١٨٠ − ٤٠) ÷ ٢ = ٧٠°"}, {"n": 120, "lesson": "12-2", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال خالد: «ناتج ٠٫٣ × ٠٫٤ يساوي ١٫٢.» هل خالد على صواب؟", "verdict": false, "model": "لا — ٠٫٣ × ٠٫٤ = ٠٫١٢"}, {"n": 121, "lesson": "15-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال أحمد: «العدد ٤٣٢٦ يقبل القسمة على ٤ لأنه عدد زوجي.» هل هو على صواب؟", "verdict": false, "model": "لا — ٤٣٢٦ لا يقبل القسمة على ٤ لأن ٢٦ لا تقبل القسمة على ٤"}, {"n": 122, "lesson": "6-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال فيصل: «الفرق بين الساعة ٣:٥٠ والساعة ٥:٢٠ هو ساعتان و٣٠ دقيقة.» هل هو على صواب؟", "verdict": false, "model": "لا — المدة ساعة و٣٠ دقيقة"}, {"n": 123, "lesson": "1-2", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قالت ليلى: «العدد ٥٤ عدد أقل من ٨٠، ومجموع أرقامه ٩، وهو من مضاعفات العدد ٥.» هل ليلى على صواب؟", "verdict": false, "model": "لا — ٥٤ ليس من مضاعفات ٥ لأن آحاده ٤"}, {"n": 124, "lesson": "10-2", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال خالد: «صورة الشكل بالانعكاس حول خط المرآة تكون أكبر من الشكل الأصلي.» هل هو على صواب؟", "verdict": false, "model": "لا — الانعكاس يحافظ على الحجم والقياسات"}, {"n": 125, "lesson": "8-3", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قالت مريم: «شبكة مكونة من ٤ مربعات في صف واحد ومربعين آخرين فوق المربعين الأوسطين، يمكن طيها لتكوين مكعب مغلق.» هل مريم على صواب؟", "verdict": false, "model": "لا — لأن المربعين في الجهة نفسها فلا تُغلق الشبكة مكعباً"}, {"n": 126, "lesson": "8-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال أحمد: «المعين هو نفسه المربع لأن أضلاعه كلها متساوية.» هل أحمد على صواب؟", "verdict": false, "model": "لا — المعين أضلاعه متساوية لكن زواياه ليست قوائم بالضرورة"}]};
+(function(){
+"use strict";
+var LS = "g6review.selfcorrect.v1";
+var state = {answers:{}, screen:"home", sec:null, qi:0};
+
+/* ---------- helpers ---------- */
+var AR_D="٠١٢٣٤٥٦٧٨٩", FA_D="۰۱۲۳۴۵۶۷۸۹";
+function toAsciiDigits(s){
+  var out="";
+  for(var i=0;i<s.length;i++){
+    var c=s[i], a=AR_D.indexOf(c), f=FA_D.indexOf(c);
+    if(a>=0) out+=String(a); else if(f>=0) out+=String(f); else out+=c;
+  }
+  return out;
+}
+function norm(s){
+  if(s===null||s===undefined) return "";
+  s=String(s);
+  s=toAsciiDigits(s);
+  s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+  s=s.replace(/[أإآٱ]/g,"ا").replace(/ئ/g,"ي").replace(/ؤ/g,"و").replace(/ى/g,"ي").replace(/ة/g,"ه");
+  s=s.replace(/[−–—]/g,"-");
+  s=s.replace(/٫/g,".");
+  s=s.replace(/[،؛:؟!.,'"«»()\[\]{}]/g," ");
+  s=s.replace(/\s+/g,"");
+  return s;
+}
+function flex(s){
+  return norm(s).replace(/[\u00B2\u02C6]/g,"2").replace(/\^2/g,"2").replace(/مربع/g,"2").replace(/\*/g,"×");
+}
+function nums(s){
+  s=toAsciiDigits(String(s)).replace(/٫/g,".").replace(/[−–—]/g,"-");
+  var m=s.match(/-?\d+(?:\.\d+)?/g);
+  return m?m.map(Number):[];
+}
+/* تنظيف الإجابة الرقمية: حذف علامات الاتجاه الخفية وتوحيد الفاصلة العشرية */
+function cleanNums(v){
+  var s=toAsciiDigits(String(v==null?"":v)).replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g,"");
+  return nums(s);
+}
+/* للإجابة المفردة: نجمع الأرقام المفصولة بمسافة داخل العدد نفسه (٣٦٠٠ مثلاً) */
+function numsLoose(v){
+  var s=toAsciiDigits(String(v==null?"":v)).replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g,"").replace(/٫/g,".");
+  s=s.replace(/\s*\.\s*/g,".");
+  if(s.indexOf(".")<0) s=s.replace(/(\d)\s+(?=\d)/g,"$1");
+  return nums(s);
+}
+function close(a,b){ function f(x){ return Number(toAsciiDigits(String(x)).replace(/٫/g,".").replace(/[−–—]/g,"-")); } return Math.abs(f(a)-f(b)) < 0.000001; }
+function fmt(n){
+  if(Math.abs(n-Math.round(n))<1e-9) n=Math.round(n);
+  else n=Math.round(n*100)/100;
+  return String(n).replace(/\./g,"٫").replace(/\d/g,function(d){return AR_D[+d]});
+}
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ---------- data index ---------- */
+var QS = DATA.questions;
+var byN = {};
+for(var i=0;i<QS.length;i++){ byN[QS[i].n]=QS[i]; }
+var TOTAL_MARKS = 0, marksByLesson={}, marksByLevel={};
+for(i=0;i<QS.length;i++){
+  var q=QS[i]; TOTAL_MARKS+=q.marks;
+  marksByLesson[q.lesson]=(marksByLesson[q.lesson]||0)+q.marks;
+  marksByLevel[q.level]=(marksByLevel[q.level]||0)+q.marks;
+}
+var LESSON_ORDER = Object.keys(DATA.lessons);
+var sections = LESSON_ORDER.map(function(L){
+  return {id:L, title:DATA.lessons[L], qs:QS.filter(function(q){return q.lesson===L;})};
+}).filter(function(s){return s.qs.length>0;});
+
+/* ---------- persistence ---------- */
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify({answers:state.answers})); }catch(e){}
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(LS);
+    if(raw){ var o=JSON.parse(raw); if(o && o.answers) state.answers=o.answers; }
+  }catch(e){}
+}
+function ans(n){ return state.answers[n]; }
+function earnedTotal(){
+  var t=0; for(var k in state.answers){ if(state.answers[k] && state.answers[k].earned) t+=state.answers[k].earned; }
+  return t;
+}
+function answeredCount(){ var c=0; for(var k in state.answers){ if(state.answers[k]) c++; } return c; }
+function sectionStats(sec){
+  var marks=0, got=0, done=0;
+  for(var i=0;i<sec.qs.length;i++){
+    var q=sec.qs[i]; marks+=q.marks;
+    var a=state.answers[q.n];
+    if(a){ done++; got+=a.earned||0; }
+  }
+  return {marks:marks, got:got, done:done, total:sec.qs.length};
+}
+
+/* ---------- screens ---------- */
+var app;
+function render(){
+  app=document.getElementById("app");
+  app.innerHTML="";
+  if(state.screen==="home") renderHome();
+  else if(state.screen==="section") renderSection();
+  else if(state.screen==="result") renderResult();
+  window.scrollTo(0,0);
+}
+
+function header(){
+  var h=el("div","hdr");
+  h.innerHTML='<h1>'+esc(DATA.meta.title)+'</h1>'+
+    '<div class="sub">'+esc(DATA.meta.subtitle)+'</div>'+
+    '<div class="who">'+esc(DATA.meta.teacher)+' • '+esc(DATA.meta.phone)+'</div>';
+  var st=el("div","stats");
+  st.innerHTML='<div class="stat"><b>'+fmt(TOTAL_MARKS)+'</b><span>الدرجة الكلية</span></div>'+
+    '<div class="stat"><b>'+fmt(QS.length)+'</b><span>سؤالًا</span></div>'+
+    '<div class="stat"><b>'+fmt(answeredCount())+'</b><span>أجبت عنها</span></div>';
+  h.appendChild(st);
+  return h;
+}
+
+function renderHome(){
+  app.appendChild(header());
+  var got=earnedTotal();
+  var c=el("div","card");
+  c.innerHTML='<h2>درجتك حتى الآن</h2><div class="big">'+fmt(got)+' من '+fmt(TOTAL_MARKS)+'</div>'+
+    '<div class="prog"><i style="width:'+(TOTAL_MARKS?Math.round(got/TOTAL_MARKS*100):0)+'%"></i></div>'+
+    '<div class="tiny">أجبت عن '+fmt(answeredCount())+' من '+fmt(QS.length)+' سؤالًا. كل إجابة تُصحَّح فورًا وتُحفظ في هذا الجهاز.</div>';
+  var r=el("div","row"); r.style.marginTop="10px";
+  var next=nextUnanswered();
+  if(next){
+    var b=el("button","btn wide","متابعة من حيث توقفت — سؤال "+fmt(next.n));
+    b.onclick=function(){ openQuestion(next.n); };
+    r.appendChild(b);
+  } else {
+    var b2=el("button","btn wide","عرض النتيجة النهائية");
+    b2.onclick=function(){ state.screen="result"; render(); };
+    r.appendChild(b2);
+  }
+  c.appendChild(r);
+  app.appendChild(c);
+
+  var info=el("div","card");
+  info.innerHTML='<h2>كيف تستخدم المراجعة</h2>'+
+    '<div class="tiny">١) اختر درسًا من القائمة. ٢) اكتب إجابتك ثم اضغط «تحقق». ٣) ستظهر لك الإجابة الصحيحة ونموذج الحل. '+
+    'الأسئلة الرسمية (الرسم والشرح) تُقارن بنموذج الإجابة وتُقيّمها بنفسك بأمانة. '+
+    'يمكنك الخروج والعودة في أي وقت؛ إجاباتك محفوظة.</div>';
+  app.appendChild(info);
+
+  var s=el("div","card");
+  s.innerHTML='<h2>الأقسام — '+fmt(sections.length)+' درسًا</h2>';
+  var g=el("div","sections");
+  sections.forEach(function(sec){
+    var st=sectionStats(sec);
+    var d=el("div","sec"+(st.done===st.total?" finished":""));
+    d.innerHTML='<div><div class="t">الدرس '+fmt(sec.id.split("-")[0])+'-'+fmt(sec.id.split("-")[1])+' — '+esc(sec.title)+'</div>'+
+      '<div class="m">'+fmt(st.total)+' سؤالًا • '+fmt(st.marks)+' درجة • '+fmt(st.done)+'/'+fmt(st.total)+'</div></div>'+
+      '<div class="done">'+(st.done===st.total?"مكتمل":(st.done?fmt(st.got)+" من "+fmt(st.marks):"ابدأ"))+'</div>';
+    d.onclick=function(){ openSection(sec.id); };
+    g.appendChild(d);
+  });
+  s.appendChild(g);
+  app.appendChild(s);
+  app.appendChild(footer());
+}
+
+function footer(){
+  var f=el("div","foot");
+  f.innerHTML=esc(DATA.meta.teacher)+' • '+esc(DATA.meta.phone)+'<br>'+esc(DATA.meta.blog);
+  return f;
+}
+
+function openSection(id){
+  var sec=null;
+  for(var i=0;i<sections.length;i++) if(sections[i].id===id) sec=sections[i];
+  if(!sec) return;
+  state.sec=id;
+  var idx=0;
+  for(i=0;i<sec.qs.length;i++){ if(!state.answers[sec.qs[i].n]){ idx=i; break; } if(i===sec.qs.length-1) idx=0; }
+  state.qi=idx; state.screen="section"; render();
+}
+function currentSection(){
+  for(var i=0;i<sections.length;i++) if(sections[i].id===state.sec) return sections[i];
+  return null;
+}
+function openQuestion(n){
+  var q=byN[n]; if(!q) return;
+  state.sec=q.lesson;
+  var sec=currentSection();
+  for(var i=0;i<sec.qs.length;i++) if(sec.qs[i].n===n) state.qi=i;
+  state.screen="section"; render();
+}
+function nextUnanswered(){
+  for(var s=0;s<sections.length;s++){
+    for(var i=0;i<sections[s].qs.length;i++){
+      if(!state.answers[sections[s].qs[i].n]) return sections[s].qs[i];
+    }
+  }
+  return null;
+}
+
+function renderSection(){
+  var sec=currentSection();
+  app.appendChild(header());
+  var bar=el("div","card");
+  var st=sectionStats(sec);
+  bar.innerHTML='<div class="row" style="justify-content:space-between"><b>الدرس '+fmt(sec.id.split("-")[0])+'-'+fmt(sec.id.split("-")[1])+' — '+esc(sec.title)+'</b>'+
+    '<span class="chip">'+fmt(st.got)+' من '+fmt(st.marks)+' درجة</span></div>'+
+    '<div class="prog"><i style="width:'+(st.total?Math.round(st.done/st.total*100):0)+'%"></i></div>';
+  var strip=el("div","qstrip");
+  sec.qs.forEach(function(q,ix){
+    var a=state.answers[q.n];
+    var b=el("button","qdot"+(ix===state.qi?" cur":"")+(a?(a.earned>0?" ok":" no"):""),fmt(q.n));
+    b.onclick=function(){ state.qi=ix; render(); };
+    strip.appendChild(b);
+  });
+  bar.appendChild(strip);
+  var back=el("div","row");
+  var bb=el("button","btn alt","← كل الأقسام"); bb.onclick=function(){ state.screen="home"; render(); };
+  back.appendChild(bb);
+  var rb=el("button","btn ghost","النتيجة النهائية"); rb.onclick=function(){ state.screen="result"; render(); };
+  back.appendChild(rb);
+  bar.appendChild(back);
+  app.appendChild(bar);
+
+  var q=sec.qs[state.qi];
+  app.appendChild(questionCard(q));
+
+  var nav=el("div","nav");
+  var prev=el("button","btn alt","السابق");
+  prev.disabled = state.qi===0;
+  prev.onclick=function(){ if(state.qi>0){ state.qi--; render(); } };
+  var next=el("button","btn","التالي");
+  next.disabled = state.qi>=sec.qs.length-1;
+  next.onclick=function(){ if(state.qi<sec.qs.length-1){ state.qi++; render(); } };
+  nav.appendChild(prev); nav.appendChild(next);
+  app.appendChild(nav);
+  app.appendChild(footer());
+}
+
+/* ---------- question rendering ---------- */
+function lessonLabel(L){ var p=L.split("-"); return "الدرس "+fmt(p[0])+"-"+fmt(p[1])+" · "+DATA.lessons[L]; }
+
+function questionCard(q){
+  var card=el("div","card");
+  var head=el("div","qhead");
+  head.innerHTML='<div class="row"><b>السؤال '+fmt(q.n)+'</b>'+
+    '<span class="chip lvl-'+q.level+'">'+esc(q.level)+'</span>'+
+    '<span class="chip mark">'+fmt(q.marks)+' درجة</span></div>'+
+    '<span class="chip">'+esc(lessonLabel(q.lesson))+'</span>';
+  card.appendChild(head);
+
+  var p=el("div","prompt",esc(q.prompt)); card.appendChild(p);
+  if(q.img){ var f=el("div","fig"); f.innerHTML='<img src="'+q.imgSrc+'" alt="شكل السؤال">'; card.appendChild(f); }
+
+  var body=el("div","qbody");
+  card.appendChild(body);
+  var fb=el("div","fb"); card.appendChild(fb);
+  var rec=ans(q.n);
+
+  if(q.type==="mcq") renderMcq(q,body,fb,rec);
+  else if(q.type==="tf") renderTf(q,body,fb,rec);
+  else if(q.type==="match") renderMatch(q,body,fb,rec);
+  else if(q.type==="selects") renderSelects(q,body,fb,rec);
+  else if(q.type==="pairs") renderPairs(q,body,fb,rec);
+  else if(q.type==="fields") renderFields(q,body,fb,rec);
+  else if(q.type==="num") renderNum(q,body,fb,rec);
+  else if(q.type==="coord") renderCoord(q,body,fb,rec);
+  else if(q.type==="seq") renderSeq(q,body,fb,rec);
+  else if(q.type==="text") renderText(q,body,fb,rec);
+  else if(q.type==="work") renderWork(q,body,fb,rec);
+  else if(q.type==="self") renderSelf(q,body,fb,rec);
+  else if(q.type==="reason") renderReason(q,body,fb,rec);
+  return card;
+}
+
+function ansSpan(t,dir){
+  if(dir==="ltr") return '<span class="ltrnum" dir="ltr">'+esc(t)+'</span>';
+  return esc(t);
+}
+function showFb(fb, ok, earned, marks, correctText, modelText, ansDir){
+  fb.className="fb show "+(ok?"good":"bad");
+  var h='<div class="head">'+(ok?"✔ إجابة صحيحة":"✘ إجابة غير صحيحة")+' — حصلت على '+fmt(earned)+' من '+fmt(marks)+'</div>';
+  if(!ok && correctText) h+='<div class="ans"><b>الإجابة الصحيحة:</b> '+ansSpan(correctText,ansDir)+'</div>';
+  if(modelText) h+='<div class="ans"><b>نموذج الحل:</b> '+esc(modelText)+'</div>';
+  fb.innerHTML=h;
+}
+
+function record(q, ok, earned, given){
+  state.answers[q.n]={ok:ok, earned:earned, given:given};
+  save();
+}
+
+/* MCQ */
+function renderMcq(q,body,fb,rec){
+  var box=el("div","opts");
+  q.options.forEach(function(op){
+    var b=el("button","opt",esc(op));
+    if(rec){ b.disabled=true; if(op===q.answer) b.className+=" ok"; else if(rec.given===op) b.className+=" bad"; }
+    b.onclick=function(){
+      var ok = (op===q.answer);
+      record(q, ok, ok?q.marks:0, op);
+      Array.prototype.forEach.call(box.children,function(c){ c.disabled=true; });
+      b.className+=(ok?" ok":" bad");
+      if(!ok){ Array.prototype.forEach.call(box.children,function(c){ if(c.textContent===q.answer) c.className+=" ok"; }); }
+      showFb(fb, ok, ok?q.marks:0, q.marks, q.answer, null);
+    };
+    box.appendChild(b);
+  });
+  body.appendChild(box);
+  if(rec){ showFb(fb, rec.ok, rec.earned, q.marks, q.answer, null); }
+}
+
+/* True/False table */
+function renderTf(q,body,fb,rec){
+  var per = q.marks/q.statements.length;
+  var picks = rec? rec.given.slice() : new Array(q.statements.length);
+  var rows=[];
+  q.statements.forEach(function(st,i){
+    var row=el("div","stmt");
+    var tx=el("div","tx",esc(st.t));
+    var tf=el("div","tf");
+    var yes=el("button","", "صح"), no=el("button","", "خطأ");
+    function paint(){
+      yes.className = picks[i]===true?"sel":""; no.className = picks[i]===false?"sel":"";
+      if(rec){
+        yes.disabled=no.disabled=true;
+        if(st.a===true) yes.className="ok"; else no.className="ok";
+        if(picks[i]!==undefined && picks[i]!==st.a){ if(picks[i]===true) yes.className="bad"; else no.className="bad"; }
+      }
+    }
+    yes.onclick=function(){ picks[i]=true; paint(); };
+    no.onclick=function(){ picks[i]=false; paint(); };
+    paint();
+    tf.appendChild(yes); tf.appendChild(no);
+    row.appendChild(tx); row.appendChild(tf);
+    body.appendChild(row); rows.push(row);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0, all=true;
+      for(var i=0;i<q.statements.length;i++){
+        if(picks[i]===undefined){ all=false; }
+        else if(picks[i]===q.statements[i].a) okc++;
+      }
+      if(!all){ showFb(fb,false,0,q.marks,"أجب عن كل عبارة أولًا",""); return; }
+      var earned=Math.round(okc*per*100)/100;
+      record(q, okc===q.statements.length, earned, picks.slice());
+      var txt=q.statements.map(function(s,i){ return (i+1)+") "+(s.a?"صح":"خطأ")+(s.note?" ("+s.note+")":""); }).join(" — ");
+      showFb(fb, okc===q.statements.length, earned, q.marks, txt, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    var txt2=q.statements.map(function(s,i){ return (i+1)+") "+(s.a?"صح":"خطأ")+(s.note?" ("+s.note+")":""); }).join(" — ");
+    showFb(fb, rec.ok, rec.earned, q.marks, txt2, null);
+  }
+}
+
+/* Matching */
+function renderMatch(q,body,fb,rec){
+  var per=q.marks/q.pairs.length;
+  var rights=q.pairs.map(function(p){return p[1];});
+  var picks = rec? rec.given.slice() : q.pairs.map(function(){return "";});
+  q.pairs.forEach(function(pr,i){
+    var f=el("div","fld");
+    var lab=el("label",null,esc(pr[0])+" ← اختر ما يناسبه");
+    var sel=document.createElement("select");
+    sel.appendChild(new Option("— اختر —",""));
+    rights.forEach(function(r){ sel.appendChild(new Option(r,r)); });
+    sel.value=picks[i]||"";
+    if(rec) sel.disabled=true;
+    sel.onchange=function(){ picks[i]=sel.value; };
+    f.appendChild(lab); f.appendChild(sel); body.appendChild(f);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0;
+      for(var i=0;i<q.pairs.length;i++) if(picks[i]===q.pairs[i][1]) okc++;
+      var earned=Math.round(okc*per*100)/100;
+      record(q, okc===q.pairs.length, earned, picks.slice());
+      var txt=q.pairs.map(function(p){return p[0]+" ← "+p[1];}).join(" ، ");
+      showFb(fb, okc===q.pairs.length, earned, q.marks, txt, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    var txt=q.pairs.map(function(p){return p[0]+" ← "+p[1];}).join(" ، ");
+    showFb(fb, rec.ok, rec.earned, q.marks, txt, null);
+  }
+}
+
+/* Selects (classify each item) */
+function renderSelects(q,body,fb,rec){
+  var picks = rec? rec.given.slice() : q.labels.map(function(){return "";});
+  q.labels.forEach(function(lab,i){
+    var f=el("div","fld");
+    var l=el("label",null,esc(lab));
+    var sel=document.createElement("select");
+    sel.appendChild(new Option("— اختر —",""));
+    q.choices.forEach(function(c){ sel.appendChild(new Option(c,c)); });
+    sel.value=picks[i]||""; if(rec) sel.disabled=true;
+    sel.onchange=function(){ picks[i]=sel.value; };
+    f.appendChild(l); f.appendChild(sel); body.appendChild(f);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0;
+      for(var i=0;i<q.answer.length;i++) if(picks[i]===q.answer[i]) okc++;
+      var earned=Math.round(okc*q.marks_each*100)/100;
+      record(q, okc===q.answer.length, earned, picks.slice());
+      showFb(fb, okc===q.answer.length, earned, q.marks, q.model, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+  }
+}
+
+/* Pairs of selects (which two lines are parallel / perpendicular) */
+function renderPairs(q,body,fb,rec){
+  var picks = rec? rec.given.slice() : q.answer.map(function(){return ["",""];});
+  q.answer.forEach(function(pair,gi){
+    var f=el("div","fld");
+    f.appendChild(el("label",null,esc(q.labels[gi])));
+    var row=el("div","row");
+    for(var k=0;k<2;k++){
+      var sel=document.createElement("select");
+      sel.style.flex="1";
+      sel.appendChild(new Option("—",""));
+      q.choices.forEach(function(c){ sel.appendChild(new Option(c,c)); });
+      sel.value=(picks[gi]&&picks[gi][k])||"";
+      if(rec) sel.disabled=true;
+      (function(gi,k,sel){ sel.onchange=function(){ if(!picks[gi]) picks[gi]=["",""]; picks[gi][k]=sel.value; }; })(gi,k,sel);
+      row.appendChild(sel);
+    }
+    f.appendChild(row); body.appendChild(f);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0;
+      for(var i=0;i<q.answer.length;i++){
+        var want=q.answer[i].slice().sort().join("|");
+        var got=(picks[i]||[]).slice().sort().join("|");
+        if(want===got) okc++;
+      }
+      var earned=Math.round(okc*q.marks_each*100)/100;
+      record(q, okc===q.answer.length, earned, picks.map(function(p){return p.slice();}));
+      showFb(fb, okc===q.answer.length, earned, q.marks, q.model, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+  }
+}
+
+/* Fields (several sub-answers) */
+function checkField(f,val){
+  if(f.kind==="num"){
+    var ns=numsLoose(val); if(!ns.length) return false; return close(ns[0],f.answer);
+  }
+  if(f.kind==="coord"){
+    var ns2=cleanNums(val); if(ns2.length<2) return false;
+    return close(ns2[0],f.answer[0]) && close(ns2[1],f.answer[1]);
+  }
+  if(f.kind==="time"){
+    var v=norm(val).replace(/[^0-9:.]/g,"");
+    var want=norm(f.answer).replace(/[^0-9:.]/g,"");
+    if(v===want) return true;
+    var a=nums(v), b=nums(want);
+    return a.length>=2 && b.length>=2 && close(a[0],b[0]) && close(a[1],b[1]);
+  }
+  // text
+  var nv=flex(val), w=flex(f.answer);
+  return nv===w || nv.indexOf(w)>=0 || w.indexOf(nv)>=0 && nv.length>1;
+}
+
+function renderFields(q,body,fb,rec){
+  var inputs=[];
+  q.fields.forEach(function(f,i){
+    var d=el("div","fld");
+    d.appendChild(el("label",null,esc(f.label)));
+    var inp=document.createElement("input"); inp.type="text"; inp.setAttribute("inputmode","text");
+    if(f.kind==="num") inp.setAttribute("inputmode","decimal");
+    if(f.kind==="num"||f.kind==="coord"){ inp.className="ltrnum"; inp.setAttribute("dir","ltr"); }
+    if(rec){ inp.value=(rec.given&&rec.given[i])||""; inp.disabled=true; }
+    d.appendChild(inp); body.appendChild(d); inputs.push(inp);
+  });
+  if(q.self){
+    var s=el("div","fld");
+    s.appendChild(el("label",null,esc(q.self.label)));
+    var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ماذا رسمت؟";
+    if(rec) ta.disabled=true;
+    s.appendChild(ta); body.appendChild(s);
+  }
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0, earned=0, given=[];
+      for(var i=0;i<q.fields.length;i++){
+        given.push(inputs[i].value);
+        if(checkField(q.fields[i], inputs[i].value)){ okc++; earned+=q.fields[i].marks; }
+      }
+      record(q, okc===q.fields.length && !q.self, Math.round(earned*100)/100, given);
+      showFb(fb, okc===q.fields.length, Math.round(earned*100)/100, q.marks, q.model, null);
+      if(q.self){ selfBox(q, fb); } else { render(); }
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+    if(q.self) selfBox(q, fb);
+  }
+}
+
+function selfBox(q, fb){
+  var box=el("div","card");
+  box.innerHTML='<h2>قارن إجابتك بنموذج الحل</h2><div class="tiny">'+esc(q.self?q.self.model:q.model)+'</div>';
+  var row=el("div","row"); row.style.marginTop="8px";
+  var rec=ans(q.n);
+  if(rec && rec.self!==undefined){
+    box.appendChild(el("div","tiny", rec.self? "سجّلت: أجبت صحيحًا" : "سجّلت: لم أوفّق"));
+    if(q.self) row.appendChild(el("span","chip","+"+fmt(q.self.marks)+" درجة محسوبة"));
+  } else {
+    var b1=el("button","btn","أجبت صحيحًا (+"+fmt(q.self?q.self.marks:1)+")");
+    b1.onclick=function(){
+      var cur=ans(q.n)||{ok:false,earned:0,given:[]};
+      cur.self=true; cur.earned=Math.round((cur.earned+(q.self?q.self.marks:1))*100)/100;
+      cur.ok=cur.ok||true; state.answers[q.n]=cur; save(); render();
+    };
+    var b2=el("button","btn alt","لم أوفّق");
+    b2.onclick=function(){
+      var cur=ans(q.n)||{ok:false,earned:0,given:[]};
+      cur.self=false; state.answers[q.n]=cur; save(); render();
+    };
+    row.appendChild(b1); row.appendChild(b2);
+  }
+  box.appendChild(row);
+  fb.parentNode.insertBefore(box, fb.nextSibling);
+}
+
+/* Simple numeric */
+function renderNum(q,body,fb,rec){
+  var d=el("div","fld");
+  var u=el("div","unit");
+  var inp=document.createElement("input"); inp.type="text"; inp.setAttribute("inputmode","decimal");
+  inp.placeholder="اكتب إجابتك";
+  inp.className="ltrnum"; inp.setAttribute("dir","ltr");
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  u.appendChild(inp);
+  if(q.unit) u.appendChild(el("span","u",esc(q.unit)));
+  d.appendChild(u); body.appendChild(d);
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ns=numsLoose(inp.value);
+      var ok = ns.length>0 && close(ns[0],q.answer);
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, fmt(q.answer)+(q.unit?" "+q.unit:""), q.model||null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, fmt(q.answer)+(q.unit?" "+q.unit:""), q.model||null);
+  }
+}
+
+/* Coordinate pair */
+function renderCoord(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"الزوج المرتب (س ، ص)"));
+  var inp=document.createElement("input"); inp.type="text"; inp.placeholder="مثال: (٥ ، ٢)";
+  inp.className="ltrnum"; inp.setAttribute("dir","ltr");
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d.appendChild(inp); body.appendChild(d);
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ns=cleanNums(inp.value);
+      var ok = ns.length>=2 && close(ns[0],q.answer[0]) && close(ns[1],q.answer[1]);
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, "("+fmt(q.answer[0])+" ، "+fmt(q.answer[1])+")", null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, "("+fmt(q.answer[0])+" ، "+fmt(q.answer[1])+")", null);
+  }
+}
+
+/* Sequence / ordering: الترتيب هو المطلوب، مع قبول الأرقام العربية-الهندية واللاتينية والفاصلة العربية أو الإنجليزية أو المسافة */
+function sameSeq(ns,want){
+  if(ns.length!==want.length) return false;
+  for(var i=0;i<want.length;i++){ if(!close(ns[i],want[i])) return false; }
+  return true;
+}
+function renderSeq(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,q.hint||"اكتب الأعداد بالترتيب مفصولة بفواصل"));
+  var inp=document.createElement("input"); inp.type="text"; inp.placeholder="مثال: ١ ، ٢ ، ٣";
+  inp.className="ltrnum"; inp.setAttribute("dir","ltr");
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d.appendChild(inp); body.appendChild(d);
+  var want=q.answer, wantTxt=want.map(fmt).join(" ، ");
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ok=sameSeq(cleanNums(inp.value),want);
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, wantTxt, null, "ltr");
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, wantTxt, null, "ltr");
+  }
+}
+
+/* Text answer */
+function renderText(q,body,fb,rec){
+  var d=el("div","fld");
+  var inp=document.createElement("input"); inp.type="text"; inp.placeholder=q.placeholder||"اكتب إجابتك";
+  if(/^\s*رتّب/.test(q.prompt||"")) inp.setAttribute("dir","auto");
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d.appendChild(inp); body.appendChild(d);
+  function match(v){
+    var nv=flex(v); if(!nv) return false;
+    for(var i=0;i<q.accept.length;i++){
+      var a=flex(q.accept[i]);
+      if(nv===a || nv.indexOf(a)===0 || nv.indexOf(a)>=0) return true;
+    }
+    return false;
+  }
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ok=match(inp.value);
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, q.model, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+  }
+}
+
+/* Word problem: steps + final answer */
+function renderWork(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"خطوات الحل (اختياري)"));
+  var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="اكتب خطواتك هنا";
+  if(rec){ ta.value=(rec.steps||""); ta.disabled=true; }
+  d.appendChild(ta); body.appendChild(d);
+
+  var d2=el("div","fld");
+  d2.appendChild(el("label",null,"الإجابة النهائية"+(q.unit?" ("+q.unit+")":"")));
+  var inp=document.createElement("input"); inp.type="text";
+  inp.placeholder = (q.kind==="time")?"مثال: ١٢:١٥":"اكتب الناتج";
+  inp.className="ltrnum"; inp.setAttribute("dir","ltr");
+  if(q.kind!=="time") inp.setAttribute("inputmode","decimal");
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d2.appendChild(inp); body.appendChild(d2);
+
+  function okVal(v){
+    if(q.kind==="time"){
+      var nv=norm(v).replace(/[^0-9:.]/g,""), w=norm(q.answer).replace(/[^0-9:.]/g,"");
+      if(nv===w) return true;
+      var a=nums(nv), b=nums(w);
+      return a.length>=2 && b.length>=2 && close(a[0],b[0]) && close(a[1],b[1]);
+    }
+    var ns=numsLoose(v);
+    return ns.length>0 && close(ns[0],q.answer);
+  }
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ok=okVal(inp.value);
+      state.answers[q.n]={ok:ok, earned:ok?q.marks:0, given:[inp.value], steps:ta.value};
+      save();
+      var corr = (q.kind==="time")? q.answer : fmt(q.answer)+(q.unit?" "+q.unit:"");
+      showFb(fb, ok, ok?q.marks:0, q.marks, corr, q.model);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    var corr = (q.kind==="time")? q.answer : fmt(q.answer)+(q.unit?" "+q.unit:"");
+    showFb(fb, rec.ok, rec.earned, q.marks, corr, q.model);
+  }
+}
+
+/* Self-assessed (drawing / explanation) */
+function renderSelf(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"اكتب وصف إجابتك أو نفّذ الرسم في ورقتك ثم قارن"));
+  var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ماذا فعلت؟";
+  if(rec){ ta.value=(rec.steps||""); ta.disabled=true; }
+  d.appendChild(ta); body.appendChild(d);
+  if(!rec){
+    var chk=el("button","btn wide","أظهر نموذج الإجابة");
+    chk.onclick=function(){
+      state.answers[q.n]={ok:false, earned:0, given:[], steps:ta.value, self:undefined};
+      save(); render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.earned>0, rec.earned, q.marks, null, q.model);
+    var box=el("div","card");
+    box.innerHTML='<h2>قيّم نفسك</h2><div class="tiny">قارن رسمك أو شرحك بنموذج الإجابة أعلاه، ثم اختر بصراحة.</div>';
+    var row=el("div","row"); row.style.marginTop="8px";
+    if(rec.self!==undefined){
+      row.appendChild(el("span","chip", rec.self?"سجّلت: أجبت صحيحًا":"سجّلت: لم أوفّق"));
+    } else {
+      var b1=el("button","btn","أجبت صحيحًا (+"+fmt(q.marks)+")");
+      b1.onclick=function(){ var c=state.answers[q.n]; c.self=true; c.ok=true; c.earned=q.marks; save(); render(); };
+      var b2=el("button","btn alt","لم أوفّق");
+      b2.onclick=function(){ var c=state.answers[q.n]; c.self=false; c.ok=false; c.earned=0; save(); render(); };
+      row.appendChild(b1); row.appendChild(b2);
+    }
+    box.appendChild(row);
+    fb.parentNode.insertBefore(box, fb.nextSibling);
+  }
+}
+
+/* Reasoning: verdict + explanation */
+function renderReason(q,body,fb,rec){
+  var half=q.marks/2;
+  var verdict = rec? rec.given[0] : null;
+  var row=el("div","row");
+  var bT=el("button","btn alt","صواب"), bF=el("button","btn alt","خطأ");
+  function paint(){
+    bT.className="btn "+(verdict===true?"":"alt");
+    bF.className="btn "+(verdict===false?"":"alt");
+    if(rec){ bT.disabled=bF.disabled=true;
+      if(q.verdict===true) bT.className="btn"; else bF.className="btn";
+    }
+  }
+  bT.onclick=function(){ verdict=true; paint(); };
+  bF.onclick=function(){ verdict=false; paint(); };
+  paint(); row.appendChild(bT); row.appendChild(bF); body.appendChild(row);
+
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"فسّر إجابتك بجملة كاملة"));
+  var ta=document.createElement("textarea"); ta.rows=2;
+  if(rec){ ta.value=(rec.steps||""); ta.disabled=true; }
+  d.appendChild(ta); body.appendChild(d);
+
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      if(verdict===null){ showFb(fb,false,0,q.marks,"اختر صواب أو خطأ أولًا",""); return; }
+      var okv = (verdict===q.verdict);
+      state.answers[q.n]={ok:okv, earned:okv?half:0, given:[verdict], steps:ta.value, self:undefined};
+      save(); render();
+    };
+    body.appendChild(chk);
+  } else {
+    var corr = q.verdict? "صواب" : "خطأ";
+    showFb(fb, rec.ok, rec.earned, q.marks, corr, q.model);
+    var box=el("div","card");
+    box.innerHTML='<h2>الشرح — قيّم نفسك</h2><div class="tiny">قارن تفسيرك بنموذج الحل. الحكم الصحيح عليه '+fmt(half)+' درجة، والتفسير '+fmt(half)+' درجة.</div>';
+    var r2=el("div","row"); r2.style.marginTop="8px";
+    if(rec.self!==undefined){
+      r2.appendChild(el("span","chip", rec.self?"سجّلت: تفسيري صحيح":"سجّلت: تفسيري غير مكتمل"));
+    } else {
+      var b1=el("button","btn","تفسيري صحيح (+"+fmt(half)+")");
+      b1.onclick=function(){ var c=state.answers[q.n]; c.self=true; c.earned=Math.round((c.earned+half)*100)/100; c.ok=true; save(); render(); };
+      var b2=el("button","btn alt","تفسيري غير مكتمل");
+      b2.onclick=function(){ var c=state.answers[q.n]; c.self=false; c.ok=c.ok&&false; save(); render(); };
+      r2.appendChild(b1); r2.appendChild(b2);
+    }
+    box.appendChild(r2);
+    fb.parentNode.insertBefore(box, fb.nextSibling);
+  }
+}
+
+/* ---------- result ---------- */
+function renderResult(){
+  app.appendChild(header());
+  var got=earnedTotal();
+  var c=el("div","card");
+  c.innerHTML='<h2>النتيجة النهائية</h2><div class="big">'+fmt(got)+' من '+fmt(TOTAL_MARKS)+'</div>'+
+    '<div class="prog"><i style="width:'+(TOTAL_MARKS?Math.round(got/TOTAL_MARKS*100):0)+'%"></i></div>'+
+    '<div class="tiny">النسبة: '+fmt(Math.round(TOTAL_MARKS?got/TOTAL_MARKS*100:0))+'% • أجبت عن '+fmt(answeredCount())+' من '+fmt(QS.length)+' سؤالًا</div>';
+  app.appendChild(c);
+
+  var lv=el("div","card");
+  var h='<h2>حسب المستوى</h2><table class="sum"><tr><th>المستوى</th><th>درجتك</th><th>الكل</th></tr>';
+  ["معرفة","تطبيق","استدلال"].forEach(function(L){
+    var g=0; for(var k in state.answers){ var q=byN[k]; if(q&&q.level===L) g+=state.answers[k].earned||0; }
+    h+='<tr><td>'+L+'</td><td>'+fmt(g)+'</td><td>'+fmt(marksByLevel[L]||0)+'</td></tr>';
+  });
+  h+='</table>';
+  lv.innerHTML=h; app.appendChild(lv);
+
+  var sd=el("div","card");
+  var h2='<h2>حسب الدرس</h2><table class="sum"><tr><th>الدرس</th><th>درجتك</th><th>الكل</th></tr>';
+  sections.forEach(function(sec){
+    var st=sectionStats(sec);
+    h2+='<tr><td>'+esc(sec.title)+'</td><td>'+fmt(st.got)+'</td><td>'+fmt(st.marks)+'</td></tr>';
+  });
+  h2+='</table>';
+  sd.innerHTML=h2; app.appendChild(sd);
+
+  var r=el("div","row");
+  var b=el("button","btn alt","← الأقسام"); b.onclick=function(){ state.screen="home"; render(); };
+  r.appendChild(b);
+  app.appendChild(r);
+  app.appendChild(footer());
+}
+
+/* ---------- boot ---------- */
+load();
+(function(){
+  var m=/^#q(\d+)$/.exec(location.hash||"");
+  if(m){ var n=parseInt(m[1],10); if(byN[n]){ state.screen="section"; state.sec=byN[n].lesson; } }
+})();
+window.addEventListener("hashchange",function(){
+  var m=/^#q(\d+)$/.exec(location.hash||"");
+  if(m){ var n=parseInt(m[1],10); if(byN[n]) openQuestion(n); }
+});
+render();
+if(state.screen==="section"){
+  var m2=/^#q(\d+)$/.exec(location.hash||"");
+  if(m2){ var nn=parseInt(m2[1],10); if(byN[nn]) openQuestion(nn); }
+}
+})();
+</script>
+</body>
+  </html>
