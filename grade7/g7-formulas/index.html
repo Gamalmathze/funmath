@@ -957,11 +957,11 @@ var LESSON = {"journey": ["البداية والأهداف", "التعلم ال�
   <button class="hubbtn" onclick="openDoc('l1')">📝 المستوى ١</button>
 </div>
 <div id="docOverlay" style="display:none;position:fixed;inset:0;z-index:9500;background:#fff;">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0f3b52;color:#fff;font-family:inherit;">
-    <strong id="docTitle" style="font-size:17px;"></strong>
-    <button onclick="closeDoc()" style="background:#fff;color:#0f3b52;border:0;border-radius:999px;padding:8px 18px;font-weight:700;font-size:16px;cursor:pointer;">✕ إغلاق</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#0f3b52;color:#fff;font-family:inherit;">
+    <strong id="docTitle" style="font-size:15px;line-height:1.25;flex:1;min-width:0;"></strong>
+    <button id="docCloseBtn" onclick="closeDoc()" style="background:#fff;color:#0f3b52;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap;flex:0 0 auto;cursor:pointer;">✕ إغلاق</button>
   </div>
-  <iframe id="docFrame" style="width:100%;height:calc(100% - 56px);border:0;display:block;"></iframe>
+  <iframe id="docFrame" style="width:100%;height:calc(100% - 48px);border:0;display:block;"></iframe>
 </div>
 <script>
 function openDoc(k){
@@ -974,8 +974,33 @@ function openDoc(k){
 function closeDoc(){
   document.getElementById('docOverlay').style.display='none';
   document.getElementById('docFrame').srcdoc='';
+  try{ if(location.search||location.hash){ history.replaceState(null,'',location.pathname); } }catch(e){}
 }
 </script>
 
+<script>
+/* روابط مباشرة: ?quiz=1|2|3 لاختبار المستوى، ?game=1 للعبة، وكذلك #quiz-1 / #game */
+(function(){
+  function wanted(){
+    var q=new URLSearchParams(location.search||'');
+    var h=(location.hash||'').replace(/^#/,'').toLowerCase();
+    var v=(q.get('quiz')||'').trim();
+    if(!/^[123]$/.test(v) && /^quiz-[123]$/.test(h)) v=h.slice(-1);
+    if(/^[123]$/.test(v)) return 'l'+v;
+    var g=q.get('game');
+    if(g!==null && g!=='0' && g!=='') return 'game';
+    if(h==='game') return 'game';
+    return null;
+  }
+  function boot(){
+    var k=wanted(); if(!k) return;
+    var b=document.getElementById('docCloseBtn');
+    if(b) b.textContent='↩ رجوع إلى الدرس';
+    openDoc(k);
+  }
+  window.addEventListener('hashchange',boot);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
 </body>
 </html>
