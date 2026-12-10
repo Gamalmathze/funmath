@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#007A3D">
+<title>المراجعة النهائية التفاعلية — رياضيات الصف الثامن</title>
+<style>
+:root{
+  --bg:#f4f7f4; --surface:#ffffff; --surface-alt:#eef6f0;
+  --primary:#007A3D; --primary-dark:#01572B; --primary-light:#e2f2e8;
+  --gold:#f0a500; --gold-light:#fff6e0; --red:#c0392b; --red-light:#fdeceb;
+  --ink:#16241c; --muted:#5d6f64; --border:#dbe7de;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg); color:var(--ink); font-family:Tahoma,"Segoe UI",Arial,sans-serif; font-size:17px; line-height:1.7}
+button,input,select,textarea{font-family:inherit; font-size:1rem}
+.wrap{max-width:720px; margin:0 auto; padding:12px 12px 40px}
+.hdr{background:linear-gradient(160deg,var(--primary-dark),var(--primary)); color:#fff; border-radius:18px; padding:16px; box-shadow:0 6px 18px #01572b22}
+.hdr h1{font-size:1.15rem; margin:0 0 4px}
+.hdr .sub{font-size:.82rem; color:#d6f0e0}
+.hdr .who{font-size:.8rem; color:#c3e6d1; margin-top:6px}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px}
+.stat{background:#ffffff1f; border:1px solid #ffffff33; border-radius:12px; padding:8px 4px; text-align:center}
+.stat b{display:block; font-size:1.05rem}
+.stat span{font-size:.7rem; color:#d6f0e0}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:12px; box-shadow:0 2px 8px #16241c0a}
+.card h2{font-size:1rem; margin:0 0 8px}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.btn{display:inline-block; border:0; border-radius:12px; padding:12px 16px; font-weight:bold; cursor:pointer; min-height:46px; color:#fff; background:var(--primary)}
+.btn.alt{background:var(--primary-light); color:var(--primary-dark)}
+.btn.ghost{background:#eef2ef; color:#31453a}
+.btn.gold{background:var(--gold); color:#3a2a00}
+.btn:disabled{opacity:.5}
+.btn.wide{width:100%}
+.prog{height:10px; background:#e2ebe5; border-radius:99px; overflow:hidden; margin:8px 0}
+.prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--primary),#4bbd7d); transition:width .25s}
+.tiny{font-size:.8rem; color:var(--muted)}
+.sections{display:grid; grid-template-columns:1fr; gap:8px}
+.sec{display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px 12px; cursor:pointer}
+.sec:active{background:var(--surface-alt)}
+.sec .t{font-weight:bold; font-size:.95rem}
+.sec .m{font-size:.75rem; color:var(--muted)}
+.sec .done{font-size:.75rem; font-weight:bold; color:var(--primary-dark); background:var(--primary-light); border-radius:99px; padding:4px 9px; white-space:nowrap}
+.sec.finished .done{background:var(--primary); color:#fff}
+.qhead{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap}
+.chip{font-size:.72rem; border-radius:99px; padding:4px 9px; background:#eef2ef; color:#31453a; white-space:nowrap}
+.chip.lvl-معرفة{background:#e7f1ff; color:#1d4f8f}
+.chip.lvl-تطبيق{background:#e6f7ec; color:#1a6b3c}
+.chip.lvl-استدلال{background:#fff2dd; color:#8a5a00}
+.chip.mark{background:var(--gold-light); color:#7a5200; font-weight:bold}
+.prompt{font-size:1.05rem; margin:10px 0; font-weight:bold; line-height:1.85}
+.fig{text-align:center; margin:8px 0}
+.fig img{max-width:100%; height:auto; border:1px solid var(--border); border-radius:10px; background:#fff}
+.opts{display:grid; gap:8px; margin-top:8px}
+.opt{border:2px solid var(--border); background:#fff; border-radius:12px; padding:12px; text-align:right; cursor:pointer; min-height:48px; color:var(--ink); font-weight:normal}
+.opt:active{background:var(--surface-alt)}
+.opt.sel{border-color:var(--primary); background:var(--primary-light)}
+.opt.ok{border-color:#1a9e58; background:#dff5e7; font-weight:bold}
+.opt.bad{border-color:var(--red); background:var(--red-light)}
+.opt[disabled]{opacity:1}
+.stmt{display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px}
+.stmt .tx{flex:1; font-size:.95rem}
+.tf{display:flex; gap:6px}
+.tf button{border:2px solid var(--border); background:#fff; border-radius:10px; padding:8px 10px; min-width:52px; cursor:pointer; color:var(--ink)}
+.tf button.sel{border-color:var(--primary); background:var(--primary-light)}
+.tf button.ok{border-color:#1a9e58; background:#dff5e7}
+.tf button.bad{border-color:var(--red); background:var(--red-light)}
+input[type=text],textarea,select{width:100%; border:2px solid var(--border); border-radius:12px; padding:11px; background:#fff; color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none; border-color:var(--primary)}
+.fld{margin:8px 0}
+.fld label{display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px}
+.unit{display:flex; gap:6px; align-items:center}
+.unit .u{font-size:.85rem; color:var(--muted); white-space:nowrap}
+.fb{margin-top:12px; border-radius:12px; padding:11px; display:none}
+.fb.show{display:block}
+.fb.good{background:#e3f8ec; border:1px solid #9ad9b5}
+.fb.bad{background:var(--red-light); border:1px solid #eab3ad}
+.fb .head{font-weight:bold; margin-bottom:4px}
+.fb .ans{font-size:.92rem; margin-top:4px}
+.nav{display:flex; gap:8px; margin-top:14px}
+.nav .btn{flex:1}
+.qstrip{display:flex; gap:6px; overflow-x:auto; padding:6px 0; -webkit-overflow-scrolling:touch}
+.qdot{flex:0 0 auto; width:34px; height:34px; border-radius:10px; border:1px solid var(--border); background:#fff; font-size:.8rem; color:var(--muted); cursor:pointer}
+.qdot.cur{border-color:var(--primary); background:var(--primary); color:#fff; font-weight:bold}
+.qdot.ok{background:#dff5e7; border-color:#9ad9b5; color:#14663a}
+.qdot.no{background:var(--red-light); border-color:#eab3ad; color:#8c2b20}
+.big{font-size:2rem; font-weight:bold; color:var(--primary-dark); text-align:center}
+table.sum{width:100%; border-collapse:collapse; font-size:.85rem}
+table.sum th,table.sum td{border-bottom:1px solid var(--border); padding:7px 4px; text-align:right}
+table.sum th{color:var(--muted); font-weight:normal; font-size:.78rem}
+.foot{text-align:center; font-size:.78rem; color:var(--muted); margin-top:18px; line-height:1.9}
+.badge-ok{color:#1a6b3c; font-weight:bold}
+.badge-no{color:var(--red); font-weight:bold}
+.note{background:var(--gold-light); border:1px solid #f0d79a; border-radius:12px; padding:10px; font-size:.85rem; margin-top:8px}
+@media(min-width:640px){ .sections{grid-template-columns:1fr 1fr} }
+.pw{direction:rtl; unicode-bidi:isolate; display:inline-block; white-space:nowrap}
+sup{font-size:.62em; position:relative; top:-.42em; line-height:0}
+.pw sup{font-size:.62em; position:relative; top:-.42em; margin-right:.02em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var DATA = {"meta": {"title": "المراجعة النهائية التفاعلية — رياضيات الصف الثامن", "subtitle": "الفصل الدراسي الأول • ٧ أقسام • ١٤٧ درجة", "teacher": "إعداد الأستاذ جمال زيد", "phone": "92649258", "blog": "https://funmathforus.blogspot.com/2026/12/blog-post_188.html"}, "lessons": {"1-1": "الأعداد الصحيحة", "2-1": "القوى والجذور", "3-1": "التقريب والأرقام المعنوية", "4-1": "الكسور", "5-1": "النسبة والتناسب", "6-1": "النسبة المئوية", "7-1": "الجبر والمعادلات", "8-1": "المستقيمات والإحداثيات", "9-1": "الزوايا والمضلعات", "10-1": "المجسمات", "11-1": "الدائرة وفيثاغورس", "12-1": "الإحصاء والاحتمال"}, "questions": [{"n": 1, "lesson": "1-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط ناتج: −٩ + ٢٫٨", "options": ["٦٫٢", "−٢٫٦", "−٦٫٢", "٢٫٦"], "answer": "−٦٫٢", "dn": 1}, {"n": 2, "lesson": "1-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط ناتج: ٥ − (−٣) × ٢", "options": ["٤", "−١", "١٦", "١١"], "answer": "١١", "dn": 2}, {"n": 3, "lesson": "1-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط العدد الأصغر من بين الأعداد الآتية", "options": ["٠", "−٢", "٣", "−٧"], "answer": "−٧", "dn": 3}, {"n": 4, "lesson": "2-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط ناتج: (−٢)³", "options": ["٦", "٨", "−٦", "−٨"], "answer": "−٨", "dn": 4}, {"n": 5, "lesson": "2-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط ناتج ٢⁵ × ٢³ بصورة قوة واحدة", "options": ["٢²", "٢⁸", "٤⁸", "٢¹⁵"], "answer": "٢⁸", "dn": 5}, {"n": 6, "lesson": "2-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط ناتج: (٣⁴)²", "options": ["٣⁸", "٣⁶", "٩⁶", "٣¹⁶"], "answer": "٣⁸", "dn": 6}, {"n": 7, "lesson": "2-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط العدد المفقود: ٤٥ × ١٠^☐ = ٠٫٤٥", "options": ["١", "٢", "−٢", "−١"], "answer": "−٢", "dn": 7}, {"n": 8, "lesson": "2-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط الجذر التربيعي للعدد ٨١", "options": ["٦٥٦١", "٩", "٨", "٤٠٫٥"], "answer": "٩", "dn": 8}, {"n": 9, "lesson": "3-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط العدد ٦٥٫٠٧٦١ مقربًا لأقرب ٣ أرقام معنوية", "options": ["٦٥٫١", "٦٥٫٠٨", "٦٥٫٠٧٦", "٦٥"], "answer": "٦٥٫١", "dn": 9}, {"n": 10, "lesson": "3-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط العدد ١٢٫٣ مقربًا لأقرب عدد كامل", "options": ["١٢", "١٠", "١٣", "١٢٫٣"], "answer": "١٢", "dn": 10}, {"n": 11, "lesson": "3-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط العدد ٠٫٠٠٢٦٣ مقربًا لأقرب رقم معنوي واحد", "options": ["٠٫٠١", "٠٫٠٠٢", "٠٫٠٠٢٦", "٠٫٠٠٣"], "answer": "٠٫٠٠٣", "dn": 11}, {"n": 12, "lesson": "4-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط ناتج: ٩/١٤ ÷ ٧/٨", "options": ["٩/٤", "٤/٩", "٤/٤٩", "١/٩"], "answer": "٤/٩", "dn": 12}, {"n": 13, "lesson": "4-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط ناتج: ٩/٤ × ٨/١", "options": ["٥/١٧", "٩/٣٢", "١/١٨", "١/٧٢"], "answer": "١/١٨", "dn": 13}, {"n": 14, "lesson": "4-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط الكسر ٣٦/٥٤ في أبسط صورة", "options": ["١٢/١٨", "٣/٤", "٤/٦", "٢/٣"], "answer": "٢/٣", "dn": 14}, {"n": 15, "lesson": "5-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط أبسط صورة للنسبة ١٢ : ٣٦", "options": ["٢ : ٦", "٣ : ٩", "١ : ٢", "١ : ٣"], "answer": "١ : ٣", "dn": 15}, {"n": 16, "lesson": "5-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "إذا كان ثمن ٤ أقلام ١٫٢ ريال، فما ثمن ١٠ أقلام؟", "options": ["١٢ ريالًا", "٣ ريالات", "٤٫٨ ريالات", "٢٤ ريالًا"], "answer": "٣ ريالات", "dn": 16}, {"n": 17, "lesson": "5-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "قُسم مبلغ ٤٨ ريالًا بنسبة ١ : ٢ : ٣، حوط نصيب أكبرهم", "options": ["٨ ريالات", "١٦ ريالًا", "١٢ ريالًا", "٢٤ ريالًا"], "answer": "٢٤ ريالًا", "dn": 17}, {"n": 18, "lesson": "6-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط ٢٠٪ من ٩٠ ريالًا", "options": ["١١٠ ريالات", "٧٠ ريالًا", "٤٠ ريالًا", "١٨ ريالًا"], "answer": "١٨ ريالًا", "dn": 18}, {"n": 19, "lesson": "6-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "اشترى سلعة بـ ٩٠ ريالًا وباعها بـ ٦٣ ريالًا، حوط نسبة الخسارة", "options": ["٢٧٪", "٣٠٪", "٧٠٪", "٤٣٪"], "answer": "٣٠٪", "dn": 19}, {"n": 20, "lesson": "6-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "زادت سرعة سيارة من ٦٠ كم/س إلى ٩٠ كم/س، حوط نسبة الزيادة", "options": ["١٥٠٪", "٣٣٪", "٣٠٪", "٥٠٪"], "answer": "٥٠٪", "dn": 20}, {"n": 21, "lesson": "6-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط المبلغ الذي يساوي ١٢٠٪ من ٢٥٠ ريالًا", "options": ["٢٥٠ ريالًا", "٦٠ ريالًا", "٣٧٠ ريالًا", "٣٠٠ ريال"], "answer": "٣٠٠ ريال", "dn": 21}, {"n": 22, "lesson": "7-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط قيمة العبارة ٢س − ص عندما س = ٥ و ص = ٦", "options": ["١٦", "٤", "٧", "−٤"], "answer": "٤", "dn": 22}, {"n": 23, "lesson": "7-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط ناتج التبسيط: ٣أ + ٥أ − ٢أ", "options": ["٤أ", "٦", "١٠أ", "٦أ"], "answer": "٦أ", "dn": 23}, {"n": 24, "lesson": "7-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط حل المعادلة: ٢س + ٥ = ١٧", "options": ["س = ٦", "س = ١١", "س = ١٢", "س = ٥٫٥"], "answer": "س = ٦", "dn": 24}, {"n": 25, "lesson": "7-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط تحليل العبارة ٨ص² + ١٦ص إلى عواملها", "options": ["٨(ص² + ٣)", "٤ص(٢ص + ٤)", "٨ص(ص + ٢)", "٨ص(ص + ١٦)"], "answer": "٨ص(ص + ٢)", "dn": 25}, {"n": 26, "lesson": "7-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط العبارة التي تعني «عدد ناقص ٥»", "options": ["٥ + س", "٥س", "٥ − س", "س − ٥"], "answer": "س − ٥", "dn": 26}, {"n": 27, "lesson": "8-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط ميل المستقيم المار بالنقطتين (١ ، ٢) و (٣ ، ٦)", "options": ["٢", "٣", "٤", "١/٢"], "answer": "٢", "dn": 27}, {"n": 28, "lesson": "8-1", "level": "استدلال", "marks": 1, "type": "mcq", "prompt": "حوط إحداثيي نقطة المنتصف بين (٢ ، −٦) و (٦ ، ٤)", "options": ["(٢ ، −٥)", "(٤ ، −١)", "(٤ ، −٥)", "(٨ ، −٢)"], "answer": "(٤ ، −١)", "dn": 28}, {"n": 29, "lesson": "8-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط معادلة المستقيم الذي يقطع المحور الصادي عند النقطة (٠ ، ٤)", "options": ["ص = ٤س + ٢", "ص = ٢س − ٤", "ص = −٢س − ٤", "ص = ٢س + ٤"], "answer": "ص = ٢س + ٤", "dn": 29}, {"n": 30, "lesson": "8-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "إذا كانت ص = ٢س − ١، فما قيمة ص عندما س = ٣؟", "options": ["٧", "٥", "٦", "٤"], "answer": "٥", "dn": 30}, {"n": 31, "lesson": "9-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "قياس زاويتين في مثلث ٤٥° و ٧٢°، حوط قياس الزاوية الثالثة", "options": ["١٠٨°", "٦٣°", "٥٣°", "١١٧°"], "answer": "٦٣°", "dn": 31}, {"n": 32, "lesson": "9-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "قياس الزاوية الخارجية لمضلع منتظم ٤٠°، حوط عدد أضلاعه", "options": ["٨", "١٠", "٩", "٧"], "answer": "٩", "dn": 32}, {"n": 33, "lesson": "9-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط مجموع الزوايا الداخلية لمضلع سداسي", "options": ["٥٤٠°", "٧٢٠°", "١٠٨٠°", "٣٦٠°"], "answer": "٧٢٠°", "dn": 33}, {"n": 34, "lesson": "9-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط قياس الزاوية الخارجية للخماسي المنتظم", "options": ["٩٠°", "٦٠°", "٧٢°", "١٠٨°"], "answer": "٧٢°", "dn": 34}, {"n": 35, "lesson": "9-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "زاويتان متبادلتان بين مستقيمين متوازيين، قياس إحداهما ٦٦°، حوط قياس الأخرى", "options": ["٢٤°", "٦٦°", "١١٤°", "١٣٢°"], "answer": "٦٦°", "dn": 35}, {"n": 36, "lesson": "10-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط عدد أوجه المنشور الثلاثي", "options": ["٨", "٥", "٦", "٤"], "answer": "٥", "dn": 36}, {"n": 37, "lesson": "10-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط مساحة سطح مكعب طول حرفه ٤ سم", "options": ["٩٦ سم²", "٤٨ سم²", "٦٤ سم²", "٢٤ سم²"], "answer": "٩٦ سم²", "dn": 37}, {"n": 38, "lesson": "10-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط حجم متوازي مستطيلات أبعاده ٥ سم × ٣ سم × ٢ سم", "options": ["١٥ سم³", "١٠ سم³", "٦٢ سم³", "٣٠ سم³"], "answer": "٣٠ سم³", "dn": 38}, {"n": 39, "lesson": "10-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "أسطوانة نصف قطر قاعدتها ٣ سم وارتفاعها ٥ سم، حوط حجمها (π ≈ ٣٫١٤)", "options": ["١٤١٣ سم³", "٤٧٫١ سم³", "١٤١٫٣ سم³", "٩٤٫٢ سم³"], "answer": "١٤١٫٣ سم³", "dn": 39}, {"n": 40, "lesson": "11-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط محيط دائرة نصف قطرها ٦ سم (π ≈ ٣٫١٤)", "options": ["١٨٫٨ سم", "١١٣٫١ سم", "١٢ سم", "٣٧٫٧ سم"], "answer": "٣٧٫٧ سم", "dn": 40}, {"n": 41, "lesson": "11-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط مساحة دائرة نصف قطرها ٥ سم (π ≈ ٣٫١٤)", "options": ["٢٥ سم²", "١٥٧ سم²", "٣١٫٤ سم²", "٧٨٫٥ سم²"], "answer": "٧٨٫٥ سم²", "dn": 41}, {"n": 42, "lesson": "11-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "مثلث قائم طول ضلعيه القائمين ٦ سم و ٨ سم، حوط طول الوتر", "options": ["١٤ سم", "٤٨ سم", "١٠ سم", "١٢ سم"], "answer": "١٠ سم", "dn": 42}, {"n": 43, "lesson": "12-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط المدى للقيم: ٤٤ ، ٣٨ ، ١٠ ، ١٣ ، ١٥", "options": ["٣٨", "١٠", "٢٤", "٣٤"], "answer": "٣٤", "dn": 43}, {"n": 44, "lesson": "12-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "حوط الوسيط للقيم: ٣ ، ٥ ، ٤ ، ٦ ، ٧", "options": ["٤", "٦", "٣", "٥"], "answer": "٥", "dn": 44}, {"n": 45, "lesson": "12-1", "level": "معرفة", "marks": 1, "type": "mcq", "prompt": "حوط احتمال ظهور العدد ٧ عند رمي حجر نرد مرقم من ١ إلى ٦", "options": ["١", "١/٦", "صفر", "٥/٦"], "answer": "صفر", "dn": 45}, {"n": 46, "lesson": "12-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "إذا كان احتمال هطول المطر غدًا ٠٫٦، فحوط احتمال عدم هطوله", "options": ["٠٫٣", "٠٫٦", "١٫٦", "٠٫٤"], "answer": "٠٫٤", "dn": 46}, {"n": 47, "lesson": "12-1", "level": "تطبيق", "marks": 1, "type": "mcq", "prompt": "قرص مقسم إلى ٤ أقسام متساوية مرقمة ١ إلى ٤، حوط احتمال الحصول على عدد فردي", "options": ["١/٤", "١/٣", "١/٢", "٣/٤"], "answer": "١/٢", "dn": 47}, {"n": 48, "lesson": "10-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "١ م² = ١٠٠٠٠ سم²", "a": true, "note": ""}], "dn": 1}, {"n": 49, "lesson": "10-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "٤ م³ = ٤٠٠٠ سم³", "a": false, "note": ""}], "dn": 2}, {"n": 50, "lesson": "1-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "كل عدد زوجي يقبل القسمة على ٤", "a": false, "note": ""}], "dn": 3}, {"n": 51, "lesson": "2-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "العدد √٥ يقع بين العددين ٢ و ٣", "a": true, "note": ""}], "dn": 4}, {"n": 52, "lesson": "5-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "تتناسب تكلفة العلب طرديًا مع عدد العلب المشتراة", "a": true, "note": ""}], "dn": 5}, {"n": 53, "lesson": "9-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "الزاوية الخارجية للمضلع المنتظم = ٣٦٠° ÷ عدد الأضلاع", "a": true, "note": ""}], "dn": 6}, {"n": 54, "lesson": "10-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "حجم الأسطوانة = مساحة القاعدة × الارتفاع", "a": true, "note": ""}], "dn": 7}, {"n": 55, "lesson": "9-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "الانعكاس يغير حجم الشكل", "a": false, "note": ""}], "dn": 8}, {"n": 56, "lesson": "12-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "احتمال أي حادثة عدد محصور بين ٠ و ١", "a": true, "note": ""}], "dn": 9}, {"n": 57, "lesson": "1-1", "level": "معرفة", "marks": 1, "type": "tf", "prompt": "ضع علامة (✓) في المربع الصحيح", "statements": [{"t": "العدد ٠٫٤ أكبر من العدد ٠٫٤٥", "a": false, "note": ""}], "dn": 10}, {"n": 58, "lesson": "10-1", "level": "معرفة", "marks": 12, "type": "match", "prompt": "صل بخط بين كل عنصر في العمود الأول وما يناسبه في العمود الثاني (لكل سؤال درجتان)", "pairs": [["شبكة مكونة من أربعة مثلثات ومربع", "هرم رباعي"], ["شبكة مكونة من مثلثين وثلاثة مستطيلات", "منشور ثلاثي"], ["٣⁶ ÷ ٣²", "٣⁴"], ["(س²)³", "س⁶"], ["٢٠٪ من ٥٠", "١٠"], ["الوسيط للقيم ٢ ، ٥ ، ٩", "٥"]], "dn": 1}, {"n": 59, "lesson": "6-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "قيمة ٢٠٪ من ٩٠ ريالًا تساوي ……… ريالًا.", "accept": ["١٨"], "model": "١٨", "placeholder": "اكتب الإجابة", "dn": 1}, {"n": 60, "lesson": "3-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "العدد ٦٥٫٠٧٦١ مقربًا لأقرب ٣ أرقام معنوية يساوي ………", "accept": ["٦٥٫١"], "model": "٦٥٫١", "placeholder": "اكتب الإجابة", "dn": 2}, {"n": 61, "lesson": "4-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "ناتج ١/٣ ÷ ٣/٤ في أبسط صورة يساوي ………", "accept": ["٤/٩"], "model": "٤/٩", "placeholder": "اكتب الإجابة", "dn": 3}, {"n": 62, "lesson": "2-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "العدد √١٧ يقع بين العددين ……… و ………", "accept": ["٤ و ٥"], "model": "٤ و ٥", "placeholder": "اكتب الإجابة", "dn": 4}, {"n": 63, "lesson": "10-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "٥ سم² تساوي ……… مم²", "accept": ["٥٠٠"], "model": "٥٠٠", "placeholder": "اكتب الإجابة", "dn": 5}, {"n": 64, "lesson": "4-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "٢/٣ الساعة تساوي ……… دقيقة", "accept": ["٤٠"], "model": "٤٠", "placeholder": "اكتب الإجابة", "dn": 6}, {"n": 65, "lesson": "7-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "حل المعادلة س − ٧ = ١٥ هو س = ………", "accept": ["٢٢"], "model": "٢٢", "placeholder": "اكتب الإجابة", "dn": 7}, {"n": 66, "lesson": "8-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "ميل المستقيم ص = ٣س − ٢ يساوي ………", "accept": ["٣"], "model": "٣", "placeholder": "اكتب الإجابة", "dn": 8}, {"n": 67, "lesson": "9-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "مجموع قياسات الزوايا الداخلية للمثلث يساوي ……… درجة", "accept": ["١٨٠"], "model": "١٨٠", "placeholder": "اكتب الإجابة", "dn": 9}, {"n": 68, "lesson": "9-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "الزاوية الخارجية لمضلع منتظم له ١٢ ضلعًا تساوي ……… درجة", "accept": ["٣٠"], "model": "٣٠", "placeholder": "اكتب الإجابة", "dn": 10}, {"n": 69, "lesson": "10-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "حجم مكعب طول حرفه ٥ سم يساوي ……… سم³", "accept": ["١٢٥"], "model": "١٢٥", "placeholder": "اكتب الإجابة", "dn": 11}, {"n": 70, "lesson": "11-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "مساحة دائرة نصف قطرها ١٠ سم تساوي ……… سم² (π ≈ ٣٫١٤)", "accept": ["٣١٤"], "model": "٣١٤", "placeholder": "اكتب الإجابة", "dn": 12}, {"n": 71, "lesson": "12-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "المتوسط الحسابي لألعمار ١٥ ، ١٣ ، ١٠ ، ٣٨ ، ٤٤ يساوي ………", "accept": ["٢٤"], "model": "٢٤", "placeholder": "اكتب الإجابة", "dn": 13}, {"n": 72, "lesson": "12-1", "level": "معرفة", "marks": 1, "type": "text", "prompt": "احتمال ظهور العدد ٦ مرتين متتاليتين عند رمي حجر نرد مرتين يساوي ………", "accept": ["١/٣٦"], "model": "١/٣٦", "placeholder": "اكتب الإجابة", "dn": 14}, {"n": 73, "lesson": "1-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "اكتب جميع عوامل العدد ٣٦", "model": "١، ٢، ٣، ٤، ٦، ٩، ١٢، ١٨، ٣٦", "dn": 1}, {"n": 74, "lesson": "1-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "هل يقبل العدد ٢٤٧ القسمة على ٣؟", "model": "لا؛ لأن ٢ + ٤ + ٧ = ١٣ و ١٣ لا تقبل القسمة على ٣", "dn": 2}, {"n": 75, "lesson": "1-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "حلل العدد ٦٠ إلى عوامله الأولية", "model": "٦٠ = ٢ × ٢ × ٣ × ٥", "dn": 3}, {"n": 76, "lesson": "1-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "أوجد القاسم المشترك الأكبر للعددين ٢٤ و ٣٦", "model": "١٢", "dn": 4}, {"n": 77, "lesson": "1-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "أوجد المضاعف المشترك الأصغر للعددين ٦ و ٨", "model": "٢٤", "dn": 5}, {"n": 78, "lesson": "2-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "اكتب العدد ٠٫٠٠٤٥ بصورة عدد بين ١ و ١٠ مضروب في قوة للعدد ١٠", "model": "٤٫٥ × ١٠⁻³", "dn": 6}, {"n": 79, "lesson": "7-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "بسط العبارة: ٣(٢س − ٤) + ٥س", "model": "١١س − ١٢", "dn": 7}, {"n": 80, "lesson": "7-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "حل المعادلة: ٤س − ٣ = ٢س + ٩", "model": "س = ٦", "dn": 8}, {"n": 81, "lesson": "8-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "اكتب معادلة المستقيم الذي ميله ٤ ويقطع المحور الصادي عند ٣", "model": "ص = ٤س + ٣", "dn": 9}, {"n": 82, "lesson": "9-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "مجموع الزوايا الداخلية لمضلع منتظم ١٢٦٠°، أوجد قياس زاويته الخارجية", "model": "٤٠°", "dn": 10}, {"n": 83, "lesson": "9-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "مضلع مجموع زواياه الداخلية ٩٠٠°، ما عدد أضلاعه؟", "model": "٧ أضلاع", "dn": 11}, {"n": 84, "lesson": "10-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "أوجد مساحة مثلث قاعدته ١٢ سم وارتفاعه ٧ سم", "model": "٤٢ سم²", "dn": 12}, {"n": 85, "lesson": "1-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "اكتب أول ثلاثة مضاعفات للعدد ٧", "model": "٧، ١٤، ٢١", "dn": 13}, {"n": 86, "lesson": "12-1", "level": "تطبيق", "marks": 1, "type": "self", "prompt": "كيس يحتوي على ٥ كرات حمراء و ٣ كرات زرقاء، ما احتمال سحب كرة زرقاء؟", "model": "٣/٨", "dn": 14}, {"n": 87, "lesson": "4-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "يصنع سلطان رفًا من قطعتين من الخشب، طول الأولى ٣ ١/٦ م وطول الثانية ٢ ٢/٣ م. احسب الطول الإجمالي للرف.", "model": "٣ ١/٦ + ٢ ٢/٣ = ٥ ٥/٦ م", "dn": 1}, {"n": 88, "lesson": "6-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "أراد محمد شراء سيارة مستعملة سعرها ٤٧٠٠ ريال، وأمامه عرضان: الأول خصم ٢٠٪، والثاني تخفيض ٧٠٠ ريال. حدد العرض الأفضل.", "model": "الأول: ٤٧٠٠ × ٠٫٨ = ٣٧٦٠ ريالًا، والثاني: ٤٠٠٠ ريال؛ فالعرض الأول أفضل", "dn": 2}, {"n": 89, "lesson": "7-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "أطوال أضلاع مثلث هي ٢س ، ٢س + ٣ ، ٢س + ٤ سم ومحيطه ٣٧ سم. اكتب معادلة المحيط بدلالة س، ثم حلها، ثم أوجد أطوال الأضلاع.", "model": "٧س + ٢ = ٣٧ ← س = ٥؛ الأضلاع: ١٠ سم، ١٣ سم، ١٤ سم", "dn": 3}, {"n": 90, "lesson": "10-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "أسطوانة نصف قطر قاعدتها ٥ سم وارتفاعها ١٠ سم. احسب حجمها (π ≈ ٣٫١٤).", "model": "٣٫١٤ × ٢٥ × ١٠ = ٧٨٥ سم³", "dn": 4}, {"n": 91, "lesson": "10-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "حوض ماء على شكل متوازي مستطيلات أبعاده ٢ م × ١٫٥ م × ١ م. كم لترًا من الماء يتسع الحوض؟", "model": "الحجم = ٣ م³ = ٣٠٠٠ لتر", "dn": 5}, {"n": 92, "lesson": "5-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "نسبة عدد الأولاد إلى عدد البنات في صف ٣ : ٥، ومجموعهم ٤٠ طالبًا. أوجد عدد الأولاد وعدد البنات.", "model": "٤٠ ÷ ٨ = ٥؛ الأولاد ١٥ والبنات ٢٥", "dn": 6}, {"n": 93, "lesson": "6-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "ثمن سلعة ٢٥٠ ريالًا، وعليها خصم ١٥٪. احسب الثمن بعد الخصم.", "model": "الخصم ٣٧٫٥ ريالًا؛ الثمن = ٢١٢٫٥ ريال", "dn": 7}, {"n": 94, "lesson": "12-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "يوضح الجدول كتل أفراد عائلة: الفئة ٤٠ ≤ ك < ٥٠ تكرارها ٤، والفئة ٥٠ ≤ ك < ٦٠ تكرارها ٦. أكمل نقطتي المنتصف ثم احسب المقدر للكتل.", "model": "نقطتا المنتصف: ٤٥ و ٥٥؛ المتوسط = (١٨٠ + ٣٣٠) ÷ ١٠ = ٥١ كجم", "dn": 8}, {"n": 95, "lesson": "5-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "قطع راكب دراجة مسافة ٢٧٣ كم في ٤ ساعات. احسب متوسط سرعته.", "model": "٢٧٣ ÷ ٤ = ٦٨٫٢٥ كم/س", "dn": 9}, {"n": 96, "lesson": "5-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "سعر الصرف: ١ ريال عماني = ٢٫٦ دولار. حوّل ١٦٢٥ دولارًا إلى الريال العماني.", "model": "١٦٢٥ ÷ ٢٫٦ = ٦٢٥ ريالًا", "dn": 10}, {"n": 97, "lesson": "8-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "مستقيم يمر بالنقطتين (٠ ، ٣) و (٤ ، ١١). أوجد ميله ثم اكتب معادلته.", "model": "الميل = ٨ ÷ ٤ = ٢؛ المعادلة: ص = ٢س + ٣", "dn": 11}, {"n": 98, "lesson": "12-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "بطاقات مرقمة من ١ إلى ١٠، سحب عشوائيًا. ما احتمال أن يكون العدد أوليًا؟", "model": "الأعداد الأولية ٢، ٣، ٥، ٧؛ الاحتمال = ٤/١٠ = ٢/٥", "dn": 12}, {"n": 99, "lesson": "7-1", "level": "تطبيق", "marks": 2, "type": "self", "prompt": "وضعت عائشة ٣٠٠٠ ريال في البنك، وتخصم من المبلغ ٢٥ ريالًا كل شهر. اكتب الصيغة التي تعبر عن المبلغ (م) بالريال بعد (ع) شهرًا، ثم احسب المبلغ بعد ١٨ شهرًا.", "model": "م = ٣٠٠٠ − ٢٥ع؛ بعد ١٨ شهرًا: م = ٢٥٥٠ ريالًا", "dn": 13}, {"n": 100, "lesson": "9-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال محمد: «الزاويتان المتبادلتان بين مستقيمين متوازيين متساويتان في القياس». هل ما قاله صحيح؟", "verdict": true, "model": "صحيح — لأن المستقيمين متوازيان، والزاويتان المتبادلتان تقعان على جهتين مختلفتين من القاطع وبين المتوازيين، فتكونان متساويتين.", "dn": 1}, {"n": 101, "lesson": "1-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قالت نورة: «العدد −٧ أكبر من العدد −٣». هل ما قالته صحيح؟", "verdict": false, "model": "خطأ — لأن −٧ أصغر من −٣؛ فكلما اتجهنا يسارًا على خط الأعداد صغر العدد.", "dn": 2}, {"n": 102, "lesson": "2-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال سالم: «ناتج ٢⁴ + ٢³ يساوي ٢⁷». هل ما قاله صحيح؟", "verdict": false, "model": "خطأ — لأن ٢⁴ + ٢³ = ١٦ + ٨ = ٢٤، وليس ٢⁷ = ١٢٨؛ الجمع لا يجمع الأسس.", "dn": 3}, {"n": 103, "lesson": "1-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال علي: «إذا كان مجموع ثلاثة أعداد صحيحة متتالية ٣٦ فأوسطها ١٢». هل ما قاله صحيح؟", "verdict": true, "model": "صحيح — الأعداد ١١، ١٢، ١٣ ومجموعها ٣٦، وأوسطها ١٢.", "dn": 4}, {"n": 104, "lesson": "12-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قالت مريم: «احتمال ظهور عدد أكبر من ٤ عند رمي حجر نرد هو ١/٣». هل ما قالته صحيح؟", "verdict": true, "model": "صحيح — الأعداد الأكبر من ٤ هي ٥ و ٦، أي ناتجان من ٦، فالاحتمال ٢/٦ = ١/٣.", "dn": 5}, {"n": 105, "lesson": "9-1", "level": "استدلال", "marks": 4, "type": "reason", "prompt": "قال يوسف: «كل مربع معين». هل ما قاله صحيح؟", "verdict": true, "model": "صحيح — لأن المربع حالة خاصة من المعين: أضلاعه الأربعة متساوية، فهو معين زواياه قائمة.", "dn": 6}]};
+(function(){
+"use strict";
+var LS = "g8review.selfcorrect.v1";
+var state = {answers:{}, screen:"home", sec:null, qi:0};
+
+/* ---------- helpers ---------- */
+var AR_D="٠١٢٣٤٥٦٧٨٩", FA_D="۰۱۲۳۴۵۶۷۸۹";
+function toAsciiDigits(s){
+  var out="";
+  for(var i=0;i<s.length;i++){
+    var c=s[i], a=AR_D.indexOf(c), f=FA_D.indexOf(c);
+    if(a>=0) out+=String(a); else if(f>=0) out+=String(f); else out+=c;
+  }
+  return out;
+}
+function norm(s){
+  if(s===null||s===undefined) return "";
+  s=String(s);
+  s=toAsciiDigits(s);
+  s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+  s=s.replace(/[أإآٱ]/g,"ا").replace(/ئ/g,"ي").replace(/ؤ/g,"و").replace(/ى/g,"ي").replace(/ة/g,"ه");
+  s=s.replace(/[−–—]/g,"-");
+  s=s.replace(/٫/g,".");
+  s=s.replace(/[،؛:؟!.,'"«»()\[\]{}]/g," ");
+  s=s.replace(/\s+/g,"");
+  return s;
+}
+function flex(s){
+  return norm(s).replace(/[\u00B2\u02C6]/g,"2").replace(/\^2/g,"2").replace(/مربع/g,"2").replace(/\*/g,"×");
+}
+function nums(s){
+  s=toAsciiDigits(String(s)).replace(/٫/g,".").replace(/[−–—]/g,"-");
+  var m=s.match(/-?\d+(?:\.\d+)?/g);
+  return m?m.map(Number):[];
+}
+function close(a,b){ function f(x){ return Number(toAsciiDigits(String(x)).replace(/٫/g,".").replace(/[−–—]/g,"-")); } return Math.abs(f(a)-f(b)) < 0.000001; }
+function fmt(n){
+  if(Math.abs(n-Math.round(n))<1e-9) n=Math.round(n);
+  else n=Math.round(n*100)/100;
+  return String(n).replace(/\./g,"٫").replace(/\d/g,function(d){return AR_D[+d]});
+}
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e; }
+var SUPMAP={"\u2070":"\u0660","\u00b9":"\u0661","\u00b2":"\u0662","\u00b3":"\u0663","\u2074":"\u0664","\u2075":"\u0665","\u2076":"\u0666","\u2077":"\u0667","\u2078":"\u0668","\u2079":"\u0669","\u207b":"\u207b"};
+function esc(s){
+  s=String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s=s.replace(/\^([^\s<]{1,2})/g,"<sup>$1</sup>");
+  return s.replace(/([\u0621-\u064A]{1,3}|\([^()]{1,16}\)|[\u0660-\u0669\u06f0-\u06f9\d]+)([\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207b]+)/g,function(m,b,e){
+    var x=""; for(var i=0;i<e.length;i++) x+=(SUPMAP[e[i]]||e[i]);
+    return '<span class="pw"><bdi>'+b+'</bdi><sup>'+x+'</sup></span>';
+  });
+}
+
+/* ---------- data index ---------- */
+var QS = DATA.questions;
+var byN = {};
+for(var i=0;i<QS.length;i++){ byN[QS[i].n]=QS[i]; }
+var TOTAL_MARKS = 0, marksByLesson={}, marksByLevel={};
+for(i=0;i<QS.length;i++){
+  var q=QS[i]; TOTAL_MARKS+=q.marks;
+  marksByLesson[q.lesson]=(marksByLesson[q.lesson]||0)+q.marks;
+  marksByLevel[q.level]=(marksByLevel[q.level]||0)+q.marks;
+}
+var LESSON_ORDER = Object.keys(DATA.lessons);
+var sections = LESSON_ORDER.map(function(L){
+  return {id:L, title:DATA.lessons[L], qs:QS.filter(function(q){return q.lesson===L;})};
+}).filter(function(s){return s.qs.length>0;});
+
+/* ---------- persistence ---------- */
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify({answers:state.answers})); }catch(e){}
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(LS);
+    if(raw){ var o=JSON.parse(raw); if(o && o.answers) state.answers=o.answers; }
+  }catch(e){}
+}
+function ans(n){ return state.answers[n]; }
+function earnedTotal(){
+  var t=0; for(var k in state.answers){ if(state.answers[k] && state.answers[k].earned) t+=state.answers[k].earned; }
+  return t;
+}
+function answeredCount(){ var c=0; for(var k in state.answers){ if(state.answers[k]) c++; } return c; }
+function sectionStats(sec){
+  var marks=0, got=0, done=0;
+  for(var i=0;i<sec.qs.length;i++){
+    var q=sec.qs[i]; marks+=q.marks;
+    var a=state.answers[q.n];
+    if(a){ done++; got+=a.earned||0; }
+  }
+  return {marks:marks, got:got, done:done, total:sec.qs.length};
+}
+
+/* ---------- screens ---------- */
+var app;
+function render(){
+  app=document.getElementById("app");
+  app.innerHTML="";
+  if(state.screen==="home") renderHome();
+  else if(state.screen==="section") renderSection();
+  else if(state.screen==="result") renderResult();
+  window.scrollTo(0,0);
+}
+
+function header(){
+  var h=el("div","hdr");
+  h.innerHTML='<h1>'+esc(DATA.meta.title)+'</h1>'+
+    '<div class="sub">'+esc(DATA.meta.subtitle)+'</div>'+
+    '<div class="who">'+esc(DATA.meta.teacher)+' • '+esc(DATA.meta.phone)+'</div>';
+  var st=el("div","stats");
+  st.innerHTML='<div class="stat"><b>'+fmt(TOTAL_MARKS)+'</b><span>الدرجة الكلية</span></div>'+
+    '<div class="stat"><b>'+fmt(QS.length)+'</b><span>سؤالًا</span></div>'+
+    '<div class="stat"><b>'+fmt(answeredCount())+'</b><span>أجبت عنها</span></div>';
+  h.appendChild(st);
+  return h;
+}
+
+function renderHome(){
+  app.appendChild(header());
+  var got=earnedTotal();
+  var c=el("div","card");
+  c.innerHTML='<h2>درجتك حتى الآن</h2><div class="big">'+fmt(got)+' من '+fmt(TOTAL_MARKS)+'</div>'+
+    '<div class="prog"><i style="width:'+(TOTAL_MARKS?Math.round(got/TOTAL_MARKS*100):0)+'%"></i></div>'+
+    '<div class="tiny">أجبت عن '+fmt(answeredCount())+' من '+fmt(QS.length)+' سؤالًا. كل إجابة تُصحَّح فورًا وتُحفظ في هذا الجهاز.</div>';
+  var r=el("div","row"); r.style.marginTop="10px";
+  var next=nextUnanswered();
+  if(next){
+    var b=el("button","btn wide","متابعة من حيث توقفت — سؤال "+fmt(next.n));
+    b.onclick=function(){ openQuestion(next.n); };
+    r.appendChild(b);
+  } else {
+    var b2=el("button","btn wide","عرض النتيجة النهائية");
+    b2.onclick=function(){ state.screen="result"; render(); };
+    r.appendChild(b2);
+  }
+  c.appendChild(r);
+  app.appendChild(c);
+
+  var info=el("div","card");
+  info.innerHTML='<h2>كيف تستخدم المراجعة</h2>'+
+    '<div class="tiny">١) اختر درسًا من القائمة. ٢) اكتب إجابتك ثم اضغط «تحقق». ٣) ستظهر لك الإجابة الصحيحة ونموذج الحل. '+
+    'الأسئلة الرسمية (الرسم والشرح) تُقارن بنموذج الإجابة وتُقيّمها بنفسك بأمانة. '+
+    'يمكنك الخروج والعودة في أي وقت؛ إجاباتك محفوظة.</div>';
+  app.appendChild(info);
+
+  var s=el("div","card");
+  s.innerHTML='<h2>الأقسام — '+fmt(sections.length)+' درسًا</h2>';
+  var g=el("div","sections");
+  sections.forEach(function(sec){
+    var st=sectionStats(sec);
+    var d=el("div","sec"+(st.done===st.total?" finished":""));
+    d.innerHTML='<div><div class="t">الدرس '+fmt(sec.id.split("-")[0])+'-'+fmt(sec.id.split("-")[1])+' — '+esc(sec.title)+'</div>'+
+      '<div class="m">'+fmt(st.total)+' سؤالًا • '+fmt(st.marks)+' درجة • '+fmt(st.done)+'/'+fmt(st.total)+'</div></div>'+
+      '<div class="done">'+(st.done===st.total?"مكتمل":(st.done?fmt(st.got)+" من "+fmt(st.marks):"ابدأ"))+'</div>';
+    d.onclick=function(){ openSection(sec.id); };
+    g.appendChild(d);
+  });
+  s.appendChild(g);
+  app.appendChild(s);
+  app.appendChild(footer());
+}
+
+function footer(){
+  var f=el("div","foot");
+  f.innerHTML=esc(DATA.meta.teacher)+' • '+esc(DATA.meta.phone)+'<br>'+esc(DATA.meta.blog);
+  return f;
+}
+
+function openSection(id){
+  var sec=null;
+  for(var i=0;i<sections.length;i++) if(sections[i].id===id) sec=sections[i];
+  if(!sec) return;
+  state.sec=id;
+  var idx=0;
+  for(i=0;i<sec.qs.length;i++){ if(!state.answers[sec.qs[i].n]){ idx=i; break; } if(i===sec.qs.length-1) idx=0; }
+  state.qi=idx; state.screen="section"; render();
+}
+function currentSection(){
+  for(var i=0;i<sections.length;i++) if(sections[i].id===state.sec) return sections[i];
+  return null;
+}
+function openQuestion(n){
+  var q=byN[n]; if(!q) return;
+  state.sec=q.lesson;
+  var sec=currentSection();
+  for(var i=0;i<sec.qs.length;i++) if(sec.qs[i].n===n) state.qi=i;
+  state.screen="section"; render();
+}
+function nextUnanswered(){
+  for(var s=0;s<sections.length;s++){
+    for(var i=0;i<sections[s].qs.length;i++){
+      if(!state.answers[sections[s].qs[i].n]) return sections[s].qs[i];
+    }
+  }
+  return null;
+}
+
+function renderSection(){
+  var sec=currentSection();
+  app.appendChild(header());
+  var bar=el("div","card");
+  var st=sectionStats(sec);
+  bar.innerHTML='<div class="row" style="justify-content:space-between"><b>الدرس '+fmt(sec.id.split("-")[0])+'-'+fmt(sec.id.split("-")[1])+' — '+esc(sec.title)+'</b>'+
+    '<span class="chip">'+fmt(st.got)+' من '+fmt(st.marks)+' درجة</span></div>'+
+    '<div class="prog"><i style="width:'+(st.total?Math.round(st.done/st.total*100):0)+'%"></i></div>';
+  var strip=el("div","qstrip");
+  sec.qs.forEach(function(q,ix){
+    var a=state.answers[q.n];
+    var b=el("button","qdot"+(ix===state.qi?" cur":"")+(a?(a.earned>0?" ok":" no"):""),fmt(q.dn===undefined?q.n:q.dn));
+    b.onclick=function(){ state.qi=ix; render(); };
+    strip.appendChild(b);
+  });
+  bar.appendChild(strip);
+  var back=el("div","row");
+  var bb=el("button","btn alt","← كل الأقسام"); bb.onclick=function(){ state.screen="home"; render(); };
+  back.appendChild(bb);
+  var rb=el("button","btn ghost","النتيجة النهائية"); rb.onclick=function(){ state.screen="result"; render(); };
+  back.appendChild(rb);
+  bar.appendChild(back);
+  app.appendChild(bar);
+
+  var q=sec.qs[state.qi];
+  app.appendChild(questionCard(q));
+
+  var nav=el("div","nav");
+  var prev=el("button","btn alt","السابق");
+  prev.disabled = state.qi===0;
+  prev.onclick=function(){ if(state.qi>0){ state.qi--; render(); } };
+  var next=el("button","btn","التالي");
+  next.disabled = state.qi>=sec.qs.length-1;
+  next.onclick=function(){ if(state.qi<sec.qs.length-1){ state.qi++; render(); } };
+  nav.appendChild(prev); nav.appendChild(next);
+  app.appendChild(nav);
+  app.appendChild(footer());
+}
+
+/* ---------- question rendering ---------- */
+function lessonLabel(L){ var p=L.split("-"); return "الدرس "+fmt(p[0])+"-"+fmt(p[1])+" · "+DATA.lessons[L]; }
+
+function questionCard(q){
+  var card=el("div","card");
+  var head=el("div","qhead");
+  head.innerHTML='<div class="row"><b>السؤال '+fmt(q.dn===undefined?q.n:q.dn)+'</b>'+
+    '<span class="chip lvl-'+q.level+'">'+esc(q.level)+'</span>'+
+    '<span class="chip mark">'+fmt(q.marks)+' درجة</span></div>'+
+    '<span class="chip">'+esc(lessonLabel(q.lesson))+'</span>';
+  card.appendChild(head);
+
+  var p=el("div","prompt",esc(q.prompt)); card.appendChild(p);
+  if(q.img){ var f=el("div","fig"); f.innerHTML='<img src="'+q.imgSrc+'" alt="شكل السؤال">'; card.appendChild(f); }
+
+  var body=el("div","qbody");
+  card.appendChild(body);
+  var fb=el("div","fb"); card.appendChild(fb);
+  var rec=ans(q.n);
+
+  if(q.type==="mcq") renderMcq(q,body,fb,rec);
+  else if(q.type==="tf") renderTf(q,body,fb,rec);
+  else if(q.type==="match") renderMatch(q,body,fb,rec);
+  else if(q.type==="selects") renderSelects(q,body,fb,rec);
+  else if(q.type==="pairs") renderPairs(q,body,fb,rec);
+  else if(q.type==="fields") renderFields(q,body,fb,rec);
+  else if(q.type==="num") renderNum(q,body,fb,rec);
+  else if(q.type==="coord") renderCoord(q,body,fb,rec);
+  else if(q.type==="seq") renderSeq(q,body,fb,rec);
+  else if(q.type==="text") renderText(q,body,fb,rec);
+  else if(q.type==="work") renderWork(q,body,fb,rec);
+  else if(q.type==="self") renderSelf(q,body,fb,rec);
+  else if(q.type==="reason") renderReason(q,body,fb,rec);
+  return card;
+}
+
+function showFb(fb, ok, earned, marks, correctText, modelText){
+  fb.className="fb show "+(ok?"good":"bad");
+  var h='<div class="head">'+(ok?"✔ إجابة صحيحة":"✘ إجابة غير صحيحة")+' — حصلت على '+fmt(earned)+' من '+fmt(marks)+'</div>';
+  if(!ok && correctText) h+='<div class="ans"><b>الإجابة الصحيحة:</b> '+esc(correctText)+'</div>';
+  if(modelText) h+='<div class="ans"><b>نموذج الحل:</b> '+esc(modelText)+'</div>';
+  fb.innerHTML=h;
+}
+
+function record(q, ok, earned, given){
+  state.answers[q.n]={ok:ok, earned:earned, given:given};
+  save();
+}
+
+/* MCQ */
+function renderMcq(q,body,fb,rec){
+  var box=el("div","opts");
+  q.options.forEach(function(op){
+    var b=el("button","opt",esc(op));
+    if(rec){ b.disabled=true; if(op===q.answer) b.className+=" ok"; else if(rec.given===op) b.className+=" bad"; }
+    b.onclick=function(){
+      var ok = (op===q.answer);
+      record(q, ok, ok?q.marks:0, op);
+      Array.prototype.forEach.call(box.children,function(c){ c.disabled=true; });
+      b.className+=(ok?" ok":" bad");
+      if(!ok){ Array.prototype.forEach.call(box.children,function(c){ if(c.textContent===q.answer) c.className+=" ok"; }); }
+      showFb(fb, ok, ok?q.marks:0, q.marks, q.answer, null);
+    };
+    box.appendChild(b);
+  });
+  body.appendChild(box);
+  if(rec){ showFb(fb, rec.ok, rec.earned, q.marks, q.answer, null); }
+}
+
+/* True/False table */
+function renderTf(q,body,fb,rec){
+  var per = q.marks/q.statements.length;
+  var picks = rec? rec.given.slice() : new Array(q.statements.length);
+  var rows=[];
+  q.statements.forEach(function(st,i){
+    var row=el("div","stmt");
+    var tx=el("div","tx",esc(st.t));
+    var tf=el("div","tf");
+    var yes=el("button","", "صح"), no=el("button","", "خطأ");
+    function paint(){
+      yes.className = picks[i]===true?"sel":""; no.className = picks[i]===false?"sel":"";
+      if(rec){
+        yes.disabled=no.disabled=true;
+        if(st.a===true) yes.className="ok"; else no.className="ok";
+        if(picks[i]!==undefined && picks[i]!==st.a){ if(picks[i]===true) yes.className="bad"; else no.className="bad"; }
+      }
+    }
+    yes.onclick=function(){ picks[i]=true; paint(); };
+    no.onclick=function(){ picks[i]=false; paint(); };
+    paint();
+    tf.appendChild(yes); tf.appendChild(no);
+    row.appendChild(tx); row.appendChild(tf);
+    body.appendChild(row); rows.push(row);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0, all=true;
+      for(var i=0;i<q.statements.length;i++){
+        if(picks[i]===undefined){ all=false; }
+        else if(picks[i]===q.statements[i].a) okc++;
+      }
+      if(!all){ showFb(fb,false,0,q.marks,"أجب عن كل عبارة أولًا",""); return; }
+      var earned=Math.round(okc*per*100)/100;
+      record(q, okc===q.statements.length, earned, picks.slice());
+      var txt=q.statements.map(function(s,i){ return (i+1)+") "+(s.a?"صح":"خطأ")+(s.note?" ("+s.note+")":""); }).join(" — ");
+      showFb(fb, okc===q.statements.length, earned, q.marks, txt, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    var txt2=q.statements.map(function(s,i){ return (i+1)+") "+(s.a?"صح":"خطأ")+(s.note?" ("+s.note+")":""); }).join(" — ");
+    showFb(fb, rec.ok, rec.earned, q.marks, txt2, null);
+  }
+}
+
+/* Matching */
+function renderMatch(q,body,fb,rec){
+  var per=q.marks/q.pairs.length;
+  var rights=q.pairs.map(function(p){return p[1];});
+  var picks = rec? rec.given.slice() : q.pairs.map(function(){return "";});
+  q.pairs.forEach(function(pr,i){
+    var f=el("div","fld");
+    var lab=el("label",null,esc(pr[0])+" ← اختر ما يناسبه");
+    var sel=document.createElement("select");
+    sel.appendChild(new Option("— اختر —",""));
+    rights.forEach(function(r){ sel.appendChild(new Option(r,r)); });
+    sel.value=picks[i]||"";
+    if(rec) sel.disabled=true;
+    sel.onchange=function(){ picks[i]=sel.value; };
+    f.appendChild(lab); f.appendChild(sel); body.appendChild(f);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0;
+      for(var i=0;i<q.pairs.length;i++) if(picks[i]===q.pairs[i][1]) okc++;
+      var earned=Math.round(okc*per*100)/100;
+      record(q, okc===q.pairs.length, earned, picks.slice());
+      var txt=q.pairs.map(function(p){return p[0]+" ← "+p[1];}).join(" ، ");
+      showFb(fb, okc===q.pairs.length, earned, q.marks, txt, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    var txt=q.pairs.map(function(p){return p[0]+" ← "+p[1];}).join(" ، ");
+    showFb(fb, rec.ok, rec.earned, q.marks, txt, null);
+  }
+}
+
+/* Selects (classify each item) */
+function renderSelects(q,body,fb,rec){
+  var picks = rec? rec.given.slice() : q.labels.map(function(){return "";});
+  q.labels.forEach(function(lab,i){
+    var f=el("div","fld");
+    var l=el("label",null,esc(lab));
+    var sel=document.createElement("select");
+    sel.appendChild(new Option("— اختر —",""));
+    q.choices.forEach(function(c){ sel.appendChild(new Option(c,c)); });
+    sel.value=picks[i]||""; if(rec) sel.disabled=true;
+    sel.onchange=function(){ picks[i]=sel.value; };
+    f.appendChild(l); f.appendChild(sel); body.appendChild(f);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0;
+      for(var i=0;i<q.answer.length;i++) if(picks[i]===q.answer[i]) okc++;
+      var earned=Math.round(okc*q.marks_each*100)/100;
+      record(q, okc===q.answer.length, earned, picks.slice());
+      showFb(fb, okc===q.answer.length, earned, q.marks, q.model, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+  }
+}
+
+/* Pairs of selects (which two lines are parallel / perpendicular) */
+function renderPairs(q,body,fb,rec){
+  var picks = rec? rec.given.slice() : q.answer.map(function(){return ["",""];});
+  q.answer.forEach(function(pair,gi){
+    var f=el("div","fld");
+    f.appendChild(el("label",null,esc(q.labels[gi])));
+    var row=el("div","row");
+    for(var k=0;k<2;k++){
+      var sel=document.createElement("select");
+      sel.style.flex="1";
+      sel.appendChild(new Option("—",""));
+      q.choices.forEach(function(c){ sel.appendChild(new Option(c,c)); });
+      sel.value=(picks[gi]&&picks[gi][k])||"";
+      if(rec) sel.disabled=true;
+      (function(gi,k,sel){ sel.onchange=function(){ if(!picks[gi]) picks[gi]=["",""]; picks[gi][k]=sel.value; }; })(gi,k,sel);
+      row.appendChild(sel);
+    }
+    f.appendChild(row); body.appendChild(f);
+  });
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0;
+      for(var i=0;i<q.answer.length;i++){
+        var want=q.answer[i].slice().sort().join("|");
+        var got=(picks[i]||[]).slice().sort().join("|");
+        if(want===got) okc++;
+      }
+      var earned=Math.round(okc*q.marks_each*100)/100;
+      record(q, okc===q.answer.length, earned, picks.map(function(p){return p.slice();}));
+      showFb(fb, okc===q.answer.length, earned, q.marks, q.model, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+  }
+}
+
+/* Fields (several sub-answers) */
+function checkField(f,val){
+  if(f.kind==="num"){
+    var ns=nums(val); if(!ns.length) return false; return close(ns[0],f.answer);
+  }
+  if(f.kind==="coord"){
+    var ns2=nums(val); if(ns2.length<2) return false;
+    return close(ns2[0],f.answer[0]) && close(ns2[1],f.answer[1]);
+  }
+  if(f.kind==="time"){
+    var v=norm(val).replace(/[^0-9:.]/g,"");
+    var want=norm(f.answer).replace(/[^0-9:.]/g,"");
+    if(v===want) return true;
+    var a=nums(v), b=nums(want);
+    return a.length>=2 && b.length>=2 && close(a[0],b[0]) && close(a[1],b[1]);
+  }
+  // text
+  var nv=flex(val), w=flex(f.answer);
+  return nv===w || nv.indexOf(w)>=0 || w.indexOf(nv)>=0 && nv.length>1;
+}
+
+function renderFields(q,body,fb,rec){
+  var inputs=[];
+  q.fields.forEach(function(f,i){
+    var d=el("div","fld");
+    d.appendChild(el("label",null,esc(f.label)));
+    var inp=document.createElement("input"); inp.type="text"; inp.setAttribute("inputmode","text");
+    if(f.kind==="num") inp.setAttribute("inputmode","decimal");
+    if(rec){ inp.value=(rec.given&&rec.given[i])||""; inp.disabled=true; }
+    d.appendChild(inp); body.appendChild(d); inputs.push(inp);
+  });
+  if(q.self){
+    var s=el("div","fld");
+    s.appendChild(el("label",null,esc(q.self.label)));
+    var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ماذا رسمت؟";
+    if(rec) ta.disabled=true;
+    s.appendChild(ta); body.appendChild(s);
+  }
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var okc=0, earned=0, given=[];
+      for(var i=0;i<q.fields.length;i++){
+        given.push(inputs[i].value);
+        if(checkField(q.fields[i], inputs[i].value)){ okc++; earned+=q.fields[i].marks; }
+      }
+      record(q, okc===q.fields.length && !q.self, Math.round(earned*100)/100, given);
+      showFb(fb, okc===q.fields.length, Math.round(earned*100)/100, q.marks, q.model, null);
+      if(q.self){ selfBox(q, fb); } else { render(); }
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+    if(q.self) selfBox(q, fb);
+  }
+}
+
+function selfBox(q, fb){
+  var box=el("div","card");
+  box.innerHTML='<h2>قارن إجابتك بنموذج الحل</h2><div class="tiny">'+esc(q.self?q.self.model:q.model)+'</div>';
+  var row=el("div","row"); row.style.marginTop="8px";
+  var rec=ans(q.n);
+  if(rec && rec.self!==undefined){
+    box.appendChild(el("div","tiny", rec.self? "سجّلت: أجبت صحيحًا" : "سجّلت: لم أوفّق"));
+    if(q.self) row.appendChild(el("span","chip","+"+fmt(q.self.marks)+" درجة محسوبة"));
+  } else {
+    var b1=el("button","btn","أجبت صحيحًا (+"+fmt(q.self?q.self.marks:1)+")");
+    b1.onclick=function(){
+      var cur=ans(q.n)||{ok:false,earned:0,given:[]};
+      cur.self=true; cur.earned=Math.round((cur.earned+(q.self?q.self.marks:1))*100)/100;
+      cur.ok=cur.ok||true; state.answers[q.n]=cur; save(); render();
+    };
+    var b2=el("button","btn alt","لم أوفّق");
+    b2.onclick=function(){
+      var cur=ans(q.n)||{ok:false,earned:0,given:[]};
+      cur.self=false; state.answers[q.n]=cur; save(); render();
+    };
+    row.appendChild(b1); row.appendChild(b2);
+  }
+  box.appendChild(row);
+  fb.parentNode.insertBefore(box, fb.nextSibling);
+}
+
+/* Simple numeric */
+function renderNum(q,body,fb,rec){
+  var d=el("div","fld");
+  var u=el("div","unit");
+  var inp=document.createElement("input"); inp.type="text"; inp.setAttribute("inputmode","decimal");
+  inp.placeholder="اكتب إجابتك";
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  u.appendChild(inp);
+  if(q.unit) u.appendChild(el("span","u",esc(q.unit)));
+  d.appendChild(u); body.appendChild(d);
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ns=nums(inp.value);
+      var ok = ns.length>0 && close(ns[0],q.answer);
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, fmt(q.answer)+(q.unit?" "+q.unit:""), q.model||null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, fmt(q.answer)+(q.unit?" "+q.unit:""), q.model||null);
+  }
+}
+
+/* Coordinate pair */
+function renderCoord(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"الزوج المرتب (س ، ص)"));
+  var inp=document.createElement("input"); inp.type="text"; inp.placeholder="مثال: (٥ ، ٢)";
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d.appendChild(inp); body.appendChild(d);
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ns=nums(inp.value);
+      var ok = ns.length>=2 && close(ns[0],q.answer[0]) && close(ns[1],q.answer[1]);
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, "("+fmt(q.answer[0])+" ، "+fmt(q.answer[1])+")", null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, "("+fmt(q.answer[0])+" ، "+fmt(q.answer[1])+")", null);
+  }
+}
+
+/* Sequence / ordering */
+function renderSeq(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,q.hint||"اكتب الأعداد بالترتيب مفصولة بفواصل"));
+  var inp=document.createElement("input"); inp.type="text"; inp.placeholder="مثال: ١ ، ٢ ، ٣";
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d.appendChild(inp); body.appendChild(d);
+  var want=q.answer;
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ns=nums(inp.value);
+      var ok = ns.length===want.length;
+      if(ok){ for(var i=0;i<want.length;i++) if(!close(ns[i],want[i])) ok=false; }
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, want.map(fmt).join(" ، "), null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, want.map(fmt).join(" ، "), null);
+  }
+}
+
+/* Text answer */
+function renderText(q,body,fb,rec){
+  var d=el("div","fld");
+  var inp=document.createElement("input"); inp.type="text"; inp.placeholder=q.placeholder||"اكتب إجابتك";
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d.appendChild(inp); body.appendChild(d);
+  function match(v){
+    var nv=flex(v); if(!nv) return false;
+    for(var i=0;i<q.accept.length;i++){
+      var a=flex(q.accept[i]);
+      if(nv===a || nv.indexOf(a)===0 || nv.indexOf(a)>=0) return true;
+    }
+    return false;
+  }
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ok=match(inp.value);
+      record(q, ok, ok?q.marks:0, [inp.value]);
+      showFb(fb, ok, ok?q.marks:0, q.marks, q.model, null);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
+  }
+}
+
+/* Word problem: steps + final answer */
+function renderWork(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"خطوات الحل (اختياري)"));
+  var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="اكتب خطواتك هنا";
+  if(rec){ ta.value=(rec.steps||""); ta.disabled=true; }
+  d.appendChild(ta); body.appendChild(d);
+
+  var d2=el("div","fld");
+  d2.appendChild(el("label",null,"الإجابة النهائية"+(q.unit?" ("+q.unit+")":"")));
+  var inp=document.createElement("input"); inp.type="text";
+  inp.placeholder = (q.kind==="time")?"مثال: ١٢:١٥":"اكتب الناتج";
+  if(q.kind!=="time") inp.setAttribute("inputmode","decimal");
+  if(rec){ inp.value=(rec.given&&rec.given[0])||""; inp.disabled=true; }
+  d2.appendChild(inp); body.appendChild(d2);
+
+  function okVal(v){
+    if(q.kind==="time"){
+      var nv=norm(v).replace(/[^0-9:.]/g,""), w=norm(q.answer).replace(/[^0-9:.]/g,"");
+      if(nv===w) return true;
+      var a=nums(nv), b=nums(w);
+      return a.length>=2 && b.length>=2 && close(a[0],b[0]) && close(a[1],b[1]);
+    }
+    var ns=nums(v);
+    return ns.length>0 && close(ns[0],q.answer);
+  }
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      var ok=okVal(inp.value);
+      state.answers[q.n]={ok:ok, earned:ok?q.marks:0, given:[inp.value], steps:ta.value};
+      save();
+      var corr = (q.kind==="time")? q.answer : fmt(q.answer)+(q.unit?" "+q.unit:"");
+      showFb(fb, ok, ok?q.marks:0, q.marks, corr, q.model);
+      render();
+    };
+    body.appendChild(chk);
+  } else {
+    var corr = (q.kind==="time")? q.answer : fmt(q.answer)+(q.unit?" "+q.unit:"");
+    showFb(fb, rec.ok, rec.earned, q.marks, corr, q.model);
+  }
+}
+
+/* Self-assessed (drawing / explanation) */
+function renderSelf(q,body,fb,rec){
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"اكتب وصف إجابتك أو نفّذ الرسم في ورقتك ثم قارن"));
+  var ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="ماذا فعلت؟";
+  if(rec){ ta.value=(rec.steps||""); ta.disabled=true; }
+  d.appendChild(ta); body.appendChild(d);
+  if(!rec){
+    var chk=el("button","btn wide","أظهر نموذج الإجابة");
+    chk.onclick=function(){
+      state.answers[q.n]={ok:false, earned:0, given:[], steps:ta.value, self:undefined};
+      save(); render();
+    };
+    body.appendChild(chk);
+  } else {
+    showFb(fb, rec.earned>0, rec.earned, q.marks, null, q.model);
+    var box=el("div","card");
+    box.innerHTML='<h2>قيّم نفسك</h2><div class="tiny">قارن رسمك أو شرحك بنموذج الإجابة أعلاه، ثم اختر بصراحة.</div>';
+    var row=el("div","row"); row.style.marginTop="8px";
+    if(rec.self!==undefined){
+      row.appendChild(el("span","chip", rec.self?"سجّلت: أجبت صحيحًا":"سجّلت: لم أوفّق"));
+    } else {
+      var b1=el("button","btn","أجبت صحيحًا (+"+fmt(q.marks)+")");
+      b1.onclick=function(){ var c=state.answers[q.n]; c.self=true; c.ok=true; c.earned=q.marks; save(); render(); };
+      var b2=el("button","btn alt","لم أوفّق");
+      b2.onclick=function(){ var c=state.answers[q.n]; c.self=false; c.ok=false; c.earned=0; save(); render(); };
+      row.appendChild(b1); row.appendChild(b2);
+    }
+    box.appendChild(row);
+    fb.parentNode.insertBefore(box, fb.nextSibling);
+  }
+}
+
+/* Reasoning: verdict + explanation */
+function renderReason(q,body,fb,rec){
+  var half=q.marks/2;
+  var verdict = rec? rec.given[0] : null;
+  var row=el("div","row");
+  var bT=el("button","btn alt","صواب"), bF=el("button","btn alt","خطأ");
+  function paint(){
+    bT.className="btn "+(verdict===true?"":"alt");
+    bF.className="btn "+(verdict===false?"":"alt");
+    if(rec){ bT.disabled=bF.disabled=true;
+      if(q.verdict===true) bT.className="btn"; else bF.className="btn";
+    }
+  }
+  bT.onclick=function(){ verdict=true; paint(); };
+  bF.onclick=function(){ verdict=false; paint(); };
+  paint(); row.appendChild(bT); row.appendChild(bF); body.appendChild(row);
+
+  var d=el("div","fld");
+  d.appendChild(el("label",null,"فسّر إجابتك بجملة كاملة"));
+  var ta=document.createElement("textarea"); ta.rows=2;
+  if(rec){ ta.value=(rec.steps||""); ta.disabled=true; }
+  d.appendChild(ta); body.appendChild(d);
+
+  if(!rec){
+    var chk=el("button","btn wide","تحقق");
+    chk.onclick=function(){
+      if(verdict===null){ showFb(fb,false,0,q.marks,"اختر صواب أو خطأ أولًا",""); return; }
+      var okv = (verdict===q.verdict);
+      state.answers[q.n]={ok:okv, earned:okv?half:0, given:[verdict], steps:ta.value, self:undefined};
+      save(); render();
+    };
+    body.appendChild(chk);
+  } else {
+    var corr = q.verdict? "صواب" : "خطأ";
+    showFb(fb, rec.ok, rec.earned, q.marks, corr, q.model);
+    var box=el("div","card");
+    box.innerHTML='<h2>الشرح — قيّم نفسك</h2><div class="tiny">قارن تفسيرك بنموذج الحل. الحكم الصحيح عليه '+fmt(half)+' درجة، والتفسير '+fmt(half)+' درجة.</div>';
+    var r2=el("div","row"); r2.style.marginTop="8px";
+    if(rec.self!==undefined){
+      r2.appendChild(el("span","chip", rec.self?"سجّلت: تفسيري صحيح":"سجّلت: تفسيري غير مكتمل"));
+    } else {
+      var b1=el("button","btn","تفسيري صحيح (+"+fmt(half)+")");
+      b1.onclick=function(){ var c=state.answers[q.n]; c.self=true; c.earned=Math.round((c.earned+half)*100)/100; c.ok=true; save(); render(); };
+      var b2=el("button","btn alt","تفسيري غير مكتمل");
+      b2.onclick=function(){ var c=state.answers[q.n]; c.self=false; c.ok=c.ok&&false; save(); render(); };
+      r2.appendChild(b1); r2.appendChild(b2);
+    }
+    box.appendChild(r2);
+    fb.parentNode.insertBefore(box, fb.nextSibling);
+  }
+}
+
+/* ---------- result ---------- */
+function renderResult(){
+  app.appendChild(header());
+  var got=earnedTotal();
+  var c=el("div","card");
+  c.innerHTML='<h2>النتيجة النهائية</h2><div class="big">'+fmt(got)+' من '+fmt(TOTAL_MARKS)+'</div>'+
+    '<div class="prog"><i style="width:'+(TOTAL_MARKS?Math.round(got/TOTAL_MARKS*100):0)+'%"></i></div>'+
+    '<div class="tiny">النسبة: '+fmt(Math.round(TOTAL_MARKS?got/TOTAL_MARKS*100:0))+'% • أجبت عن '+fmt(answeredCount())+' من '+fmt(QS.length)+' سؤالًا</div>';
+  app.appendChild(c);
+
+  var lv=el("div","card");
+  var h='<h2>حسب المستوى</h2><table class="sum"><tr><th>المستوى</th><th>درجتك</th><th>الكل</th></tr>';
+  ["معرفة","تطبيق","استدلال"].forEach(function(L){
+    var g=0; for(var k in state.answers){ var q=byN[k]; if(q&&q.level===L) g+=state.answers[k].earned||0; }
+    h+='<tr><td>'+L+'</td><td>'+fmt(g)+'</td><td>'+fmt(marksByLevel[L]||0)+'</td></tr>';
+  });
+  h+='</table>';
+  lv.innerHTML=h; app.appendChild(lv);
+
+  var sd=el("div","card");
+  var h2='<h2>حسب الدرس</h2><table class="sum"><tr><th>الدرس</th><th>درجتك</th><th>الكل</th></tr>';
+  sections.forEach(function(sec){
+    var st=sectionStats(sec);
+    h2+='<tr><td>'+esc(sec.title)+'</td><td>'+fmt(st.got)+'</td><td>'+fmt(st.marks)+'</td></tr>';
+  });
+  h2+='</table>';
+  sd.innerHTML=h2; app.appendChild(sd);
+
+  var r=el("div","row");
+  var b=el("button","btn alt","← الأقسام"); b.onclick=function(){ state.screen="home"; render(); };
+  r.appendChild(b);
+  app.appendChild(r);
+  app.appendChild(footer());
+}
+
+/* ---------- boot ---------- */
+load();
+(function(){
+  var m=/^#q(\d+)$/.exec(location.hash||"");
+  if(m){ var n=parseInt(m[1],10); if(byN[n]){ state.screen="section"; state.sec=byN[n].lesson; } }
+})();
+window.addEventListener("hashchange",function(){
+  var m=/^#q(\d+)$/.exec(location.hash||"");
+  if(m){ var n=parseInt(m[1],10); if(byN[n]) openQuestion(n); }
+});
+render();
+if(state.screen==="section"){
+  var m2=/^#q(\d+)$/.exec(location.hash||"");
+  if(m2){ var nn=parseInt(m2[1],10); if(byN[nn]) openQuestion(nn); }
+}
+})();
+</script>
+</body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </html>
