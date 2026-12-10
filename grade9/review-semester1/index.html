@@ -249,12 +249,12 @@ function renderHome(){
   app.appendChild(info);
 
   var s=el("div","card");
-  s.innerHTML='<h2>الأقسام — '+fmt(sections.length)+' درسًا</h2>';
+  s.innerHTML='<h2>الأقسام — '+fmt(sections.length)+' وحدات</h2>';
   var g=el("div","sections");
   sections.forEach(function(sec){
     var st=sectionStats(sec);
     var d=el("div","sec"+(st.done===st.total?" finished":""));
-    d.innerHTML='<div><div class="t">الدرس '+fmt(sec.id.split("-")[0])+'-'+fmt(sec.id.split("-")[1])+' — '+esc(sec.title)+'</div>'+
+    d.innerHTML='<div><div class="t">'+esc(lessonLabel(sec.id))+'</div>'+
       '<div class="m">'+fmt(st.total)+' سؤالًا • '+fmt(st.marks)+' درجة • '+fmt(st.done)+'/'+fmt(st.total)+'</div></div>'+
       '<div class="done">'+(st.done===st.total?"مكتمل":(st.done?fmt(st.got)+" من "+fmt(st.marks):"ابدأ"))+'</div>';
     d.onclick=function(){ openSection(sec.id); };
@@ -267,7 +267,7 @@ function renderHome(){
 
 function footer(){
   var f=el("div","foot");
-  f.innerHTML=esc(DATA.meta.teacher)+' • '+esc(DATA.meta.phone)+'<br>'+esc(DATA.meta.blog);
+  f.innerHTML=esc(DATA.meta.teacher)+' • '+esc(dig(DATA.meta.phone))+'<br>'+esc(DATA.meta.blog);
   return f;
 }
 
@@ -305,7 +305,7 @@ function renderSection(){
   app.appendChild(header());
   var bar=el("div","card");
   var st=sectionStats(sec);
-  bar.innerHTML='<div class="row" style="justify-content:space-between"><b>الدرس '+fmt(sec.id.split("-")[0])+'-'+fmt(sec.id.split("-")[1])+' — '+esc(sec.title)+'</b>'+
+  bar.innerHTML='<div class="row" style="justify-content:space-between"><b>'+esc(lessonLabel(sec.id))+'</b>'+
     '<span class="chip">'+fmt(st.got)+' من '+fmt(st.marks)+' درجة</span></div>'+
     '<div class="prog"><i style="width:'+(st.total?Math.round(st.done/st.total*100):0)+'%"></i></div>';
   var strip=el("div","qstrip");
@@ -340,7 +340,8 @@ function renderSection(){
 }
 
 /* ---------- question rendering ---------- */
-function lessonLabel(L){ var p=L.split("-"); return (p.length>1? "الدرس "+fmt(p[0])+"-"+fmt(p[1]) : "الوحدة "+fmt(p[0]))+" · "+DATA.lessons[L]; }
+function dig(s){ s=String(s); return /[0-9]/.test(s)? fmt(s) : s; }
+function lessonLabel(L){ var p=L.split("-"); var t=DATA.lessons[L]||DATA.lessons[p[0]]||""; return (p.length>1? "الدرس "+dig(p[0])+"-"+dig(p[1]) : "الوحدة "+dig(p[0]))+(t?" · "+t:""); }
 
 function questionCard(q){
   var card=el("div","card");
