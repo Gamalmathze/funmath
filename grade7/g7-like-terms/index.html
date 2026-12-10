@@ -365,9 +365,9 @@
       </div>
       <div class="q-block" id="hookPuzzleBox" style="display:none;">
         <div id="hookPromptText" class="q-title"></div>
-        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <div dir="rtl" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
           <label><strong>الناتج =</strong></label>
-          <input type="text" class="num-input num-input-sm" id="hookAnsIn" placeholder="الناتج" />
+          <input type="text" class="num-input num-input-sm" id="hookAnsIn" placeholder="اكتب الإجابة" />
           <button class="btn btn-primary" onclick="checkHook()">تحقق</button>
         </div>
         <div class="feedback" id="fb-hook"></div>
@@ -406,7 +406,7 @@
       <h2>٨. الاختبار القصير (٣ دقائق)</h2>
       <p class="subtitle">عشرة أسئلة تقيس إتقانك للدرس، والدرجة تظهر فور الانتهاء.</p>
       <div id="quizContainer"></div>
-      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+      <div dir="rtl" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
         <button class="btn btn-primary" id="submitQuizBtn" onclick="gradeQuiz()">📊 أظهر النتيجة</button>
         <button class="btn btn-soft" id="retryQuizBtn" onclick="resetQuiz()" style="display:none;">🔁 إعادة الاختبار</button>
       </div>
@@ -445,7 +445,7 @@
         <div style="font-size:46px;">🌟</div>
         <h2 style="color:#92400e;">فرصة رائعة للمحاولة من جديد!</h2>
         <p id="certLockedMsg" style="font-size:22px;">للحصول على شهادة التقدير، يجب إتمام الاختبار القصير وتحقيق معيار الإتقان.</p>
-        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <div dir="rtl" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
           <button class="btn btn-outline" onclick="goToStage(4)">📖 مراجعة شرح الدرس</button>
           <button class="btn btn-primary" onclick="goToStage(8)">📝 العودة للاختبار القصير</button>
         </div>
@@ -458,6 +458,43 @@
 </main>
 <script>
 var LESSON = {"journey": ["البداية والأهداف", "التعلم القبلي", "التمهيد والإثارة", "سير الدرس والتقويم", "تفريد التعلم", "اللعبة التعليمية", "بطاقة الخروج", "الاختبار القصير", "شهادة التقدير"], "hooks": [{"label": "س = ٢: ٥س + ٣", "prompt": "إذا كان س = ٢، فما قيمة ٥س + ٣؟", "ans": "١٣"}, {"label": "س = ٢: ٨س", "prompt": "إذا كان س = ٢، فما قيمة ٨س؟", "ans": "١٦"}, {"label": "الحكم", "prompt": "هل الناتجان متساويان؟ اكتب نعم أو لا.", "ans": "لا"}], "hookOk": "أحسنت! ٥س و٣ ليسا متشابهين، فلا يندمجان؛ العبارة تبقى ٥س + ٣.", "hookHint": "عوّض س = ٢ في الطرفين.", "gameLevels": [{"badge": "محطة ١", "prompt": "بسّط: ٤س + ٦س", "opts": ["١٠س", "١٠", "٢٤س", "٤س٦"], "c": 0, "ok": "صحيح! ٤ + ٦ = ١٠.", "hint": "اجمع العددين وأبقِ س."}, {"badge": "محطة ٢", "prompt": "بسّط: ٩ص − ٣ص", "opts": ["٦ص", "١٢ص", "٦", "٣ص"], "c": 0, "ok": "صحيح! ٩ − ٣ = ٦.", "hint": "اطرح العددين."}, {"badge": "محطة ٣", "prompt": "بسّط: ٨س − س", "opts": ["٧س", "٨س", "٧", "٩س"], "c": 0, "ok": "صحيح! س = ١س، فـ ٨ − ١ = ٧.", "hint": "س تعني ١س."}], "quiz": [{"type": "mcq", "cat": "المعرفة", "q": "أي زوج من الآتي يمثل حدودًا متشابهة؟", "opts": ["٥ص، ٥", "٤س، ٤ص", "٣س، ٨س", "٢س، ٢"], "ans": "٣س، ٨س", "explain": "الجزء المتغير نفسه في كليهما."}, {"type": "mcq", "cat": "المعرفة", "q": "ما معامل الحد س؟", "opts": ["٠", "لا يوجد", "س", "١"], "ans": "١", "explain": "س تعني ١س."}, {"type": "mcq", "cat": "الاستدلال", "q": "«يمكن تجميع ٥س و٣ في حد واحد وكتابة ٨س». صواب أم خطأ؟", "opts": ["صواب", "خطأ"], "ans": "خطأ", "explain": "لا ندمج إلا الحدود التي لها الجزء المتغير نفسه."}, {"type": "mcq", "cat": "المعرفة", "q": "٣س + ٥س =", "opts": ["١٥س", "٨", "٥س", "٨س"], "ans": "٨س", "explain": "٣ + ٥ = ٨ ونُبقي س."}, {"type": "mcq", "cat": "المعرفة", "q": "٩ص − ٢ص =", "opts": ["١٨ص", "٧", "١١ص", "٧ص"], "ans": "٧ص", "explain": "٩ − ٢ = ٧."}, {"type": "mcq", "cat": "المهارة", "q": "٣ع + ٤ + ٥ع − ٢ =", "opts": ["١٠ع", "٨ع − ٢", "٨ع + ٦", "٨ع + ٢"], "ans": "٨ع + ٢", "explain": "ع: ٣ + ٥ = ٨، والثوابت: ٤ − ٢ = ٢."}, {"type": "mcq", "cat": "المهارة", "q": "٨س − س =", "opts": ["٩س", "٧س", "٨س", "٧"], "ans": "٧س", "explain": "س = ١س، فـ ٨ − ١ = ٧."}, {"type": "mcq", "cat": "المهارة", "q": "٧م + ٤م =", "opts": ["١١م", "٣م", "٢٨م", "١١"], "ans": "١١م", "explain": "٧ + ٤ = ١١."}, {"type": "mcq", "cat": "الاستدلال", "q": "من الحدود: ٤ص، ٢، ٧ص، ٣س؛ الحدان المتشابهان هما:", "opts": ["٤ص و٧ص", "٧ص و٢", "٢ و٣س", "٤ص و٣س"], "ans": "٤ص و٧ص", "explain": "المتغير ص في كليهما."}, {"type": "mcq", "cat": "الاستدلال", "q": "٣س + ٢ص + ٤س − ص =", "opts": ["٧س − ص", "٧س + ٣ص", "٧س + ص", "٩س − ص"], "ans": "٧س + ص", "explain": "س: ٣ + ٤ = ٧، وص: ٢ − ١ = ١."}]};
+    // BEGIN NORM
+    var UNIT_MAP = {
+      'متر':'م','مترا':'م','امتر':'م','metre':'م','meter':'م','metres':'م','meters':'م','m':'م',
+      'سنتيمتر':'سم','سنتيمترا':'سم','سم':'سم','centimetre':'سم','centimeter':'سم','centimetres':'سم','centimeters':'سم','cm':'سم',
+      'مليمتر':'ملم','ملم':'ملم','مم':'ملم','millimetre':'ملم','millimeter':'ملم','millimetres':'ملم','millimeters':'ملم','mm':'ملم',
+      'كيلومتر':'كم','كم':'كم','kilometre':'كم','kilometer':'كم','kilometres':'كم','kilometers':'كم','km':'كم'
+    };
+    function normArabic(str) {
+      var s = String(str === null || str === undefined ? '' : str);
+      var ar = '٠١٢٣٤٥٦٧٨٩', fa = '۰۱۲۳۴۵۶۷۸۹';
+      s = s.replace(/[٠-٩]/g, function(d){ return String(ar.indexOf(d)); })
+           .replace(/[۰-۹]/g, function(d){ return String(fa.indexOf(d)); });
+      s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, '');      // tashkeel + tatweel
+      s = s.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+           .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/گ/g, 'ك').replace(/پ/g, 'ب');
+      s = s.replace(/(\d)[.,](\d)/g, '$1\u066B$2');
+      s = s.replace(/[.,،؛;:!؟?"'«»\(\)\[\]{}]/g, ' ');
+      s = s.replace(/\s+/g, ' ').trim();
+      return s;
+    }
+    function answerKey(val) {
+      var s = normArabic(val);
+      s = s.replace(/[٬,]/g, '').replace(/٫/g, '.').replace(/[−–—]/g, '-');
+      s = s.replace(/\s+/g, '');
+      if (UNIT_MAP[s]) return UNIT_MAP[s];
+      var latin = s.toLowerCase();
+      if (UNIT_MAP[latin]) return UNIT_MAP[latin];
+      // numeric: allow "0.5" vs ".5" vs "5," trailing
+      var num = latin.replace(/^\+/, '');
+      if (/^-?\d*\.?\d+$/.test(num)) {
+        num = num.replace(/^\./, '0.').replace(/\.$/, '');
+        num = num.replace(/^(-?)0+(?=\d)/, '$1');
+        return '#' + num;
+      }
+      return latin;
+    }
+    // END NORM
 
     var soundEnabled = true;
     var audioCtx = null;
@@ -591,8 +628,8 @@ var LESSON = {"journey": ["البداية والأهداف", "التعلم ال�
       var fb = document.getElementById('fb-' + blockId);
       var allOk = true;
       for (var k = 0; k < ansList.length; k++) {
-        var val = normalizeNum(inputs[k] ? inputs[k].value : '');
-        if (val !== normalizeNum(String(ansList[k]))) { allOk = false; break; }
+        var val = answerKey(inputs[k] ? inputs[k].value : '');
+        if (val !== answerKey(String(ansList[k]))) { allOk = false; break; }
       }
       if (allOk) {
         fb.className = 'feedback show ok';
@@ -620,9 +657,9 @@ var LESSON = {"journey": ["البداية والأهداف", "التعلم ال�
       document.getElementById('hookAnsIn').focus();
     }
     function checkHook() {
-      var val = normalizeNum(document.getElementById('hookAnsIn').value);
+      var val = answerKey(document.getElementById('hookAnsIn').value);
       var fb = document.getElementById('fb-hook');
-      if (hookAns !== null && val === normalizeNum(String(hookAns))) {
+      if (hookAns !== null && val === answerKey(String(hookAns))) {
         fb.className = 'feedback show ok';
         fb.innerHTML = '✅ ' + LESSON.hookOk;
         addPoints('hook', 15);
@@ -833,7 +870,7 @@ var LESSON = {"journey": ["البداية والأهداف", "التعلم ال�
     window.showIdea=showIdea; window.showTrack=showTrack; window.selectQuizOpt=selectQuizOpt;
     window.gradeQuiz=gradeQuiz; window.resetQuiz=resetQuiz; window.checkGameLevel=checkGameLevel;
     window.resetGame=resetGame; window.selectExitConcept=selectExitConcept; window.toggleSound=toggleSound;
-    window.updateCertName=updateCertName; window.checkInput=checkInput; window.checkMCQ=checkMCQ;
+    window.updateCertName=updateCertName; window.checkInput=checkInput; window.answerKey=answerKey; window.normArabic=normArabic; window.checkMCQ=checkMCQ;
     window.refreshCertificateView=refreshCertificateView;
 
     // CSP-safe delegation: hosted previews block inline event-handler attributes,
@@ -841,7 +878,7 @@ var LESSON = {"journey": ["البداية والأهداف", "التعلم ال�
     var FN={goToStage:goToStage,runHook:runHook,checkHook:checkHook,showIdea:showIdea,showTrack:showTrack,
       selectQuizOpt:selectQuizOpt,gradeQuiz:gradeQuiz,resetQuiz:resetQuiz,checkGameLevel:checkGameLevel,
       resetGame:resetGame,selectExitConcept:selectExitConcept,toggleSound:toggleSound,
-      updateCertName:updateCertName,checkInput:checkInput,checkMCQ:checkMCQ};
+      updateCertName:updateCertName,checkInput:checkInput,answerKey:answerKey,checkMCQ:checkMCQ};
     function parseArgs(s, el){
       s=s.trim(); if(!s) return [];
       var args=[], depth=0, cur='', q=null;
