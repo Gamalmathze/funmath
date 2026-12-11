@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التقريب (٣-٢) — درس تفاعلي — الصف السابع</title>
+<meta name="description" content="أقرّب الأعداد الكاملة والأعداد العشرية إلى درجة الدقة المطلوبة بخطوات واضحة">
+<style>
+:root{
+ --bg:#f3f6fa;--surface:#fff;--surface-soft:#edf4f7;--primary:#1e4e68;--primary-dark:#123346;
+ --primary-light:#e0eff6;--teal:#0d9488;--teal-light:#ccfbf1;--accent:#d97706;--accent-light:#fef3c7;
+ --success:#15803d;--success-bg:#dcfce7;--error:#dc2626;--error-bg:#fee2e2;--text:#13222e;--muted:#4b5e6d;
+ --border:#c9d6e0;--shadow:0 8px 24px rgba(18,51,70,.09);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:21px;line-height:1.65}
+.main{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+.stage-card{display:none;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.stage-card.active{display:block}
+.hero-banner{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#17607f);color:#fff;border-radius:var(--radius);padding:26px 22px;margin-bottom:18px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hero-tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:.8em}
+.hero-banner h1{margin:6px 0 8px;font-size:1.6em;line-height:1.35}
+.attribution-pill{background:var(--accent-light);color:#7c4a03;border-radius:999px;padding:6px 16px;font-weight:700;font-size:.8em}
+h2{color:var(--primary);font-size:1.28em;margin:0 0 6px}
+h3{color:var(--primary);font-size:1.06em;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:.9em;margin:0 0 16px}
+.info-box{background:var(--primary-light);border-radius:14px;padding:16px}
+.teal-box{background:var(--teal-light);border-radius:14px;padding:16px}
+.warn-box{background:var(--accent-light);border-radius:14px;padding:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+.journey-mini{display:flex;flex-wrap:wrap;gap:6px;font-size:.78em}
+.journey-item{background:#fff;border-radius:10px;padding:4px 9px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.journey-item .num{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;line-height:18px;font-size:.85em;margin-left:5px}
+.btn{font:inherit;font-size:.95em;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;min-height:46px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-soft{background:var(--teal-light);color:#0f5f57}
+.btn-outline{background:#fff;border:2px solid var(--border);color:var(--primary)}
+.btn:disabled{opacity:.6;cursor:default}
+.nav-footer{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.tabs-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab-btn{font:inherit;font-size:.82em;background:var(--surface-soft);border:2px solid transparent;border-radius:11px;padding:8px 14px;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:#fff}
+.idea-panel,.track-panel{display:none;margin-top:10px}
+.q-block{background:var(--surface-soft);border-radius:14px;padding:14px;margin:12px 0}
+.q-title{font-weight:700;margin-bottom:10px;font-size:.98em}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:620px){.options-grid{grid-template-columns:1fr}}
+.opt-btn{font:inherit;font-size:.92em;background:#fff;border:2px solid var(--border);border-radius:11px;padding:10px 12px;cursor:pointer;text-align:right}
+.opt-btn.correct{background:var(--success-bg);border-color:var(--success)}
+.opt-btn.wrong{background:var(--error-bg);border-color:var(--error)}
+.num-input{font:inherit;font-size:.95em;padding:9px 12px;border:2px solid var(--border);border-radius:11px;width:170px}
+.num-input-sm{width:120px}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:.9em}
+.feedback.show{display:block}
+.feedback.ok{background:var(--success-bg);color:#0f5c2c}
+.feedback.hint{background:var(--accent-light);color:#7c4a03}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:var(--surface);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:14px;font-size:.82em}
+.progress{height:10px;background:var(--border);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:.88em;margin:10px 0}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:right}
+th{background:var(--primary-light)}
+details{background:var(--surface-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.cert{background:linear-gradient(135deg,#fdf6e3,#fef3c7);border:3px solid var(--accent);border-radius:20px;padding:26px;text-align:center}
+.cert .name{font-size:1.5em;font-weight:800;color:var(--primary-dark);margin:10px 0}
+.foot{text-align:center;color:var(--muted);font-size:.8em;margin-top:26px}
+.lb{margin-top:16px;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px}
+.lb-title{font-weight:800;color:var(--primary);margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.8em}
+.lb-table th,.lb-table td{border:1px solid var(--border);padding:5px 7px;text-align:center}
+.lb-table tr.lb-me{background:var(--accent-light)}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid var(--border);border-radius:10px;font:inherit;font-size:.9em}
+.lb-note{color:var(--muted);font-size:.85em}
+.badge{display:inline-block;background:var(--surface-soft);border-radius:999px;padding:4px 12px;font-size:.8em;margin:0 4px 6px 0}
+.badge.unlocked{background:var(--success-bg);color:#0f5c2c;font-weight:700}
+.view{display:none}
+.view.active{display:block}
+.quiz-shell{background:#FBF7EC;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.quiz-shell h1{font-size:1.15em;text-align:center;color:#007A3D;margin:6px 0}
+.qmeta{display:flex;justify-content:space-between;font-size:.82em;color:#5A6B60}
+.qbar{height:10px;background:#E8D5B0;border-radius:6px;overflow:hidden;margin:8px 0 12px}
+.qbar i{display:block;height:100%;width:0;background:#007A3D;transition:width .3s}
+.qcard{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:4px solid #007A3D}
+.qcard .q{font-size:1.05em;line-height:1.9;margin-bottom:12px}
+.qcard .opt{display:block;width:100%;text-align:right;font:inherit;font-size:.95em;padding:12px;border:2px solid #BFD8C4;background:#fff;border-radius:11px;margin:8px 0;cursor:pointer}
+.qcard .opt.ok{background:#d7f3e1;border-color:#007A3D}
+.qcard .opt.bad{background:#fde0dd;border-color:#C8102E}
+.res{text-align:center;padding:16px 6px}
+.res .big{font-size:2em;font-weight:800;color:#007A3D}
+.hintbtn{font:inherit;font-size:.85em;padding:8px 12px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer}
+.hintbox{margin-top:8px;padding:9px 11px;background:#fff8e1;border-radius:10px;font-size:.88em;display:none}
+.hintbox.show{display:block}
+.gamewrap{background:#e0f2fe;border-radius:var(--radius);padding:16px}
+.gamewrap header{background:linear-gradient(135deg,#0e7490,#155e75);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.gamewrap header h1{margin:6px 0;font-size:1.15em}
+.gpill{display:inline-block;background:#fff;border-radius:999px;padding:5px 13px;font-weight:800;font-size:.8em;color:#155e75;margin:4px}
+.gopt{display:block;width:100%;text-align:center;font:inherit;font-size:.95em;font-weight:700;padding:12px;margin:8px 0;border:2px solid #d7e3ea;border-radius:12px;background:#fff;cursor:pointer}
+.gopt.ok{background:#d7f3e1;border-color:#007A3D}
+.gopt.bad{background:#fde0dd;border-color:#C8102E}
+</style>
+</head>
+<body>
+<div class="view" id="lessonView">
+<div class="hud"><span id="hudStage">المرحلة ١ / ٩</span><span>النقاط: <strong id="pts">٠</strong></span><span class="progress"><i id="hudBar"></i></span></div>
+<div class="main">
+<section class="stage-card active" id="stage-1">
+<div class="hero-banner">
+  <div class="hero-meta"><span class="hero-tag">📚 المادة: الرياضيات</span><span class="hero-tag">🎓 الصف السابع (الفصل الدراسي الأول)</span><span class="hero-tag">⏱️ الزمن: ٤٠ - ٤٥ دقيقة</span></div>
+  <h1>الدرس التفاعلي الكامل: التقريب (٣-٢)</h1>
+  <p style="font-size:1em;margin:10px 0 18px;opacity:.95">أقرّب الأعداد الكاملة والأعداد العشرية إلى درجة الدقة المطلوبة بخطوات واضحة</p>
+  <span class="attribution-pill">✨ إعداد الأستاذ/ جمال زيد</span>
+</div>
+<div class="grid-2">
+  <div class="info-box"><h3>🎯 أهداف التعلم (عبارات أستطيع)</h3><ul style="margin:0;padding-right:22px"><li>أحدد المنزلة المطلوبة قبل تغيير أي رقم</li><li>أنظر إلى الرقم الذي على يمين المنزلة: ٥ فأكثر أزيد واحدًا، وأقل من ٥ أُبقيه</li><li>أقرّب الأعداد الكاملة بوضع أصفار يمين المنزلة</li><li>أقرّب الأعداد العشرية بحذف الأرقام التي بعد درجة الدقة</li><li>أكتشف الخطأ في تقريب خاطئ وأصححه</li></ul></div>
+  <div class="teal-box"><h3>🧭 مراحل الرحلة التعليمية (٩ محطات)</h3><div class="journey-mini"><div class="journey-item"><span class="num">1</span>البداية والأهداف</div><div class="journey-item"><span class="num">2</span>التعلم القبلي</div><div class="journey-item"><span class="num">3</span>التمهيد والإثارة</div><div class="journey-item"><span class="num">4</span>سير الدرس والتقويم</div><div class="journey-item"><span class="num">5</span>تفريد التعلم</div><div class="journey-item"><span class="num">6</span>اللعبة التعليمية</div><div class="journey-item"><span class="num">7</span>بطاقة الخروج</div><div class="journey-item"><span class="num">8</span>الاختبار القصير</div><div class="journey-item"><span class="num">9</span>شهادة التقدير</div></div></div>
+</div>
+<div style="text-align:center;margin-top:24px"><button class="btn btn-primary" style="font-size:1.05em;padding:15px 36px" onclick="goToStage(2)">🚀 ابدأ التعلم الآن</button></div>
+</section>
+<section class="stage-card" id="stage-2"><h2>٢. التعلم القبلي (٤ دقائق)</h2><p class="subtitle">لنراجع معًا المهارات الأساسية قبل الانطلاق في الدرس.</p><div class="q-block" id="pk0"><div class="q-title">١. في العدد ٤٦٣٨، ما قيمة الرقم ٦؟</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('pk0',['٦٠٠','600'],'صحيح، ٦ في منزلة المئات فقيمتها ٦٠٠.','منزلة المئات.')">تحقق</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢. في العدد ٢٫٥٧٤، ما الرقم في منزلة الأجزاء من مائة؟</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('pk1',['٧','7'],'صحيح، ٧.','الرقم الثاني بعد الفاصلة.')">تحقق</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣. ما الرقم في منزلة الآحاد في ٣٢٧٥؟</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('pk2',['٥','5'],'صحيح، ٥.','آخر رقم قبل الفاصلة.')">تحقق</button></div><div class="feedback" id="fb-pk2"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(1)">⬅️ السابق</button><button class="btn btn-primary" onclick="goToStage(3)">التالي: التمهيد والإثارة ➡️</button></div></section>
+<section class="stage-card" id="stage-3"><h2>٣. التمهيد والإثارة 🔍 (٣ دقائق)</h2>
+<div class="teal-box" style="margin-bottom:16px"><h3>✨ كم تدفع تقريبًا؟</h3><p style="font-size:1em;margin:8px 0">في السوق: سعر الجهاز ٨٣٦٧ بيسة، فقال البائع: «يعني ٨٤٠٠ تقريبًا». وآخر قال: «لا، ٨٣٠٠». من الأصح؟ ولماذا؟</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-soft" onclick="runHook(0)">رقم المئات</button><button class="btn btn-soft" onclick="runHook(1)">الرقم على اليمين</button><button class="btn btn-soft" onclick="runHook(2)">القرار</button></div></div>
+<div class="q-block" id="hookPuzzleBox" style="display:none"><div id="hookPromptText" class="q-title"></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input num-input-sm" id="hookAnsIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkHook()">تحقق</button></div>
+<div class="feedback" id="fb-hook"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(2)">⬅️ السابق</button><button class="btn btn-primary" onclick="goToStage(4)">التالي: سير الدرس والتقويم ➡️</button></div></section>
+<section class="stage-card" id="stage-4"><h2>٤. سير الدرس والتقويم التكويني (١٧ دقيقة)</h2><p class="subtitle">تدرّج عبر الأفكار، وجرّب الأمثلة المحلولة والأنشطة التفاعلية قبل الانتقال.</p>
+<div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" onclick="showIdea(1)">الفكرة ١: قاعدة التقريب</button><button class="tab-btn" onclick="showIdea(2)">الفكرة ٢: الأعداد الكاملة</button><button class="tab-btn" onclick="showIdea(3)">الفكرة ٣: الأعداد العشرية</button><button class="tab-btn" onclick="showIdea(4)">الفكرة ٤: خطأ متوقع</button></div><div class="idea-panel" id="idea-1" style="display:block"><div class="info-box"><h3>خطوات التقريب الثلاث</h3><ol><li><strong>حدّد درجة الدقة والمنزلة</strong> قبل أن تغيّر أي رقم.</li><li><strong>انظر إلى الرقم الذي على يمين المنزلة مباشرة:</strong> إذا كان ٥ فأكثر نزيد رقم المنزلة واحدًا، وإذا كان أقل من ٥ نُبقيه كما هو.</li><li><strong>أكمل التقريب مع حفظ قيمة المنزلة:</strong> في الأعداد الكاملة ضع أصفارًا يمين المنزلة، وفي الأعداد العشرية احذف ما بعد درجة الدقة.</li></ol><p>التقريب يعطي قيمة قريبة من العدد الأصلي وفق درجة الدقة المطلوبة.</p></div><div class="q-block" id="i1_0"><div class="q-title">إذا كان الرقم على يمين المنزلة ٤، فهل نزيد رقم المنزلة؟</div><div class="options-grid"><button class="opt-btn" onclick="checkMCQ('i1_0',false,this,'صحيح، أقل من ٥ نُبقيه.','٤ أقل من ٥.')">نعم</button><button class="opt-btn" onclick="checkMCQ('i1_0',true,this,'صحيح، أقل من ٥ نُبقيه.','٤ أقل من ٥.')">لا</button></div><div class="feedback" id="fb-i1_0"></div></div></div><div class="idea-panel" id="idea-2" style="display:none"><div class="teal-box"><h3>أقرّب إلى أقرب ١٠٠</h3><p><strong>مثال:</strong> ٦٧٤٢ إلى أقرب ١٠٠. رقم المئات ٧، والرقم على يمينه ٤ (أقل من ٥) فنبقي ٧، ونضع أصفارًا: ٦٧٤٢ ≈ ٦٧٠٠.</p><p><strong>مثال:</strong> ٨٣٦٧ إلى أقرب ١٠٠. رقم المئات ٣، والرقم على يمينه ٦ (٥ فأكثر) فنزيد ٣ واحدًا فيصبح ٤، ونضع أصفارًا: ٨٣٦٧ ≈ ٨٤٠٠.</p></div><div class="q-block" id="i2_0"><div class="q-title">قرّب ٨٤٧ إلى أقرب ١٠.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('i2_0',['٨٥٠','850'],'صحيح، ٤ أقل من ٥ لكن رقم العشرات ٤ والرقم على يمينه ٧ ← ٨٥٠.','الرقم على يمين العشرات ٧.')">تحقق</button></div><div class="feedback" id="fb-i2_0"></div></div><div class="q-block" id="i2_1"><div class="q-title">قرّب ٦٣٥٢ إلى أقرب ١٠٠.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('i2_1',['٦٤٠٠','6400'],'صحيح، ٥ فأكثر فنزيد.','الرقم على يمين المئات ٥.')">تحقق</button></div><div class="feedback" id="fb-i2_1"></div></div></div><div class="idea-panel" id="idea-3" style="display:none"><div class="info-box"><h3>أقرّب الأعداد العشرية</h3><p>في الأعداد العشرية <strong>احذف</strong> الأرقام التي تأتي بعد درجة الدقة بدل أن تضع أصفارًا.</p><p>٣٢٫٦٤٧ إلى منزلة عشرية واحدة: أنظر إلى الرقم بعد الأعشار (٤) وهو أقل من ٥ ← ٣٢٫٦.</p><p>٣٢٫٦٤٧ إلى منزلتين عشريتين: أنظر إلى الرقم بعد الأجزاء من مائة (٧) وهو ٥ فأكثر ← ٣٢٫٦٥.</p></div><div class="q-block" id="i3_0"><div class="q-title">قرّب ١٧٫٦٤ إلى أقرب عدد كامل.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('i3_0',['١٨','18'],'صحيح، ٦ فأكثر ← ١٨.','انظر للأعشار.')">تحقق</button></div><div class="feedback" id="fb-i3_0"></div></div><div class="q-block" id="i3_1"><div class="q-title">قرّب ٧٫٢٦٣ إلى منزلة عشرية واحدة.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('i3_1',['٧٫٣','7.3'],'صحيح، ٦ فأكثر ← ٧٫٣.','الرقم بعد الأعشار ٦.')">تحقق</button></div><div class="feedback" id="fb-i3_1"></div></div></div><div class="idea-panel" id="idea-4" style="display:none"><div class="warn-box"><h3>الخطأ وتصحيحه</h3><p><strong>الخطأ:</strong> عند تقريب ٥٨٤٢ إلى أقرب ١٠٠ يكتب الطالب ٥٨، أو عند تقريب ٧٫٢٦٣ إلى منزلة عشرية واحدة يكتب ٧٫٣٦٣؛ فيفقد قيمة المنزلة أو يبقي أرقامًا لا ينبغي بقاؤها.</p><p><strong>التصحيح:</strong> ٥٨٤٢ ≈ ٥٨٠٠ إلى أقرب ١٠٠، و٧٫٢٦٣ ≈ ٧٫٣ إلى منزلة عشرية واحدة.</p><p>بعد اتخاذ قرار التقريب حافظ على قيمة المنزلة المطلوبة، واحذف أو صفّر ما يقع على يمينها حسب نوع العدد.</p></div><div class="q-block" id="i4_0"><div class="q-title">أي تقريب صحيح لـ ٥٨٤٢ إلى أقرب ١٠٠؟</div><div class="options-grid"><button class="opt-btn" onclick="checkMCQ('i4_0',false,this,'صحيح، ٥٨٠٠.','الرقم على يمين المئات ٤.')">٥٨</button><button class="opt-btn" onclick="checkMCQ('i4_0',true,this,'صحيح، ٥٨٠٠.','الرقم على يمين المئات ٤.')">٥٨٠٠</button><button class="opt-btn" onclick="checkMCQ('i4_0',false,this,'صحيح، ٥٨٠٠.','الرقم على يمين المئات ٤.')">٥٩٠٠</button><button class="opt-btn" onclick="checkMCQ('i4_0',false,this,'صحيح، ٥٨٠٠.','الرقم على يمين المئات ٤.')">٥٨٤٠</button></div><div class="feedback" id="fb-i4_0"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(3)">⬅️ السابق</button><button class="btn btn-primary" onclick="goToStage(5)">التالي: تفريد التعلم والتمايز ➡️</button></div></section>
+<section class="stage-card" id="stage-5"><h2>٥. تفريد التعلم والتمايز — اختر مسارك (٦ دقائق)</h2><p class="subtitle">ثلاثة مسارات بمستويات مختلفة، اختر ما يناسبك ويمكنك تجربة أكثر من مسار.</p>
+<div class="tabs-bar"><button class="tab-btn active" onclick="showTrack(1)">مسار ١: قرّب مباشرة</button><button class="tab-btn" onclick="showTrack(2)">مسار ٢: أعداد عشرية</button><button class="tab-btn" onclick="showTrack(3)">مسار ٣: برّر وفسّر</button></div><div class="track-panel" id="track-1" style="display:block"><div class="info-box"><h3>مسار ١: قرّب مباشرة</h3><p>أعداد كاملة إلى أقرب ١٠ أو ١٠٠.</p></div><div class="q-block" id="tr1_0"><div class="q-title">قرّب ٤٨٢٤١ إلى أقرب ١٠٠٠.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('tr1_0',['٤٨٠٠٠','48000'],'صحيح، ٢ أقل من ٥ ← ٤٨٠٠٠.','الرقم على يمين الألوف ٢.')">تحقق</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">قرّب ٦٧٤٢ إلى أقرب ١٠٠.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('tr1_1',['٦٧٠٠','6700'],'صحيح، ٤ أقل من ٥.','٤ أقل من ٥.')">تحقق</button></div><div class="feedback" id="fb-tr1_1"></div></div></div><div class="track-panel" id="track-2" style="display:none"><div class="info-box"><h3>مسار ٢: أعداد عشرية</h3><p>درجات دقة مختلفة.</p></div><div class="q-block" id="tr2_0"><div class="q-title">قرّب ٣٢٫٦٤٧ إلى منزلة عشرية واحدة.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('tr2_0',['٣٢٫٦','32.6'],'صحيح، ٤ أقل من ٥.','الرقم بعد الأعشار ٤.')">تحقق</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">قرّب ٣٢٫٦٤٧ إلى منزلتين عشريتين.</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="checkInput('tr2_1',['٣٢٫٦٥','32.65'],'صحيح، ٧ فأكثر ← ٣٢٫٦٥.','الرقم بعد المائة ٧.')">تحقق</button></div><div class="feedback" id="fb-tr2_1"></div></div></div><div class="track-panel" id="track-3" style="display:none"><div class="info-box"><h3>مسار ٣: برّر وفسّر</h3><p>لماذا هذا التقريب صحيح؟</p></div><div class="q-block" id="tr3_0"><div class="q-title">لماذا ٧٫٢٦٣ ≈ ٧٫٣ وليس ٧٫٣٦٣؟</div><div class="options-grid"><button class="opt-btn" onclick="checkMCQ('tr3_0',true,this,'صحيح، نحذف ما بعد درجة الدقة.','درجة الدقة عشرية واحدة.')">لأننا نحذف الأرقام بعد درجة الدقة</button><button class="opt-btn" onclick="checkMCQ('tr3_0',false,this,'صحيح، نحذف ما بعد درجة الدقة.','درجة الدقة عشرية واحدة.')">لأن ٦ أصغر من ٥</button><button class="opt-btn" onclick="checkMCQ('tr3_0',false,this,'صحيح، نحذف ما بعد درجة الدقة.','درجة الدقة عشرية واحدة.')">لأن الأعشار تُضاف</button><button class="opt-btn" onclick="checkMCQ('tr3_0',false,this,'صحيح، نحذف ما بعد درجة الدقة.','درجة الدقة عشرية واحدة.')">لأن العدد صغير</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">عند التقريب إلى أقرب ١٠٠ لماذا نضع أصفارًا؟</div><div class="options-grid"><button class="opt-btn" onclick="checkMCQ('tr3_1',true,this,'صحيح، لحفظ قيمة المنزلة.','قيمة المنزلة.')">لحفظ قيمة المنزلة</button><button class="opt-btn" onclick="checkMCQ('tr3_1',false,this,'صحيح، لحفظ قيمة المنزلة.','قيمة المنزلة.')">لأن الأصفار تجمّل الرقم</button><button class="opt-btn" onclick="checkMCQ('tr3_1',false,this,'صحيح، لحفظ قيمة المنزلة.','قيمة المنزلة.')">لأن الرقم يصبح أكبر</button><button class="opt-btn" onclick="checkMCQ('tr3_1',false,this,'صحيح، لحفظ قيمة المنزلة.','قيمة المنزلة.')">لا داعي للأصفار</button></div><div class="feedback" id="fb-tr3_1"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(4)">⬅️ السابق</button><button class="btn btn-primary" onclick="goToStage(6)">التالي: اللعبة التعليمية ➡️</button></div></section>
+<section class="stage-card" id="stage-6"><h2>٦. اللعبة التعليمية: محطة التقريب 🎮 (٧ دقائق)</h2><p class="subtitle">اجمع الشارات الثلاث: <span id="gameLevelLabel">المحطة ١ من ٣</span></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><span class="hero-tag" id="gBadge1">🔒 محطة ١: القاعدة</span><span class="hero-tag" id="gBadge2">🔒 محطة ٢: أقرب ١٠٠</span><span class="hero-tag" id="gBadge3">🔒 محطة ٣: عشري</span></div><div class="q-block" id="game-lvl-1" style="display:block"><div class="q-title">إذا كان الرقم على يمين المنزلة ٥ فأكثر:</div><div class="options-grid"><button class="opt-btn" data-ok="1" onclick="checkGameLevel(1,this)">نزيد رقم المنزلة واحدًا</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(1,this)">نُبقيه</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(1,this)">نحذفه</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(1,this)">نضيف صفرًا فقط</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none"><div class="q-title">قرّب ٨٣٦٧ إلى أقرب ١٠٠:</div><div class="options-grid"><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2,this)">٨٣٠٠</button><button class="opt-btn" data-ok="1" onclick="checkGameLevel(2,this)">٨٤٠٠</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2,this)">٨٣٦٠</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(2,this)">٨٠٠٠</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none"><div class="q-title">قرّب ١٧٫٦٤ إلى أقرب عدد كامل:</div><div class="options-grid"><button class="opt-btn" data-ok="0" onclick="checkGameLevel(3,this)">١٧</button><button class="opt-btn" data-ok="1" onclick="checkGameLevel(3,this)">١٨</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(3,this)">١٧٫٦</button><button class="opt-btn" data-ok="0" onclick="checkGameLevel(3,this)">٢٠</button></div><div class="feedback" id="fb-g3"></div></div>
+<div class="teal-box" id="game-win" style="display:none;text-align:center"><h3>🎉 أكملت اللعبة!</h3><p style="font-size:1em">أحسنت! وصلت إلى محطة التقريب بدقة 🎯</p></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(5)">⬅️ السابق</button><button class="btn btn-primary" onclick="goToStage(7)">التالي: بطاقة الخروج ➡️</button></div></section>
+<section class="stage-card" id="stage-7"><h2>٧. التقويم الختامي — بطاقة الخروج (دقيقتان)</h2><p class="subtitle">أجب عن الأسئلة الثلاثة لتثبيت ما تعلمته قبل الاختبار القصير.</p><div class="q-block" id="ex2"><div class="q-title">١. نحدد المنزلة المطلوبة:</div><div class="options-grid"><button class="opt-btn" onclick="checkMCQ('ex2',false,this,'صحيح، قبل أي تغيير.','الخطوة الأولى.')">بعد تغيير الأرقام</button><button class="opt-btn" onclick="checkMCQ('ex2',true,this,'صحيح، قبل أي تغيير.','الخطوة الأولى.')">قبل تغيير أي رقم</button><button class="opt-btn" onclick="checkMCQ('ex2',false,this,'صحيح، قبل أي تغيير.','الخطوة الأولى.')">لا نحددها</button><button class="opt-btn" onclick="checkMCQ('ex2',false,this,'صحيح، قبل أي تغيير.','الخطوة الأولى.')">بعد الحذف</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٢. قرّب ٤٧ إلى أقرب ١٠:</div><div class="options-grid"><button class="opt-btn" onclick="checkMCQ('ex3',false,this,'صحيح، ٧ فأكثر ← ٥٠.','٧ فأكثر.')">٤٠</button><button class="opt-btn" onclick="checkMCQ('ex3',true,this,'صحيح، ٧ فأكثر ← ٥٠.','٧ فأكثر.')">٥٠</button><button class="opt-btn" onclick="checkMCQ('ex3',false,this,'صحيح، ٧ فأكثر ← ٥٠.','٧ فأكثر.')">٤٧</button><button class="opt-btn" onclick="checkMCQ('ex3',false,this,'صحيح، ٧ فأكثر ← ٥٠.','٧ فأكثر.')">١٠٠</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٣. في الأعداد العشرية بعد التقريب:</div><div class="options-grid"><button class="opt-btn" onclick="checkMCQ('ex4',false,this,'صحيح، نحذف.','حذف لا تصفير.')">نضع أصفارًا</button><button class="opt-btn" onclick="checkMCQ('ex4',true,this,'صحيح، نحذف.','حذف لا تصفير.')">نحذف ما بعد درجة الدقة</button><button class="opt-btn" onclick="checkMCQ('ex4',false,this,'صحيح، نحذف.','حذف لا تصفير.')">لا نغيّر شيئًا</button><button class="opt-btn" onclick="checkMCQ('ex4',false,this,'صحيح، نحذف.','حذف لا تصفير.')">نضيف أرقامًا</button></div><div class="feedback" id="fb-ex4"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(6)">⬅️ السابق</button><button class="btn btn-primary" onclick="goToStage(8)">التالي: الاختبار القصير ➡️</button></div></section>
+<section class="stage-card" id="stage-8"><h2>٨. الاختبار القصير (٣ دقائق)</h2><p class="subtitle">عشرة أسئلة تغطي الدرس كله، والتصحيح فوري بعد النتيجة.</p><div id="sqBox"></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(7)">⬅️ السابق</button><button class="btn btn-primary" onclick="goToStage(9)">التالي: شهادة التقدير ➡️</button></div></section>
+<section class="stage-card" id="stage-9"><h2>٩. شهادة التقدير الرقمية</h2><p class="subtitle">اكتب اسمك ثم اطبع الشهادة أو صوّرها.</p>
+<div class="q-block"><label><strong>اسمك:</strong></label> <input class="num-input" id="certNameIn" placeholder="اكتب اسمك" oninput="showCert()"></div>
+<div class="cert"><div style="font-size:1.1em">🏅 شهادة تقدير</div><div class="name" id="certName">بطل الرياضيات</div><div>لإتمام درس <strong>التقريب (٣-٢)</strong></div><div style="margin-top:8px;font-size:.9em">الصف السابع</div><div style="margin-top:14px">✨ إعداد الأستاذ/ جمال زيد ✨</div></div>
+<div class="nav-footer"><button class="btn btn-outline" onclick="goToStage(8)">⬅️ العودة للاختبار</button><button class="btn btn-primary" onclick="window.print()">🖨️ طباعة الشهادة</button></div></section>
+<div class="foot">إعداد الأستاذ جمال زيد</div></div></div>
+<div class="view" id="quizView"><div class="main"><div class="quiz-shell">
+<h1 id="quizTitle"></h1>
+<div class="qmeta"><span id="qNum"></span><span id="qScore"></span></div>
+<div class="qbar"><i id="qBar"></i></div>
+<div id="quizCard" class="qcard"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<div class="view" id="gameView"><div class="main"><div class="gamewrap">
+<header><h1 id="gameTitle"></h1><div><span class="gpill" id="gLevel"></span><span class="gpill" id="gScore"></span></div></header>
+<div id="gameCard" class="qcard" style="margin-top:12px"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<script>
+var LESSON = {"id": "g7-rounding", "grade": 7, "gradeLabel": "الصف السابع", "code": "٣-٢", "title": "التقريب", "subtitle": "أقرّب الأعداد الكاملة والأعداد العشرية إلى درجة الدقة المطلوبة بخطوات واضحة", "objectives": ["أحدد المنزلة المطلوبة قبل تغيير أي رقم", "أنظر إلى الرقم الذي على يمين المنزلة: ٥ فأكثر أزيد واحدًا، وأقل من ٥ أُبقيه", "أقرّب الأعداد الكاملة بوضع أصفار يمين المنزلة", "أقرّب الأعداد العشرية بحذف الأرقام التي بعد درجة الدقة", "أكتشف الخطأ في تقريب خاطئ وأصححه"], "journey": ["البداية والأهداف", "التعلم القبلي", "التمهيد والإثارة", "سير الدرس والتقويم", "تفريد التعلم", "اللعبة التعليمية", "بطاقة الخروج", "الاختبار القصير", "شهادة التقدير"], "prior": [{"q": "في العدد ٤٦٣٨، ما قيمة الرقم ٦؟", "ans": ["٦٠٠", "600"], "ok": "صحيح، ٦ في منزلة المئات فقيمتها ٦٠٠.", "hint": "منزلة المئات."}, {"q": "في العدد ٢٫٥٧٤، ما الرقم في منزلة الأجزاء من مائة؟", "ans": ["٧", "7"], "ok": "صحيح، ٧.", "hint": "الرقم الثاني بعد الفاصلة."}, {"q": "ما الرقم في منزلة الآحاد في ٣٢٧٥؟", "ans": ["٥", "5"], "ok": "صحيح، ٥.", "hint": "آخر رقم قبل الفاصلة."}], "hook": {"title": "كم تدفع تقريبًا؟", "story": "في السوق: سعر الجهاز ٨٣٦٧ بيسة، فقال البائع: «يعني ٨٤٠٠ تقريبًا». وآخر قال: «لا، ٨٣٠٠». من الأصح؟ ولماذا؟", "prompts": [{"label": "رقم المئات", "prompt": "في العدد ٨٣٦٧، ما الرقم في منزلة المئات؟", "ans": "٣"}, {"label": "الرقم على اليمين", "prompt": "الرقم الذي على يمين منزلة المئات في ٨٣٦٧ هو ......", "ans": "٦"}, {"label": "القرار", "prompt": "إذا كان الرقم على اليمين ٥ فأكثر، هل نزيد رقم المنزلة واحدًا؟ اكتب: نعم أو لا", "ans": "نعم"}], "ok": "أحسنت! ٦ أكبر من ٥ فنزيد رقم المئات واحدًا: ٨٣٦٧ ≈ ٨٤٠٠.", "hint": "انظر إلى الرقم على يمين المنزلة."}, "ideas": [{"tab": "الفكرة ١: قاعدة التقريب", "html": "<div class=\"info-box\"><h3>خطوات التقريب الثلاث</h3><ol><li><strong>حدّد درجة الدقة والمنزلة</strong> قبل أن تغيّر أي رقم.</li><li><strong>انظر إلى الرقم الذي على يمين المنزلة مباشرة:</strong> إذا كان ٥ فأكثر نزيد رقم المنزلة واحدًا، وإذا كان أقل من ٥ نُبقيه كما هو.</li><li><strong>أكمل التقريب مع حفظ قيمة المنزلة:</strong> في الأعداد الكاملة ضع أصفارًا يمين المنزلة، وفي الأعداد العشرية احذف ما بعد درجة الدقة.</li></ol><p>التقريب يعطي قيمة قريبة من العدد الأصلي وفق درجة الدقة المطلوبة.</p></div>", "checks": [{"q": "إذا كان الرقم على يمين المنزلة ٤، فهل نزيد رقم المنزلة؟", "opts": ["نعم", "لا"], "ansIdx": 1, "ok": "صحيح، أقل من ٥ نُبقيه.", "hint": "٤ أقل من ٥."}]}, {"tab": "الفكرة ٢: الأعداد الكاملة", "html": "<div class=\"teal-box\"><h3>أقرّب إلى أقرب ١٠٠</h3><p><strong>مثال:</strong> ٦٧٤٢ إلى أقرب ١٠٠. رقم المئات ٧، والرقم على يمينه ٤ (أقل من ٥) فنبقي ٧، ونضع أصفارًا: ٦٧٤٢ ≈ ٦٧٠٠.</p><p><strong>مثال:</strong> ٨٣٦٧ إلى أقرب ١٠٠. رقم المئات ٣، والرقم على يمينه ٦ (٥ فأكثر) فنزيد ٣ واحدًا فيصبح ٤، ونضع أصفارًا: ٨٣٦٧ ≈ ٨٤٠٠.</p></div>", "checks": [{"q": "قرّب ٨٤٧ إلى أقرب ١٠.", "ans": ["٨٥٠", "850"], "ok": "صحيح، ٤ أقل من ٥ لكن رقم العشرات ٤ والرقم على يمينه ٧ ← ٨٥٠.", "hint": "الرقم على يمين العشرات ٧."}, {"q": "قرّب ٦٣٥٢ إلى أقرب ١٠٠.", "ans": ["٦٤٠٠", "6400"], "ok": "صحيح، ٥ فأكثر فنزيد.", "hint": "الرقم على يمين المئات ٥."}]}, {"tab": "الفكرة ٣: الأعداد العشرية", "html": "<div class=\"info-box\"><h3>أقرّب الأعداد العشرية</h3><p>في الأعداد العشرية <strong>احذف</strong> الأرقام التي تأتي بعد درجة الدقة بدل أن تضع أصفارًا.</p><p>٣٢٫٦٤٧ إلى منزلة عشرية واحدة: أنظر إلى الرقم بعد الأعشار (٤) وهو أقل من ٥ ← ٣٢٫٦.</p><p>٣٢٫٦٤٧ إلى منزلتين عشريتين: أنظر إلى الرقم بعد الأجزاء من مائة (٧) وهو ٥ فأكثر ← ٣٢٫٦٥.</p></div>", "checks": [{"q": "قرّب ١٧٫٦٤ إلى أقرب عدد كامل.", "ans": ["١٨", "18"], "ok": "صحيح، ٦ فأكثر ← ١٨.", "hint": "انظر للأعشار."}, {"q": "قرّب ٧٫٢٦٣ إلى منزلة عشرية واحدة.", "ans": ["٧٫٣", "7.3"], "ok": "صحيح، ٦ فأكثر ← ٧٫٣.", "hint": "الرقم بعد الأعشار ٦."}]}, {"tab": "الفكرة ٤: خطأ متوقع", "html": "<div class=\"warn-box\"><h3>الخطأ وتصحيحه</h3><p><strong>الخطأ:</strong> عند تقريب ٥٨٤٢ إلى أقرب ١٠٠ يكتب الطالب ٥٨، أو عند تقريب ٧٫٢٦٣ إلى منزلة عشرية واحدة يكتب ٧٫٣٦٣؛ فيفقد قيمة المنزلة أو يبقي أرقامًا لا ينبغي بقاؤها.</p><p><strong>التصحيح:</strong> ٥٨٤٢ ≈ ٥٨٠٠ إلى أقرب ١٠٠، و٧٫٢٦٣ ≈ ٧٫٣ إلى منزلة عشرية واحدة.</p><p>بعد اتخاذ قرار التقريب حافظ على قيمة المنزلة المطلوبة، واحذف أو صفّر ما يقع على يمينها حسب نوع العدد.</p></div>", "checks": [{"q": "أي تقريب صحيح لـ ٥٨٤٢ إلى أقرب ١٠٠؟", "opts": ["٥٨", "٥٨٠٠", "٥٩٠٠", "٥٨٤٠"], "ansIdx": 1, "ok": "صحيح، ٥٨٠٠.", "hint": "الرقم على يمين المئات ٤."}]}], "tracks": [{"name": "مسار ١: قرّب مباشرة", "intro": "أعداد كاملة إلى أقرب ١٠ أو ١٠٠.", "items": [{"q": "قرّب ٤٨٢٤١ إلى أقرب ١٠٠٠.", "ans": ["٤٨٠٠٠", "48000"], "ok": "صحيح، ٢ أقل من ٥ ← ٤٨٠٠٠.", "hint": "الرقم على يمين الألوف ٢."}, {"q": "قرّب ٦٧٤٢ إلى أقرب ١٠٠.", "ans": ["٦٧٠٠", "6700"], "ok": "صحيح، ٤ أقل من ٥.", "hint": "٤ أقل من ٥."}]}, {"name": "مسار ٢: أعداد عشرية", "intro": "درجات دقة مختلفة.", "items": [{"q": "قرّب ٣٢٫٦٤٧ إلى منزلة عشرية واحدة.", "ans": ["٣٢٫٦", "32.6"], "ok": "صحيح، ٤ أقل من ٥.", "hint": "الرقم بعد الأعشار ٤."}, {"q": "قرّب ٣٢٫٦٤٧ إلى منزلتين عشريتين.", "ans": ["٣٢٫٦٥", "32.65"], "ok": "صحيح، ٧ فأكثر ← ٣٢٫٦٥.", "hint": "الرقم بعد المائة ٧."}]}, {"name": "مسار ٣: برّر وفسّر", "intro": "لماذا هذا التقريب صحيح؟", "items": [{"q": "لماذا ٧٫٢٦٣ ≈ ٧٫٣ وليس ٧٫٣٦٣؟", "opts": ["لأننا نحذف الأرقام بعد درجة الدقة", "لأن ٦ أصغر من ٥", "لأن الأعشار تُضاف", "لأن العدد صغير"], "ansIdx": 0, "ok": "صحيح، نحذف ما بعد درجة الدقة.", "hint": "درجة الدقة عشرية واحدة."}, {"q": "عند التقريب إلى أقرب ١٠٠ لماذا نضع أصفارًا؟", "opts": ["لحفظ قيمة المنزلة", "لأن الأصفار تجمّل الرقم", "لأن الرقم يصبح أكبر", "لا داعي للأصفار"], "ansIdx": 0, "ok": "صحيح، لحفظ قيمة المنزلة.", "hint": "قيمة المنزلة."}]}], "game": {"name": "محطة التقريب", "levels": [{"badge": "محطة ١: القاعدة", "q": "إذا كان الرقم على يمين المنزلة ٥ فأكثر:", "opts": ["نزيد رقم المنزلة واحدًا", "نُبقيه", "نحذفه", "نضيف صفرًا فقط"], "ansIdx": 0, "ok": "صحيح! نزيد واحدًا.", "hint": "٥ فأكثر."}, {"badge": "محطة ٢: أقرب ١٠٠", "q": "قرّب ٨٣٦٧ إلى أقرب ١٠٠:", "opts": ["٨٣٠٠", "٨٤٠٠", "٨٣٦٠", "٨٠٠٠"], "ansIdx": 1, "ok": "صحيح! ٦ فأكثر ← ٨٤٠٠.", "hint": "الرقم على يمين المئات ٦."}, {"badge": "محطة ٣: عشري", "q": "قرّب ١٧٫٦٤ إلى أقرب عدد كامل:", "opts": ["١٧", "١٨", "١٧٫٦", "٢٠"], "ansIdx": 1, "ok": "صحيح! ١٨.", "hint": "الأعشار ٦."}], "win": "أحسنت! وصلت إلى محطة التقريب بدقة 🎯"}, "exit": [{"q": "نحدد المنزلة المطلوبة:", "opts": ["بعد تغيير الأرقام", "قبل تغيير أي رقم", "لا نحددها", "بعد الحذف"], "ansIdx": 1, "ok": "صحيح، قبل أي تغيير.", "hint": "الخطوة الأولى."}, {"q": "قرّب ٤٧ إلى أقرب ١٠:", "opts": ["٤٠", "٥٠", "٤٧", "١٠٠"], "ansIdx": 1, "ok": "صحيح، ٧ فأكثر ← ٥٠.", "hint": "٧ فأكثر."}, {"q": "في الأعداد العشرية بعد التقريب:", "opts": ["نضع أصفارًا", "نحذف ما بعد درجة الدقة", "لا نغيّر شيئًا", "نضيف أرقامًا"], "ansIdx": 1, "ok": "صحيح، نحذف.", "hint": "حذف لا تصفير."}], "quiz": [{"q": "التقريب يعطي:", "opts": ["قيمة قريبة من العدد الأصلي وفق درجة الدقة", "العدد نفسه دائمًا", "قيمة أكبر دائمًا", "قيمة أصغر دائمًا"], "ansIdx": 0, "explain": "قيمة قريبة بدرجة دقة."}, {"q": "إذا كان الرقم على يمين المنزلة ٥ فأكثر:", "opts": ["نزيد رقم المنزلة واحدًا", "نُبقيه", "نحذف المنزلة", "نضيف صفرًا"], "ansIdx": 0, "explain": "٥ فأكثر نزيد."}, {"q": "إذا كان الرقم على يمين المنزلة أقل من ٥:", "opts": ["نزيد واحدًا", "نُبقيه كما هو", "نحذف الرقمين", "نضيف صفرًا"], "ansIdx": 1, "explain": "أقل من ٥ نُبقيه."}, {"q": "٦٧٤٢ إلى أقرب ١٠٠:", "opts": ["٦٧٠٠", "٦٨٠٠", "٦٧٤٠", "٦٠٠٠"], "ansIdx": 0, "explain": "٤ أقل من ٥."}, {"q": "٨٣٦٧ إلى أقرب ١٠٠:", "opts": ["٨٣٠٠", "٨٤٠٠", "٨٣٦٠", "٩٠٠٠"], "ansIdx": 1, "explain": "٦ فأكثر نزيد."}, {"q": "٨٤٧ إلى أقرب ١٠:", "opts": ["٨٤٠", "٨٥٠", "٨٠٠", "٨٤٧"], "ansIdx": 1, "explain": "٧ فأكثر."}, {"q": "٦٣٥٢ إلى أقرب ١٠٠:", "opts": ["٦٣٠٠", "٦٤٠٠", "٦٣٥٠", "٧٠٠٠"], "ansIdx": 1, "explain": "٥ فأكثر."}, {"q": "٤٨٢٤١ إلى أقرب ١٠٠٠:", "opts": ["٤٨٠٠٠", "٤٩٠٠٠", "٤٨٢٠٠", "٥٠٠٠٠"], "ansIdx": 0, "explain": "٢ أقل من ٥."}, {"q": "١٧٫٦٤ إلى أقرب عدد كامل:", "opts": ["١٧", "١٨", "١٧٫٦", "٢٠"], "ansIdx": 1, "explain": "٦ فأكثر."}, {"q": "٧٫٢٦٣ إلى منزلة عشرية واحدة:", "opts": ["٧٫٢", "٧٫٣", "٧٫٢٦", "٧٫٣٦٣"], "ansIdx": 1, "explain": "٦ فأكثر ثم نحذف الباقي."}], "quizLevels": {"1": [{"q": "إذا كان الرقم على يمين المنزلة ٥ فأكثر:", "opts": ["نزيد واحدًا", "نُبقيه", "نحذفه", "نضيف صفرًا"], "ansIdx": 0, "why": "٥ فأكثر نزيد.", "hint": "٥ فأكثر."}, {"q": "إذا كان الرقم أقل من ٥:", "opts": ["نزيد", "نُبقيه", "نحذف الكل", "نضيف"], "ansIdx": 1, "why": "أقل من ٥ نُبقيه.", "hint": "أقل من ٥."}, {"q": "٤٧ إلى أقرب ١٠:", "opts": ["٤٠", "٥٠", "٤٧", "١٠٠"], "ansIdx": 1, "why": "٧ فأكثر.", "hint": "٧."}, {"q": "٦٧٤٢ إلى أقرب ١٠٠:", "opts": ["٦٧٠٠", "٦٨٠٠", "٦٧٤٠", "٦٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "٨٣٦٧ إلى أقرب ١٠٠:", "opts": ["٨٣٠٠", "٨٤٠٠", "٨٣٦٠", "٩٠٠٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "٦."}, {"q": "١٧٫٦٤ إلى أقرب عدد كامل:", "opts": ["١٧", "١٨", "١٧٫٦", "٢٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "الأعشار."}, {"q": "في الأعداد العشرية بعد التقريب:", "opts": ["نضع أصفارًا", "نحذف ما بعد درجة الدقة", "لا نغيّر", "نضيف"], "ansIdx": 1, "why": "حذف.", "hint": "حذف."}, {"q": "في الأعداد الكاملة بعد التقريب:", "opts": ["نضع أصفارًا يمين المنزلة", "نحذف كل شيء", "لا نغيّر", "نضيف رقمًا"], "ansIdx": 0, "why": "أصفار.", "hint": "أصفار."}, {"q": "٨٤٧ إلى أقرب ١٠:", "opts": ["٨٤٠", "٨٥٠", "٨٠٠", "٨٤٧"], "ansIdx": 1, "why": "٧ فأكثر.", "hint": "٧."}, {"q": "٣٥٢ إلى أقرب ١٠٠:", "opts": ["٣٠٠", "٤٠٠", "٣٥٠", "٣٥٢"], "ansIdx": 1, "why": "٥ فأكثر.", "hint": "٥."}, {"q": "٤٨٢٤١ إلى أقرب ١٠٠٠:", "opts": ["٤٨٠٠٠", "٤٩٠٠٠", "٤٨٢٠٠", "٥٠٠٠٠"], "ansIdx": 0, "why": "٢ أقل من ٥.", "hint": "٢."}, {"q": "أول خطوة في التقريب:", "opts": ["تحديد المنزلة المطلوبة", "حذف رقم", "إضافة صفر", "الضرب"], "ansIdx": 0, "why": "نحدد المنزلة أولًا.", "hint": "الخطوة الأولى."}], "2": [{"q": "٧٫٢٦٣ إلى منزلة عشرية واحدة:", "opts": ["٧٫٢", "٧٫٣", "٧٫٢٦", "٧٫٣٦٣"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "بعد الأعشار ٦."}, {"q": "٣٢٫٦٤٧ إلى منزلة عشرية واحدة:", "opts": ["٣٢٫٦", "٣٢٫٧", "٣٢٫٦٤", "٣٢٫٦٥"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "بعد الأعشار ٤."}, {"q": "٣٢٫٦٤٧ إلى منزلتين عشريتين:", "opts": ["٣٢٫٦٤", "٣٢٫٦٥", "٣٢٫٧", "٣٢٫٦"], "ansIdx": 1, "why": "٧ فأكثر.", "hint": "بعد المائة ٧."}, {"q": "٩٥٤ إلى أقرب ١٠:", "opts": ["٩٥٠", "٩٦٠", "٩٠٠", "١٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "٢٤٨٦ إلى أقرب ١٠٠:", "opts": ["٢٤٠٠", "٢٥٠٠", "٢٤٨٠", "٣٠٠٠"], "ansIdx": 1, "why": "٨ فأكثر.", "hint": "٨."}, {"q": "٣٫٤٩ إلى أقرب عدد كامل:", "opts": ["٣", "٤", "٣٫٥", "٥"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "٥٫٩٩ إلى منزلة عشرية واحدة:", "opts": ["٥٫٩", "٦", "٦٫٠", "٥"], "ansIdx": 1, "why": "٩ فأكثر ← ٦٫٠ = ٦.", "hint": "٩ فأكثر."}, {"q": "أي تقريب خطأ؟", "opts": ["٥٨٤٢ ≈ ٥٨٠٠", "٧٫٢٦٣ ≈ ٧٫٣", "٣٢٫٦٤٧ ≈ ٣٢٫٦٥ لمنزلتين", "٦٣٥٢ ≈ ٦٣٠٠ إلى أقرب ١٠٠"], "ansIdx": 3, "why": "٥ فأكثر فالصواب ٦٤٠٠.", "hint": "٥ فأكثر."}, {"q": "٠٫٨٥ إلى منزلة عشرية واحدة:", "opts": ["٠٫٨", "٠٫٩", "٠٫٨٥", "١"], "ansIdx": 1, "why": "٥ فأكثر.", "hint": "٥."}, {"q": "١٢٤٩ إلى أقرب ١٠٠:", "opts": ["١٢٠٠", "١٣٠٠", "١٢٤٠", "١٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "لماذا نحذف الأرقام بعد درجة الدقة في العشري؟", "opts": ["لأنها لا تنتمي لدرجة الدقة المطلوبة", "لأنها صغيرة", "لأنها أصفار", "لا نحذفها"], "ansIdx": 0, "why": "درجة الدقة تحدد ما يبقى.", "hint": "درجة الدقة."}, {"q": "٦٧٫٥ إلى أقرب عدد كامل:", "opts": ["٦٧", "٦٨", "٦٧٫٥", "٧٠"], "ansIdx": 1, "why": "٥ فأكثر.", "hint": "٥."}], "3": [{"q": "قال طالب: ٥٨٤٢ ≈ ٥٨ إلى أقرب ١٠٠. ما الخطأ؟", "opts": ["لا خطأ", "لم يحفظ قيمة المنزلة: الصواب ٥٨٠٠", "الصواب ٥٨٤٠", "الصواب ٥٩٠٠"], "ansIdx": 1, "why": "يجب حفظ المنزلة بأصفار.", "hint": "أصفار المنزلة."}, {"q": "٧٫٢٦٣ إلى منزلة عشرية واحدة. كتب طالب ٧٫٣٦٣. التصحيح:", "opts": ["٧٫٣", "٧٫٢", "٧٫٣٦", "صحيح"], "ansIdx": 0, "why": "نحذف ما بعد درجة الدقة.", "hint": "حذف."}, {"q": "عدد يقرّب إلى ٣٠٠ عند أقرب ١٠٠، أي عدد لا يصلح؟", "opts": ["٢٥١", "٣٤٩", "٣٥٠", "٢٩٩"], "ansIdx": 2, "why": "٣٥٠ تقرّب إلى ٤٠٠.", "hint": "٥ فأكثر."}, {"q": "٩٫٩٦ إلى منزلة عشرية واحدة:", "opts": ["٩٫٩", "١٠", "٩٫١", "١٠٫٠"], "ansIdx": 1, "why": "٦ فأكثر ← ١٠٫٠ = ١٠.", "hint": "٦ فأكثر."}, {"q": "أي العبارات صحيحة؟", "opts": ["التقريب يغيّر قيمة العدد كليًا", "التقريب يعطي قيمة قريبة بدرجة دقة محددة", "التقريب يضاعف العدد", "التقريب للكسور فقط"], "ansIdx": 1, "why": "تعريف التقريب.", "hint": "قيمة قريبة."}, {"q": "رقم المنزلة ٩ والرقم على يمينه ٧ عند التقريب. ماذا يحدث؟", "opts": ["يبقى ٩", "يصبح ٩ ثم نحمل فيزيد العدد", "يصبح ٨", "لا يتغير شيء"], "ansIdx": 1, "why": "٩ + ١ = ١٠ فنحمل.", "hint": "الحمل."}, {"q": "٤٩٦ إلى أقرب ١٠:", "opts": ["٤٩٠", "٥٠٠", "٤٩٥", "٤٠٠"], "ansIdx": 1, "why": "٦ فأكثر ثم حمل.", "hint": "٦."}, {"q": "لماذا لا يكفي حذف الأرقام في الأعداد الكاملة؟", "opts": ["لأن ذلك يفقد قيمة المنزلة، فنضع أصفارًا", "لأن الحذف يكبّر العدد", "لأن الأصفار لا معنى لها", "لا فرق بينهما"], "ansIdx": 0, "why": "أصفار تحفظ المنزلة.", "hint": "قيمة المنزلة."}, {"q": "عدد صحيح يقرّب إلى ١٢٠٠ عند أقرب ١٠٠ ولا يقرّب إلى ١٢٠٠ عند أقرب ١٠. أي عدد هو؟", "opts": ["١٢٤٥", "١٢٥٠", "١١٥٥", "١٢٠١"], "ansIdx": 0, "why": "١٢٤٥ ≈ ١٢٠٠ لأقرب ١٠٠، و≈ ١٢٥٠ لأقرب ١٠.", "hint": "جرّب كل عدد."}, {"q": "٣٤٫٩٩٥ إلى منزلتين عشريتين:", "opts": ["٣٤٫٩٩", "٣٥", "٣٤٫٩", "٣٥٫٠٠"], "ansIdx": 1, "why": "٥ فأكثر ← ٣٥٫٠٠ = ٣٥.", "hint": "٥ فأكثر."}, {"q": "أي جملة تصف التقريب إلى أقرب ١٠٠ بدقة؟", "opts": ["ننظر إلى رقم المئات والرقم على يمينه", "ننظر إلى رقم الآحاد", "نضرب في ١٠٠", "نحذف آخر رقمين فقط"], "ansIdx": 0, "why": "المنزلة والتي على يمينها.", "hint": "المئات."}, {"q": "٨٥٠ إلى أقرب ١٠٠:", "opts": ["٨٠٠", "٩٠٠", "٨٥٠", "١٠٠٠"], "ansIdx": 1, "why": "٥ فأكثر نزيد.", "hint": "٥ فأكثر."}]}, "gameView": {"name": "محطة التقريب", "win": "ممتاز يا بطل! أتقنت التقريب 🎯", "levels": [{"q": "المحطة ١: الرقم على يمين المنزلة ٥ فأكثر؟", "opts": ["نزيد واحدًا", "نُبقيه", "نحذفه", "نضيف صفرًا"], "ansIdx": 0, "why": "٥ فأكثر نزيد.", "hint": "٥."}, {"q": "المحطة ٢: ٨٣٦٧ إلى أقرب ١٠٠؟", "opts": ["٨٣٠٠", "٨٤٠٠", "٨٣٦٠", "٩٠٠٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "٦."}, {"q": "المحطة ٣: ٦٧٤٢ إلى أقرب ١٠٠؟", "opts": ["٦٧٠٠", "٦٨٠٠", "٦٧٤٠", "٦٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "المحطة ٤: ١٧٫٦٤ إلى أقرب عدد كامل؟", "opts": ["١٧", "١٨", "١٧٫٦", "٢٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "الأعشار."}, {"q": "المحطة ٥: ٧٫٢٦٣ إلى منزلة عشرية واحدة؟", "opts": ["٧٫٢", "٧٫٣", "٧٫٢٦", "٧٫٣٦"], "ansIdx": 1, "why": "٦ فأكثر وحذف الباقي.", "hint": "حذف."}, {"q": "المحطة ٦: في الأعداد الكاملة نضع؟", "opts": ["أصفارًا يمين المنزلة", "لا شيء", "فاصلة", "نحذف الكل"], "ansIdx": 0, "why": "أصفار.", "hint": "أصفار."}]}, "ar": ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "١٠"]};
+var QUIZLEVELS = {"1": [{"q": "إذا كان الرقم على يمين المنزلة ٥ فأكثر:", "opts": ["نزيد واحدًا", "نُبقيه", "نحذفه", "نضيف صفرًا"], "ansIdx": 0, "why": "٥ فأكثر نزيد.", "hint": "٥ فأكثر."}, {"q": "إذا كان الرقم أقل من ٥:", "opts": ["نزيد", "نُبقيه", "نحذف الكل", "نضيف"], "ansIdx": 1, "why": "أقل من ٥ نُبقيه.", "hint": "أقل من ٥."}, {"q": "٤٧ إلى أقرب ١٠:", "opts": ["٤٠", "٥٠", "٤٧", "١٠٠"], "ansIdx": 1, "why": "٧ فأكثر.", "hint": "٧."}, {"q": "٦٧٤٢ إلى أقرب ١٠٠:", "opts": ["٦٧٠٠", "٦٨٠٠", "٦٧٤٠", "٦٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "٨٣٦٧ إلى أقرب ١٠٠:", "opts": ["٨٣٠٠", "٨٤٠٠", "٨٣٦٠", "٩٠٠٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "٦."}, {"q": "١٧٫٦٤ إلى أقرب عدد كامل:", "opts": ["١٧", "١٨", "١٧٫٦", "٢٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "الأعشار."}, {"q": "في الأعداد العشرية بعد التقريب:", "opts": ["نضع أصفارًا", "نحذف ما بعد درجة الدقة", "لا نغيّر", "نضيف"], "ansIdx": 1, "why": "حذف.", "hint": "حذف."}, {"q": "في الأعداد الكاملة بعد التقريب:", "opts": ["نضع أصفارًا يمين المنزلة", "نحذف كل شيء", "لا نغيّر", "نضيف رقمًا"], "ansIdx": 0, "why": "أصفار.", "hint": "أصفار."}, {"q": "٨٤٧ إلى أقرب ١٠:", "opts": ["٨٤٠", "٨٥٠", "٨٠٠", "٨٤٧"], "ansIdx": 1, "why": "٧ فأكثر.", "hint": "٧."}, {"q": "٣٥٢ إلى أقرب ١٠٠:", "opts": ["٣٠٠", "٤٠٠", "٣٥٠", "٣٥٢"], "ansIdx": 1, "why": "٥ فأكثر.", "hint": "٥."}, {"q": "٤٨٢٤١ إلى أقرب ١٠٠٠:", "opts": ["٤٨٠٠٠", "٤٩٠٠٠", "٤٨٢٠٠", "٥٠٠٠٠"], "ansIdx": 0, "why": "٢ أقل من ٥.", "hint": "٢."}, {"q": "أول خطوة في التقريب:", "opts": ["تحديد المنزلة المطلوبة", "حذف رقم", "إضافة صفر", "الضرب"], "ansIdx": 0, "why": "نحدد المنزلة أولًا.", "hint": "الخطوة الأولى."}], "2": [{"q": "٧٫٢٦٣ إلى منزلة عشرية واحدة:", "opts": ["٧٫٢", "٧٫٣", "٧٫٢٦", "٧٫٣٦٣"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "بعد الأعشار ٦."}, {"q": "٣٢٫٦٤٧ إلى منزلة عشرية واحدة:", "opts": ["٣٢٫٦", "٣٢٫٧", "٣٢٫٦٤", "٣٢٫٦٥"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "بعد الأعشار ٤."}, {"q": "٣٢٫٦٤٧ إلى منزلتين عشريتين:", "opts": ["٣٢٫٦٤", "٣٢٫٦٥", "٣٢٫٧", "٣٢٫٦"], "ansIdx": 1, "why": "٧ فأكثر.", "hint": "بعد المائة ٧."}, {"q": "٩٥٤ إلى أقرب ١٠:", "opts": ["٩٥٠", "٩٦٠", "٩٠٠", "١٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "٢٤٨٦ إلى أقرب ١٠٠:", "opts": ["٢٤٠٠", "٢٥٠٠", "٢٤٨٠", "٣٠٠٠"], "ansIdx": 1, "why": "٨ فأكثر.", "hint": "٨."}, {"q": "٣٫٤٩ إلى أقرب عدد كامل:", "opts": ["٣", "٤", "٣٫٥", "٥"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "٥٫٩٩ إلى منزلة عشرية واحدة:", "opts": ["٥٫٩", "٦", "٦٫٠", "٥"], "ansIdx": 1, "why": "٩ فأكثر ← ٦٫٠ = ٦.", "hint": "٩ فأكثر."}, {"q": "أي تقريب خطأ؟", "opts": ["٥٨٤٢ ≈ ٥٨٠٠", "٧٫٢٦٣ ≈ ٧٫٣", "٣٢٫٦٤٧ ≈ ٣٢٫٦٥ لمنزلتين", "٦٣٥٢ ≈ ٦٣٠٠ إلى أقرب ١٠٠"], "ansIdx": 3, "why": "٥ فأكثر فالصواب ٦٤٠٠.", "hint": "٥ فأكثر."}, {"q": "٠٫٨٥ إلى منزلة عشرية واحدة:", "opts": ["٠٫٨", "٠٫٩", "٠٫٨٥", "١"], "ansIdx": 1, "why": "٥ فأكثر.", "hint": "٥."}, {"q": "١٢٤٩ إلى أقرب ١٠٠:", "opts": ["١٢٠٠", "١٣٠٠", "١٢٤٠", "١٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "لماذا نحذف الأرقام بعد درجة الدقة في العشري؟", "opts": ["لأنها لا تنتمي لدرجة الدقة المطلوبة", "لأنها صغيرة", "لأنها أصفار", "لا نحذفها"], "ansIdx": 0, "why": "درجة الدقة تحدد ما يبقى.", "hint": "درجة الدقة."}, {"q": "٦٧٫٥ إلى أقرب عدد كامل:", "opts": ["٦٧", "٦٨", "٦٧٫٥", "٧٠"], "ansIdx": 1, "why": "٥ فأكثر.", "hint": "٥."}], "3": [{"q": "قال طالب: ٥٨٤٢ ≈ ٥٨ إلى أقرب ١٠٠. ما الخطأ؟", "opts": ["لا خطأ", "لم يحفظ قيمة المنزلة: الصواب ٥٨٠٠", "الصواب ٥٨٤٠", "الصواب ٥٩٠٠"], "ansIdx": 1, "why": "يجب حفظ المنزلة بأصفار.", "hint": "أصفار المنزلة."}, {"q": "٧٫٢٦٣ إلى منزلة عشرية واحدة. كتب طالب ٧٫٣٦٣. التصحيح:", "opts": ["٧٫٣", "٧٫٢", "٧٫٣٦", "صحيح"], "ansIdx": 0, "why": "نحذف ما بعد درجة الدقة.", "hint": "حذف."}, {"q": "عدد يقرّب إلى ٣٠٠ عند أقرب ١٠٠، أي عدد لا يصلح؟", "opts": ["٢٥١", "٣٤٩", "٣٥٠", "٢٩٩"], "ansIdx": 2, "why": "٣٥٠ تقرّب إلى ٤٠٠.", "hint": "٥ فأكثر."}, {"q": "٩٫٩٦ إلى منزلة عشرية واحدة:", "opts": ["٩٫٩", "١٠", "٩٫١", "١٠٫٠"], "ansIdx": 1, "why": "٦ فأكثر ← ١٠٫٠ = ١٠.", "hint": "٦ فأكثر."}, {"q": "أي العبارات صحيحة؟", "opts": ["التقريب يغيّر قيمة العدد كليًا", "التقريب يعطي قيمة قريبة بدرجة دقة محددة", "التقريب يضاعف العدد", "التقريب للكسور فقط"], "ansIdx": 1, "why": "تعريف التقريب.", "hint": "قيمة قريبة."}, {"q": "رقم المنزلة ٩ والرقم على يمينه ٧ عند التقريب. ماذا يحدث؟", "opts": ["يبقى ٩", "يصبح ٩ ثم نحمل فيزيد العدد", "يصبح ٨", "لا يتغير شيء"], "ansIdx": 1, "why": "٩ + ١ = ١٠ فنحمل.", "hint": "الحمل."}, {"q": "٤٩٦ إلى أقرب ١٠:", "opts": ["٤٩٠", "٥٠٠", "٤٩٥", "٤٠٠"], "ansIdx": 1, "why": "٦ فأكثر ثم حمل.", "hint": "٦."}, {"q": "لماذا لا يكفي حذف الأرقام في الأعداد الكاملة؟", "opts": ["لأن ذلك يفقد قيمة المنزلة، فنضع أصفارًا", "لأن الحذف يكبّر العدد", "لأن الأصفار لا معنى لها", "لا فرق بينهما"], "ansIdx": 0, "why": "أصفار تحفظ المنزلة.", "hint": "قيمة المنزلة."}, {"q": "عدد صحيح يقرّب إلى ١٢٠٠ عند أقرب ١٠٠ ولا يقرّب إلى ١٢٠٠ عند أقرب ١٠. أي عدد هو؟", "opts": ["١٢٤٥", "١٢٥٠", "١١٥٥", "١٢٠١"], "ansIdx": 0, "why": "١٢٤٥ ≈ ١٢٠٠ لأقرب ١٠٠، و≈ ١٢٥٠ لأقرب ١٠.", "hint": "جرّب كل عدد."}, {"q": "٣٤٫٩٩٥ إلى منزلتين عشريتين:", "opts": ["٣٤٫٩٩", "٣٥", "٣٤٫٩", "٣٥٫٠٠"], "ansIdx": 1, "why": "٥ فأكثر ← ٣٥٫٠٠ = ٣٥.", "hint": "٥ فأكثر."}, {"q": "أي جملة تصف التقريب إلى أقرب ١٠٠ بدقة؟", "opts": ["ننظر إلى رقم المئات والرقم على يمينه", "ننظر إلى رقم الآحاد", "نضرب في ١٠٠", "نحذف آخر رقمين فقط"], "ansIdx": 0, "why": "المنزلة والتي على يمينها.", "hint": "المئات."}, {"q": "٨٥٠ إلى أقرب ١٠٠:", "opts": ["٨٠٠", "٩٠٠", "٨٥٠", "١٠٠٠"], "ansIdx": 1, "why": "٥ فأكثر نزيد.", "hint": "٥ فأكثر."}]};
+var GAME = {"name": "محطة التقريب", "win": "ممتاز يا بطل! أتقنت التقريب 🎯", "levels": [{"q": "المحطة ١: الرقم على يمين المنزلة ٥ فأكثر؟", "opts": ["نزيد واحدًا", "نُبقيه", "نحذفه", "نضيف صفرًا"], "ansIdx": 0, "why": "٥ فأكثر نزيد.", "hint": "٥."}, {"q": "المحطة ٢: ٨٣٦٧ إلى أقرب ١٠٠؟", "opts": ["٨٣٠٠", "٨٤٠٠", "٨٣٦٠", "٩٠٠٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "٦."}, {"q": "المحطة ٣: ٦٧٤٢ إلى أقرب ١٠٠؟", "opts": ["٦٧٠٠", "٦٨٠٠", "٦٧٤٠", "٦٠٠٠"], "ansIdx": 0, "why": "٤ أقل من ٥.", "hint": "٤."}, {"q": "المحطة ٤: ١٧٫٦٤ إلى أقرب عدد كامل؟", "opts": ["١٧", "١٨", "١٧٫٦", "٢٠"], "ansIdx": 1, "why": "٦ فأكثر.", "hint": "الأعشار."}, {"q": "المحطة ٥: ٧٫٢٦٣ إلى منزلة عشرية واحدة؟", "opts": ["٧٫٢", "٧٫٣", "٧٫٢٦", "٧٫٣٦"], "ansIdx": 1, "why": "٦ فأكثر وحذف الباقي.", "hint": "حذف."}, {"q": "المحطة ٦: في الأعداد الكاملة نضع؟", "opts": ["أصفارًا يمين المنزلة", "لا شيء", "فاصلة", "نحذف الكل"], "ansIdx": 0, "why": "أصفار.", "hint": "أصفار."}]};
+
+/* ---------- helpers ---------- */
+function arDigits(s){return String(s).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+function normAr(s){
+  var t=String(s===null||s===undefined?'':s).trim();
+  t=t.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});
+  t=t.replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0);});
+  t=t.replace(/[\u064B-\u0652\u0640]/g,'');
+  t=t.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  t=t.replace(/٫/g,'.').replace(/٬/g,'').replace(/,/g,'');
+  t=t.replace(/\s+/g,' ');
+  return t.toLowerCase();
+}
+function ansKey(s){return normAr(s).replace(/[\s.،,؛:!?؟'"()\[\]]/g,'');}
+var audioCtx=null;
+function beep(type){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    var f={ok:660,err:220,win:880,click:440}[type]||440;
+    o.frequency.value=f;o.type='sine';g.gain.value=0.07;
+    o.start();o.stop(audioCtx.currentTime+ (type==='win'?0.35:0.12));
+  }catch(e){}
+}
+var points=0;
+function addPoints(k,p){points+=p;var el=document.getElementById('pts');if(el)el.textContent=arDigits(points);}
+
+/* ---------- stage navigation ---------- */
+var STAGES=LESSON.journey.length;
+function goToStage(n){
+  document.querySelectorAll('.stage-card').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('stage-'+n);
+  if(el)el.classList.add('active');
+  var hud=document.getElementById('hudStage'); if(hud)hud.textContent='المرحلة '+arDigits(n)+' / '+arDigits(STAGES);
+  var bar=document.getElementById('hudBar'); if(bar)bar.style.width=(n/STAGES*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===9)showCert();
+}
+
+/* ---------- generic checkers ---------- */
+function checkMCQ(blockId,isOk,btn,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  var fb=document.getElementById('fb-'+blockId);
+  if(isOk){btn.classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{btn.classList.add('wrong');fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+function checkInput(blockId,ansList,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  var inputs=block.querySelectorAll('input');
+  var allOk=true;
+  for(var k=0;k<ansList.length;k++){
+    var v=ansKey(inputs[k]?inputs[k].value:'');
+    if(v!==ansKey(String(ansList[k]))){allOk=false;break;}
+  }
+  var fb=document.getElementById('fb-'+blockId);
+  if(allOk){fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+
+/* ---------- hook ---------- */
+var hookAns=null;
+function runHook(i){
+  beep('click');
+  var h=LESSON.hook.prompts[i];
+  hookAns=h.ans;
+  document.getElementById('hookPromptText').innerHTML=h.prompt;
+  document.getElementById('hookPuzzleBox').style.display='block';
+  document.getElementById('hookAnsIn').value='';
+  var fb=document.getElementById('fb-hook');fb.className='feedback';fb.textContent='';
+  document.getElementById('hookAnsIn').focus();
+}
+function checkHook(){
+  var v=ansKey(document.getElementById('hookAnsIn').value);
+  var fb=document.getElementById('fb-hook');
+  if(hookAns!==null&&v===ansKey(String(hookAns))){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+LESSON.hook.ok;addPoints('hook',15);beep('ok');
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+LESSON.hook.hint;beep('err');}
+}
+
+/* ---------- ideas & tracks ---------- */
+function showIdea(n){
+  beep('click');
+  document.querySelectorAll('#stage-4 .idea-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('idea-'+n).style.display='block';
+  document.querySelectorAll('#lessonTabs .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+function showTrack(n){
+  beep('click');
+  document.querySelectorAll('#stage-5 .track-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('track-'+n).style.display='block';
+  document.querySelectorAll('#stage-5 .tabs-bar .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+
+/* ---------- game (inside lesson) ---------- */
+function checkGameLevel(i,btn){
+  var lv=LESSON.game.levels[i-1];
+  var block=document.getElementById('game-lvl-'+i);
+  var fb=document.getElementById('fb-g'+i);
+  var isOk=false;
+  if(lv.opts){
+    isOk=!!btn&&btn.dataset.ok==='1';
+    block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+    if(btn)btn.classList.add(isOk?'correct':'wrong');
+  }else{
+    var inputs=block.querySelectorAll('input');isOk=true;
+    for(var k=0;k<lv.ans.length;k++){
+      if(ansKey(inputs[k]?inputs[k].value:'')!==ansKey(String(lv.ans[k]))){isOk=false;break;}
+    }
+  }
+  if(isOk){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+lv.ok;addPoints('g'+i,20);beep('ok');
+    document.getElementById('gBadge'+i).classList.add('unlocked');
+    document.getElementById('gBadge'+i).innerHTML='🏅 '+lv.badge;
+    setTimeout(function(){
+      block.style.display='none';
+      if(i<LESSON.game.levels.length){
+        document.getElementById('game-lvl-'+(i+1)).style.display='block';
+        document.getElementById('gameLevelLabel').textContent='المحطة '+arDigits(i+1)+' من '+arDigits(LESSON.game.levels.length);
+      }else{
+        document.getElementById('game-win').style.display='block';beep('win');
+      }
+    },800);
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+lv.hint;beep('err');}
+}
+
+/* ---------- certificate ---------- */
+function showCert(){
+  var nm=document.getElementById('certNameIn');
+  var out=document.getElementById('certName');
+  if(out&&nm)out.textContent=nm.value.trim()||'بطل الرياضيات';
+}
+
+/* ---------- short quiz (stage 8) ---------- */
+var sqSel={},sqGraded=false;
+function renderShortQuiz(){
+  var box=document.getElementById('sqBox');if(!box||box.dataset.done)return;
+  var h='';
+  LESSON.quiz.forEach(function(item,idx){
+    h+='<div class="q-block"><div class="q-title">'+arDigits(idx+1)+'. '+item.q+'</div>';
+    if(item.opts){
+      h+='<div class="options-grid">';
+      item.opts.forEach(function(o,oi){
+        h+='<button class="opt-btn" onclick="sqPick('+idx+','+oi+',this)">'+o+'</button>';
+      });
+      h+='</div>';
+    }else{
+      h+='<div><input class="num-input" id="sq-in-'+idx+'" placeholder="اكتب الإجابة"></div>';
+    }
+    h+='<div class="feedback" id="fb-sq'+idx+'"></div></div>';
+  });
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;"><button class="btn btn-primary" onclick="gradeShortQuiz()">📊 أظهر النتيجة</button><button class="btn btn-soft" id="sqRetry" style="display:none" onclick="resetShortQuiz()">🔁 إعادة</button></div><div id="sqResult"></div>';
+  box.innerHTML=h;box.dataset.done='1';
+}
+function sqPick(idx,oi,btn){
+  if(sqGraded)return;
+  sqSel[idx]=oi;
+  btn.parentElement.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  btn.classList.add('correct');
+}
+function gradeShortQuiz(){
+  if(sqGraded)return;
+  sqGraded=true;
+  var score=0;
+  LESSON.quiz.forEach(function(item,idx){
+    var ok=false;
+    if(item.opts){ok=(sqSel[idx]===item.ansIdx);}
+    else{var el=document.getElementById('sq-in-'+idx);ok=el&&ansKey(el.value)===ansKey(String(item.ans));}
+    if(ok)score++;
+    var fb=document.getElementById('fb-sq'+idx);
+    fb.className='feedback show '+(ok?'ok':'hint');
+    fb.innerHTML=(ok?'✅ ':'💡 ')+(item.explain||'');
+  });
+  document.getElementById('sqRetry').style.display='inline-flex';
+  document.getElementById('sqResult').innerHTML='<div class="info-box" style="text-align:center;margin-top:12px;">درجتك: <strong>'+arDigits(score)+'</strong> من '+arDigits(LESSON.quiz.length)+'</div>';
+  addPoints('shortquiz',score*5);
+  beep(score>=LESSON.quiz.length-2?'win':'err');
+}
+function resetShortQuiz(){
+  sqGraded=false;sqSel={};
+  document.getElementById('sqBox').dataset.done='';
+  document.getElementById('sqResult').innerHTML='';
+  renderShortQuiz();
+}
+
+/* ---------- leaderboard module ---------- */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME_ID='g7-rounding';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return arDigits(m)+':'+arDigits(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-note">ترتيبك: '+arDigits(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&String(me.grade)===String(e.grade)?' class="lb-me"':'')+'><td>'+arDigits(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+arDigits(e.grade)+'</td><td>'+arDigits(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed,gameId){
+    if(!API||!mount)return;
+    var gid=gameId||GAME_ID;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:gid,score:score,timeMs:elapsed})})
+          .then(function(r){return r.json();}).then(function(res){d.remove();load(res&&res.rank);}).catch(function(){d.remove();body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+      });
+    }
+    function load(rank){
+      fetch(API+'/api/board?game='+gid).then(function(r){return r.json();}).then(function(data){
+        body.innerHTML=boardHtml(data.board,me,rank);showForm();
+      }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+    }
+    load(null);
+  }
+  return {finish:finish};
+})();
+
+/* ---------- quiz level view (?quiz=1..3) ---------- */
+var qState={level:null,qs:[],i:0,score:0,tries:0,t0:0};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startQuizLevel(lv){
+  qState.level=lv;qState.i=0;qState.score=0;qState.tries=0;
+  var qs=JSON.parse(JSON.stringify(QUIZLEVELS[lv]));
+  qs=shuffle(qs).slice(0,12);
+  qs.forEach(function(q){if(q.opts){var c=q.opts[q.ansIdx];shuffle(q.opts);q.ansIdx=q.opts.indexOf(c);}});
+  qState.qs=qs;qState.t0=Date.now();
+  renderQuizQ();
+}
+function renderQuizQ(){
+  var q=qState.qs[qState.i];
+  var box=document.getElementById('quizCard');
+  var pct=Math.round(qState.i/qState.qs.length*100);
+  document.getElementById('qBar').style.width=pct+'%';
+  document.getElementById('qNum').textContent='سؤال '+arDigits(qState.i+1)+' من '+arDigits(qState.qs.length);
+  document.getElementById('qScore').textContent='النقاط: '+arDigits(qState.score);
+  var h='<div class="q">'+q.q+'</div>';
+  if(q.opts){
+    q.opts.forEach(function(o,oi){h+='<button class="opt" onclick="pickQuiz('+oi+',this)">'+o+'</button>';});
+  }else{
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="qIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="submitQuizText()">تحقق</button></div>';
+  }
+  h+='<div class="fb" id="qFb"></div><div class="hintbox" id="qHint">'+((q.hint)?('💡 '+q.hint):'')+'</div>';
+  box.innerHTML=h;
+}
+function pickQuiz(oi,btn){
+  var q=qState.qs[qState.i];
+  var ok=(oi===q.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function submitQuizText(){
+  var q=qState.qs[qState.i];
+  var el=document.getElementById('qIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(q.ans));
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function nextQuizQ(){
+  qState.i++;
+  if(qState.i<qState.qs.length)renderQuizQ();else finishQuizLevel();
+}
+function finishQuizLevel(){
+  var elapsed=Date.now()-qState.t0;
+  var box=document.getElementById('quizCard');
+  document.getElementById('qBar').style.width='100%';
+  box.innerHTML='<div class="res"><div class="big">'+arDigits(qState.score)+' / '+arDigits(qState.qs.length)+'</div><p>'+(qState.score>=qState.qs.length-2?'🎉 ممتاز! وصلت إلى معيار الإتقان.':'💪 محاولة جيدة! راجع التفسيرات وأعد المحاولة.')+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" onclick="retryQuizLevel()">🔁 إعادة المحاولة</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),qState.score,elapsed,'g7-rounding-q'+qState.level);
+}
+function retryQuizLevel(){qState.tries++;startQuizLevel(qState.level);}
+
+/* ---------- game view (?game=1) ---------- */
+var gState={i:0,score:0,t0:0};
+function startGame(){
+  gState.i=0;gState.score=0;gState.t0=Date.now();
+  renderGameLevel();
+}
+function renderGameLevel(){
+  var lv=GAME.levels[gState.i];
+  var box=document.getElementById('gameCard');
+  document.getElementById('gLevel').textContent='المحطة '+arDigits(gState.i+1)+' من '+arDigits(GAME.levels.length);
+  document.getElementById('gScore').textContent='النقاط: '+arDigits(gState.score);
+  var h='<div class="q">'+lv.q+'</div>';
+  if(lv.opts){lv.opts.forEach(function(o,oi){h+='<button class="gopt" onclick="pickGame('+oi+',this)">'+o+'</button>';});}
+  else{h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="gIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" onclick="submitGameText()">تحقق</button></div>';}
+  h+='<div class="fb" id="gFb"></div><div class="hintbox" id="gHint">💡 '+(lv.hint||'')+'</div>';
+  box.innerHTML=h;
+}
+function pickGame(oi,btn){
+  var lv=GAME.levels[gState.i];
+  var ok=(oi===lv.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function submitGameText(){
+  var lv=GAME.levels[gState.i];
+  var el=document.getElementById('gIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(lv.ans));
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function nextGame(){
+  gState.i++;
+  if(gState.i<GAME.levels.length)renderGameLevel();else finishGame();
+}
+function finishGame(){
+  var elapsed=Date.now()-gState.t0;
+  var box=document.getElementById('gameCard');
+  box.innerHTML='<div class="res"><div class="big">🏆 '+arDigits(gState.score)+' / '+arDigits(GAME.levels.length)+'</div><p>'+GAME.win+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" onclick="startGame()">🔁 العب مرة أخرى</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),gState.score,elapsed,'g7-rounding-game');
+  beep('win');
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  renderShortQuiz();
+  var q=new URLSearchParams(location.search||'');
+  var lv=q.get('quiz');
+  if(lv&&/^[123]$/.test(lv)){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('quizView').classList.add('active');
+    document.getElementById('quizTitle').textContent='اختبر نفسك: '+LESSON.title+' ('+LESSON.code+') — المستوى '+['١','٢','٣'][+lv-1];
+    startQuizLevel(+lv);
+    return;
+  }
+  if(q.get('game')){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('gameView').classList.add('active');
+    document.getElementById('gameTitle').textContent='لعبة '+GAME.name;
+    startGame();
+    return;
+  }
+  document.getElementById('lessonView').classList.add('active');
+  goToStage(1);
+}
+window.addEventListener('DOMContentLoaded',boot);
+</script>
+</body>
+</html>
