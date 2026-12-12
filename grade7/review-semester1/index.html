@@ -97,6 +97,14 @@ table.sum th{color:var(--muted); font-weight:normal; font-size:.78rem}
 .badge-no{color:var(--red); font-weight:bold}
 .note{background:var(--gold-light); border:1px solid #f0d79a; border-radius:12px; padding:10px; font-size:.85rem; margin-top:8px}
 @media(min-width:640px){ .sections{grid-template-columns:1fr 1fr} }
+
+/* كسور عمودية (بسط فوق مقام) */
+.fr{position:relative; display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:.72em; line-height:1.02; margin:0 .12em; direction:ltr; unicode-bidi:isolate}
+.fr>.n{border-bottom:1.5px solid currentColor; padding:0 .22em; min-width:.7em; text-align:center}
+.fr>.d{padding:0 .22em; min-width:.7em; text-align:center}
+.fr>.sl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap}
+sup.fx{font-size:.78em; top:-.3em; line-height:1}
+sup.fx .fr{font-size:.8em}
 </style>
 </head>
 <body>
@@ -159,6 +167,19 @@ function fmt(n){
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
+
+/* ---- كسور عمودية: تغليف esc بدون تغيير النصوص ---- */
+(function(){
+  var _esc=esc, _u=[];
+  esc=function(s){
+    var out=_esc(s);
+    out=out.replace(/https?:\/\/[^\s<"]+/g,function(m){_u.push(m);return "\u0001"+(_u.length-1)+"\u0001";});
+    out=out.replace(/([\u0660-\u0669\u06f0-\u06f9\d]+)\s*\/\s*([\u0660-\u0669\u06f0-\u06f9\d]+)/g,function(m,a,b){return '<span class="fr"><span class="n">'+a+'</span><span class="sl">/</span><span class="d">'+b+'</span></span>';});
+    out=out.replace(/<sup>(.*?)<\/sup>/g,function(m,e){return e.indexOf('class="fr"')>=0?'<sup class="fx">'+e+'</sup>':m;});
+    out=out.replace(/\u0001(\d+)\u0001/g,function(m,k){return _u[+k];});
+    return out;
+  };
+})();
 /* ---------- data index ---------- */
 var QS = DATA.questions;
 var byN = {};
