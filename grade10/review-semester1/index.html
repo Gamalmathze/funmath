@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>مراجعة رياضيات الصف العاشر — الفصل الدراسي الأول</title>
+<style>
+  :root{
+    --teal:#0a6b44; --teal-dark:#075e3b; --teal-soft:#e4f0e7;
+    --navy:#17231c; --ink:#17231c; --muted:#718078; --line:#dce8de;
+    --bg:#edf4ee; --card:#ffffff; --amber:#f59e0b; --amber-soft:#fef3c7;
+    --green:#15803d; --green-soft:#dcfce7; --red:#b91c1c; --red-soft:#fee2e2;
+    --radius:20px; --shadow:0 10px 30px rgba(15,80,75,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:#edf4ee;
+    color:var(--ink); font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:18px; line-height:1.85; -webkit-text-size-adjust:100%;
+  }
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .wrap{width:min(920px,100%); margin:0 auto; padding:14px 14px 42px}
+  header.hero{
+    background:linear-gradient(135deg,#075e3b,#0b7a4b);
+    color:#fff; border-radius:26px; padding:26px 22px 22px; box-shadow:var(--shadow);
+    text-align:right; position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:""; position:absolute; inset:auto -70px -110px auto; width:240px; height:240px;
+    border:34px solid rgba(255,255,255,.12); border-radius:50%;
+  }
+  .hero .kicker{font-size:.95rem; font-weight:700; color:var(--teal-soft); letter-spacing:.02em}
+  .hero h1{margin:4px 0 2px; font-size:clamp(1.65rem,6vw,2.55rem); line-height:1.35}
+  .hero .term{font-size:1.08rem; color:#e0fdfa}
+  .teacher{
+    display:flex; width:fit-content; flex-wrap:wrap; justify-content:flex-start; gap:6px 14px; margin-top:12px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+    padding:7px 16px; border-radius:999px; font-weight:800; position:relative; z-index:1;
+  }
+  .hero-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; flex-wrap:wrap; margin-top:16px; position:relative; z-index:1}
+  .hero-stats span{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.30); border-radius:14px; padding:8px 10px; font-weight:800; text-align:center}
+  .hero-stats b{display:block; font-size:1.35rem; line-height:1.35}
+  .hero-stats small{display:block; font-size:.88rem; color:#dff5e8}
+  .instructions{
+    background:#fff; border:1px solid var(--line); color:var(--muted); box-shadow:0 4px 16px rgba(20,70,45,.05);
+    border-radius:16px; padding:11px 16px; margin:16px 0 0; font-size:.98rem;
+  }
+  .toolbar{
+    position:sticky; top:8px; z-index:20; background:rgba(255,255,255,.96);
+    border:1px solid var(--line); border-radius:18px; box-shadow:0 6px 22px rgba(15,80,75,.10);
+    padding:12px 14px; margin-top:16px; backdrop-filter:blur(8px);
+  }
+  .toolbar-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .position{font-weight:900; color:var(--navy)}
+  .score-pill{background:var(--teal-soft); color:var(--teal-dark); font-weight:900; border-radius:999px; padding:2px 13px}
+  .progress{height:9px; background:#dfeae1; border-radius:999px; overflow:hidden; margin-top:9px}
+  .progress-bar{height:100%; width:0; background:var(--teal); border-radius:999px; transition:width .35s ease}
+  .progress-note{font-size:.9rem; color:var(--muted); margin-top:4px}
+  .lesson-nav{display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:11px}
+  select.lesson-select{
+    width:100%; min-height:50px; border:1.5px solid #b9d8d3; border-radius:13px;
+    background:#fff; color:var(--ink); padding:7px 12px; font-weight:700;
+  }
+  .btn{
+    border:0; border-radius:13px; min-height:50px; padding:9px 20px; font-weight:900;
+    background:var(--teal); color:#fff; transition:transform .12s ease,background .12s ease,opacity .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{background:#e6f2f0; color:var(--teal-dark); border:1.5px solid #b9d8d3}
+  .btn.amber{background:var(--amber); color:#451a03}
+  .btn:disabled{opacity:.42; cursor:not-allowed}
+  .lesson-list{display:none; margin-top:13px; border-top:1px dashed var(--line); padding-top:12px}
+  .lesson-list.open{display:block}
+  .lesson-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:9px}
+  .lesson-item{
+    text-align:right; background:#f8fcfb; border:1.5px solid var(--line); border-radius:14px;
+    padding:9px 13px; color:var(--ink); line-height:1.6;
+  }
+  .lesson-item:hover,.lesson-item.current{border-color:var(--teal); background:var(--teal-soft)}
+  .lesson-item b{color:var(--teal-dark)}
+  .lesson-item small{display:block; color:var(--muted)}
+  .q-strip{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 4px; scrollbar-width:thin}
+  .q-num{flex:0 0 46px; width:46px; height:46px; border-radius:12px; border:1.5px solid #bcd8c3; background:#fff; color:var(--teal-dark); font-weight:900}
+  .q-num.current{background:var(--teal); color:#fff; border-color:var(--teal)}
+  .q-num.done:not(.current){background:var(--teal-soft)}
+  main{margin-top:18px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px;
+  }
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+  .badge{border-radius:999px; padding:2px 13px; font-size:.92rem; font-weight:900; background:#eef2ff; color:var(--navy)}
+  .badge.lesson{background:var(--teal-soft); color:var(--teal-dark)}
+  .badge.level-knowledge{background:#dbeafe; color:#1e40af}
+  .badge.level-application{background:#fef3c7; color:#92400e}
+  .badge.level-reasoning{background:#fae8ff; color:#86198f}
+  .badge.marks{background:#fbf0d3; color:#7c5a10}
+  .badge.done{background:var(--green-soft); color:var(--green)}
+  .q-title{font-size:1.25rem; font-weight:900; color:var(--navy); margin:0 0 6px}
+  .q-text{font-size:1.13rem; margin:0; white-space:pre-wrap}
+  .figure-box{margin:18px 0 4px; text-align:center}
+  .figure-box img{
+    max-width:100%; height:auto; border:1px solid var(--line); border-radius:16px;
+    background:#fff; box-shadow:0 4px 16px rgba(0,0,0,.06);
+  }
+  .figure-box img.zoomed{max-width:none; width:190%; max-height:none}
+  .figure-scroll{overflow:auto; border-radius:16px}
+  .figure-hint{font-size:.86rem; color:var(--muted); margin-top:5px}
+  .options{display:grid; grid-template-columns:1fr; gap:11px; margin-top:20px}
+  .option{
+    min-height:64px; text-align:right; background:#f8fafc; color:var(--ink);
+    border:2px solid #dbe4ea; border-radius:15px; padding:10px 15px; font-weight:800; line-height:1.65;
+  }
+  .option:hover:not(:disabled){border-color:var(--teal); background:#f0fdfa}
+  .option .letter{
+    display:inline-grid; place-items:center; width:30px; height:30px; margin-left:8px;
+    border-radius:50%; background:#e2e8f0; color:var(--navy); font-size:.92rem; vertical-align:middle;
+  }
+  .option.correct{background:var(--green-soft); border-color:var(--green); color:#14532d}
+  .option.correct .letter{background:var(--green); color:#fff}
+  .option.wrong{background:var(--red-soft); border-color:var(--red); color:#7f1d1d}
+  .option.wrong .letter{background:var(--red); color:#fff}
+  .option:disabled{cursor:default; opacity:1}
+  .tf-row{
+    display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center;
+    border:1.5px solid var(--line); border-radius:15px; padding:12px 14px; margin-top:12px; background:#fbfdfd;
+  }
+  .tf-actions{display:flex; gap:8px}
+  .tf-btn{min-width:76px; min-height:48px; border-radius:12px; border:2px solid #cbd5e1; background:#fff; font-weight:900; color:var(--ink)}
+  .tf-btn.correct{background:var(--green-soft); border-color:var(--green); color:var(--green)}
+  .tf-btn.wrong{background:var(--red-soft); border-color:var(--red); color:var(--red)}
+  .tf-btn:disabled{cursor:default; opacity:1}
+  .feedback{display:none; margin-top:17px; border-radius:15px; padding:12px 16px; font-weight:800}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--green-soft); color:#14532d; border:1px solid #86efac}
+  .feedback.bad{background:var(--red-soft); color:#7f1d1d; border:1px solid #fca5a5}
+  .feedback.partial{background:var(--amber-soft); color:#713f12; border:1px solid #fcd34d}
+  .solution-box{
+    display:none; margin-top:14px; background:#f0fdfa; border:1.5px dashed #5eead4;
+    border-radius:16px; padding:15px 17px;
+  }
+  .solution-box.show{display:block}
+  .solution-box h3{margin:0 0 5px; color:var(--teal-dark); font-size:1.05rem}
+  .solution-box p{margin:5px 0; white-space:pre-wrap}
+  .fill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:13px; margin-top:19px}
+  .fill-field label{display:block; font-weight:900; color:var(--navy); margin-bottom:5px}
+  .fill-field input,.table-input{
+    width:100%; min-height:54px; border:2px solid #cbd5e1; border-radius:13px;
+    padding:8px 13px; background:#fff; color:var(--ink); text-align:center; font-weight:900;
+  }
+  .fill-field input:focus,.table-input:focus,textarea:focus,select:focus{outline:3px solid rgba(20,184,166,.28); border-color:var(--teal)}
+  input.correct{border-color:var(--green); background:var(--green-soft); color:#14532d}
+  input.wrong{border-color:var(--red); background:var(--red-soft); color:#7f1d1d}
+  .correct-answer{display:none; margin-top:6px; color:var(--green); font-weight:900; text-align:center}
+  .correct-answer.show{display:block}
+  .table-wrap{overflow-x:auto; margin-top:18px; border:1px solid var(--line); border-radius:15px}
+  table{border-collapse:collapse; width:100%; min-width:520px; background:#fff}
+  th,td{border-bottom:1px solid var(--line); padding:10px; text-align:center; vertical-align:middle}
+  th{background:var(--teal-dark); color:#fff; font-weight:900}
+  tr:last-child td{border-bottom:0}
+  .table-input{min-width:96px; min-height:48px}
+  textarea{
+    width:100%; min-height:150px; resize:vertical; border:2px solid #cbd5e1; border-radius:15px;
+    padding:13px 15px; line-height:1.9; background:#fffdf7; color:var(--ink); margin-top:8px;
+  }
+  .essay-label{display:block; font-weight:900; color:var(--navy); margin-top:19px}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:17px}
+  .self-score{display:none; margin-top:16px; background:#fffbeb; border:1px solid #fde68a; border-radius:15px; padding:13px 15px}
+  .self-score.show{display:block}
+  .self-score label{font-weight:900; color:#713f12}
+  .self-score select{
+    width:100%; min-height:52px; margin-top:7px; border:1.5px solid #f59e0b; border-radius:12px;
+    background:#fff; padding:7px 12px; font-weight:800;
+  }
+  .pager{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin-top:17px}
+  .pager .btn{min-height:56px}
+  .pager .next{justify-self:end; min-width:min(220px,100%)}
+  .pager .prev{justify-self:start; min-width:min(220px,100%)}
+  .pager .finish{justify-self:center}
+  footer{text-align:center; color:var(--muted); margin-top:24px; font-weight:700}
+  .result{display:none}
+  .result.show{display:block}
+  .result-hero{text-align:center; padding:8px 0 4px}
+  .result-score{font-size:clamp(2.6rem,12vw,4.6rem); font-weight:1000; color:var(--teal-dark); line-height:1.2}
+  .result-percent{font-size:1.35rem; font-weight:900; color:var(--navy)}
+  .result-message{font-size:1.12rem; color:var(--muted)}
+  .breakdown{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:20px}
+  .break-card{background:#f8fcfb; border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+  .break-card h3{margin:0 0 7px; color:var(--teal-dark)}
+  .break-card p{margin:3px 0}
+  .review-list{margin-top:20px}
+  .review-item{
+    width:100%; text-align:right; display:flex; justify-content:space-between; gap:12px; align-items:center;
+    background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:11px 14px; margin-top:9px; color:var(--ink);
+  }
+  .review-item:hover{border-color:var(--teal)}
+  .status{font-weight:900; white-space:nowrap}
+  .status.good{color:var(--green)} .status.bad{color:var(--red)} .status.partial{color:#b45309} .status.todo{color:var(--muted)}
+  .hidden{display:none !important}
+  .ltr{direction:ltr; unicode-bidi:isolate}
+  @media (max-width:640px){
+    body{font-size:17px}
+    .wrap{padding:10px 10px 34px}
+    header.hero{border-radius:21px; padding:22px 15px 18px}
+    .card{padding:17px 15px; border-radius:18px}
+    .lesson-nav{grid-template-columns:1fr}
+    .lesson-nav .btn{width:100%}
+    .options{grid-template-columns:1fr}
+    .tf-row{grid-template-columns:1fr}
+    .tf-actions{display:grid; grid-template-columns:1fr 1fr}
+    .pager{grid-template-columns:1fr 1fr}
+    .pager .finish{grid-column:1/-1; grid-row:1; width:100%}
+    .pager .next,.pager .prev{min-width:0; width:100%}
+    .actions .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>المراجعة النهائية التفاعلية — رياضيات الصف العاشر</h1>
+    <div class="term">الفصل الدراسي الأول • ١٩ درساً • ١١٧ درجة</div>
+    <div class="teacher"><span>إعداد الأستاذ جمال زيد</span><span aria-label="رقم الهاتف">• ٩٢٦٤٩٢٥٨</span></div>
+    <div class="hero-stats">
+      <span><b>١١٧</b><small>الدرجة الكلية</small></span>
+      <span><b>٥١</b><small>سؤالاً</small></span>
+      <span><b id="answeredStat">٠</b><small>أجبت عنها</small></span>
+    </div>
+  </header>
+
+  <div class="instructions">
+    <b style="color:var(--ink)">كيف تستخدم المراجعة؟</b><br>
+    أجب عن كل سؤال، وستظهر لك النتيجة مباشرة في أسئلة الاختيار وصح/خطأ والإكمال. في الأسئلة المقالية اكتب حلك أولاً، ثم قارنه بنموذج الإجابة واختر الدرجة التي تستحقها.
+  </div>
+
+  <section class="toolbar" aria-label="التقدم والتنقل بين الدروس">
+    <div class="toolbar-row">
+      <div class="position" id="positionText"></div>
+      <div class="score-pill" id="scoreText"></div>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-note" id="progressNote"></div>
+    <div class="lesson-nav">
+      <select class="lesson-select" id="lessonSelect" aria-label="اختر درساً للانتقال إليه"></select>
+      <button type="button" class="btn secondary" id="lessonListBtn">قائمة الدروس</button>
+    </div>
+    <div class="lesson-list" id="lessonList"></div>
+    <div class="q-strip" id="questionStrip" aria-label="أرقام الأسئلة"></div>
+  </section>
+
+  <main>
+    <section id="questionView"></section>
+
+    <nav class="pager" id="pager" aria-label="التنقل بين الأسئلة">
+      <button type="button" class="btn secondary prev" id="prevBtn">→ السابق</button>
+      <button type="button" class="btn amber finish" id="finishBtn">إنهاء وعرض النتيجة</button>
+      <button type="button" class="btn next" id="nextBtn">التالي ←</button>
+    </nav>
+
+    <section class="card result" id="resultView" aria-label="صفحة النتيجة"></section>
+  </main>
+
+  <footer>إعداد الأستاذ جمال زيد • ٩٢٦٤٩٢٥٨<br><a href="https://funmathforus.blogspot.com/2026/12/blog-post_71.html" style="color:var(--teal-dark)">funmathforus.blogspot.com</a><br>بالتوفيق والنجاح</footer>
+</div>
+
+<script src="figs1.js"></script><script src="figs2.js"></script><script src="figs3.js"></script>
+<script>function figSrc(f){return (window.__FIGS__&&window.__FIGS__[f])||("figures/"+f);}</script>
+<script>
+"use strict";
+const QUESTIONS = [{"seq":1,"lesson_no":"1-1","lesson_title":"التمثيلات البيانية للتحويل","level":"تطبيق","marks":3,"type":"سؤال مقالي","kind":"essay","text":"الرسم البياني المجاور يُوضّح العلاقة بين الكتلة بالباوند والكتلة بالكيلوغرام. أ) حَوِّل ٤ كغم إلى باوند. ب) أي الكتلتين أثقل: ٥ باوند أم ٣ كغم؟ ج) قدّر ٢ باوند بالكيلوغرام.","answer":"أ) ٤ كغم = ٩ باوند. ب) ٣ كغم أثقل. ج) ٢ باوند ≈ ٠٫٩ كغم","solution":"من الرسم ١ كغم ≈ ٢٫٢ باوند ⇒ ٤ × ٢٫٢ = ٨٫٨ ≈ ٩ باوند. و٣ كغم ≈ ٣ × ٢٫٢ = ٦٫٦ باوند ، وهي أكبر من ٥ باوند. و٢ باوند ÷ ٢٫٢ ≈ ٠٫٩ كغم.","figure":"q48_p52.png","figure_description":"رسم بياني خطي للتحويل بين الباوند والكيلوغرام: المحور الأفقي الكتلة (كغم) والرأسي الكتلة (باوند)"},{"seq":2,"lesson_no":"1-1","lesson_title":"التمثيلات البيانية للتحويل","level":"تطبيق","marks":2,"type":"إكمال فراغ","kind":"fill","text":"الرسم البياني الآتي يُوضّح العلاقة بين كتلة مادة معينة (بالكيلوغرام) وحجمها (باللتر). حَوِّل: ٢٥ كغم = ______ لتر ، ١٦ لتراً = ______ كغم","answer":"٢٥ كغم = ٤٠ لتراً ، ١٦ لتراً = ١٠ كغم","solution":"الخط المستقيم يمر بنقطة الأصل والنقطة (٢٥ ، ٤٠) ، إذن معدل التحويل = ٤٠ ÷ ٢٥ = ١٫٦ لتر لكل كغم. ٢٥ × ١٫٦ = ٤٠ لتراً ، و١٦ ÷ ١٫٦ = ١٠ كغم.","figure":"q01_p17.png","figure_description":"رسم بياني خطي مستقيم يمر بنقطة الأصل: المحور الأفقي الكتلة (كغم) حتى ٣٠ ، والرأسي الحجم (لتر) حتى ٥٠","blanks":[{"label":"٢٥ كغم = ؟ لتر","answer":"٤٠"},{"label":"١٦ لتراً = ؟ كغم","answer":"١٠"}]},{"seq":3,"lesson_no":"1-1","lesson_title":"التمثيلات البيانية للتحويل","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"التمثيل البياني المجاور يمثل التحويل بين الريال العماني والدولار الأمريكي. حَوِّط على المبلغ الذي سيحصل عليه أحمد بالدولار الأمريكي إذا صرف ٦٠ ريال عماني.","options":["٥٢","١٠٤","١٥٦","٢٠٨"],"answer":"١٥٦","solution":"من الرسم: ١٠٠ ريال عماني = ٢٦٠ دولاراً ⇒ معدل التحويل ٢٫٦ دولار لكل ريال ⇒ ٦٠ × ٢٫٦ = ١٥٦ دولاراً.","figure":"q49_p41.png","figure_description":"رسم بياني خطي لسعر الصرف: المحور الأفقي الريال العماني حتى ١٠٠ والرأسي الدولار الأمريكي حتى ٢٦٠"},{"seq":4,"lesson_no":"1-2","lesson_title":"جمع البيانات وتصنيفها","level":"معرفة","marks":2,"type":"سؤال مقالي","kind":"essay","text":"صنّف كل مجموعة من البيانات الآتية إلى بيانات منفصلة أو بيانات متصلة: عدد السيارات ، درجة الحرارة ، المسافة ، عدد الأهداف.","answer":"منفصلة: عدد السيارات وعدد الأهداف. متصلة: درجة الحرارة والمسافة","solution":"البيانات المنفصلة تُعدّ (لا تقبل كسوراً بين قيمتين متتاليتين) كالعدد ، والمتصلة تُقاس (تقبل أي قيمة داخل المدى) كدرجة الحرارة والمسافة."},{"seq":5,"lesson_no":"1-2","lesson_title":"جمع البيانات وتصنيفها","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"حَوِّط ما يمثل البيانات المتصلة:","options":["أسماء المدن","أطوال الطلبة","ألوان الكتب","أعداد السيارات"],"answer":"أطوال الطلبة","solution":"البيانات المتصلة بيانات قياس تقبل أي قيمة داخل مدى (كالأطوال) ، أما الأسماء والألوان والأعداد فتعدادات منفصلة."},{"seq":6,"lesson_no":"2-1","lesson_title":"تمثيل المناطق في المستوى الإحداثي","level":"تطبيق","marks":4,"type":"سؤال مقالي","kind":"essay","text":"استخدم المستوى الإحداثي المجاور لرسم التمثيل البياني الذي يبين حل المتباينات الآتية: ص ≥ ٠ ، ص + ٢س ≤ ٢ ، س + ص < ٤ ، وذلك بتظليل المناطق التي لا تُحقِّق المتباينات","answer":"رسم المستقيمات ص = ٠ ، ص = ٢ − ٢س ، ص = ٤ − س ، وتظليل كل ما هو خارج المنطقة المشتركة بينها","solution":"نرسم المستقيمات الثلاثة من نقاط تقاطعها مع المحورين ، ثم نحدد جهة الحل لكل متباينة بنقطة اختبار (نقطة الأصل تحقق الثلاث) ، ونظلل ما عدا المنطقة المشتركة.","figure":"q03_p34.png","figure_description":"مستوى إحداثي فارغ من ٥− إلى ٧ لرسم المتباينات وتظليل ما لا يمثل الحل"},{"seq":7,"lesson_no":"2-1","lesson_title":"تمثيل المناطق في المستوى الإحداثي","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"حَوِّط الرسم البياني الصحيح الذي تُمثِّل فيه المنطقة غير المظللة حلاً للمتباينة ٢س + ص ≥ ٤","options":["الشكل (أ)","الشكل (ب)","الشكل (جـ)","الشكل (د)"],"answer":"الشكل (جـ)","solution":"المستقيم ٢س + ص = ٤ يمر بالنقطتين (٢ ، ٠) و(٠ ، ٤). النقطة (٠ ، ٠) لا تحقق المتباينة (٠ أصغر من ٤) ، إذن منطقة الحل هي الجهة التي لا تحتوي نقطة الأصل ، أي أعلى/يمين المستقيم ، والحدّ خط متصل لأن المتباينة تتضمن التساوي (≥). هذا هو الشكل الثالث (جـ) : الخط متصل والمنطقة أعلى/يمين الخط غير مظللة.","figure":"q02_p8.png","figure_description":"أربعة رسوم بيانية صغيرة للخيارات (أ ، ب ، ج ، د) على شبكة إحداثية مع تظليل مختلف في كل خيار"},{"seq":8,"lesson_no":"3-1","lesson_title":"البرمجة الخطية","level":"استدلال","marks":5,"type":"سؤال مقالي","kind":"essay","text":"يُحقِّق العددان س ، ص جميع المتباينات الآتية: س ≥ ٠ ، ص ≥ ٠ ، س ≤ ٣ ، ص + س ≤ ٥. أوجد أكبر قيمة وأصغر قيمة ممكنة للعبارة الجبرية (٢س + ص) (موضحاً خطوات الحل)","answer":"أكبر قيمة = ٨ عند النقطة (٣ ، ٢) ، وأصغر قيمة = ٠ عند النقطة (٠ ، ٠)","solution":"منطقة الحل رؤوسها (٠ ، ٠) و(٣ ، ٠) و(٣ ، ٢) و(٠ ، ٥). نعوّض في ٢س+ص: ٠ ، ٦ ، ٨ ، ٥. إذن أكبر قيمة ٨ وأصغر قيمة ٠.","figure":"q04_p9.png","figure_description":"مستوى إحداثي فارغ من ٦− إلى ٦ في المحورين لرسم منطقة الحل"},{"seq":9,"lesson_no":"3-1","lesson_title":"البرمجة الخطية","level":"استدلال","marks":1,"type":"صح أو خطأ","kind":"tf","text":"إذا كانت المنطقة غير المظللة في الشكل المقابل تمثل مجموعة حل المتباينات: ص ≥ س ، س ≥ −٣ ، س + ٢ص ≤ ٣. ضع علامة (✓) في المكان المناسب:","options":["أصغر قيمة ممكنة للعبارة الجبرية س + ص تساوي صفر.","أكبر قيمة ممكنة للعبارة الجبرية س + ص تكون عند النقطة (١ ، ١)."],"answer":["خطأ","صح"],"solution":"منطقة الحل مثلث رؤوسه (−٣ ، −٣) و(−٣ ، ٣) و(١ ، ١). قيم س + ص عند الرؤوس: −٦ و٠ و٢ ⇒ أصغر قيمة = −٦ وليست صفراً ، وأكبر قيمة = ٢ وتقع عند (١ ، ١).","figure":"q05_p36.png","figure_description":"مستوى إحداثي مظلل بمنطقة حل مثلثة محصورة بين ثلاثة مستقيمات","statements":["أصغر قيمة ممكنة للعبارة الجبرية س + ص تساوي صفر.","أكبر قيمة ممكنة للعبارة الجبرية س + ص تكون عند النقطة (١ ، ١)."]},{"seq":10,"lesson_no":"4-1","lesson_title":"الميل","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"من الشكل المجاور أوجد: أ) إشارة ميل المماس. ب) ميل المماس للمنحنى عند النقطة (٣ ، ٦) (موضحاً خطوات الحل)","answer":"أ) الإشارة سالبة. ب) الميل = −٤","solution":"المماس نازل من اليسار إلى اليمين ⇒ ميله سالب. وبمثلث الميل: من النقطة (٣ ، ٦) إلى النقطة (٢ ، ١٠) على المماس: الميل = (٦ − ١٠) ÷ (٣ − ٢) = −٤.","figure":"q06_p31.png","figure_description":"مستوى إحداثي عليه منحنى تنازلي ومماس له عند النقطة (٣ ، ٦) مع مثلث ميل"},{"seq":11,"lesson_no":"4-1","lesson_title":"الميل","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"يُبيّن التمثيل البياني الآتي منحنى لدالة. حَوِّط قيمة ميل المماس للمنحنى عند النقطة (٢ ، ٠)","options":["٣","٢","−٢","−٣"],"answer":"٣","solution":"من الرسم ، المماس عند النقطة (٢ ، ٠) صاعد من اليسار إلى اليمين ، ومقدار إمالته ٣ وحدات رأسياً لكل وحدة أفقياً ⇒ الميل = ٣ (موجب).","figure":"q07_p19.png","figure_description":"مستوى إحداثي عليه منحنى له قمة ومماس مرسوم عند النقطة (٢ ، ٠)"},{"seq":12,"lesson_no":"4-1","lesson_title":"الميل","level":"استدلال","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"من الشكل المجاور: إذا كان ميل المماس للمنحنى عند النقطة (٥ ، ٤) يساوي ٤ ، فضع دائرة حول النقطة التي يكون ميل المماس عندها يساوي (−٤).","options":["(−٥ ، ٤)","(٤ ، ٥)","(١ ، ٤)","(٤ ، ٠)"],"answer":"(١ ، ٤)","solution":"رأس المنحنى عند (٣ ، ٠) ⇒ محور التماثل س = ٣ ، والنقطتان (١ ، ٤) و(٥ ، ٤) متناظرتان حوله. الميل عند النقطة اليسرى = − الميل عند النقطة اليمنى ⇒ الميل عند (١ ، ٤) = −٤.","figure":"q51_p124.png","figure_description":"منحنى على مستوى إحداثي رأسه (٣ ، ٠) ومماس عند النقطة (٥ ، ٤)"},{"seq":13,"lesson_no":"5-1","lesson_title":"التمثيلات البيانية للحركة","level":"تطبيق","marks":3,"type":"سؤال مقالي","kind":"essay","text":"يُبيّن التمثيل البياني المجاور بيان رحلة مدرسية للطلبة في الباص. أ) اكتب الزمن الذي استغرقه الباص لأخذ استراحة. ب) اكتب سرعة الباص في الجزء الأخير من الرحلة (موضحاً خطوات الحل)","answer":"أ) ساعة واحدة. ب) ٦٠ كم/ساعة","solution":"الجزء الأفقي من المنحنى بين الساعة ٢ والساعة ٣ ⇒ زمن الاستراحة = ساعة واحدة. الجزء الأخير من الساعة ٣ إلى ٥: السرعة = (٢٤٠ − ١٢٠) ÷ (٥ − ٣) = ١٢٠ ÷ ٢ = ٦٠ كم/ساعة.","figure":"q09_p33.png","figure_description":"مخطط مسافة–زمن: المحور الأفقي الزمن (ساعة) ٠–٥ والرأسي المسافة (كم) حتى ٢٤٠ ، والخط يصعد ثم يستوي بين ٢ و٣ ثم يصعد"},{"seq":14,"lesson_no":"5-1","lesson_title":"التمثيلات البيانية للحركة","level":"معرفة","marks":2,"type":"صح أو خطأ","kind":"tf","text":"يُبيِّن التمثيل البياني الآتي سرعة قارب ، حيث تقاس السرعة (م/ثانية). اكتب الكلمة «صح» أو «خطأ» أمام كل عبارة","answer":["صح","خطأ","صح"],"solution":"من الرسم: السرعة ثابتة عند ٢٥ م/ث من ٢٠ إلى ٥٠ ثانية، فالسرعة المتوسطة في هذه الفترة = ٢٥ م/ث، والعبارة الأولى صح. ومعدل التسارع خلال أول ٢٠ ثانية = (٢٥ − ٠) ÷ ٢٠ = ١٫٢٥ م/ث² وليس ٠٫٥، فالثانية خطأ. والمسافة من ٠ إلى ٢٠ ثانية = ½ × ٢٠ × ٢٥ = ٢٥٠ م، والمسافة من ٥٠ إلى ٨٠ ثانية = ½ × ٣٠ × ٢٥ = ٣٧٥ م، فالثالثة صح.","figure":"q08_p8.png","figure_description":"رسم سرعة–زمن: تبدأ من ٠ وترتفع إلى ٢٠ م/ث عند ٢٠ ثانية ، ثم ثابتة حتى ٥٠ ثانية ، ثم تهبط إلى الصفر عند ٨٠ ثانية","statements":["السرعة المتوسطة في الفترة من ٢٠ ثانية إلى ٥٠ ثانية = ٢٥ م/ثانية.","معدل التسارع خلال أول ٢٠ ثانية من بدء الحركة = ٠٫٥ م/ثانية².","المسافة التي يقطعها القارب في الفترة من ٠ إلى ٢٠ ثانية أقل من المسافة التي يقطعها في الفترة من ٥٠ إلى ٨٠ ثانية."]},{"seq":15,"lesson_no":"5-1","lesson_title":"التمثيلات البيانية للحركة","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يُبيّن التمثيل البياني الآتي سرعة عدّاء على مضمار سباق للجري ، حيث تقاس السرعة (م/ثانية). احسب التسارع في آخر ٣٠ ثانية من السباق (موضحاً خطوات الحل)","answer":"التسارع = −٢٠ ÷ ٣٠ ≈ −٠٫٦٧ م/ث² (تباطؤ مقداره ٠٫٦٧ م/ث²)","solution":"في آخر ٣٠ ثانية تنخفض السرعة من ٢٠ م/ث إلى صفر. التسارع = (٠ − ٢٠) ÷ ٣٠ = −٠٫٦٧ م/ث².","figure":"q10_p20.png","figure_description":"مخطط سرعة–زمن: السرعة تصل ٢٠ م/ث عند ٢٠ ثانية وتثبت حتى ٤٠ ثانية ثم تنخفض إلى صفر عند ٧٠ ثانية"},{"seq":16,"lesson_no":"2-2","lesson_title":"تنظيم البيانات","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"سُجّلت درجات ١٠ طلاب في امتحان مادة الرياضيات لأحد الفصول على النحو الآتي: ٧٧ ، ٨٥ ، ٨٠ ، ٨٢ ، ٧٢ ، ٨٨ ، ٧٩ ، ٨٥ ، ٨٤ ، ٧٠. اكتب الدرجات المعطاة في مخطط الساق والورقة المجاور. (المفتاح: ٨|٢ = ٨٢)","answer":"الساق ٧: ٠ ، ٢ ، ٧ ، ٩   |   الساق ٨: ٠ ، ٢ ، ٤ ، ٥ ، ٥ ، ٨","solution":"نرتّب الدرجات تصاعدياً: ٧٠ ، ٧٢ ، ٧٧ ، ٧٩ ، ٨٠ ، ٨٢ ، ٨٤ ، ٨٥ ، ٨٥ ، ٨٨ ، ثم نضع رقم العشرات ساقاً ورقم الآحاد ورقة.","figure":"q12_p5.png","figure_description":"جدول مخطط ساق وورقة فارغ (عمودان: الساق والورقة) مع مربع المفتاح ٨|٢ = ٨٢"},{"seq":17,"lesson_no":"2-2","lesson_title":"تنظيم البيانات","level":"تطبيق","marks":2,"type":"إكمال فراغ","kind":"fill","text":"يُبيّن مخطط الساق والورقة الآتي سرعة مجموعة من السيارات بالكيلومتر في الساعة لأحد الطرق. اكتب: عدد السيارات التي رُصدت ______ سيارة ، أقصى سرعة تم رصدها ______ كم/س","answer":"١٢ سيارة ، ٩٨ كم/س","solution":"القراءات: ٧٠ ، ٧٣ ، ٧٦ ، ٧٧ ، ٨٠ ، ٨٥ ، ٨٥ ، ٨٩ ، ٩٠ ، ٩١ ، ٩٧ ، ٩٨ ⇒ ١٢ قيمة ، وأكبرها ٩٨.","figure":"q13_p18.png","figure_description":"مخطط ساق وورقة بثلاث سيقان (٧ ، ٨ ، ٩) ومفتاح ٦|٧ = ٧٦ كم/س","blanks":[{"label":"عدد السيارات التي رُصدت","answer":"١٢"},{"label":"أقصى سرعة تم رصدها (كم/س)","answer":"٩٨"}]},{"seq":18,"lesson_no":"3-2","lesson_title":"استخدام الجداول لعرض البيانات","level":"استدلال","marks":4,"type":"سؤال مقالي","kind":"essay","text":"يبيّن المخطط الدائري المجاور كيف يقضي أحد المعلمين يومه (موضحاً خطوات الحل). أ) اكتب الكسر الذي يمثل ما يقضيه المعلم في غرفة المعلمين. ب) اكتب عدد الساعات التي يقضيها المعلم خارج المدرسة.","answer":"أ) ٧٥/٣٦٠ = ٥/٢٤. ب) ١٦ ساعة","solution":"قطاع غرفة المعلمين ٧٥° من ٣٦٠° ⇒ الكسر = ٧٥/٣٦٠ = ٥/٢٤. وقطاع الصف ٤٥° ، إذن قطاع خارج المدرسة = ٣٦٠ − ٧٥ − ٤٥ = ٢٤٠° ⇒ الساعات = (٢٤٠ ÷ ٣٦٠) × ٢٤ = ١٦ ساعة.","figure":"q15_p35.png","figure_description":"مخطط دائري بثلاثة قطاعات: ٧٥° مظلل بخطوط (في غرفة المعلمين) و٤٥° أسود (في الصف) والباقي (خارج المدرسة) مع مفتاح"},{"seq":19,"lesson_no":"3-2","lesson_title":"استخدام الجداول لعرض البيانات","level":"تطبيق","marks":3,"type":"سؤال مقالي","kind":"essay","text":"يُبيّن التمثيل بالصور الآتي عدد أهداف ٤ فرق رياضية مسجلة في بطولة للهوكي. اكتب مجموع أهداف الفريقين الثاني والرابع. (موضحاً خطوات الحل) — المفتاح: ٤ أهداف = دائرة كاملة","answer":"٢٩ هدفاً (الفريق الثاني ١٥ والرابع ١٤)","solution":"الفريق الأول ٤ دوائر = ١٦ هدفاً ، الثاني ٣ دوائر وثلاثة أرباع = ١٥ ، الثالث ٣ دوائر وربع = ١٣ ، الرابع ٣ دوائر ونصف = ١٤. المجموع المطلوب = ١٥ + ١٤ = ٢٩.","figure":"q14_p6.png","figure_description":"تمثيل بالصور لأربعة فرق ، كل صف دوائر كاملة وأجزاء منها ، مع مفتاح ٤ أهداف = دائرة كاملة"},{"seq":20,"lesson_no":"3-2","lesson_title":"استخدام الجداول لعرض البيانات","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"أجرى مدير مدرسة دراسة مسحية لمعرفة عدد الطلبة في صفي العاشر والحادي عشر الذين يستخدمون النظارة الطبية فظهرت النتائج كالآتي. حَوِّط على عدد الطلبة الذين يستخدمون النظارة الطبية في الصفين معاً","options":["٥","١٠","١٥","٢٧"],"answer":"١٥","solution":"من الجدول: الصف العاشر ١٠ طلاب ، والصف الحادي عشر ٥ طلاب ⇒ المجموع = ١٥ طالباً.","figure":"q16_p32.png","figure_description":"جدول ثنائي المدخل: الصف (العاشر / الحادي عشر) مقابل يستخدم النظارة الطبية / لا يستخدمها بأعداد ١٠ و٢٧ و٥ و٤٢"},{"seq":21,"lesson_no":"1-3","lesson_title":"الكسور الجبرية","level":"تطبيق","marks":3,"type":"سؤال مقالي","kind":"essay","text":"أوجد ناتج المقدار الجبري (س + ٤)/(س² + ٨س + ١٥) + ١/(س + ٣) في أبسط صورة. (موضحاً خطوات الحل)","answer":"(٢س + ٩)/((س + ٣)(س + ٥))","solution":"نحلل س²+٨س+١٥ = (س+٣)(س+٥). المقام المشترك (س+٣)(س+٥): (س+٤) + (س+٥) = ٢س+٩ فوق المقام."},{"seq":22,"lesson_no":"1-3","lesson_title":"الكسور الجبرية","level":"تطبيق","marks":3,"type":"سؤال مقالي","kind":"essay","text":"أوجد ناتج قسمة الكسر الجبري ٧س² ÷ ٤س على ٢١س² ÷ ٢٥ص في أبسط صورة","answer":"٢٥ص ÷ ١٢س","solution":"نحوّل القسمة إلى ضرب في المقلوب: (٧س² ÷ ٤س) × (٢٥ص ÷ ٢١س²) = (٧ × ٢٥ × س² × ص) ÷ (٤ × ٢١ × س × س²) = ١٧٥ص ÷ ٨٤س = ٢٥ص ÷ ١٢س بعد القسمة على ٧."},{"seq":23,"lesson_no":"1-3","lesson_title":"الكسور الجبرية","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"حَوِّط أبسط صورة للكسر الجبري ٤س³/٢س²","options":["٢س","٤س","٢س²","٤س²"],"answer":"٢س","solution":"٤س³ ÷ ٢س² = ٢س"},{"seq":24,"lesson_no":"1-3","lesson_title":"الكسور الجبرية","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"حَوِّط حول ناتج ١ ÷ (س + ١) − س² ÷ (س + ١) في أبسط صورة","options":["١ − س","س − ١","س + ١","−١ − س"],"answer":"١ − س","solution":"المقام مشترك: (١ − س²) ÷ (س + ١) = (١ − س)(١ + س) ÷ (س + ١) = ١ − س."},{"seq":25,"lesson_no":"1-4","lesson_title":"خصائص التماثل في الدائرة","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يُوضِّح الشكل دائرة مركزها م ، طول أس = ٤ سم ، طول ص س = ٣ سم ، أب ∥ جـ (وتران متوازيان). أوجد: طول م س = ______ سم ، طول أب = ______ سم","answer":"م س = ٥ سم ، أب = ٦ سم","solution":"العمود من المركز على الوتر ينصفه. في المثلث القائم م ص س: م س² = ٣² + ٤² = ٢٥ ⇒ م س = ٥ سم (نصف القطر). والمسافة من م إلى الوتر أب تساوي ٤ سم ، فيكون نصف أب = √(٥² − ٤²) = ٣ سم ⇒ أب = ٦ سم.","figure":"q21_p5.png","figure_description":"دائرة مركزها م ، وتر س جـ فيه ص ، م ص عمودي عليه بطول ٣ سم ، ووتر أب يوازيه والمسافة من م إلى أب ٤ سم"},{"seq":26,"lesson_no":"1-4","lesson_title":"خصائص التماثل في الدائرة","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"في الشكل المجاور دائرة مركزها م ، هـ س ، هـ ف مماسان للدائرة عند النقطتين س ، ف بالترتيب. أوجد طول م ف لأقرب منزلة عشرية واحدة","answer":"م ف ≈ ٦٫٢ سم","solution":"المماس عمودي على نصف القطر عند نقطة التماس ، فالمثلث م ف هـ قائم الزاوية في ف. فيه الوتر م هـ = ٨ سم والساق هـ ف = ٥ سم ⇒ م ف² = ٨² − ٥² = ٣٩ ⇒ م ف = √٣٩ ≈ ٦٫٢ سم.","figure":"q22_p33.png","figure_description":"دائرة مركزها م ونقطة هـ خارجها ، منها مماس هـ س والمستقيم م هـ طوله ٨ سم والمماس هـ ف طوله ٥ سم ، ف نقطة التماس الثانية"},{"seq":27,"lesson_no":"2-4","lesson_title":"العلاقات بين الزوايا في الدائرة","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يُوضّح الشكل دائرة مركزها م ، أ ب ج مثلث متطابق الأضلاع ، و هـ مماس للدائرة عند ج. أوجد ق(س) (موضحاً خطوات الحل)","answer":"٦٠°","solution":"المثلث المتطابق الأضلاع زواياه ٦٠° ، إذن ق(أ ج ب) = ٦٠°. الزاوية بين المماس ج و والوتر ج أ تساوي الزاوية المحيطية المقابلة في القطاع الآخر = ق(أ ب ج) = ٦٠°.","figure":"q23_p9.png","figure_description":"دائرة فيها مثلث متطابق الأضلاع أ ب ج وعلامات تطابق على أضلاعه ، ومماس و هـ يمس الدائرة عند ج ، والزاوية س بين المماس والوتر"},{"seq":28,"lesson_no":"2-4","lesson_title":"العلاقات بين الزوايا في الدائرة","level":"استدلال","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يُوضّح الشكل دائرة مركزها م، وفيها زاويتان محيطيتان مشتركتان في القوس نفسه، قياس إحداهما ٤٠° وقياس الأخرى (ن + ١٥)°. أوجد قيمة ن. (موضحاً خطوات الحل)","answer":"ن = ٢٥","solution":"الزاويتان المحيطيتان المشتركتان في القوس نفسه متساويتان في القياس، إذن ن + ١٥ = ٤٠، ومنها ن = ٤٠ − ١٥ = ٢٥.","figure":"q24_p11.png","figure_description":"دائرة مركزها م ، وتران متوازيان وعلامتا التوازي عليهما ، زاوية ٥٠° عند المركز وزاوية ص مطلوبة"},{"seq":29,"lesson_no":"2-4","lesson_title":"العلاقات بين الزوايا في الدائرة","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"الشكل يُوضّح دائرة مركزها م ، و هـ ، و ف مماسان للدائرة عند النقطتين ب ، جـ ، ق(و ع) = ٦٦°. أوجد ق(س) (موضحاً خطوات الحل)","answer":"ق(س) = ٢٤°","solution":"المماس عمودي على نصف القطر عند نقطة التماس ⇒ الزاوية بين المماس ونصف القطر ٩٠°. ومن الشكل ق(و ع) = ٦٦° ⇒ ق(س) = ٩٠ − ٦٦ = ٢٤°.","figure":"q25_p24.png","figure_description":"دائرة مركزها م ومماسان من نقطة خارجية و ، مع زاوية ٦٦° وزاوية س المطلوبة"},{"seq":30,"lesson_no":"1-5","lesson_title":"المقاييس الإحصائية","level":"تطبيق","marks":5,"type":"سؤال مقالي","kind":"essay","text":"الجدول الآتي يُوضّح ارتفاع مجموعة من النباتات في إحدى الحدائق. الفئات (سم): ٩ ≤ الارتفاع < ١١، ١١ ≤ الارتفاع < ١٣، ١٣ ≤ الارتفاع < ١٥، والتكرارات المقابلة لها هي ٥، ٥، ٥ على الترتيب. أوجد الوسط الحسابي التقديري لارتفاع النباتات (موضحاً خطوات الحل).","answer":"الوسط التقديري = ١٢ سم","solution":"مراكز الفئات: ١٠ ، ١٢ ، ١٤ والتكرارات ٥ ، ٥ ، ٥. مجموع (المركز × التكرار) = ٥٠ + ٦٠ + ٧٠ = ١٨٠. الوسط = ١٨٠ ÷ ١٥ = ١٢ سم."},{"seq":31,"lesson_no":"1-5","lesson_title":"المقاييس الإحصائية","level":"استدلال","marks":2,"type":"سؤال مقالي","kind":"essay","text":"قام أمير بقياس درجة حرارة مدينته خلال ٣ أيام ، وكانت أدنى درجة حرارة تحصل عليها ٢٥ سيلزية ، والمدى لهذه القياسات ٥ سيلزية ، والوسط الحسابي لها ٢٧°. اكتب قياس درجات الحرارة التي تحصل عليها أمير خلال الأيام الثلاثة (موضحاً خطوات الحل)","answer":"٢٥° ، ٢٦° ، ٣٠°","solution":"أكبر قيمة = أصغر قيمة + المدى = ٢٥ + ٥ = ٣٠. ومجموع القياسات = الوسط × العدد = ٢٧ × ٣ = ٨١ ⇒ القياس الثالث = ٨١ − ٢٥ − ٣٠ = ٢٦."},{"seq":32,"lesson_no":"1-5","lesson_title":"المقاييس الإحصائية","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"البيانات الآتية توضح كتل ستة أصدقاء بالكيلوغرام: ٣٧ ، ٢٥ ، ٤٥ ، ٣٩ ، ٢٢ ، ٣٩. فإذا انضم إليهم صديق سابع كتلته ٣٨ كغم ، حَوِّط على المقياس الإحصائي الذي سوف يتأثر بانضمامه إليهم","options":["الوسط الحسابي","الوسيط","المنوال","المدى"],"answer":"الوسط الحسابي","solution":"المجموع قبل = ٢٠٧ ⇒ الوسط ٣٤٫٥ ، وبعد إضافة ٣٨ يصبح ٢٤٥ ÷ ٧ = ٣٥ ⇒ تغيّر. أما الوسيط فيبقى ٣٨ ، والمنوال ٣٩ ، والمدى ٤٥ − ٢٢ = ٢٣ بلا تغيير."},{"seq":33,"lesson_no":"2-5","lesson_title":"الجداول التكرارية","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"المدرج التكراري الآتي يُوضّح أعمار المشاركين في مسابقة لحفظ القرآن الكريم. أوجد: الفئة المنوالية ______ ، عدد المشاركين الذين تتراوح أعمارهم بين (٦ − ١٨) سنة ______","answer":"الفئة المنوالية: ٢٤ − ٣٠ سنة ، وعدد المشاركين بين ٦ و١٨ سنة = ١٥ مشاركاً","solution":"أعلى عمود هو ٢٥ في الفئة ٢٤ − ٣٠. والفئتان ٦ − ١٢ و١٢ − ١٨ تكراراهما ٥ و١٠ ، والمجموع ١٥.","figure":"q29_p4.png","figure_description":"مدرج تكراري: المحور الأفقي العمر بالسنوات (٦ إلى ٤٨) والرأسي التكرار حتى ٣٠ ، أعمدة ٥ و١٠ و١٥ و٢٥ و١٥ و١٠ و٥"},{"seq":34,"lesson_no":"2-5","lesson_title":"الجداول التكرارية","level":"معرفة","marks":2,"type":"إكمال جدول","kind":"table","text":"أكمل الجدول الآتي الذي يُوضّح الفترة الزمنية (س) التي استغرقها مجموعة من الطلبة في مكتبة الجامعة للمذاكرة.","answer":"التكرار للفئة ١ ≤ س < ٢ يساوي ٩ ، والتراكمي: ٣ ≤ س < ٤ يساوي ١٩ ، و٤ ≤ س < ٥ يساوي ٢١ ، والتكرار للفئة ٥ ≤ س < ٦ يساوي ١","solution":"التراكمي = مجموع التكرارات حتى نهاية الفئة: ٩ ، ثم ٩+٦ = ١٥ ، ثم ١٥+٤ = ١٩ ، ثم ١٩+٢ = ٢١ ، ثم ٢١+١ = ٢٢ ⇒ التكرار الأخير = ١.","table":{"headers":["الفترة الزمنية (س) بالساعة","التكرار","التكرار التراكمي"],"rows":[["١ ≤ س < ٢",{"answer":"٩","label":"تكرار الفئة ١ إلى أقل من ٢"},"٩"],["٢ ≤ س < ٣","٦","١٥"],["٣ ≤ س < ٤","٤",{"answer":"١٩","label":"التكرار التراكمي للفئة ٣ إلى أقل من ٤"}],["٤ ≤ س < ٥","٢",{"answer":"٢١","label":"التكرار التراكمي للفئة ٤ إلى أقل من ٥"}],["٥ ≤ س < ٦",{"answer":"١","label":"تكرار الفئة ٥ إلى أقل من ٦"},"٢٢"]]}},{"seq":35,"lesson_no":"2-5","lesson_title":"الجداول التكرارية","level":"تطبيق","marks":2,"type":"إكمال جدول","kind":"table","text":"يُبيّن المدرج التكراري الآتي الفترة الزمنية التي يستغرقها طلبة الصف العاشر للوصول إلى المدرسة. أكمل الجدول التكراري للبيانات مستعيناً بالمدرج التكراري.","answer":"٠-٥ : ٤ ، ٦-١٠ : ١٦ ، ١١-١٥ : ١٠ ، ١٦-٢٠ : ٨ ، ٢١-٢٥ : صفر","solution":"نقرأ ارتفاع كل عمود في المدرج: ٤ ، ١٦ ، ١٠ ، ٨ ، صفر على الترتيب.","figure":"q31_p32.png","figure_description":"مدرج تكراري بخمسة أعمدة على محور الزمن (بالدقيقة) ٠–٢٥ ومحور التكرار ٤–٢٠","table":{"headers":["الزمن بالدقيقة","التكرار"],"rows":[["٠ - ٥",{"answer":"٤","label":"تكرار الفئة ٠ إلى ٥ دقائق"}],["٦ - ١٠",{"answer":"١٦","label":"تكرار الفئة ٦ إلى ١٠ دقائق"}],["١١ - ١٥",{"answer":"١٠","label":"تكرار الفئة ١١ إلى ١٥ دقيقة"}],["١٦ - ٢٠",{"answer":"٨","label":"تكرار الفئة ١٦ إلى ٢٠ دقيقة"}],["٢١ - ٢٥",{"answer":"٠","label":"تكرار الفئة ٢١ إلى ٢٥ دقيقة"}]]}},{"seq":36,"lesson_no":"3-5","lesson_title":"المئينات والربيعات والمخطط الصندوقي","level":"تطبيق","marks":4,"type":"سؤال مقالي","kind":"essay","text":"أوجد المدى الربيعي للبيانات الآتية: ٢ ، ٤ ، ٦ ، ٨ ، ١٠ ، ١٢ ، ١٤ (موضحاً خطوات الحل)","answer":"٨","solution":"عدد القيم ٧. موقع الربيع الأدنى = (٧+١)/٤ = ٢ ⇒ ٤. موقع الربيع الأعلى = ٣(٧+١)/٤ = ٦ ⇒ ١٢. المدى الربيعي = ١٢ − ٤ = ٨."},{"seq":37,"lesson_no":"3-5","lesson_title":"المئينات والربيعات والمخطط الصندوقي","level":"معرفة","marks":3,"type":"سؤال مقالي","kind":"essay","text":"من المخطط الصندوقي الآتي اكتب قيمة كل من: الربيع الأدنى ، الوسيط ، الربيع الأعلى","answer":"الربيع الأدنى = ٢٠ ، الوسيط = ٢٥ ، الربيع الأعلى = ٣٠","solution":"نقرأ من المخطط الصندوقي على المحور: الطرف الأيسر للصندوق = الربيع الأدنى = ٢٠ ، والخط داخل الصندوق = الوسيط = ٢٥ ، والطرف الأيمن = الربيع الأعلى = ٣٠.","figure":"q33_p30.png","figure_description":"مخطط صندوقي أفقي على محور من ١٥ إلى ٣٥ بعلامات عند ٢٠ و٢٥ و٣٠"},{"seq":38,"lesson_no":"3-5","lesson_title":"المئينات والربيعات والمخطط الصندوقي","level":"تطبيق","marks":1,"type":"سؤال مقالي","kind":"essay","text":"يُبيِّن المخطط الصندوقي الآتي الزمن (بالدقائق) الذي يستغرقه ١٤٠ طالباً في الذهاب إلى المدرسة يومياً. أوجد عدد الطلبة الذين يستغرقون أقل من ١٥ دقيقة في الذهاب إلى المدرسة. ______ طالباً","answer":"٣٥ طالباً","solution":"الربيع الأدنى للمخطط = ١٥ دقيقة ، أي أن ٢٥٪ من الطلبة زمنهم أقل من ١٥ دقيقة: ٠٫٢٥ × ١٤٠ = ٣٥.","figure":"q34_p10.png","figure_description":"مخطط صندوقي على محور من ٠ إلى ٤٠ دقيقة ، الصندوق بين الربيعين والوسيط داخله"},{"seq":39,"lesson_no":"1-6","lesson_title":"التناسب","level":"تطبيق","marks":4,"type":"سؤال مقالي","kind":"essay","text":"تتناسب عدد الصفحات (ص) المقروءة من كتاب تناسباً طردياً مع زمن القراءة (ن). قرأ طالب ٤٨ صفحة في ٣٠ دقيقة. احسب عدد صفحات الكتاب المقروءة في ساعة وربع بنفس سرعة القراءة. (موضحاً خطوات الحل)","answer":"١٢٠ صفحة","solution":"ثابت التناسب = ٤٨ ÷ ٣٠ = ١٫٦ صفحة/دقيقة. ساعة وربع = ٧٥ دقيقة. عدد الصفحات = ١٫٦ × ٧٥ = ١٢٠."},{"seq":40,"lesson_no":"1-6","lesson_title":"التناسب","level":"تطبيق","marks":3,"type":"سؤال مقالي","kind":"essay","text":"إذا علمت أن م تتناسب عكسياً مع ر³ وأن م = ١٦ عندما ر = ٢ ، أوجد ثابت التناسب (ث)","answer":"ث = ١٢٨","solution":"التناسب العكسي: م = ث ÷ ر³ ⇒ ث = م × ر³ = ١٦ × (٢)³ = ١٦ × ٨ = ١٢٨."},{"seq":41,"lesson_no":"1-6","lesson_title":"التناسب","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"يستغرق عمل لوحة فنية جدارية بالمدرسة ٨ ساعات إذا نفذها (٣) عمال ، ضع دائرة حول عدد الساعات اللازمة لعمل نفس اللوحة إذا نفذها (٦) عمال بالوتيرة نفسها","options":["٢","٤","٨","١٠"],"answer":"٤","solution":"تناسب عكسي: ٣ عمال × ٨ ساعات = ٢٤ ساعة عمل ، و٢٤ ÷ ٦ = ٤ ساعات."},{"seq":42,"lesson_no":"1-7","lesson_title":"بيانات بمتغيرين","level":"استدلال","marks":4,"type":"سؤال مقالي","kind":"essay","text":"الشكل المجاور يمثل مخطط انتشار للعلاقة بين أعمار ١٠ طلاب والمسافات التي يقطعونها في نصف ساعة سباحة. أ) صِف نوع وقوة الارتباط الموضح في المخطط. ب) اكتب عمر محمد إذا علمت أنه يستطيع قطع مسافة ٤٥٠ متراً في نصف ساعة أثناء السباحة.","answer":"أ) ارتباط موجب قوي. ب) ١٢ سنة","solution":"النقاط تتجه صعوداً وبكثافة حول خط مستقيم ⇒ ارتباط موجب قوي. والمسافة ٤٥٠ متراً تقابل على المخطط عمر ١٢ سنة.","figure":"q38_p30.png","figure_description":"مخطط انتشار: المحور الأفقي العمر (بالسنوات) ٦–١٤ ، والرأسي المسافة (م) حتى ٦٠٠ ، مع خط اتجاه صاعد"},{"seq":43,"lesson_no":"1-7","lesson_title":"بيانات بمتغيرين","level":"معرفة","marks":2,"type":"صح أو خطأ","kind":"tf","text":"يُبيّن مخطط الانتشار الآتي العلاقة بين زمن المشي (بالدقائق) وعدد السعرات الحرارية المفقودة. اكتب الكلمة «صح» أو «خطأ» أمام كل عبارة:","options":["الارتباط بين المتغيرين في مخطط الانتشار سالب ضعيف.","عند المشي لمدة ٣٠ دقيقة يفقد ١٠٠ سعرة حرارية تقريباً.","عدد الدقائق لفقد ٧٥ سعرة حرارية ١٤ دقيقة تقريباً."],"answer":["خطأ","صح","صح"],"solution":"النقاط تتجه صعوداً من اليسار إلى اليمين ⇒ ارتباط موجب قوي ، فالعبارة الأولى خطأ. وعند ٣٠ دقيقة على المخطط ≈ ١٠٠ سعرة ، وعند ١٤ دقيقة ≈ ٧٥ سعرة.","figure":"q39_p18.png","figure_description":"مخطط انتشار: المحور الأفقي زمن المشي (دقيقة) حتى ٤٠ ، والرأسي السعرات الحرارية المفقودة حتى ١٥٠ ، و١٠ نقاط متجهة صعوداً","statements":["الارتباط بين المتغيرين في مخطط الانتشار سالب ضعيف.","عند المشي لمدة ٣٠ دقيقة يفقد ١٠٠ سعرة حرارية تقريباً.","عدد الدقائق لفقد ٧٥ سعرة حرارية ١٤ دقيقة تقريباً."]},{"seq":44,"lesson_no":"2-7","lesson_title":"المدرج التكراري","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يُمثّل الجدول الآتي بيانات التبرعات ليوم واحد في جمعية خيرية. ارسم المدرج التكراري لعرض بيانات الجدول. (٢ ≤ ر < ٦: التكرار ٨ وكثافة التكرار ٢) ، (٦ ≤ ر < ١٠: التكرار ١٤ وكثافة التكرار ٣٫٥) ، (١٠ ≤ ر < ١٦: التكرار ١٨ وكثافة التكرار ٣)","answer":"ثلاثة أعمدة: عرض ٤ وارتفاع ٢ ، عرض ٤ وارتفاع ٣٫٥ ، عرض ٦ وارتفاع ٣","solution":"كثافة التكرار = التكرار ÷ طول الفئة. العمود الأول من ٢ إلى ٦ بارتفاع ٢ ، الثاني من ٦ إلى ١٠ بارتفاع ٣٫٥ ، الثالث من ١٠ إلى ١٦ بارتفاع ٣."},{"seq":45,"lesson_no":"2-7","lesson_title":"المدرج التكراري","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يُوضّح الجدول زمن الحضور المبكر لعدد من الموظفين (بالدقائق) في شركة قبل الموعد المحدد للعمل. (٠ ≤ ن < ٥: ٥) ، (٥ ≤ ن < ١٠: ١٠) ، (١٠ ≤ ن < ٣٠: ٢٠). أوجد كثافة التكرار للفئة ٥ ≤ ن < ١٠ (موضحاً خطوات الحل)","answer":"٢","solution":"طول الفئة = ١٠ − ٥ = ٥ ، وكثافة التكرار = ١٠ ÷ ٥ = ٢."},{"seq":46,"lesson_no":"3-7","lesson_title":"التكرار التراكمي","level":"تطبيق","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يُبيّن منحنى التكرار التراكمي الآتي ٨٠ لاعب كرة قدم بوحدة (كغم). أوجد قيمة م (موضحاً خطوات الحل)","answer":"م = ٦٠ كغم","solution":"قيمة م هي الكتلة عند التكرار التراكمي ٤٠ (نصف ٨٠): ٥٠٪ × ٨٠ = ٤٠. ومن المنحنى عند التكرار التراكمي ٤٠ نقرأ الكتلة ٦٠ كغم.","figure":"q42_p20.png","figure_description":"منحنى تكرار تراكمي صاعد: المحور الأفقي الكتلة (كغم) ٥٠–٨٥ ، والرأسي التكرار التراكمي حتى ٨٠"},{"seq":47,"lesson_no":"3-7","lesson_title":"التكرار التراكمي","level":"استدلال","marks":2,"type":"سؤال مقالي","kind":"essay","text":"يبيّن منحنى التكرار التراكمي المقابل أطوال ٢٠٠ لاعب كرة في فريق ما. مستعيناً بالمنحنى أوجد المدى الربيعي لأطوال اللاعبين.","answer":"المدى الربيعي = ٢٠ سم","solution":"موقع الربيع الأدنى = ٢٠٠ × ١/٤ = ٥٠ ⇒ من المنحنى الربيع الأدنى = ١٥٦ سم. موقع الربيع الأعلى = ٢٠٠ × ٣/٤ = ١٥٠ ⇒ الربيع الأعلى = ١٧٦ سم. المدى الربيعي = ١٧٦ − ١٥٦ = ٢٠ سم.","figure":"q43_p34.png","figure_description":"منحنى تكرار تراكمي لأطوال ٢٠٠ لاعب: المحور الأفقي الطول (سم) ١٢٥–٢٠٠ والرأسي التكرار التراكمي حتى ٢٠٠"},{"seq":48,"lesson_no":"1-8","lesson_title":"الدوال وصيغة الدالة","level":"تطبيق","marks":4,"type":"سؤال مقالي","kind":"essay","text":"د(س) = س + ١ ، ع(س) = ٤س − ١. أوجد د(ع(٣)) (موضحاً خطوات الحل)","answer":"١٢","solution":"ع(٣) = ٤×٣ − ١ = ١١ ، ثم د(١١) = ١١ + ١ = ١٢."},{"seq":49,"lesson_no":"1-8","lesson_title":"الدوال وصيغة الدالة","level":"استدلال","marks":4,"type":"سؤال مقالي","kind":"essay","text":"إذا كانت د(س) = √س ، هـ(س) = س − ١ ، أوجد د⁻¹(٣) + هـ⁻¹(٥)","answer":"١٥","solution":"د⁻¹(س) = س² ⇒ د⁻¹(٣) = ٩. هـ⁻¹(س) = س + ١ ⇒ هـ⁻¹(٥) = ٦. المجموع = ٩ + ٦ = ١٥."},{"seq":50,"lesson_no":"1-8","lesson_title":"الدوال وصيغة الدالة","level":"تطبيق","marks":3,"type":"سؤال مقالي","kind":"essay","text":"إذا كانت ع(س) = ١/٢ س ، أوجد ع⁻¹(٨) (موضحاً خطوات الحل)","answer":"ع⁻¹(٨) = ١٦","solution":"ع(س) = ١/٢ س ⇒ ع⁻¹(س) = ٢س. إذن ع⁻¹(٨) = ٢ × ٨ = ١٦."},{"seq":51,"lesson_no":"1-8","lesson_title":"الدوال وصيغة الدالة","level":"معرفة","marks":1,"type":"اختيار من متعدد","kind":"mcq","text":"د(س) = ٢س − ١ ، د(س) = −٥. حَوِّط قيمة س","options":["٣−","٢−","٢","٣"],"answer":"٢−","solution":"٢س − ١ = −٥ ⇒ ٢س = −٤ ⇒ س = −٢."}];
+const TOTAL_MARKS = 117;
+const STORAGE_KEY = "grade10-math-review-semester1-v1";
+let current = 0;
+let state = loadState();
+
+function loadState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if(saved && Array.isArray(saved.answers) && saved.answers.length === QUESTIONS.length){
+      current = Math.min(Math.max(saved.current || 0, 0), QUESTIONS.length - 1);
+      return saved;
+    }
+  }catch(e){}
+  return {answers: QUESTIONS.map(function(){ return {}; }), current:0};
+}
+function saveState(){
+  try{
+    state.current = current;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+function ar(value){
+  const digits = "٠١٢٣٤٥٦٧٨٩";
+  return String(value)
+    .replace(/[0-9]/g, function(d){ return digits[Number(d)]; })
+    .replace(/\./g, "٫");
+}
+function fmtScore(value){
+  const rounded = Math.round(value * 100) / 100;
+  return ar(Number.isInteger(rounded) ? rounded : rounded.toFixed(2).replace(/0+$/,"").replace(/\.$/,""));
+}
+function esc(value){
+  return String(value == null ? "" : value)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function normalize(value){
+  return String(value == null ? "" : value)
+    .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/٫/g,".").replace(/−/g,"-").replace(/–/g,"-")
+    .replace(/\s+/g,"").trim().toLowerCase();
+}
+function answerMatches(given, expected){
+  const g = normalize(given), e = normalize(expected);
+  if(g === e) return true;
+  const gn = Number(g), en = Number(e);
+  return g !== "" && e !== "" && !Number.isNaN(gn) && !Number.isNaN(en) && Math.abs(gn-en) < 0.000001;
+}
+function earnedFor(index){
+  const q = QUESTIONS[index], a = state.answers[index];
+  if(typeof a.earned === "number") return a.earned;
+  return 0;
+}
+function isAnswered(index){
+  const q = QUESTIONS[index], a = state.answers[index];
+  if(q.kind === "essay") return typeof a.earned === "number";
+  if(q.kind === "tf") return Array.isArray(a.choices) && a.choices.length === q.statements.length && a.choices.every(function(v){ return v != null; });
+  return a.checked === true;
+}
+function totalEarned(){
+  return QUESTIONS.reduce(function(sum, q, i){ return sum + earnedFor(i); }, 0);
+}
+function answeredCount(){
+  return QUESTIONS.reduce(function(sum, q, i){ return sum + (isAnswered(i) ? 1 : 0); }, 0);
+}
+function levelClass(level){
+  if(level === "معرفة") return "level-knowledge";
+  if(level === "تطبيق") return "level-application";
+  return "level-reasoning";
+}
+function lessons(){
+  const seen = [], map = {};
+  QUESTIONS.forEach(function(q, i){
+    const key = q.lesson_no + "|" + q.lesson_title;
+    if(!map[key]){
+      map[key] = {key:key, no:q.lesson_no, title:q.lesson_title, first:i, count:0, marks:0, done:0};
+      seen.push(map[key]);
+    }
+    map[key].count += 1;
+    map[key].marks += q.marks;
+    if(isAnswered(i)) map[key].done += 1;
+  });
+  return seen;
+}
+function buildLessonNav(){
+  const select = document.getElementById("lessonSelect");
+  const list = document.getElementById("lessonList");
+  const currentLesson = QUESTIONS[current].lesson_no + "|" + QUESTIONS[current].lesson_title;
+  select.innerHTML = "";
+  lessons().forEach(function(lesson){
+    const option = document.createElement("option");
+    option.value = lesson.first;
+    option.textContent = "الدرس " + ar(lesson.no) + " — " + lesson.title;
+    if(lesson.key === currentLesson) option.selected = true;
+    select.appendChild(option);
+  });
+  const grid = document.createElement("div");
+  grid.className = "lesson-grid";
+  lessons().forEach(function(lesson){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lesson-item" + (lesson.key === currentLesson ? " current" : "");
+    btn.innerHTML = "<b>الدرس <span class=\"ltr\">" + esc(ar(lesson.no)) + "</span> — " + esc(lesson.title) + "</b>" +
+      "<small>" + ar(lesson.count) + " أسئلة • " + ar(lesson.marks) + " درجة • أُنجز " + ar(lesson.done) + " من " + ar(lesson.count) + "</small>";
+    btn.addEventListener("click", function(){
+      goTo(lesson.first);
+      document.getElementById("lessonList").classList.remove("open");
+    });
+    grid.appendChild(btn);
+  });
+  list.innerHTML = "";
+  list.appendChild(grid);
+}
+function updateToolbar(){
+  const done = answeredCount();
+  document.getElementById("positionText").textContent =
+    "السؤال " + ar(current + 1) + " من " + ar(QUESTIONS.length);
+  document.getElementById("scoreText").textContent =
+    "درجتك حتى الآن: " + fmtScore(totalEarned()) + " / " + ar(TOTAL_MARKS);
+  document.getElementById("progressBar").style.width = (done / QUESTIONS.length * 100) + "%";
+  document.getElementById("progressNote").textContent =
+    "أنجزت " + ar(done) + " من " + ar(QUESTIONS.length) + " سؤالاً";
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").disabled = current === QUESTIONS.length - 1;
+  document.getElementById("nextBtn").textContent = current === QUESTIONS.length - 1 ? "هذا آخر سؤال" : "التالي ←";
+  document.getElementById("answeredStat").textContent = ar(done);
+  const strip = document.getElementById("questionStrip");
+  strip.innerHTML = "";
+  QUESTIONS.forEach(function(q, i){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-num" + (i === current ? " current" : "") + (isAnswered(i) ? " done" : "");
+    btn.textContent = ar(q.seq);
+    btn.setAttribute("aria-label", "الانتقال إلى السؤال " + ar(q.seq));
+    btn.addEventListener("click", function(){ goTo(i); });
+    strip.appendChild(btn);
+    if(i === current) setTimeout(function(){ btn.scrollIntoView({block:"nearest", inline:"center"}); }, 0);
+  });
+  buildLessonNav();
+}
+function feedbackHtml(index){
+  const q = QUESTIONS[index], a = state.answers[index];
+  if(!isAnswered(index)) return "";
+  const earned = earnedFor(index);
+  let cls = "partial", text = "";
+  if(earned >= q.marks){ cls = "good"; text = "أحسنت، إجابة صحيحة كاملة."; }
+  else if(earned <= 0){ cls = "bad"; text = "ليست الإجابة الصحيحة. راجع الإجابة الصحيحة وخطوات الحل."; }
+  else{ text = "إجابة جزئية. راجع الأجزاء الصحيحة وخطوات الحل."; }
+  return "<div class=\"feedback show " + cls + "\">" + text +
+    " درجتك في هذا السؤال: " + fmtScore(earned) + " من " + ar(q.marks) + ".</div>";
+}
+function solutionHtml(q, show){
+  const answer = Array.isArray(q.answer) ? q.answer.join(" ، ") : q.answer;
+  return "<div class=\"solution-box" + (show ? " show" : "") + "\" id=\"solutionBox\">" +
+    "<h3>نموذج الإجابة</h3><p><b>الإجابة:</b> " + esc(ar(answer)) + "</p>" +
+    (q.solution ? "<h3>خطوات الحل</h3><p>" + esc(ar(q.solution)) + "</p>" : "") +
+    "</div>";
+}
+function renderQuestion(){
+  const q = QUESTIONS[current], a = state.answers[current];
+  const view = document.getElementById("questionView");
+  document.getElementById("resultView").classList.remove("show");
+  view.classList.remove("hidden");
+  document.getElementById("pager").classList.remove("hidden");
+
+  let html = "<article class=\"card\">";
+  html += "<div class=\"badges\">" +
+    "<span class=\"badge lesson\">الدرس <span class=\"ltr\">" + esc(ar(q.lesson_no)) + "</span> — " + esc(q.lesson_title) + "</span>" +
+    "<span class=\"badge " + levelClass(q.level) + "\">المستوى: " + esc(q.level) + "</span>" +
+    "<span class=\"badge marks\">الدرجة: " + ar(q.marks) + "</span>" +
+    "<span class=\"badge\">" + esc(q.type) + "</span>" +
+    (isAnswered(current) ? "<span class=\"badge done\">تمت الإجابة ✓</span>" : "") +
+    "</div>";
+  html += "<h2 class=\"q-title\">السؤال " + ar(q.seq) + "</h2>";
+  html += "<p class=\"q-text\">" + esc(ar(q.text)) + "</p>";
+
+  if(q.figure){
+    html += "<div class=\"figure-box\"><div class=\"figure-scroll\">" +
+      "<img id=\"figureImg\" src=\"" + figSrc(q.figure) + "\" alt=\"" + esc(q.figure_description || "شكل السؤال") + "\">" +
+      "</div><div class=\"figure-hint\">اضغط على الصورة لتكبيرها أو تصغيرها</div></div>";
+  }
+
+  if(q.kind === "mcq"){
+    const letters = ["أ","ب","جـ","د","هـ","و"];
+    html += "<div class=\"options\">";
+    q.options.forEach(function(option, i){
+      let cls = "";
+      if(a.checked && option === q.answer) cls = " correct";
+      else if(a.checked && a.choice === option) cls = " wrong";
+      html += "<button type=\"button\" class=\"option" + cls + "\" data-option-index=\"" + i + "\"" +
+        (a.checked ? " disabled" : "") + ">" + esc(ar(option)) + "</button>";
+    });
+    html += "</div>";
+  }
+
+  if(q.kind === "tf"){
+    q.statements.forEach(function(statement, i){
+      const chosen = Array.isArray(a.choices) ? a.choices[i] : null;
+      const correct = q.answer[i];
+      html += "<div class=\"tf-row\"><div><b>" + ar(i+1) + ".</b> " + esc(ar(statement)) + "</div><div class=\"tf-actions\">";
+      ["صح","خطأ"].forEach(function(value){
+        let cls = "";
+        if(chosen != null && value === correct) cls = " correct";
+        else if(chosen === value) cls = " wrong";
+        html += "<button type=\"button\" class=\"tf-btn" + cls + "\" data-statement=\"" + i + "\" data-value=\"" + value + "\"" +
+          (chosen != null ? " disabled" : "") + ">" + value + "</button>";
+      });
+      html += "</div></div>";
+    });
+  }
+
+  if(q.kind === "fill"){
+    html += "<div class=\"fill-grid\">";
+    q.blanks.forEach(function(blank, i){
+      const given = Array.isArray(a.values) ? (a.values[i] || "") : "";
+      const ok = a.checked && answerMatches(given, blank.answer);
+      html += "<div class=\"fill-field\"><label for=\"blank-" + i + "\">" + esc(ar(blank.label)) + "</label>" +
+        "<input id=\"blank-" + i + "\" data-blank=\"" + i + "\" inputmode=\"decimal\" autocomplete=\"off\" value=\"" + esc(given) + "\"" +
+        (a.checked ? " disabled" : "") + " class=\"" + (a.checked ? (ok ? "correct" : "wrong") : "") + "\">" +
+        "<div class=\"correct-answer" + (a.checked && !ok ? " show" : "") + "\">الإجابة الصحيحة: " + esc(ar(blank.answer)) + "</div></div>";
+    });
+    html += "</div>";
+    if(!a.checked) html += "<div class=\"actions\"><button type=\"button\" class=\"btn\" id=\"checkBtn\">تحقق من الإجابة</button></div>";
+  }
+
+  if(q.kind === "table"){
+    html += "<div class=\"table-wrap\"><table><thead><tr>";
+    q.table.headers.forEach(function(h){ html += "<th>" + esc(ar(h)) + "</th>"; });
+    html += "</tr></thead><tbody>";
+    let inputNo = 0;
+    q.table.rows.forEach(function(row){
+      html += "<tr>";
+      row.forEach(function(cell){
+        if(cell && typeof cell === "object" && "answer" in cell){
+          const i = inputNo++;
+          const given = Array.isArray(a.values) ? (a.values[i] || "") : "";
+          const ok = a.checked && answerMatches(given, cell.answer);
+          html += "<td><input class=\"table-input" + (a.checked ? (ok ? " correct" : " wrong") : "") +
+            "\" data-blank=\"" + i + "\" inputmode=\"decimal\" autocomplete=\"off\" aria-label=\"" + esc(cell.label || "خانة في الجدول") +
+            "\" value=\"" + esc(given) + "\"" + (a.checked ? " disabled" : "") + ">" +
+            "<div class=\"correct-answer" + (a.checked && !ok ? " show" : "") + "\">الصحيح: " + esc(ar(cell.answer)) + "</div></td>";
+        }else{
+          html += "<td>" + esc(ar(cell)) + "</td>";
+        }
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table></div>";
+    if(!a.checked) html += "<div class=\"actions\"><button type=\"button\" class=\"btn\" id=\"checkBtn\">تحقق من الإجابة</button></div>";
+  }
+
+  if(q.kind === "essay"){
+    html += "<label class=\"essay-label\" for=\"essayText\">اكتب حلك هنا</label>" +
+      "<textarea id=\"essayText\" placeholder=\"اكتب خطوات الحل والإجابة النهائية...\">" + esc(a.text || "") + "</textarea>" +
+      "<div class=\"actions\"><button type=\"button\" class=\"btn\" id=\"revealBtn\">" +
+      (a.revealed ? "إخفاء نموذج الإجابة" : "أظهر نموذج الإجابة") + "</button></div>";
+    html += solutionHtml(q, !!a.revealed);
+    html += "<div class=\"self-score" + (a.revealed ? " show" : "") + "\">" +
+      "<label for=\"selfScore\">بعد مقارنة حلك بنموذج الإجابة، اختر درجتك في هذا السؤال</label>" +
+      "<select id=\"selfScore\"><option value=\"\">اختر الدرجة...</option>";
+    for(let score = 0; score <= q.marks + 0.001; score += 0.5){
+      const value = Math.round(score * 10) / 10;
+      html += "<option value=\"" + value + "\"" + (a.earned === value ? " selected" : "") + ">" +
+        fmtScore(value) + " من " + ar(q.marks) + "</option>";
+    }
+    html += "</select></div>";
+  }else if(isAnswered(current)){
+    html += solutionHtml(q, true);
+  }
+
+  html += feedbackHtml(current);
+  html += "</article>";
+  view.innerHTML = html;
+  bindQuestionEvents();
+  updateToolbar();
+  saveState();
+}
+function bindQuestionEvents(){
+  const q = QUESTIONS[current], a = state.answers[current];
+  const img = document.getElementById("figureImg");
+  if(img){
+    img.addEventListener("click", function(){ img.classList.toggle("zoomed"); });
+  }
+  document.querySelectorAll("[data-option-index]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const option = q.options[Number(btn.getAttribute("data-option-index"))];
+      a.choice = option;
+      a.checked = true;
+      a.earned = option === q.answer ? q.marks : 0;
+      renderQuestion();
+    });
+  });
+  document.querySelectorAll("[data-statement]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(!Array.isArray(a.choices)) a.choices = q.statements.map(function(){ return null; });
+      a.choices[Number(btn.getAttribute("data-statement"))] = btn.getAttribute("data-value");
+      const correctCount = a.choices.reduce(function(sum, value, i){
+        return sum + (value === q.answer[i] ? 1 : 0);
+      }, 0);
+      a.earned = q.marks * correctCount / q.statements.length;
+      renderQuestion();
+    });
+  });
+  const checkBtn = document.getElementById("checkBtn");
+  if(checkBtn){
+    checkBtn.addEventListener("click", function(){
+      const inputs = Array.from(document.querySelectorAll("[data-blank]"))
+        .sort(function(x,y){ return Number(x.getAttribute("data-blank")) - Number(y.getAttribute("data-blank")); });
+      a.values = inputs.map(function(input){ return input.value.trim(); });
+      const expected = q.kind === "fill"
+        ? q.blanks.map(function(blank){ return blank.answer; })
+        : q.table.rows.flat().filter(function(cell){ return cell && typeof cell === "object" && "answer" in cell; })
+            .map(function(cell){ return cell.answer; });
+      const correctCount = expected.reduce(function(sum, answer, i){
+        return sum + (answerMatches(a.values[i], answer) ? 1 : 0);
+      }, 0);
+      a.checked = true;
+      a.earned = q.marks * correctCount / expected.length;
+      renderQuestion();
+    });
+  }
+  const essay = document.getElementById("essayText");
+  if(essay){
+    essay.addEventListener("input", function(){
+      a.text = essay.value;
+      saveState();
+    });
+  }
+  const revealBtn = document.getElementById("revealBtn");
+  if(revealBtn){
+    revealBtn.addEventListener("click", function(){
+      a.revealed = !a.revealed;
+      renderQuestion();
+    });
+  }
+  const selfScore = document.getElementById("selfScore");
+  if(selfScore){
+    selfScore.addEventListener("change", function(){
+      if(selfScore.value === "") delete a.earned;
+      else a.earned = Number(selfScore.value);
+      renderQuestion();
+    });
+  }
+}
+function goTo(index){
+  current = Math.min(Math.max(index, 0), QUESTIONS.length - 1);
+  renderQuestion();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function statusFor(index){
+  const q = QUESTIONS[index];
+  if(!isAnswered(index)) return {cls:"todo", text:"لم يُجب بعد"};
+  const earned = earnedFor(index);
+  if(earned >= q.marks) return {cls:"good", text:"صحيح ✓"};
+  if(earned <= 0) return {cls:"bad", text:"خطأ ✗"};
+  return {cls:"partial", text:"جزئي"};
+}
+function renderResult(){
+  const earned = totalEarned();
+  const percent = earned / TOTAL_MARKS * 100;
+  const done = answeredCount();
+  let message = "واصل المراجعة، وارجع إلى الأسئلة التي أخطأت فيها.";
+  if(percent >= 90) message = "ممتاز! مستواك قوي جداً، حافظ على هذا الأداء.";
+  else if(percent >= 75) message = "جيد جداً! راجع الأخطاء القليلة وستصل إلى العلامة الكاملة.";
+  else if(percent >= 60) message = "جيد. ركّز على الدروس التي فقدت فيها درجات أكثر.";
+  else if(done < QUESTIONS.length) message = "لم تكمل كل الأسئلة بعد، أكملها لتحصل على نتيجتك الحقيقية.";
+
+  const byLevel = {};
+  QUESTIONS.forEach(function(q, i){
+    if(!byLevel[q.level]) byLevel[q.level] = {earned:0,total:0};
+    byLevel[q.level].earned += earnedFor(i);
+    byLevel[q.level].total += q.marks;
+  });
+
+  let html = "<div class=\"result-hero\">" +
+    "<h2 class=\"q-title\">نتيجتك في المراجعة</h2>" +
+    "<div class=\"result-score\">" + fmtScore(earned) + " / " + ar(TOTAL_MARKS) + "</div>" +
+    "<div class=\"result-percent\">" + ar(percent.toFixed(1)) + "٪</div>" +
+    "<div class=\"progress\" aria-hidden=\"true\"><div class=\"progress-bar\" style=\"width:" + percent + "%\"></div></div>" +
+    "<p class=\"result-message\">" + message + "</p>" +
+    "<p>أنجزت <b>" + ar(done) + "</b> من <b>" + ar(QUESTIONS.length) + "</b> سؤالاً.</p></div>";
+
+  html += "<div class=\"breakdown\">";
+  ["معرفة","تطبيق","استدلال"].forEach(function(level){
+    const item = byLevel[level];
+    html += "<div class=\"break-card\"><h3>مستوى " + level + "</h3>" +
+      "<p><b>" + fmtScore(item.earned) + "</b> من <b>" + ar(item.total) + "</b> درجة</p>" +
+      "<p>" + ar((item.earned / item.total * 100).toFixed(1)) + "٪</p></div>";
+  });
+  html += "</div>";
+
+  html += "<div class=\"review-list\"><h3>حسب الدرس</h3><div class=\"table-wrap\"><table>" +
+    "<thead><tr><th>الدرس</th><th>درجتك</th><th>الكل</th></tr></thead><tbody>";
+  lessons().forEach(function(lesson){
+    let lessonEarned = 0;
+    QUESTIONS.forEach(function(q, i){
+      if(q.lesson_no === lesson.no && q.lesson_title === lesson.title) lessonEarned += earnedFor(i);
+    });
+    html += "<tr><td style=\"text-align:right\"><span class=\"ltr\">" + esc(ar(lesson.no)) + "</span> — " +
+      esc(lesson.title) + "</td><td>" + fmtScore(lessonEarned) + "</td><td>" + ar(lesson.marks) + "</td></tr>";
+  });
+  html += "</tbody></table></div></div>";
+
+  html += "<div class=\"review-list\"><h3>مراجعة الأسئلة</h3>" +
+    "<p>اضغط على أي سؤال للرجوع إليه.</p>";
+  QUESTIONS.forEach(function(q, i){
+    const status = statusFor(i);
+    html += "<button type=\"button\" class=\"review-item\" data-review-index=\"" + i + "\">" +
+      "<span><b>السؤال " + ar(q.seq) + "</b> — الدرس <span class=\"ltr\">" + esc(ar(q.lesson_no)) + "</span> " +
+      esc(q.lesson_title) + "<br><small>" + fmtScore(earnedFor(i)) + " من " + ar(q.marks) + " درجة</small></span>" +
+      "<span class=\"status " + status.cls + "\">" + status.text + "</span></button>";
+  });
+  html += "</div>";
+  html += "<div class=\"actions\">" +
+    "<button type=\"button\" class=\"btn\" id=\"backBtn\">العودة إلى الأسئلة</button>" +
+    "<button type=\"button\" class=\"btn secondary\" id=\"restartBtn\">إعادة المراجعة من البداية</button></div>";
+
+  const result = document.getElementById("resultView");
+  result.innerHTML = html;
+  result.classList.add("show");
+  document.getElementById("questionView").classList.add("hidden");
+  document.getElementById("pager").classList.add("hidden");
+  updateToolbar();
+  document.querySelectorAll("[data-review-index]").forEach(function(btn){
+    btn.addEventListener("click", function(){ goTo(Number(btn.getAttribute("data-review-index"))); });
+  });
+  document.getElementById("backBtn").addEventListener("click", function(){ goTo(current); });
+  const restartBtn = document.getElementById("restartBtn");
+  restartBtn.addEventListener("click", function(){
+    if(restartBtn.getAttribute("data-confirm") === "yes"){
+      state = {answers: QUESTIONS.map(function(){ return {}; }), current:0};
+      current = 0;
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      goTo(0);
+    }else{
+      restartBtn.setAttribute("data-confirm","yes");
+      restartBtn.textContent = "اضغط مرة أخرى لتأكيد حذف إجاباتك والبدء من جديد";
+    }
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.getElementById("prevBtn").addEventListener("click", function(){ goTo(current - 1); });
+document.getElementById("nextBtn").addEventListener("click", function(){ goTo(current + 1); });
+document.getElementById("finishBtn").addEventListener("click", renderResult);
+document.getElementById("lessonSelect").addEventListener("change", function(event){
+  goTo(Number(event.target.value));
+});
+document.getElementById("lessonListBtn").addEventListener("click", function(){
+  document.getElementById("lessonList").classList.toggle("open");
+});
+renderQuestion();
+</script>
+</body>
+</html>
