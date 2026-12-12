@@ -99,6 +99,14 @@ table.sum th{color:var(--muted); font-weight:normal; font-size:.78rem}
 @media(min-width:640px){ .sections{grid-template-columns:1fr 1fr} }
 .pw{direction:rtl; unicode-bidi:isolate; display:inline-block; white-space:nowrap}
 sup{font-size:.62em; position:relative; top:-.42em; line-height:0}
+
+/* كسور عمودية (بسط فوق مقام) */
+.fr{position:relative; display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:.72em; line-height:1.02; margin:0 .12em; direction:ltr; unicode-bidi:isolate}
+.fr>.n{border-bottom:1.5px solid currentColor; padding:0 .22em; min-width:.7em; text-align:center}
+.fr>.d{padding:0 .22em; min-width:.7em; text-align:center}
+.fr>.sl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap}
+sup.fx{font-size:.78em; top:-.3em; line-height:1}
+sup.fx .fr{font-size:.8em}
 </style>
 </head>
 <body>
@@ -161,11 +169,16 @@ function fmt(n){
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e; }
 var SUPMAP={"\u2070":"\u0660","\u00b9":"\u0661","\u00b2":"\u0662","\u00b3":"\u0663","\u2074":"\u0664","\u2075":"\u0665","\u2076":"\u0666","\u2077":"\u0667","\u2078":"\u0668","\u2079":"\u0669","\u207b":"\u2212"};
 function esc(s){
-  s=String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var _u=[];
+  s=String(s).replace(/https?:\/\/[^\s<"]+/g,function(m){_u.push(m);return "\u0001"+(_u.length-1)+"\u0001";});
+  s=s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   s=s.replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207b]+/g,function(m){var x="";for(var i=0;i<m.length;i++)x+=(SUPMAP[m[i]]||m[i]);return "<sup>"+x+"</sup>";});
   s=s.replace(/&lt;sup&gt;([^&]*)&lt;\/sup&gt;/g,function(m,e){return "<sup>"+e+"</sup>";});
   s=s.replace(/\^([^\s<]{1,3})/g,function(m,e){return "<sup>"+e+"</sup>";});
   s=s.replace(/([\u0621-\u064A]{1,4}|\([^()]{1,16}\)|[\u0660-\u0669\u06f0-\u06f9\d]+)<sup>([^<]*)<\/sup>/g,function(m,b,e){return "<span class=\"pw\"><bdi>"+b+"</bdi><sup>"+e+"</sup></span>";});
+  s=s.replace(/([\u0660-\u0669\u06f0-\u06f9\d]+)\s*\/\s*([\u0660-\u0669\u06f0-\u06f9\d]+)/g,function(m,a,b){return "<span class=\"fr\"><span class=\"n\">"+a+"</span><span class=\"sl\">/</span><span class=\"d\">"+b+"</span></span>";});
+  s=s.replace(/<sup>(.*?)<\/sup>/g,function(m,e){return e.indexOf("class=\"fr\"")>=0?"<sup class=\"fx\">"+e+"</sup>":m;});
+  s=s.replace(/\u0001(\d+)\u0001/g,function(m,i){return _u[+i];});
   return s;
 }
 
