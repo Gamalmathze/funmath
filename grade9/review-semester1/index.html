@@ -184,6 +184,34 @@ var sections = LESSON_ORDER.map(function(L){
   return {id:L, title:DATA.lessons[L], qs:QS.filter(function(q){return q.lesson===L;})};
 }).filter(function(s){return s.qs.length>0;});
 
+
+/* ---------- تفويض الأحداث: محرك واحد لكل الأزرار ---------- */
+var ACTS = {}, ACTN = 0;
+function act(el, fn){
+  var k = 'a' + (++ACTN);
+  ACTS[k] = fn;
+  if(el && el.setAttribute) el.setAttribute('data-act', k);
+  return el;
+}
+(function(){
+  function handler(el){
+    var name = el.getAttribute('data-act');
+    if(!name) return null;
+    if(ACTS[name]) return ACTS[name];
+    if(typeof window[name] === 'function') return window[name];
+    return null;
+  }
+  document.addEventListener('click', function(ev){
+    var el = ev.target;
+    while(el && el !== document && !(el.getAttribute && el.getAttribute('data-act'))) el = el.parentNode;
+    if(!el || el === document || !el.getAttribute) return;
+    var fn = handler(el);
+    if(!fn) return;
+    ev.preventDefault();
+    fn.call(el, ev);
+  }, true);
+})();
+
 /* ---------- persistence ---------- */
 function save(){
   try{ localStorage.setItem(LS, JSON.stringify({answers:state.answers})); }catch(e){}
@@ -245,11 +273,11 @@ function renderHome(){
   var next=nextUnanswered();
   if(next){
     var b=el("button","btn wide","متابعة من حيث توقفت — سؤال "+fmt(next.n));
-    b.onclick=function(){ openQuestion(next.n); };
+    act(b, function(){ openQuestion(next.n); })
     r.appendChild(b);
   } else {
     var b2=el("button","btn wide","عرض النتيجة النهائية");
-    b2.onclick=function(){ state.screen="result"; render(); };
+    act(b2, function(){ state.screen="result"; render(); })
     r.appendChild(b2);
   }
   c.appendChild(r);
@@ -271,7 +299,7 @@ function renderHome(){
     d.innerHTML='<div><div class="t">'+esc(lessonLabel(sec.id))+'</div>'+
       '<div class="m">'+fmt(st.total)+' سؤالًا • '+fmt(st.marks)+' درجة • '+fmt(st.done)+'/'+fmt(st.total)+'</div></div>'+
       '<div class="done">'+(st.done===st.total?"مكتمل":(st.done?fmt(st.got)+" من "+fmt(st.marks):"ابدأ"))+'</div>';
-    d.onclick=function(){ openSection(sec.id); };
+    act(d, function(){ openSection(sec.id); })
     g.appendChild(d);
   });
   s.appendChild(g);
@@ -326,14 +354,14 @@ function renderSection(){
   sec.qs.forEach(function(q,ix){
     var a=state.answers[q.n];
     var b=el("button","qdot"+(ix===state.qi?" cur":"")+(a?(a.earned>0?" ok":" no"):""),fmt(q.dn===undefined?q.n:q.dn));
-    b.onclick=function(){ state.qi=ix; render(); };
+    act(b, function(){ state.qi=ix; render(); })
     strip.appendChild(b);
   });
   bar.appendChild(strip);
   var back=el("div","row");
-  var bb=el("button","btn alt","← كل الأقسام"); bb.onclick=function(){ state.screen="home"; render(); };
+  var bb=el("button","btn alt","← كل الأقسام"); act(bb, function(){ state.screen="home"; render(); })
   back.appendChild(bb);
-  var rb=el("button","btn ghost","النتيجة النهائية"); rb.onclick=function(){ state.screen="result"; render(); };
+  var rb=el("button","btn ghost","النتيجة النهائية"); act(rb, function(){ state.screen="result"; render(); })
   back.appendChild(rb);
   bar.appendChild(back);
   app.appendChild(bar);
@@ -344,10 +372,10 @@ function renderSection(){
   var nav=el("div","nav");
   var prev=el("button","btn alt","السابق");
   prev.disabled = state.qi===0;
-  prev.onclick=function(){ if(state.qi>0){ state.qi--; render(); } };
+  act(prev, function(){ if(state.qi>0){ state.qi--; render(); } })
   var next=el("button","btn","التالي");
   next.disabled = state.qi>=sec.qs.length-1;
-  next.onclick=function(){ if(state.qi<sec.qs.length-1){ state.qi++; render(); } };
+  act(next, function(){ if(state.qi<sec.qs.length-1){ state.qi++; render(); } })
   nav.appendChild(prev); nav.appendChild(next);
   app.appendChild(nav);
   app.appendChild(footer());
@@ -413,14 +441,14 @@ function renderMcq(q,body,fb,rec){
   q.options.forEach(function(op){
     var b=el("button","opt",esc(op));
     if(rec){ b.disabled=true; if(op===q.answer) b.className+=" ok"; else if(rec.given===op) b.className+=" bad"; }
-    b.onclick=function(){
+    act(b, function(){
       var ok = (op===q.answer);
       record(q, ok, ok?q.marks:0, op);
       Array.prototype.forEach.call(box.children,function(c){ c.disabled=true; });
       b.className+=(ok?" ok":" bad");
       if(!ok){ Array.prototype.forEach.call(box.children,function(c){ if(c.textContent===q.answer) c.className+=" ok"; }); }
       showFb(fb, ok, ok?q.marks:0, q.marks, q.answer, null);
-    };
+    })
     box.appendChild(b);
   });
   body.appendChild(box);
@@ -445,8 +473,8 @@ function renderTf(q,body,fb,rec){
         if(picks[i]!==undefined && picks[i]!==st.a){ if(picks[i]===true) yes.className="bad"; else no.className="bad"; }
       }
     }
-    yes.onclick=function(){ picks[i]=true; paint(); };
-    no.onclick=function(){ picks[i]=false; paint(); };
+    act(yes, function(){ picks[i]=true; paint(); })
+    act(no, function(){ picks[i]=false; paint(); })
     paint();
     tf.appendChild(yes); tf.appendChild(no);
     row.appendChild(tx); row.appendChild(tf);
@@ -454,7 +482,7 @@ function renderTf(q,body,fb,rec){
   });
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var okc=0, all=true;
       for(var i=0;i<q.statements.length;i++){
         if(picks[i]===undefined){ all=false; }
@@ -466,7 +494,7 @@ function renderTf(q,body,fb,rec){
       var txt=q.statements.map(function(s,i){ return (i+1)+") "+(s.a?"صح":"خطأ")+(s.note?" ("+s.note+")":""); }).join(" — ");
       showFb(fb, okc===q.statements.length, earned, q.marks, txt, null);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     var txt2=q.statements.map(function(s,i){ return (i+1)+") "+(s.a?"صح":"خطأ")+(s.note?" ("+s.note+")":""); }).join(" — ");
@@ -492,7 +520,7 @@ function renderMatch(q,body,fb,rec){
   });
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var okc=0;
       for(var i=0;i<q.pairs.length;i++) if(picks[i]===q.pairs[i][1]) okc++;
       var earned=Math.round(okc*per*100)/100;
@@ -500,7 +528,7 @@ function renderMatch(q,body,fb,rec){
       var txt=q.pairs.map(function(p){return p[0]+" ← "+p[1];}).join(" ، ");
       showFb(fb, okc===q.pairs.length, earned, q.marks, txt, null);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     var txt=q.pairs.map(function(p){return p[0]+" ← "+p[1];}).join(" ، ");
@@ -523,14 +551,14 @@ function renderSelects(q,body,fb,rec){
   });
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var okc=0;
       for(var i=0;i<q.answer.length;i++) if(picks[i]===q.answer[i]) okc++;
       var earned=Math.round(okc*q.marks_each*100)/100;
       record(q, okc===q.answer.length, earned, picks.slice());
       showFb(fb, okc===q.answer.length, earned, q.marks, q.model, null);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
@@ -558,7 +586,7 @@ function renderPairs(q,body,fb,rec){
   });
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var okc=0;
       for(var i=0;i<q.answer.length;i++){
         var want=q.answer[i].slice().sort().join("|");
@@ -569,7 +597,7 @@ function renderPairs(q,body,fb,rec){
       record(q, okc===q.answer.length, earned, picks.map(function(p){return p.slice();}));
       showFb(fb, okc===q.answer.length, earned, q.marks, q.model, null);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
@@ -617,7 +645,7 @@ function renderFields(q,body,fb,rec){
   }
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var okc=0, earned=0, given=[];
       for(var i=0;i<q.fields.length;i++){
         given.push(inputs[i].value);
@@ -626,7 +654,7 @@ function renderFields(q,body,fb,rec){
       record(q, okc===q.fields.length && !q.self, Math.round(earned*100)/100, given);
       showFb(fb, okc===q.fields.length, Math.round(earned*100)/100, q.marks, q.model, null);
       if(q.self){ selfBox(q, fb); } else { render(); }
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
@@ -644,16 +672,16 @@ function selfBox(q, fb){
     if(q.self) row.appendChild(el("span","chip","+"+fmt(q.self.marks)+" درجة محسوبة"));
   } else {
     var b1=el("button","btn","أجبت صحيحًا (+"+fmt(q.self?q.self.marks:1)+")");
-    b1.onclick=function(){
+    act(b1, function(){
       var cur=ans(q.n)||{ok:false,earned:0,given:[]};
       cur.self=true; cur.earned=Math.round((cur.earned+(q.self?q.self.marks:1))*100)/100;
       cur.ok=cur.ok||true; state.answers[q.n]=cur; save(); render();
-    };
+    })
     var b2=el("button","btn alt","لم أوفّق");
-    b2.onclick=function(){
+    act(b2, function(){
       var cur=ans(q.n)||{ok:false,earned:0,given:[]};
       cur.self=false; state.answers[q.n]=cur; save(); render();
-    };
+    })
     row.appendChild(b1); row.appendChild(b2);
   }
   box.appendChild(row);
@@ -673,13 +701,13 @@ function renderNum(q,body,fb,rec){
   d.appendChild(u); body.appendChild(d);
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var ns=numsLoose(inp.value);
       var ok = ns.length>0 && close(ns[0],q.answer);
       record(q, ok, ok?q.marks:0, [inp.value]);
       showFb(fb, ok, ok?q.marks:0, q.marks, fmt(q.answer)+(q.unit?" "+q.unit:""), q.model||null);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.ok, rec.earned, q.marks, fmt(q.answer)+(q.unit?" "+q.unit:""), q.model||null);
@@ -696,13 +724,13 @@ function renderCoord(q,body,fb,rec){
   d.appendChild(inp); body.appendChild(d);
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var ns=cleanNums(inp.value);
       var ok = ns.length>=2 && close(ns[0],q.answer[0]) && close(ns[1],q.answer[1]);
       record(q, ok, ok?q.marks:0, [inp.value]);
       showFb(fb, ok, ok?q.marks:0, q.marks, "("+fmt(q.answer[0])+" ، "+fmt(q.answer[1])+")", null);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.ok, rec.earned, q.marks, "("+fmt(q.answer[0])+" ، "+fmt(q.answer[1])+")", null);
@@ -725,12 +753,12 @@ function renderSeq(q,body,fb,rec){
   var want=q.answer, wantTxt=want.map(fmt).join(" ، ");
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var ok=sameSeq(cleanNums(inp.value),want);
       record(q, ok, ok?q.marks:0, [inp.value]);
       showFb(fb, ok, ok?q.marks:0, q.marks, wantTxt, null, "ltr");
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.ok, rec.earned, q.marks, wantTxt, null, "ltr");
@@ -754,12 +782,12 @@ function renderText(q,body,fb,rec){
   }
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var ok=match(inp.value);
       record(q, ok, ok?q.marks:0, [inp.value]);
       showFb(fb, ok, ok?q.marks:0, q.marks, q.model, null);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.ok, rec.earned, q.marks, q.model, null);
@@ -795,14 +823,14 @@ function renderWork(q,body,fb,rec){
   }
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       var ok=okVal(inp.value);
       state.answers[q.n]={ok:ok, earned:ok?q.marks:0, given:[inp.value], steps:ta.value};
       save();
       var corr = (q.kind==="time")? q.answer : fmt(q.answer)+(q.unit?" "+q.unit:"");
       showFb(fb, ok, ok?q.marks:0, q.marks, corr, q.model);
       render();
-    };
+    })
     body.appendChild(chk);
   } else {
     var corr = (q.kind==="time")? q.answer : fmt(q.answer)+(q.unit?" "+q.unit:"");
@@ -819,10 +847,10 @@ function renderSelf(q,body,fb,rec){
   d.appendChild(ta); body.appendChild(d);
   if(!rec){
     var chk=el("button","btn wide","أظهر نموذج الإجابة");
-    chk.onclick=function(){
+    act(chk, function(){
       state.answers[q.n]={ok:false, earned:0, given:[], steps:ta.value, self:undefined};
       save(); render();
-    };
+    })
     body.appendChild(chk);
   } else {
     showFb(fb, rec.earned>0, rec.earned, q.marks, null, q.model);
@@ -833,9 +861,9 @@ function renderSelf(q,body,fb,rec){
       row.appendChild(el("span","chip", rec.self?"سجّلت: أجبت صحيحًا":"سجّلت: لم أوفّق"));
     } else {
       var b1=el("button","btn","أجبت صحيحًا (+"+fmt(q.marks)+")");
-      b1.onclick=function(){ var c=state.answers[q.n]; c.self=true; c.ok=true; c.earned=q.marks; save(); render(); };
+      act(b1, function(){ var c=state.answers[q.n]; c.self=true; c.ok=true; c.earned=q.marks; save(); render(); })
       var b2=el("button","btn alt","لم أوفّق");
-      b2.onclick=function(){ var c=state.answers[q.n]; c.self=false; c.ok=false; c.earned=0; save(); render(); };
+      act(b2, function(){ var c=state.answers[q.n]; c.self=false; c.ok=false; c.earned=0; save(); render(); })
       row.appendChild(b1); row.appendChild(b2);
     }
     box.appendChild(row);
@@ -856,8 +884,8 @@ function renderReason(q,body,fb,rec){
       if(q.verdict===true) bT.className="btn"; else bF.className="btn";
     }
   }
-  bT.onclick=function(){ verdict=true; paint(); };
-  bF.onclick=function(){ verdict=false; paint(); };
+  act(bT, function(){ verdict=true; paint(); })
+  act(bF, function(){ verdict=false; paint(); })
   paint(); row.appendChild(bT); row.appendChild(bF); body.appendChild(row);
 
   var d=el("div","fld");
@@ -868,12 +896,12 @@ function renderReason(q,body,fb,rec){
 
   if(!rec){
     var chk=el("button","btn wide","تحقق");
-    chk.onclick=function(){
+    act(chk, function(){
       if(verdict===null){ showFb(fb,false,0,q.marks,"اختر صواب أو خطأ أولًا",""); return; }
       var okv = (verdict===q.verdict);
       state.answers[q.n]={ok:okv, earned:okv?half:0, given:[verdict], steps:ta.value, self:undefined};
       save(); render();
-    };
+    })
     body.appendChild(chk);
   } else {
     var corr = q.verdict? "صواب" : "خطأ";
@@ -885,9 +913,9 @@ function renderReason(q,body,fb,rec){
       r2.appendChild(el("span","chip", rec.self?"سجّلت: تفسيري صحيح":"سجّلت: تفسيري غير مكتمل"));
     } else {
       var b1=el("button","btn","تفسيري صحيح (+"+fmt(half)+")");
-      b1.onclick=function(){ var c=state.answers[q.n]; c.self=true; c.earned=Math.round((c.earned+half)*100)/100; c.ok=true; save(); render(); };
+      act(b1, function(){ var c=state.answers[q.n]; c.self=true; c.earned=Math.round((c.earned+half)*100)/100; c.ok=true; save(); render(); })
       var b2=el("button","btn alt","تفسيري غير مكتمل");
-      b2.onclick=function(){ var c=state.answers[q.n]; c.self=false; c.ok=c.ok&&false; save(); render(); };
+      act(b2, function(){ var c=state.answers[q.n]; c.self=false; c.ok=c.ok&&false; save(); render(); })
       r2.appendChild(b1); r2.appendChild(b2);
     }
     box.appendChild(r2);
@@ -924,7 +952,7 @@ function renderResult(){
   sd.innerHTML=h2; app.appendChild(sd);
 
   var r=el("div","row");
-  var b=el("button","btn alt","← الأقسام"); b.onclick=function(){ state.screen="home"; render(); };
+  var b=el("button","btn alt","← الأقسام"); act(b, function(){ state.screen="home"; render(); })
   r.appendChild(b);
   app.appendChild(r);
   app.appendChild(footer());
