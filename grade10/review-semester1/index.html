@@ -82,6 +82,7 @@
   .lesson-item:hover,.lesson-item.current{border-color:var(--teal); background:var(--teal-soft)}
   .lesson-item b{color:var(--teal-dark)}
   .lesson-item small{display:block; color:var(--muted)}
+  .lesson-item small .sep{display:inline-block; margin:0 9px; color:#9fb8b2; font-weight:400}
   .q-strip{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 4px; scrollbar-width:thin}
   .q-num{flex:0 0 46px; width:46px; height:46px; border-radius:12px; border:1.5px solid #bcd8c3; background:#fff; color:var(--teal-dark); font-weight:900}
   .q-num.current{background:var(--teal); color:#fff; border-color:var(--teal)}
@@ -366,7 +367,7 @@ function buildLessonNav(){
     btn.type = "button";
     btn.className = "lesson-item" + (lesson.key === currentLesson ? " current" : "");
     btn.innerHTML = "<b>الدرس <span class=\"ltr\">" + esc(arNo(lesson.no)) + "</span> — " + esc(lesson.title) + "</b>" +
-      "<small>" + ar(lesson.count) + " أسئلة • " + ar(lesson.marks) + " درجة • أُنجز " + ar(lesson.done) + " من " + ar(lesson.count) + "</small>";
+      "<small>" + ar(lesson.count) + " أسئلة<span class=\"sep\">|</span>" + ar(lesson.marks) + " درجة<span class=\"sep\">|</span>أُنجز " + ar(lesson.done) + " من " + ar(lesson.count) + "</small>";
     btn.addEventListener("click", function(){
       goTo(lesson.first);
       document.getElementById("lessonList").classList.remove("open");
