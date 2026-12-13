@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قسمة الأعداد العشرية والكسور العشرية (١) (٣-٥) — درس تفاعلي — الصف السابع</title>
+<meta name="description" content="أقسم عددًا عشريًا على عدد مكوّن من رقم واحد بالقسمة المختصرة، وأضع الفاصلة العشرية في الناتج">
+<style>
+:root{
+ --bg:#f3f6fa;--surface:#fff;--surface-soft:#edf4f7;--primary:#1e4e68;--primary-dark:#123346;
+ --primary-light:#e0eff6;--teal:#0d9488;--teal-light:#ccfbf1;--accent:#d97706;--accent-light:#fef3c7;
+ --success:#15803d;--success-bg:#dcfce7;--error:#dc2626;--error-bg:#fee2e2;--text:#13222e;--muted:#4b5e6d;
+ --border:#c9d6e0;--shadow:0 8px 24px rgba(18,51,70,.09);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:21px;line-height:1.65}
+.main{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+.stage-card{display:none;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.stage-card.active{display:block}
+.hero-banner{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#17607f);color:#fff;border-radius:var(--radius);padding:26px 22px;margin-bottom:18px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hero-tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:.8em}
+.hero-banner h1{margin:6px 0 8px;font-size:1.6em;line-height:1.35}
+.attribution-pill{background:var(--accent-light);color:#7c4a03;border-radius:999px;padding:6px 16px;font-weight:700;font-size:.8em}
+h2{color:var(--primary);font-size:1.28em;margin:0 0 6px}
+h3{color:var(--primary);font-size:1.06em;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:.9em;margin:0 0 16px}
+.info-box{background:var(--primary-light);border-radius:14px;padding:16px}
+.teal-box{background:var(--teal-light);border-radius:14px;padding:16px}
+.warn-box{background:var(--accent-light);border-radius:14px;padding:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+.journey-mini{display:flex;flex-wrap:wrap;gap:6px;font-size:.78em}
+.journey-item{background:#fff;border-radius:10px;padding:4px 9px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.journey-item .num{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;line-height:18px;font-size:.85em;margin-left:5px}
+.btn{font:inherit;font-size:.95em;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;min-height:46px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-soft{background:var(--teal-light);color:#0f5f57}
+.btn-outline{background:#fff;border:2px solid var(--border);color:var(--primary)}
+.btn:disabled{opacity:.6;cursor:default}
+.nav-footer{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.tabs-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab-btn{font:inherit;font-size:.82em;background:var(--surface-soft);border:2px solid transparent;border-radius:11px;padding:8px 14px;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:#fff}
+.idea-panel,.track-panel{display:none;margin-top:10px}
+.q-block{background:var(--surface-soft);border-radius:14px;padding:14px;margin:12px 0}
+.q-title{font-weight:700;margin-bottom:10px;font-size:.98em}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:620px){.options-grid{grid-template-columns:1fr}}
+.opt-btn{font:inherit;font-size:.92em;background:#fff;border:2px solid var(--border);border-radius:11px;padding:10px 12px;cursor:pointer;text-align:right}
+.opt-btn.correct{background:var(--success-bg);border-color:var(--success)}
+.opt-btn.wrong{background:var(--error-bg);border-color:var(--error)}
+.num-input{font:inherit;font-size:.95em;padding:9px 12px;border:2px solid var(--border);border-radius:11px;width:170px}
+.num-input-sm{width:120px}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:.9em}
+.feedback.show{display:block}
+.feedback.ok{background:var(--success-bg);color:#0f5c2c}
+.feedback.hint{background:var(--accent-light);color:#7c4a03}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:var(--surface);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:14px;font-size:.82em}
+.progress{height:10px;background:var(--border);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:.88em;margin:10px 0}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:right}
+th{background:var(--primary-light)}
+details{background:var(--surface-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.cert{background:linear-gradient(135deg,#fdf6e3,#fef3c7);border:3px solid var(--accent);border-radius:20px;padding:26px;text-align:center}
+.cert .name{font-size:1.5em;font-weight:800;color:var(--primary-dark);margin:10px 0}
+.foot{text-align:center;color:var(--muted);font-size:.8em;margin-top:26px}
+.lb{margin-top:16px;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px}
+.lb-title{font-weight:800;color:var(--primary);margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.8em}
+.lb-table th,.lb-table td{border:1px solid var(--border);padding:5px 7px;text-align:center}
+.lb-table tr.lb-me{background:var(--accent-light)}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid var(--border);border-radius:10px;font:inherit;font-size:.9em}
+.lb-note{color:var(--muted);font-size:.85em}
+.badge{display:inline-block;background:var(--surface-soft);border-radius:999px;padding:4px 12px;font-size:.8em;margin:0 4px 6px 0}
+.badge.unlocked{background:var(--success-bg);color:#0f5c2c;font-weight:700}
+.view{display:none}
+.view.active{display:block}
+.quiz-shell{background:#FBF7EC;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.quiz-shell h1{font-size:1.15em;text-align:center;color:#007A3D;margin:6px 0}
+.qmeta{display:flex;justify-content:space-between;font-size:.82em;color:#5A6B60}
+.qbar{height:10px;background:#E8D5B0;border-radius:6px;overflow:hidden;margin:8px 0 12px}
+.qbar i{display:block;height:100%;width:0;background:#007A3D;transition:width .3s}
+.qcard{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:4px solid #007A3D}
+.qcard .q{font-size:1.05em;line-height:1.9;margin-bottom:12px}
+.qcard .opt{display:block;width:100%;text-align:right;font:inherit;font-size:.95em;padding:12px;border:2px solid #BFD8C4;background:#fff;border-radius:11px;margin:8px 0;cursor:pointer}
+.qcard .opt.ok{background:#d7f3e1;border-color:#007A3D}
+.qcard .opt.bad{background:#fde0dd;border-color:#C8102E}
+.res{text-align:center;padding:16px 6px}
+.res .big{font-size:2em;font-weight:800;color:#007A3D}
+.hintbtn{font:inherit;font-size:.85em;padding:8px 12px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer}
+.hintbox{margin-top:8px;padding:9px 11px;background:#fff8e1;border-radius:10px;font-size:.88em;display:none}
+.hintbox.show{display:block}
+.gamewrap{background:#e0f2fe;border-radius:var(--radius);padding:16px}
+.gamewrap header{background:linear-gradient(135deg,#0e7490,#155e75);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.gamewrap header h1{margin:6px 0;font-size:1.15em}
+.gpill{display:inline-block;background:#fff;border-radius:999px;padding:5px 13px;font-weight:800;font-size:.8em;color:#155e75;margin:4px}
+.gopt{display:block;width:100%;text-align:center;font:inherit;font-size:.95em;font-weight:700;padding:12px;margin:8px 0;border:2px solid #d7e3ea;border-radius:12px;background:#fff;cursor:pointer}
+.gopt.ok{background:#d7f3e1;border-color:#007A3D}
+.gopt.bad{background:#fde0dd;border-color:#C8102E}
+</style>
+</head>
+<body>
+<div class="view" id="lessonView">
+<div class="hud"><span id="hudStage">المرحلة ١ / ٩</span><span>النقاط: <strong id="pts">٠</strong></span><span class="progress"><i id="hudBar"></i></span></div>
+<div class="main">
+<section class="stage-card active" id="stage-1">
+<div class="hero-banner">
+  <div class="hero-meta"><span class="hero-tag">📚 المادة: الرياضيات</span><span class="hero-tag">🎓 الصف السابع (الفصل الدراسي الأول)</span><span class="hero-tag">⏱️ الزمن: ٤٠ - ٤٥ دقيقة</span></div>
+  <h1>الدرس التفاعلي الكامل: قسمة الأعداد العشرية والكسور العشرية (١) (٣-٥)</h1>
+  <p style="font-size:1em;margin:10px 0 18px;opacity:.95">أقسم عددًا عشريًا على عدد مكوّن من رقم واحد بالقسمة المختصرة، وأضع الفاصلة العشرية في الناتج</p>
+  <span class="attribution-pill">✨ إعداد الأستاذ/ جمال زيد</span>
+</div>
+<div class="grid-2">
+  <div class="info-box"><h3>🎯 أهداف التعلم (عبارات أستطيع)</h3><ul style="margin:0;padding-right:22px"><li>أقسم عددًا عشريًا على عدد صحيح مكوّن من رقم واحد</li><li>أستخدم القسمة المختصرة خطوة بخطوة</li><li>أضع الفاصلة العشرية في الناتج في المكان الصحيح</li><li>أتحقق من الناتج بالضرب أو بالتقدير</li><li>أحل مسائل حياتية على القسمة العشرية</li></ul></div>
+  <div class="teal-box"><h3>🧭 مراحل الرحلة التعليمية (٩ محطات)</h3><div class="journey-mini"><div class="journey-item"><span class="num">1</span>البداية والأهداف</div><div class="journey-item"><span class="num">2</span>التعلم القبلي</div><div class="journey-item"><span class="num">3</span>التمهيد والإثارة</div><div class="journey-item"><span class="num">4</span>سير الدرس والتقويم</div><div class="journey-item"><span class="num">5</span>تفريد التعلم</div><div class="journey-item"><span class="num">6</span>اللعبة التعليمية</div><div class="journey-item"><span class="num">7</span>بطاقة الخروج</div><div class="journey-item"><span class="num">8</span>الاختبار القصير</div><div class="journey-item"><span class="num">9</span>شهادة التقدير</div></div></div>
+</div>
+<div style="text-align:center;margin-top:24px"><button class="btn btn-primary" style="font-size:1.05em;padding:15px 36px" data-act="goToStage" data-args="2">🚀 ابدأ التعلم الآن</button></div>
+</section>
+<section class="stage-card" id="stage-2"><h2>٢. التعلم القبلي (٤ دقائق)</h2><p class="subtitle">لنراجع معًا المهارات الأساسية قبل الانطلاق في الدرس.</p><div class="q-block" id="pk0"><div class="q-title">١. ٨ ÷ ٢ =</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="checkInput" data-args="'pk0',['٤','4'],'صحيح، ٤.','جدول القسمة.'">تحقق</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢. ٤٨ ÷ ٢ =</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="checkInput" data-args="'pk1',['٢٤','24'],'صحيح، ٢٤.','٤ ÷ ٢ ثم ٨ ÷ ٢.'">تحقق</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣. الفاصلة العشرية في ٤٫٨٦ تفصل بين:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',true,window.__EL,'صحيح، بعدها الأعشار.','المنزلة الأولى بعدها.'">الآحاد والأعشار</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',false,window.__EL,'صحيح، بعدها الأعشار.','المنزلة الأولى بعدها.'">العشرات والمئات</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',false,window.__EL,'صحيح، بعدها الأعشار.','المنزلة الأولى بعدها.'">الآحاد والعشرات</button></div><div class="feedback" id="fb-pk2"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="1">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="3">التالي: التمهيد والإثارة ➡️</button></div></section>
+<section class="stage-card" id="stage-3"><h2>٣. التمهيد والإثارة 🔍 (٣ دقائق)</h2>
+<div class="teal-box" style="margin-bottom:16px"><h3>✨ ٤٫٨٦ ريال… على اثنين</h3><p style="font-size:1em;margin:8px 0">دفع صديقان ٤٫٨٦ ريال ثمنًا مشتركًا، وأرادا تقسيمها بالتساوي. قال أحدهما: «٤ ÷ ٢ = ٢، والباقي ٠٫٨٦ نتقاسمه». فكتب الآخر: «٢٫٤٣ لكل واحد». فكيف توصّل إلى الفاصلة في مكانها الصحيح؟</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-soft" data-act="runHook" data-args="0">ابدأ</button><button class="btn btn-soft" data-act="runHook" data-args="1">التالي</button><button class="btn btn-soft" data-act="runHook" data-args="2">الناتج</button></div></div>
+<div class="q-block" id="hookPuzzleBox" style="display:none"><div id="hookPromptText" class="q-title"></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input num-input-sm" id="hookAnsIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="checkHook" data-args="">تحقق</button></div>
+<div class="feedback" id="fb-hook"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="2">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="4">التالي: سير الدرس والتقويم ➡️</button></div></section>
+<section class="stage-card" id="stage-4"><h2>٤. سير الدرس والتقويم التكويني (١٧ دقيقة)</h2><p class="subtitle">تدرّج عبر الأفكار، وجرّب الأمثلة المحلولة والأنشطة التفاعلية قبل الانتقال.</p>
+<div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" data-act="showIdea" data-args="1">الفكرة ١: القسمة المختصرة</button><button class="tab-btn" data-act="showIdea" data-args="2">الفكرة ٢: مكان الفاصلة</button><button class="tab-btn" data-act="showIdea" data-args="3">الفكرة ٣: الباقي والنزول</button><button class="tab-btn" data-act="showIdea" data-args="4">الفكرة ٤: تحقّق بالضرب</button></div><div class="idea-panel" id="idea-1" style="display:block"><div class="info-box"><h3>منزلة… منزلة</h3><p>في القسمة المختصرة نقسم كل رقم على المقسوم عليه من اليسار إلى اليمين، ونكتب الناتج فوق الرقم.</p><p>مثال: ٤٫٨٦ ÷ ٢</p><ul><li>٤ ÷ ٢ = ٢، نكتب ٢ فوق ٤.</li><li>٨ ÷ ٢ = ٤، نكتب ٤ فوق ٨.</li><li>٦ ÷ ٢ = ٣، نكتب ٣ فوق ٦.</li></ul><p>الناتج: ٢٫٤٣</p></div><div class="q-block" id="i1_0"><div class="q-title">٦٫٨ ÷ ٢ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',true,window.__EL,'صحيح، ٦÷٢=٣ و٨÷٢=٤.','منزلة منزلة.'">٣٫٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',false,window.__EL,'صحيح، ٦÷٢=٣ و٨÷٢=٤.','منزلة منزلة.'">٣٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',false,window.__EL,'صحيح، ٦÷٢=٣ و٨÷٢=٤.','منزلة منزلة.'">٠٫٣٤</button></div><div class="feedback" id="fb-i1_0"></div></div></div><div class="idea-panel" id="idea-2" style="display:none"><div class="teal-box"><h3>الفاصلة تصعد مستقيمة</h3><p>عندما نصل إلى الفاصلة في المقسوم، نضع الفاصلة في الناتج في المكان نفسه فوقها تمامًا.</p><p>مثال: ٢٩٫٣٥ ÷ ٥</p><ul><li>٢٩ ÷ ٥ = ٥ والباقي ٤</li><li>ننزل ٣ فيصبح ٤٣، و٤٣ ÷ ٥ = ٨ والباقي ٣</li><li>هنا نضع الفاصلة في الناتج (٥٫٨)</li><li>ننزل ٥ فيصبح ٣٥، و٣٥ ÷ ٥ = ٧</li></ul><p>الناتج: ٥٫٨٧</p></div><div class="q-block" id="i2_0"><div class="q-title">١٢٫٦ ÷ ٣ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i2_0',true,window.__EL,'صحيح، ١٢÷٣=٤ و٦÷٣=٢.','منزلة منزلة.'">٤٫٢</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_0',false,window.__EL,'صحيح، ١٢÷٣=٤ و٦÷٣=٢.','منزلة منزلة.'">٤٢</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_0',false,window.__EL,'صحيح، ١٢÷٣=٤ و٦÷٣=٢.','منزلة منزلة.'">٠٫٤٢</button></div><div class="feedback" id="fb-i2_0"></div></div><div class="q-block" id="i2_1"><div class="q-title">في قسمة عدد عشري، الفاصلة في الناتج توضع:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i2_1',true,window.__EL,'صحيح، تصعد مستقيمة.','فوقها تمامًا.'">فوق الفاصلة في المقسوم</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_1',false,window.__EL,'صحيح، تصعد مستقيمة.','فوقها تمامًا.'">في نهاية الناتج</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_1',false,window.__EL,'صحيح، تصعد مستقيمة.','فوقها تمامًا.'">لا توضع</button></div><div class="feedback" id="fb-i2_1"></div></div></div><div class="idea-panel" id="idea-3" style="display:none"><div class="warn-box"><h3>لا تنسَ الباقي</h3><p>إذا لم يقبل الرقم القسمة، نكتب الباقي صغيرًا بجانب الرقم التالي بعد إنزاله.</p><p>مثال: ٤٫٨ ÷ ٤ ← ٤ ÷ ٤ = ١، ثم ٨ ÷ ٤ = ٢، الناتج ١٫٢</p><p>ومثال: ٧٫٢ ÷ ٣ ← ٧ ÷ ٣ = ٢ والباقي ١، ننزل ٢ فيصبح ١٢، و١٢ ÷ ٣ = ٤، الناتج ٢٫٤</p></div><div class="q-block" id="i3_0"><div class="q-title">٧٫٢ ÷ ٣ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',true,window.__EL,'صحيح، ٢ والباقي ١ ثم ١٢÷٣=٤.','لا تنسَ الباقي.'">٢٫٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',false,window.__EL,'صحيح، ٢ والباقي ١ ثم ١٢÷٣=٤.','لا تنسَ الباقي.'">٢٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',false,window.__EL,'صحيح، ٢ والباقي ١ ثم ١٢÷٣=٤.','لا تنسَ الباقي.'">٠٫٢٤</button></div><div class="feedback" id="fb-i3_0"></div></div><div class="q-block" id="i3_1"><div class="q-title">٩٫٦ ÷ ٤ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',true,window.__EL,'صحيح، ٩÷٤=٢ والباقي ١ ثم ١٦÷٤=٤.','٩ ÷ ٤.'">٢٫٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',false,window.__EL,'صحيح، ٩÷٤=٢ والباقي ١ ثم ١٦÷٤=٤.','٩ ÷ ٤.'">٢٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',false,window.__EL,'صحيح، ٩÷٤=٢ والباقي ١ ثم ١٦÷٤=٤.','٩ ÷ ٤.'">٠٫٢٤</button></div><div class="feedback" id="fb-i3_1"></div></div></div><div class="idea-panel" id="idea-4" style="display:none"><div class="info-box"><h3>اعكس العملية</h3><p>للتحقق من القسمة: اضرب الناتج في المقسوم عليه.</p><p>٥٫٨٧ × ٥ = ٢٩٫٣٥ ✔</p><p>والتقدير يساعد أيضًا: ٢٩٫٣٥ قريبة من ٣٠، و٣٠ ÷ ٥ = ٦، فالناتج ٥٫٨٧ معقول.</p></div><div class="q-block" id="i4_0"><div class="q-title">للتحقق من ٤٫٨ ÷ ٤ = ١٫٢ نضرب:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',true,window.__EL,'صحيح، الضرب يعكس القسمة.','اعكس العملية.'">١٫٢ × ٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',false,window.__EL,'صحيح، الضرب يعكس القسمة.','اعكس العملية.'">١٫٢ + ٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',false,window.__EL,'صحيح، الضرب يعكس القسمة.','اعكس العملية.'">٤ ÷ ١٫٢</button></div><div class="feedback" id="fb-i4_0"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="3">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="5">التالي: تفريد التعلم والتمايز ➡️</button></div></section>
+<section class="stage-card" id="stage-5"><h2>٥. تفريد التعلم والتمايز — اختر مسارك (٦ دقائق)</h2><p class="subtitle">ثلاثة مسارات بمستويات مختلفة، اختر ما يناسبك ويمكنك تجربة أكثر من مسار.</p>
+<div class="tabs-bar"><button class="tab-btn active" data-act="showTrack" data-args="1">مسار ١: اقسم مباشرة</button><button class="tab-btn" data-act="showTrack" data-args="2">مسار ٢: مع الباقي</button><button class="tab-btn" data-act="showTrack" data-args="3">مسار ٣: مسائل</button></div><div class="track-panel" id="track-1" style="display:block"><div class="info-box"><h3>مسار ١: اقسم مباشرة</h3><p>اقسم منزلة منزلة.</p></div><div class="q-block" id="tr1_0"><div class="q-title">٨٫٤ ÷ ٢ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',true,window.__EL,'صحيح، ٤٫٢.','٨÷٢ و٤÷٢.'">٤٫٢</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',false,window.__EL,'صحيح، ٤٫٢.','٨÷٢ و٤÷٢.'">٤٢</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',false,window.__EL,'صحيح، ٤٫٢.','٨÷٢ و٤÷٢.'">٠٫٤٢</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">٩٫٩ ÷ ٣ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',true,window.__EL,'صحيح، ٣٫٣.','٩÷٣.'">٣٫٣</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',false,window.__EL,'صحيح، ٣٫٣.','٩÷٣.'">٣٣</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',false,window.__EL,'صحيح، ٣٫٣.','٩÷٣.'">٠٫٣٣</button></div><div class="feedback" id="fb-tr1_1"></div></div></div><div class="track-panel" id="track-2" style="display:none"><div class="info-box"><h3>مسار ٢: مع الباقي</h3><p>انتبه إلى الباقي والنزول.</p></div><div class="q-block" id="tr2_0"><div class="q-title">٦٫٤ ÷ ٤ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',true,window.__EL,'صحيح، ٦÷٤=١ والباقي ٢ ثم ٢٤÷٤=٦.','٦ ÷ ٤ = ١ والباقي ٢.'">١٫٦</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',false,window.__EL,'صحيح، ٦÷٤=١ والباقي ٢ ثم ٢٤÷٤=٦.','٦ ÷ ٤ = ١ والباقي ٢.'">١٦</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',false,window.__EL,'صحيح، ٦÷٤=١ والباقي ٢ ثم ٢٤÷٤=٦.','٦ ÷ ٤ = ١ والباقي ٢.'">٠٫١٦</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">٨٫١ ÷ ٣ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',true,window.__EL,'صحيح، ٨÷٣=٢ والباقي ٢ ثم ٢١÷٣=٧.','٨ ÷ ٣.'">٢٫٧</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',false,window.__EL,'صحيح، ٨÷٣=٢ والباقي ٢ ثم ٢١÷٣=٧.','٨ ÷ ٣.'">٢٧</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',false,window.__EL,'صحيح، ٨÷٣=٢ والباقي ٢ ثم ٢١÷٣=٧.','٨ ÷ ٣.'">٠٫٢٧</button></div><div class="feedback" id="fb-tr2_1"></div></div></div><div class="track-panel" id="track-3" style="display:none"><div class="info-box"><h3>مسار ٣: مسائل</h3><p>اقرأ المسألة وحدّد العملية.</p></div><div class="q-block" id="tr3_0"><div class="q-title">٤٫٨ كغم من الأرز وُزّعت على ٤ أكياس بالتساوي. كتلة الكيس:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',true,window.__EL,'صحيح، ١٫٢ كغم.','٤٫٨ ÷ ٤.'">١٫٢ كغم</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',false,window.__EL,'صحيح، ١٫٢ كغم.','٤٫٨ ÷ ٤.'">١٢ كغم</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',false,window.__EL,'صحيح، ١٫٢ كغم.','٤٫٨ ÷ ٤.'">٠٫١٢ كغم</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">٧٫٥ متر قُسّمت إلى ٣ قطع متساوية. طول القطعة:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',true,window.__EL,'صحيح، ٢٫٥ متر.','٧٫٥ ÷ ٣.'">٢٫٥ متر</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',false,window.__EL,'صحيح، ٢٫٥ متر.','٧٫٥ ÷ ٣.'">٢٥ مترًا</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',false,window.__EL,'صحيح، ٢٫٥ متر.','٧٫٥ ÷ ٣.'">٠٫٢٥ متر</button></div><div class="feedback" id="fb-tr3_1"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="4">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="6">التالي: اللعبة التعليمية ➡️</button></div></section>
+<section class="stage-card" id="stage-6"><h2>٦. اللعبة التعليمية: محطة التوزيع 🎮 (٧ دقائق)</h2><p class="subtitle">اجمع الشارات الثلاث: <span id="gameLevelLabel">المحطة ١ من ٣</span></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><span class="hero-tag" id="gBadge1">🔒 محطة ١</span><span class="hero-tag" id="gBadge2">🔒 محطة ٢</span><span class="hero-tag" id="gBadge3">🔒 محطة ٣</span></div><div class="q-block" id="game-lvl-1" style="display:block"><div class="q-title">٤٫٨ ÷ ٢ =</div><div class="options-grid"><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="1,window.__EL">٢٫٤</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="1,window.__EL">٢٤</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="1,window.__EL">٠٫٢٤</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none"><div class="q-title">٩٫٣ ÷ ٣ =</div><div class="options-grid"><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="2,window.__EL">٣٫١</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="2,window.__EL">٣١</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="2,window.__EL">٠٫٣١</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none"><div class="q-title">٦٫٣ ÷ ٣ =</div><div class="options-grid"><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="3,window.__EL">٢٫١</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="3,window.__EL">٢١</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="3,window.__EL">٠٫٢١</button></div><div class="feedback" id="fb-g3"></div></div>
+<div class="teal-box" id="game-win" style="display:none;text-align:center"><h3>🎉 أكملت اللعبة!</h3><p style="font-size:1em">أحسنت! أتممت محطة التوزيع.</p></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="5">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="7">التالي: بطاقة الخروج ➡️</button></div></section>
+<section class="stage-card" id="stage-7"><h2>٧. التقويم الختامي — بطاقة الخروج (دقيقتان)</h2><p class="subtitle">أجب عن الأسئلة الثلاثة لتثبيت ما تعلمته قبل الاختبار القصير.</p><div class="q-block" id="ex2"><div class="q-title">١. ٨٫٦ ÷ ٢ =</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',true,window.__EL,'صحيح، ٤٫٣.','٨÷٢ و٦÷٢.'">٤٫٣</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',false,window.__EL,'صحيح، ٤٫٣.','٨÷٢ و٦÷٢.'">٤٣</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',false,window.__EL,'صحيح، ٤٫٣.','٨÷٢ و٦÷٢.'">٠٫٤٣</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٢. الفاصلة في الناتج توضع:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',true,window.__EL,'صحيح، فوقها مستقيمة.','فوقها.'">فوق فاصلة المقسوم</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',false,window.__EL,'صحيح، فوقها مستقيمة.','فوقها.'">في نهاية الناتج</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',false,window.__EL,'صحيح، فوقها مستقيمة.','فوقها.'">بعد أول رقم</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٣. للتحقق من القسمة:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',true,window.__EL,'صحيح، بالضرب.','عملية معاكسة.'">اضرب الناتج في المقسوم عليه</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',false,window.__EL,'صحيح، بالضرب.','عملية معاكسة.'">اجمع</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',false,window.__EL,'صحيح، بالضرب.','عملية معاكسة.'">اطرح</button></div><div class="feedback" id="fb-ex4"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="6">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="8">التالي: الاختبار القصير ➡️</button></div></section>
+<section class="stage-card" id="stage-8"><h2>٨. الاختبار القصير (٣ دقائق)</h2><p class="subtitle">عشرة أسئلة تغطي الدرس كله، والتصحيح فوري بعد النتيجة.</p><div id="sqBox"></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="7">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="9">التالي: شهادة التقدير ➡️</button></div></section>
+<section class="stage-card" id="stage-9"><h2>٩. شهادة التقدير الرقمية</h2><p class="subtitle">اكتب اسمك ثم اطبع الشهادة أو صوّرها.</p>
+<div class="q-block"><label><strong>اسمك:</strong></label> <input class="num-input" id="certNameIn" placeholder="اكتب اسمك" oninput="showCert()"></div>
+<div class="cert"><div style="font-size:1.1em">🏅 شهادة تقدير</div><div class="name" id="certName">بطل الرياضيات</div><div>لإتمام درس <strong>قسمة الأعداد العشرية والكسور العشرية (١) (٣-٥)</strong></div><div style="margin-top:8px;font-size:.9em">الصف السابع</div><div style="margin-top:14px">✨ إعداد الأستاذ/ جمال زيد ✨</div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="8">⬅️ العودة للاختبار</button><button class="btn btn-primary" data-act="window.print" data-args="">🖨️ طباعة الشهادة</button></div></section>
+<div class="foot">إعداد الأستاذ جمال زيد</div></div></div>
+<div class="view" id="quizView"><div class="main"><div class="quiz-shell">
+<h1 id="quizTitle"></h1>
+<div class="qmeta"><span id="qNum"></span><span id="qScore"></span></div>
+<div class="qbar"><i id="qBar"></i></div>
+<div id="quizCard" class="qcard"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<div class="view" id="gameView"><div class="main"><div class="gamewrap">
+<header><h1 id="gameTitle"></h1><div><span class="gpill" id="gLevel"></span><span class="gpill" id="gScore"></span></div></header>
+<div id="gameCard" class="qcard" style="margin-top:12px"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<script>
+var LESSON = {"id": "g7-decimals-divide1", "grade": 7, "gradeLabel": "الصف السابع", "code": "٣-٥", "title": "قسمة الأعداد العشرية والكسور العشرية (١)", "subtitle": "أقسم عددًا عشريًا على عدد مكوّن من رقم واحد بالقسمة المختصرة، وأضع الفاصلة العشرية في الناتج", "objectives": ["أقسم عددًا عشريًا على عدد صحيح مكوّن من رقم واحد", "أستخدم القسمة المختصرة خطوة بخطوة", "أضع الفاصلة العشرية في الناتج في المكان الصحيح", "أتحقق من الناتج بالضرب أو بالتقدير", "أحل مسائل حياتية على القسمة العشرية"], "journey": ["البداية والأهداف", "التعلم القبلي", "التمهيد والإثارة", "سير الدرس والتقويم", "تفريد التعلم", "اللعبة التعليمية", "بطاقة الخروج", "الاختبار القصير", "شهادة التقدير"], "prior": [{"q": "٨ ÷ ٢ =", "ans": ["٤", "4"], "ok": "صحيح، ٤.", "hint": "جدول القسمة."}, {"q": "٤٨ ÷ ٢ =", "ans": ["٢٤", "24"], "ok": "صحيح، ٢٤.", "hint": "٤ ÷ ٢ ثم ٨ ÷ ٢."}, {"q": "الفاصلة العشرية في ٤٫٨٦ تفصل بين:", "opts": ["الآحاد والأعشار", "العشرات والمئات", "الآحاد والعشرات"], "ansIdx": 0, "ok": "صحيح، بعدها الأعشار.", "hint": "المنزلة الأولى بعدها."}], "hook": {"title": "٤٫٨٦ ريال… على اثنين", "story": "دفع صديقان ٤٫٨٦ ريال ثمنًا مشتركًا، وأرادا تقسيمها بالتساوي. قال أحدهما: «٤ ÷ ٢ = ٢، والباقي ٠٫٨٦ نتقاسمه». فكتب الآخر: «٢٫٤٣ لكل واحد». فكيف توصّل إلى الفاصلة في مكانها الصحيح؟", "prompts": [{"label": "ابدأ", "prompt": "٤ ÷ ٢ = ؟ اكتب بالأرقام.", "ans": "٢"}, {"label": "التالي", "prompt": "٨ ÷ ٢ = ؟ اكتب بالأرقام.", "ans": "٤"}, {"label": "الناتج", "prompt": "٤٫٨٦ ÷ ٢ = ؟ اكتب بالفاصلة.", "ans": "٢٫٤٣"}], "ok": "أحسنت! نقسم كل منزلة على الترتيب، والفاصلة تصعد مستقيمة إلى الناتج.", "hint": "اقسم منزلة منزلة من اليسار."}, "ideas": [{"tab": "الفكرة ١: القسمة المختصرة", "html": "<div class=\"info-box\"><h3>منزلة… منزلة</h3><p>في القسمة المختصرة نقسم كل رقم على المقسوم عليه من اليسار إلى اليمين، ونكتب الناتج فوق الرقم.</p><p>مثال: ٤٫٨٦ ÷ ٢</p><ul><li>٤ ÷ ٢ = ٢، نكتب ٢ فوق ٤.</li><li>٨ ÷ ٢ = ٤، نكتب ٤ فوق ٨.</li><li>٦ ÷ ٢ = ٣، نكتب ٣ فوق ٦.</li></ul><p>الناتج: ٢٫٤٣</p></div>", "checks": [{"q": "٦٫٨ ÷ ٢ =", "opts": ["٣٫٤", "٣٤", "٠٫٣٤"], "ansIdx": 0, "ok": "صحيح، ٦÷٢=٣ و٨÷٢=٤.", "hint": "منزلة منزلة."}]}, {"tab": "الفكرة ٢: مكان الفاصلة", "html": "<div class=\"teal-box\"><h3>الفاصلة تصعد مستقيمة</h3><p>عندما نصل إلى الفاصلة في المقسوم، نضع الفاصلة في الناتج في المكان نفسه فوقها تمامًا.</p><p>مثال: ٢٩٫٣٥ ÷ ٥</p><ul><li>٢٩ ÷ ٥ = ٥ والباقي ٤</li><li>ننزل ٣ فيصبح ٤٣، و٤٣ ÷ ٥ = ٨ والباقي ٣</li><li>هنا نضع الفاصلة في الناتج (٥٫٨)</li><li>ننزل ٥ فيصبح ٣٥، و٣٥ ÷ ٥ = ٧</li></ul><p>الناتج: ٥٫٨٧</p></div>", "checks": [{"q": "١٢٫٦ ÷ ٣ =", "opts": ["٤٫٢", "٤٢", "٠٫٤٢"], "ansIdx": 0, "ok": "صحيح، ١٢÷٣=٤ و٦÷٣=٢.", "hint": "منزلة منزلة."}, {"q": "في قسمة عدد عشري، الفاصلة في الناتج توضع:", "opts": ["فوق الفاصلة في المقسوم", "في نهاية الناتج", "لا توضع"], "ansIdx": 0, "ok": "صحيح، تصعد مستقيمة.", "hint": "فوقها تمامًا."}]}, {"tab": "الفكرة ٣: الباقي والنزول", "html": "<div class=\"warn-box\"><h3>لا تنسَ الباقي</h3><p>إذا لم يقبل الرقم القسمة، نكتب الباقي صغيرًا بجانب الرقم التالي بعد إنزاله.</p><p>مثال: ٤٫٨ ÷ ٤ ← ٤ ÷ ٤ = ١، ثم ٨ ÷ ٤ = ٢، الناتج ١٫٢</p><p>ومثال: ٧٫٢ ÷ ٣ ← ٧ ÷ ٣ = ٢ والباقي ١، ننزل ٢ فيصبح ١٢، و١٢ ÷ ٣ = ٤، الناتج ٢٫٤</p></div>", "checks": [{"q": "٧٫٢ ÷ ٣ =", "opts": ["٢٫٤", "٢٤", "٠٫٢٤"], "ansIdx": 0, "ok": "صحيح، ٢ والباقي ١ ثم ١٢÷٣=٤.", "hint": "لا تنسَ الباقي."}, {"q": "٩٫٦ ÷ ٤ =", "opts": ["٢٫٤", "٢٤", "٠٫٢٤"], "ansIdx": 0, "ok": "صحيح، ٩÷٤=٢ والباقي ١ ثم ١٦÷٤=٤.", "hint": "٩ ÷ ٤."}]}, {"tab": "الفكرة ٤: تحقّق بالضرب", "html": "<div class=\"info-box\"><h3>اعكس العملية</h3><p>للتحقق من القسمة: اضرب الناتج في المقسوم عليه.</p><p>٥٫٨٧ × ٥ = ٢٩٫٣٥ ✔</p><p>والتقدير يساعد أيضًا: ٢٩٫٣٥ قريبة من ٣٠، و٣٠ ÷ ٥ = ٦، فالناتج ٥٫٨٧ معقول.</p></div>", "checks": [{"q": "للتحقق من ٤٫٨ ÷ ٤ = ١٫٢ نضرب:", "opts": ["١٫٢ × ٤", "١٫٢ + ٤", "٤ ÷ ١٫٢"], "ansIdx": 0, "ok": "صحيح، الضرب يعكس القسمة.", "hint": "اعكس العملية."}]}], "tracks": [{"name": "مسار ١: اقسم مباشرة", "intro": "اقسم منزلة منزلة.", "items": [{"q": "٨٫٤ ÷ ٢ =", "opts": ["٤٫٢", "٤٢", "٠٫٤٢"], "ansIdx": 0, "ok": "صحيح، ٤٫٢.", "hint": "٨÷٢ و٤÷٢."}, {"q": "٩٫٩ ÷ ٣ =", "opts": ["٣٫٣", "٣٣", "٠٫٣٣"], "ansIdx": 0, "ok": "صحيح، ٣٫٣.", "hint": "٩÷٣."}]}, {"name": "مسار ٢: مع الباقي", "intro": "انتبه إلى الباقي والنزول.", "items": [{"q": "٦٫٤ ÷ ٤ =", "opts": ["١٫٦", "١٦", "٠٫١٦"], "ansIdx": 0, "ok": "صحيح، ٦÷٤=١ والباقي ٢ ثم ٢٤÷٤=٦.", "hint": "٦ ÷ ٤ = ١ والباقي ٢."}, {"q": "٨٫١ ÷ ٣ =", "opts": ["٢٫٧", "٢٧", "٠٫٢٧"], "ansIdx": 0, "ok": "صحيح، ٨÷٣=٢ والباقي ٢ ثم ٢١÷٣=٧.", "hint": "٨ ÷ ٣."}]}, {"name": "مسار ٣: مسائل", "intro": "اقرأ المسألة وحدّد العملية.", "items": [{"q": "٤٫٨ كغم من الأرز وُزّعت على ٤ أكياس بالتساوي. كتلة الكيس:", "opts": ["١٫٢ كغم", "١٢ كغم", "٠٫١٢ كغم"], "ansIdx": 0, "ok": "صحيح، ١٫٢ كغم.", "hint": "٤٫٨ ÷ ٤."}, {"q": "٧٫٥ متر قُسّمت إلى ٣ قطع متساوية. طول القطعة:", "opts": ["٢٫٥ متر", "٢٥ مترًا", "٠٫٢٥ متر"], "ansIdx": 0, "ok": "صحيح، ٢٫٥ متر.", "hint": "٧٫٥ ÷ ٣."}]}], "game": {"name": "محطة التوزيع", "levels": [{"badge": "محطة ١", "q": "٤٫٨ ÷ ٢ =", "opts": ["٢٫٤", "٢٤", "٠٫٢٤"], "ansIdx": 0, "ok": "صحيح! ٢٫٤.", "hint": "منزلة منزلة."}, {"badge": "محطة ٢", "q": "٩٫٣ ÷ ٣ =", "opts": ["٣٫١", "٣١", "٠٫٣١"], "ansIdx": 0, "ok": "صحيح! ٣٫١.", "hint": "٩÷٣ و٣÷٣."}, {"badge": "محطة ٣", "q": "٦٫٣ ÷ ٣ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "ok": "صحيح! ٢٫١.", "hint": "٦÷٣."}], "win": "أحسنت! أتممت محطة التوزيع."}, "exit": [{"q": "٨٫٦ ÷ ٢ =", "opts": ["٤٫٣", "٤٣", "٠٫٤٣"], "ansIdx": 0, "ok": "صحيح، ٤٫٣.", "hint": "٨÷٢ و٦÷٢."}, {"q": "الفاصلة في الناتج توضع:", "opts": ["فوق فاصلة المقسوم", "في نهاية الناتج", "بعد أول رقم"], "ansIdx": 0, "ok": "صحيح، فوقها مستقيمة.", "hint": "فوقها."}, {"q": "للتحقق من القسمة:", "opts": ["اضرب الناتج في المقسوم عليه", "اجمع", "اطرح"], "ansIdx": 0, "ok": "صحيح، بالضرب.", "hint": "عملية معاكسة."}], "gameView": {"name": "محطة التوزيع", "win": "أحسنت يا بطل! أتقنت القسمة العشرية 🌟", "levels": [{"q": "المحطة ١: ٥٫٤ ÷ ٢ =", "opts": ["٢٫٧", "٢٧", "٠٫٢٧"], "ansIdx": 0, "why": "٥÷٢=٢ والباقي ١ ثم ١٤÷٢=٧.", "hint": "الباقي."}, {"q": "المحطة ٢: ٧٫٢ ÷ ٦ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٧÷٦=١ والباقي ١ ثم ١٢÷٦=٢.", "hint": "٧ ÷ ٦."}, {"q": "المحطة ٣: ٩٫٦ ÷ ٨ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٩÷٨=١ والباقي ١ ثم ١٦÷٨=٢.", "hint": "٩ ÷ ٨."}, {"q": "المحطة ٤: ٣٫٦ ÷ ٤ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٣٦ ÷ ٤ = ٩ مع منزلة.", "hint": "٣٦ ÷ ٤."}, {"q": "المحطة ٥: ١٢٫٦ ÷ ٣ =", "opts": ["٤٫٢", "٤٢", "٠٫٤٢"], "ansIdx": 0, "why": "١٢÷٣=٤ و٦÷٣=٢.", "hint": "منزلة منزلة."}, {"q": "المحطة ٦: تحقّق من ٢٫٤ × ٣ =", "opts": ["٧٫٢ وهو نفس المقسوم", "٧٢", "٠٫٧٢"], "ansIdx": 0, "why": "٧٫٢ يطابق ٧٫٢ ÷ ٣.", "hint": "اعكس العملية."}]}, "quiz": [{"q": "٤٫٨ ÷ ٢ =", "opts": ["٢٫٤", "٢٤", "٠٫٢٤"], "ansIdx": 0, "explain": "٤÷٢=٢ و٨÷٢=٤."}, {"q": "الفاصلة في ناتج القسمة:", "opts": ["فوق فاصلة المقسوم", "بعد آخر رقم", "لا توضع"], "ansIdx": 0, "explain": "تصعد مستقيمة."}, {"q": "٩٫٩ ÷ ٣ =", "opts": ["٣٫٣", "٣٣", "٠٫٣٣"], "ansIdx": 0, "explain": "٩÷٣=٣."}, {"q": "٧٫٢ ÷ ٣ =", "opts": ["٢٫٤", "٢٤", "٠٫٢٤"], "ansIdx": 0, "explain": "٧÷٣=٢ والباقي ١ ثم ١٢÷٣=٤."}, {"q": "٨٫٤ ÷ ٤ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "explain": "٨÷٤=٢ و٤÷٤=١."}, {"q": "للتحقق من القسمة نضرب:", "opts": ["الناتج في المقسوم عليه", "المقسوم في نفسه", "الناتج في ١٠"], "ansIdx": 0, "explain": "الضرب يعكس القسمة."}, {"q": "٦٫٤ ÷ ٤ =", "opts": ["١٫٦", "١٦", "٠٫١٦"], "ansIdx": 0, "explain": "٦÷٤=١ والباقي ٢ ثم ٢٤÷٤=٦."}, {"q": "٥٫٤ ÷ ٢ =", "opts": ["٢٫٧", "٢٧", "٠٫٢٧"], "ansIdx": 0, "explain": "٥÷٢=٢ والباقي ١ ثم ١٤÷٢=٧."}, {"q": "٣٫٦ ÷ ٤ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "explain": "٣٦ ÷ ٤ = ٩ مع منزلة."}, {"q": "٧٫٥ متر على ٣ قطع. طول القطعة:", "opts": ["٢٫٥ متر", "٢٥ مترًا", "٠٫٢٥"], "ansIdx": 0, "explain": "٧٫٥ ÷ ٣ = ٢٫٥."}], "quizLevels": {"1": [{"q": "٦٫٦ ÷ ٢ =", "opts": ["٣٫٣", "٣٣", "٠٫٣٣"], "ansIdx": 0, "why": "٦÷٢=٣.", "hint": "منزلة منزلة."}, {"q": "٨٫٨ ÷ ٤ =", "opts": ["٢٫٢", "٢٢", "٠٫٢٢"], "ansIdx": 0, "why": "٨÷٤=٢.", "hint": "٨ ÷ ٤."}, {"q": "٤٫٢ ÷ ٢ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "why": "٤÷٢=٢ و٢÷٢=١.", "hint": "رقم رقم."}, {"q": "٩٫٦ ÷ ٣ =", "opts": ["٣٫٢", "٣٢", "٠٫٣٢"], "ansIdx": 0, "why": "٩÷٣=٣ و٦÷٣=٢.", "hint": "٩ ÷ ٣."}, {"q": "٢٫٤ ÷ ٢ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٢÷٢=١ و٤÷٢=٢.", "hint": "٢ ÷ ٢."}, {"q": "٥٫٥ ÷ ٥ =", "opts": ["١٫١", "١١", "٠٫١١"], "ansIdx": 0, "why": "٥÷٥=١.", "hint": "٥ ÷ ٥."}, {"q": "٦٫٣ ÷ ٣ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "why": "٦÷٣=٢ و٣÷٣=١.", "hint": "٦ ÷ ٣."}, {"q": "٤٫٤ ÷ ٤ =", "opts": ["١٫١", "١١", "٠٫١١"], "ansIdx": 0, "why": "٤÷٤=١.", "hint": "٤ ÷ ٤."}, {"q": "٨٫٢ ÷ ٢ =", "opts": ["٤٫١", "٤١", "٠٫٤١"], "ansIdx": 0, "why": "٨÷٢=٤ و٢÷٢=١.", "hint": "٨ ÷ ٢."}, {"q": "٣٫٣ ÷ ٣ =", "opts": ["١٫١", "١١", "٠٫١١"], "ansIdx": 0, "why": "٣÷٣=١.", "hint": "٣ ÷ ٣."}, {"q": "٦٫٨ ÷ ٢ =", "opts": ["٣٫٤", "٣٤", "٠٫٣٤"], "ansIdx": 0, "why": "٦÷٢=٣ و٨÷٢=٤.", "hint": "٦ ÷ ٢."}, {"q": "٩٫٣ ÷ ٣ =", "opts": ["٣٫١", "٣١", "٠٫٣١"], "ansIdx": 0, "why": "٩÷٣=٣ و٣÷٣=١.", "hint": "٩ ÷ ٣."}], "2": [{"q": "٧٫٢ ÷ ٤ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "٧÷٤=١ والباقي ٣ ثم ٣٢÷٤=٨.", "hint": "لا تنسَ الباقي."}, {"q": "٥٫٤ ÷ ٣ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "٥÷٣=١ والباقي ٢ ثم ٢٤÷٣=٨.", "hint": "٥ ÷ ٣."}, {"q": "٩٫٦ ÷ ٨ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٩÷٨=١ والباقي ١ ثم ١٦÷٨=٢.", "hint": "٩ ÷ ٨."}, {"q": "٨٫١ ÷ ٩ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٨١ ÷ ٩ = ٩ مع منزلة.", "hint": "٨١ ÷ ٩."}, {"q": "١٢٫٦ ÷ ٦ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "why": "١٢÷٦=٢ و٦÷٦=١.", "hint": "١٢ ÷ ٦."}, {"q": "١٥٫٥ ÷ ٥ =", "opts": ["٣٫١", "٣١", "٠٫٣١"], "ansIdx": 0, "why": "١٥÷٥=٣ و٥÷٥=١.", "hint": "١٥ ÷ ٥."}, {"q": "١٠٫٨ ÷ ٤ =", "opts": ["٢٫٧", "٢٧", "٠٫٢٧"], "ansIdx": 0, "why": "١٠÷٤=٢ والباقي ٢ ثم ٢٨÷٤=٧.", "hint": "١٠ ÷ ٤."}, {"q": "٦٫٣ ÷ ٧ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٦٣ ÷ ٧ = ٩ مع منزلة.", "hint": "٦٣ ÷ ٧."}, {"q": "١٤٫٤ ÷ ٨ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "١٤÷٨=١ والباقي ٦ ثم ٦٤÷٨=٨.", "hint": "١٤ ÷ ٨."}, {"q": "٢٥٫٢ ÷ ٦ =", "opts": ["٤٫٢", "٤٢", "٠٫٤٢"], "ansIdx": 0, "why": "٢٥÷٦=٤ والباقي ١ ثم ١٢÷٦=٢.", "hint": "٢٥ ÷ ٦."}, {"q": "١٨٫٦ ÷ ٦ =", "opts": ["٣٫١", "٣١", "٠٫٣١"], "ansIdx": 0, "why": "١٨÷٦=٣ و٦÷٦=١.", "hint": "١٨ ÷ ٦."}, {"q": "٤٫٥ ÷ ٥ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٤٥ ÷ ٥ = ٩ مع منزلة.", "hint": "٤٥ ÷ ٥."}], "3": [{"q": "٤٫٨٦ ÷ ٢ =", "opts": ["٢٫٤٣", "٢٤٫٣", "٠٫٢٤٣"], "ansIdx": 0, "why": "٤÷٢=٢، ٨÷٢=٤، ٦÷٢=٣.", "hint": "منزلة منزلة."}, {"q": "٢٩٫٣٥ ÷ ٥ =", "opts": ["٥٫٨٧", "٥٨٫٧", "٠٫٥٨٧"], "ansIdx": 0, "why": "٢٩÷٥=٥ والباقي ٤ ثم ٤٣÷٥=٨ والباقي ٣ ثم ٣٥÷٥=٧.", "hint": "خطوة خطوة."}, {"q": "٦٫٤٨ ÷ ٤ =", "opts": ["١٫٦٢", "١٦٫٢", "٠٫١٦٢"], "ansIdx": 0, "why": "٦÷٤=١ والباقي ٢، ٢٤÷٤=٦، ٨÷٤=٢.", "hint": "منزلة منزلة."}, {"q": "٧٫٢ ÷ ٤ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "٧÷٤=١ والباقي ٣ ثم ٣٢÷٤=٨.", "hint": "لا تنسَ الباقي."}, {"q": "قسمة ٩٫٦ على ٨ تساوي:", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "١٢ × ٨ = ٩٦.", "hint": "تحقّق بالضرب."}, {"q": "أي ناتج غير معقول لـ ٨٫٤ ÷ ٤؟", "opts": ["٢١", "٢٫١", "قريب من ٢"], "ansIdx": 0, "why": "٨٫٤ ÷ ٤ قريب من ٢ وليس ٢١.", "hint": "قدّر أولًا."}, {"q": "٣ كعكات كتلتها ١٫٦٥ كغم. كتلة الواحدة:", "opts": ["٠٫٥٥ كغم", "٥٫٥ كغم", "٥٥ كغم"], "ansIdx": 0, "why": "١٦٥ ÷ ٣ = ٥٥ مع منزلتين.", "hint": "١٦٥ ÷ ٣."}, {"q": "١٢٫٦ ÷ ٤ =", "opts": ["٣٫١٥", "٣١٫٥", "٠٫٣١٥"], "ansIdx": 0, "why": "١٢÷٤=٣ والباقي ٠ ثم ٦÷٤=١ والباقي ٢ ثم ٢٠÷٤=٥.", "hint": "أضف صفرًا عند اللزوم."}, {"q": "إذا كان ٢٫٤ × ٣ = ٧٫٢، فإن ٧٫٢ ÷ ٣ =", "opts": ["٢٫٤", "٢٤", "٠٫٢٤"], "ansIdx": 0, "why": "القسمة عكس الضرب.", "hint": "اعكس."}, {"q": "٤٫٣٢ ÷ ٣ =", "opts": ["١٫٤٤", "١٤٫٤", "٠٫١٤٤"], "ansIdx": 0, "why": "٤÷٣=١ والباقي ١ ثم ١٣÷٣=٤ والباقي ١ ثم ١٢÷٣=٤.", "hint": "منزلة منزلة."}, {"q": "لماذا نضع الفاصلة فوق فاصلة المقسوم؟", "opts": ["لأن المنازل تبقى متقابلة", "لأنها قاعدة عشوائية", "لأن الفاصلة تختفي"], "ansIdx": 0, "why": "المنازل تبقى في مكانها.", "hint": "المنازل متقابلة."}, {"q": "٥٫٦ ÷ ٧ =", "opts": ["٠٫٨", "٨", "٠٫٠٨"], "ansIdx": 0, "why": "٥٦ ÷ ٧ = ٨ مع منزلة.", "hint": "٥٦ ÷ ٧."}]}, "ar": ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "١٠"]};
+var QUIZLEVELS = {"1": [{"q": "٦٫٦ ÷ ٢ =", "opts": ["٣٫٣", "٣٣", "٠٫٣٣"], "ansIdx": 0, "why": "٦÷٢=٣.", "hint": "منزلة منزلة."}, {"q": "٨٫٨ ÷ ٤ =", "opts": ["٢٫٢", "٢٢", "٠٫٢٢"], "ansIdx": 0, "why": "٨÷٤=٢.", "hint": "٨ ÷ ٤."}, {"q": "٤٫٢ ÷ ٢ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "why": "٤÷٢=٢ و٢÷٢=١.", "hint": "رقم رقم."}, {"q": "٩٫٦ ÷ ٣ =", "opts": ["٣٫٢", "٣٢", "٠٫٣٢"], "ansIdx": 0, "why": "٩÷٣=٣ و٦÷٣=٢.", "hint": "٩ ÷ ٣."}, {"q": "٢٫٤ ÷ ٢ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٢÷٢=١ و٤÷٢=٢.", "hint": "٢ ÷ ٢."}, {"q": "٥٫٥ ÷ ٥ =", "opts": ["١٫١", "١١", "٠٫١١"], "ansIdx": 0, "why": "٥÷٥=١.", "hint": "٥ ÷ ٥."}, {"q": "٦٫٣ ÷ ٣ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "why": "٦÷٣=٢ و٣÷٣=١.", "hint": "٦ ÷ ٣."}, {"q": "٤٫٤ ÷ ٤ =", "opts": ["١٫١", "١١", "٠٫١١"], "ansIdx": 0, "why": "٤÷٤=١.", "hint": "٤ ÷ ٤."}, {"q": "٨٫٢ ÷ ٢ =", "opts": ["٤٫١", "٤١", "٠٫٤١"], "ansIdx": 0, "why": "٨÷٢=٤ و٢÷٢=١.", "hint": "٨ ÷ ٢."}, {"q": "٣٫٣ ÷ ٣ =", "opts": ["١٫١", "١١", "٠٫١١"], "ansIdx": 0, "why": "٣÷٣=١.", "hint": "٣ ÷ ٣."}, {"q": "٦٫٨ ÷ ٢ =", "opts": ["٣٫٤", "٣٤", "٠٫٣٤"], "ansIdx": 0, "why": "٦÷٢=٣ و٨÷٢=٤.", "hint": "٦ ÷ ٢."}, {"q": "٩٫٣ ÷ ٣ =", "opts": ["٣٫١", "٣١", "٠٫٣١"], "ansIdx": 0, "why": "٩÷٣=٣ و٣÷٣=١.", "hint": "٩ ÷ ٣."}], "2": [{"q": "٧٫٢ ÷ ٤ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "٧÷٤=١ والباقي ٣ ثم ٣٢÷٤=٨.", "hint": "لا تنسَ الباقي."}, {"q": "٥٫٤ ÷ ٣ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "٥÷٣=١ والباقي ٢ ثم ٢٤÷٣=٨.", "hint": "٥ ÷ ٣."}, {"q": "٩٫٦ ÷ ٨ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٩÷٨=١ والباقي ١ ثم ١٦÷٨=٢.", "hint": "٩ ÷ ٨."}, {"q": "٨٫١ ÷ ٩ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٨١ ÷ ٩ = ٩ مع منزلة.", "hint": "٨١ ÷ ٩."}, {"q": "١٢٫٦ ÷ ٦ =", "opts": ["٢٫١", "٢١", "٠٫٢١"], "ansIdx": 0, "why": "١٢÷٦=٢ و٦÷٦=١.", "hint": "١٢ ÷ ٦."}, {"q": "١٥٫٥ ÷ ٥ =", "opts": ["٣٫١", "٣١", "٠٫٣١"], "ansIdx": 0, "why": "١٥÷٥=٣ و٥÷٥=١.", "hint": "١٥ ÷ ٥."}, {"q": "١٠٫٨ ÷ ٤ =", "opts": ["٢٫٧", "٢٧", "٠٫٢٧"], "ansIdx": 0, "why": "١٠÷٤=٢ والباقي ٢ ثم ٢٨÷٤=٧.", "hint": "١٠ ÷ ٤."}, {"q": "٦٫٣ ÷ ٧ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٦٣ ÷ ٧ = ٩ مع منزلة.", "hint": "٦٣ ÷ ٧."}, {"q": "١٤٫٤ ÷ ٨ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "١٤÷٨=١ والباقي ٦ ثم ٦٤÷٨=٨.", "hint": "١٤ ÷ ٨."}, {"q": "٢٥٫٢ ÷ ٦ =", "opts": ["٤٫٢", "٤٢", "٠٫٤٢"], "ansIdx": 0, "why": "٢٥÷٦=٤ والباقي ١ ثم ١٢÷٦=٢.", "hint": "٢٥ ÷ ٦."}, {"q": "١٨٫٦ ÷ ٦ =", "opts": ["٣٫١", "٣١", "٠٫٣١"], "ansIdx": 0, "why": "١٨÷٦=٣ و٦÷٦=١.", "hint": "١٨ ÷ ٦."}, {"q": "٤٫٥ ÷ ٥ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٤٥ ÷ ٥ = ٩ مع منزلة.", "hint": "٤٥ ÷ ٥."}], "3": [{"q": "٤٫٨٦ ÷ ٢ =", "opts": ["٢٫٤٣", "٢٤٫٣", "٠٫٢٤٣"], "ansIdx": 0, "why": "٤÷٢=٢، ٨÷٢=٤، ٦÷٢=٣.", "hint": "منزلة منزلة."}, {"q": "٢٩٫٣٥ ÷ ٥ =", "opts": ["٥٫٨٧", "٥٨٫٧", "٠٫٥٨٧"], "ansIdx": 0, "why": "٢٩÷٥=٥ والباقي ٤ ثم ٤٣÷٥=٨ والباقي ٣ ثم ٣٥÷٥=٧.", "hint": "خطوة خطوة."}, {"q": "٦٫٤٨ ÷ ٤ =", "opts": ["١٫٦٢", "١٦٫٢", "٠٫١٦٢"], "ansIdx": 0, "why": "٦÷٤=١ والباقي ٢، ٢٤÷٤=٦، ٨÷٤=٢.", "hint": "منزلة منزلة."}, {"q": "٧٫٢ ÷ ٤ =", "opts": ["١٫٨", "١٨", "٠٫١٨"], "ansIdx": 0, "why": "٧÷٤=١ والباقي ٣ ثم ٣٢÷٤=٨.", "hint": "لا تنسَ الباقي."}, {"q": "قسمة ٩٫٦ على ٨ تساوي:", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "١٢ × ٨ = ٩٦.", "hint": "تحقّق بالضرب."}, {"q": "أي ناتج غير معقول لـ ٨٫٤ ÷ ٤؟", "opts": ["٢١", "٢٫١", "قريب من ٢"], "ansIdx": 0, "why": "٨٫٤ ÷ ٤ قريب من ٢ وليس ٢١.", "hint": "قدّر أولًا."}, {"q": "٣ كعكات كتلتها ١٫٦٥ كغم. كتلة الواحدة:", "opts": ["٠٫٥٥ كغم", "٥٫٥ كغم", "٥٥ كغم"], "ansIdx": 0, "why": "١٦٥ ÷ ٣ = ٥٥ مع منزلتين.", "hint": "١٦٥ ÷ ٣."}, {"q": "١٢٫٦ ÷ ٤ =", "opts": ["٣٫١٥", "٣١٫٥", "٠٫٣١٥"], "ansIdx": 0, "why": "١٢÷٤=٣ والباقي ٠ ثم ٦÷٤=١ والباقي ٢ ثم ٢٠÷٤=٥.", "hint": "أضف صفرًا عند اللزوم."}, {"q": "إذا كان ٢٫٤ × ٣ = ٧٫٢، فإن ٧٫٢ ÷ ٣ =", "opts": ["٢٫٤", "٢٤", "٠٫٢٤"], "ansIdx": 0, "why": "القسمة عكس الضرب.", "hint": "اعكس."}, {"q": "٤٫٣٢ ÷ ٣ =", "opts": ["١٫٤٤", "١٤٫٤", "٠٫١٤٤"], "ansIdx": 0, "why": "٤÷٣=١ والباقي ١ ثم ١٣÷٣=٤ والباقي ١ ثم ١٢÷٣=٤.", "hint": "منزلة منزلة."}, {"q": "لماذا نضع الفاصلة فوق فاصلة المقسوم؟", "opts": ["لأن المنازل تبقى متقابلة", "لأنها قاعدة عشوائية", "لأن الفاصلة تختفي"], "ansIdx": 0, "why": "المنازل تبقى في مكانها.", "hint": "المنازل متقابلة."}, {"q": "٥٫٦ ÷ ٧ =", "opts": ["٠٫٨", "٨", "٠٫٠٨"], "ansIdx": 0, "why": "٥٦ ÷ ٧ = ٨ مع منزلة.", "hint": "٥٦ ÷ ٧."}]};
+var GAME = {"name": "محطة التوزيع", "win": "أحسنت يا بطل! أتقنت القسمة العشرية 🌟", "levels": [{"q": "المحطة ١: ٥٫٤ ÷ ٢ =", "opts": ["٢٫٧", "٢٧", "٠٫٢٧"], "ansIdx": 0, "why": "٥÷٢=٢ والباقي ١ ثم ١٤÷٢=٧.", "hint": "الباقي."}, {"q": "المحطة ٢: ٧٫٢ ÷ ٦ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٧÷٦=١ والباقي ١ ثم ١٢÷٦=٢.", "hint": "٧ ÷ ٦."}, {"q": "المحطة ٣: ٩٫٦ ÷ ٨ =", "opts": ["١٫٢", "١٢", "٠٫١٢"], "ansIdx": 0, "why": "٩÷٨=١ والباقي ١ ثم ١٦÷٨=٢.", "hint": "٩ ÷ ٨."}, {"q": "المحطة ٤: ٣٫٦ ÷ ٤ =", "opts": ["٠٫٩", "٩", "٠٫٠٩"], "ansIdx": 0, "why": "٣٦ ÷ ٤ = ٩ مع منزلة.", "hint": "٣٦ ÷ ٤."}, {"q": "المحطة ٥: ١٢٫٦ ÷ ٣ =", "opts": ["٤٫٢", "٤٢", "٠٫٤٢"], "ansIdx": 0, "why": "١٢÷٣=٤ و٦÷٣=٢.", "hint": "منزلة منزلة."}, {"q": "المحطة ٦: تحقّق من ٢٫٤ × ٣ =", "opts": ["٧٫٢ وهو نفس المقسوم", "٧٢", "٠٫٧٢"], "ansIdx": 0, "why": "٧٫٢ يطابق ٧٫٢ ÷ ٣.", "hint": "اعكس العملية."}]};
+
+/* ---------- helpers ---------- */
+function arDigits(s){return String(s).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+function normAr(s){
+  var t=String(s===null||s===undefined?'':s).trim();
+  t=t.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});
+  t=t.replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0);});
+  t=t.replace(/[\u064B-\u0652\u0640]/g,'');
+  t=t.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  t=t.replace(/٫/g,'.').replace(/٬/g,'').replace(/,/g,'');
+  t=t.replace(/\s+/g,' ');
+  return t.toLowerCase();
+}
+function ansKey(s){return normAr(s).replace(/[\s.،,؛:!?؟'"()\[\]]/g,'');}
+var audioCtx=null;
+function beep(type){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    var f={ok:660,err:220,win:880,click:440}[type]||440;
+    o.frequency.value=f;o.type='sine';g.gain.value=0.07;
+    o.start();o.stop(audioCtx.currentTime+ (type==='win'?0.35:0.12));
+  }catch(e){}
+}
+var points=0;
+function addPoints(k,p){points+=p;var el=document.getElementById('pts');if(el)el.textContent=arDigits(points);}
+
+/* ---------- stage navigation ---------- */
+var STAGES=LESSON.journey.length;
+function goToStage(n){
+  document.querySelectorAll('.stage-card').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('stage-'+n);
+  if(el)el.classList.add('active');
+  var hud=document.getElementById('hudStage'); if(hud)hud.textContent='المرحلة '+arDigits(n)+' / '+arDigits(STAGES);
+  var bar=document.getElementById('hudBar'); if(bar)bar.style.width=(n/STAGES*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===9)showCert();
+}
+
+/* ---------- generic checkers ---------- */
+function checkMCQ(blockId,isOk,btn,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  var fb=document.getElementById('fb-'+blockId);
+  if(isOk){btn.classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{btn.classList.add('wrong');fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+function checkInput(blockId,ansList,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  var inputs=block.querySelectorAll('input');
+  var allOk=true;
+  for(var k=0;k<ansList.length;k++){
+    var v=ansKey(inputs[k]?inputs[k].value:'');
+    if(v!==ansKey(String(ansList[k]))){allOk=false;break;}
+  }
+  var fb=document.getElementById('fb-'+blockId);
+  if(allOk){fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+
+/* ---------- hook ---------- */
+var hookAns=null;
+function runHook(i){
+  beep('click');
+  var h=LESSON.hook.prompts[i];
+  hookAns=h.ans;
+  document.getElementById('hookPromptText').innerHTML=h.prompt;
+  document.getElementById('hookPuzzleBox').style.display='block';
+  document.getElementById('hookAnsIn').value='';
+  var fb=document.getElementById('fb-hook');fb.className='feedback';fb.textContent='';
+  document.getElementById('hookAnsIn').focus();
+}
+function checkHook(){
+  var v=ansKey(document.getElementById('hookAnsIn').value);
+  var fb=document.getElementById('fb-hook');
+  if(hookAns!==null&&v===ansKey(String(hookAns))){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+LESSON.hook.ok;addPoints('hook',15);beep('ok');
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+LESSON.hook.hint;beep('err');}
+}
+
+/* ---------- ideas & tracks ---------- */
+function showIdea(n){
+  beep('click');
+  document.querySelectorAll('#stage-4 .idea-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('idea-'+n).style.display='block';
+  document.querySelectorAll('#lessonTabs .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+function showTrack(n){
+  beep('click');
+  document.querySelectorAll('#stage-5 .track-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('track-'+n).style.display='block';
+  document.querySelectorAll('#stage-5 .tabs-bar .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+
+/* ---------- game (inside lesson) ---------- */
+function checkGameLevel(i,btn){
+  var lv=LESSON.game.levels[i-1];
+  var block=document.getElementById('game-lvl-'+i);
+  var fb=document.getElementById('fb-g'+i);
+  var isOk=false;
+  if(lv.opts){
+    isOk=!!btn&&btn.dataset.ok==='1';
+    block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+    if(btn)btn.classList.add(isOk?'correct':'wrong');
+  }else{
+    var inputs=block.querySelectorAll('input');isOk=true;
+    for(var k=0;k<lv.ans.length;k++){
+      if(ansKey(inputs[k]?inputs[k].value:'')!==ansKey(String(lv.ans[k]))){isOk=false;break;}
+    }
+  }
+  if(isOk){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+lv.ok;addPoints('g'+i,20);beep('ok');
+    document.getElementById('gBadge'+i).classList.add('unlocked');
+    document.getElementById('gBadge'+i).innerHTML='🏅 '+lv.badge;
+    setTimeout(function(){
+      block.style.display='none';
+      if(i<LESSON.game.levels.length){
+        document.getElementById('game-lvl-'+(i+1)).style.display='block';
+        document.getElementById('gameLevelLabel').textContent='المحطة '+arDigits(i+1)+' من '+arDigits(LESSON.game.levels.length);
+      }else{
+        document.getElementById('game-win').style.display='block';beep('win');
+      }
+    },800);
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+lv.hint;beep('err');}
+}
+
+/* ---------- certificate ---------- */
+function showCert(){
+  var nm=document.getElementById('certNameIn');
+  var out=document.getElementById('certName');
+  if(out&&nm)out.textContent=nm.value.trim()||'بطل الرياضيات';
+}
+
+/* ---------- short quiz (stage 8) ---------- */
+var sqSel={},sqGraded=false;
+function renderShortQuiz(){
+  var box=document.getElementById('sqBox');if(!box||box.dataset.done)return;
+  var h='';
+  LESSON.quiz.forEach(function(item,idx){
+    h+='<div class="q-block"><div class="q-title">'+arDigits(idx+1)+'. '+item.q+'</div>';
+    if(item.opts){
+      h+='<div class="options-grid">';
+      item.opts.forEach(function(o,oi){
+        h+='<button class="opt-btn" data-act="sqPick" data-args="'+idx+','+oi+',window.__EL">'+o+'</button>';
+      });
+      h+='</div>';
+    }else{
+      h+='<div><input class="num-input" id="sq-in-'+idx+'" placeholder="اكتب الإجابة"></div>';
+    }
+    h+='<div class="feedback" id="fb-sq'+idx+'"></div></div>';
+  });
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;"><button class="btn btn-primary" data-act="gradeShortQuiz" data-args="">📊 أظهر النتيجة</button><button class="btn btn-soft" id="sqRetry" style="display:none" data-act="resetShortQuiz" data-args="">🔁 إعادة</button></div><div id="sqResult"></div>';
+  box.innerHTML=h;box.dataset.done='1';
+}
+function sqPick(idx,oi,btn){
+  if(sqGraded)return;
+  sqSel[idx]=oi;
+  btn.parentElement.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  btn.classList.add('correct');
+}
+function gradeShortQuiz(){
+  if(sqGraded)return;
+  sqGraded=true;
+  var score=0;
+  LESSON.quiz.forEach(function(item,idx){
+    var ok=false;
+    if(item.opts){ok=(sqSel[idx]===item.ansIdx);}
+    else{var el=document.getElementById('sq-in-'+idx);ok=el&&ansKey(el.value)===ansKey(String(item.ans));}
+    if(ok)score++;
+    var fb=document.getElementById('fb-sq'+idx);
+    fb.className='feedback show '+(ok?'ok':'hint');
+    fb.innerHTML=(ok?'✅ ':'💡 ')+(item.explain||'');
+  });
+  document.getElementById('sqRetry').style.display='inline-flex';
+  document.getElementById('sqResult').innerHTML='<div class="info-box" style="text-align:center;margin-top:12px;">درجتك: <strong>'+arDigits(score)+'</strong> من '+arDigits(LESSON.quiz.length)+'</div>';
+  addPoints('shortquiz',score*5);
+  beep(score>=LESSON.quiz.length-2?'win':'err');
+}
+function resetShortQuiz(){
+  sqGraded=false;sqSel={};
+  document.getElementById('sqBox').dataset.done='';
+  document.getElementById('sqResult').innerHTML='';
+  renderShortQuiz();
+}
+
+/* ---------- leaderboard module ---------- */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME_ID='g7-decimals-divide1';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return arDigits(m)+':'+arDigits(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-note">ترتيبك: '+arDigits(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&String(me.grade)===String(e.grade)?' class="lb-me"':'')+'><td>'+arDigits(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+arDigits(e.grade)+'</td><td>'+arDigits(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed,gameId){
+    if(!API||!mount)return;
+    var gid=gameId||GAME_ID;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:gid,score:score,timeMs:elapsed})})
+          .then(function(r){return r.json();}).then(function(res){d.remove();load(res&&res.rank);}).catch(function(){d.remove();body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+      });
+    }
+    function load(rank){
+      fetch(API+'/api/board?game='+gid).then(function(r){return r.json();}).then(function(data){
+        body.innerHTML=boardHtml(data.board,me,rank);showForm();
+      }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+    }
+    load(null);
+  }
+  return {finish:finish};
+})();
+
+/* ---------- quiz level view (?quiz=1..3) ---------- */
+var qState={level:null,qs:[],i:0,score:0,tries:0,t0:0};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startQuizLevel(lv){
+  qState.level=lv;qState.i=0;qState.score=0;qState.tries=0;
+  var qs=JSON.parse(JSON.stringify(QUIZLEVELS[lv]));
+  qs=shuffle(qs).slice(0,12);
+  qs.forEach(function(q){if(q.opts){var c=q.opts[q.ansIdx];shuffle(q.opts);q.ansIdx=q.opts.indexOf(c);}});
+  qState.qs=qs;qState.t0=Date.now();
+  renderQuizQ();
+}
+function renderQuizQ(){
+  var q=qState.qs[qState.i];
+  var box=document.getElementById('quizCard');
+  var pct=Math.round(qState.i/qState.qs.length*100);
+  document.getElementById('qBar').style.width=pct+'%';
+  document.getElementById('qNum').textContent='سؤال '+arDigits(qState.i+1)+' من '+arDigits(qState.qs.length);
+  document.getElementById('qScore').textContent='النقاط: '+arDigits(qState.score);
+  var h='<div class="q">'+q.q+'</div>';
+  if(q.opts){
+    q.opts.forEach(function(o,oi){h+='<button class="opt" data-act="pickQuiz" data-args="'+oi+',window.__EL">'+o+'</button>';});
+  }else{
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="qIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="submitQuizText" data-args="">تحقق</button></div>';
+  }
+  h+='<div class="fb" id="qFb"></div><div class="hintbox" id="qHint">'+((q.hint)?('💡 '+q.hint):'')+'</div>';
+  box.innerHTML=h;
+}
+function pickQuiz(oi,btn){
+  var q=qState.qs[qState.i];
+  var ok=(oi===q.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function submitQuizText(){
+  var q=qState.qs[qState.i];
+  var el=document.getElementById('qIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(q.ans));
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function nextQuizQ(){
+  qState.i++;
+  if(qState.i<qState.qs.length)renderQuizQ();else finishQuizLevel();
+}
+function finishQuizLevel(){
+  var elapsed=Date.now()-qState.t0;
+  var box=document.getElementById('quizCard');
+  document.getElementById('qBar').style.width='100%';
+  box.innerHTML='<div class="res"><div class="big">'+arDigits(qState.score)+' / '+arDigits(qState.qs.length)+'</div><p>'+(qState.score>=qState.qs.length-2?'🎉 ممتاز! وصلت إلى معيار الإتقان.':'💪 محاولة جيدة! راجع التفسيرات وأعد المحاولة.')+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" data-act="retryQuizLevel" data-args="">🔁 إعادة المحاولة</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),qState.score,elapsed,'g7-decimals-divide1-q'+qState.level);
+}
+function retryQuizLevel(){qState.tries++;startQuizLevel(qState.level);}
+
+/* ---------- game view (?game=1) ---------- */
+var gState={i:0,score:0,t0:0};
+function startGame(){
+  gState.i=0;gState.score=0;gState.t0=Date.now();
+  renderGameLevel();
+}
+function renderGameLevel(){
+  var lv=GAME.levels[gState.i];
+  var box=document.getElementById('gameCard');
+  document.getElementById('gLevel').textContent='المحطة '+arDigits(gState.i+1)+' من '+arDigits(GAME.levels.length);
+  document.getElementById('gScore').textContent='النقاط: '+arDigits(gState.score);
+  var h='<div class="q">'+lv.q+'</div>';
+  if(lv.opts){lv.opts.forEach(function(o,oi){h+='<button class="gopt" data-act="pickGame" data-args="'+oi+',window.__EL">'+o+'</button>';});}
+  else{h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="gIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="submitGameText" data-args="">تحقق</button></div>';}
+  h+='<div class="fb" id="gFb"></div><div class="hintbox" id="gHint">💡 '+(lv.hint||'')+'</div>';
+  box.innerHTML=h;
+}
+function pickGame(oi,btn){
+  var lv=GAME.levels[gState.i];
+  var ok=(oi===lv.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function submitGameText(){
+  var lv=GAME.levels[gState.i];
+  var el=document.getElementById('gIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(lv.ans));
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function nextGame(){
+  gState.i++;
+  if(gState.i<GAME.levels.length)renderGameLevel();else finishGame();
+}
+function finishGame(){
+  var elapsed=Date.now()-gState.t0;
+  var box=document.getElementById('gameCard');
+  box.innerHTML='<div class="res"><div class="big">🏆 '+arDigits(gState.score)+' / '+arDigits(GAME.levels.length)+'</div><p>'+GAME.win+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" data-act="startGame" data-args="">🔁 العب مرة أخرى</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),gState.score,elapsed,'g7-decimals-divide1-game');
+  beep('win');
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  renderShortQuiz();
+  var q=new URLSearchParams(location.search||'');
+  var lv=q.get('quiz');
+  if(lv&&/^[123]$/.test(lv)){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('quizView').classList.add('active');
+    document.getElementById('quizTitle').textContent='اختبر نفسك: '+LESSON.title+' ('+LESSON.code+') — المستوى '+['١','٢','٣'][+lv-1];
+    startQuizLevel(+lv);
+    return;
+  }
+  if(q.get('game')){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('gameView').classList.add('active');
+    document.getElementById('gameTitle').textContent='لعبة '+GAME.name;
+    startGame();
+    return;
+  }
+  document.getElementById('lessonView').classList.add('active');
+  goToStage(1);
+}
+window.addEventListener('DOMContentLoaded',boot);
+</script>
+<script>
+/* ---- delegation engine: no inline handlers (works inside in-app browsers) ---- */
+(function(){
+  function resolve(path){
+    var parts=String(path).split('.'), obj=window, i;
+    for(i=0;i<parts.length;i++){ obj=obj[parts[i]]; if(obj===undefined||obj===null) return null; }
+    return obj;
+  }
+  function buildArgs(str, el){
+    if(!str) return [];
+    try{
+      window.__EL=el;
+      var f=new Function('return ['+str+'];');
+      return f();
+    }catch(e){ return []; }
+  }
+  document.addEventListener('click', function(ev){
+    var el=ev.target;
+    while(el && el!==document && !(el.getAttribute && el.getAttribute('data-act'))) el=el.parentNode;
+    if(!el || el===document || !el.getAttribute) return;
+    var act=el.getAttribute('data-act');
+    if(!act) return;
+    var fn=resolve(act);
+    if(typeof fn!=='function') return;
+    var args=buildArgs(el.getAttribute('data-args'), el);
+    ev.preventDefault();
+    fn.apply(null, args);
+  }, true);
+})();
+</script>
+</body>
+</html>
