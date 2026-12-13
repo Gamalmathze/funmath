@@ -364,7 +364,7 @@ function buildLessonNav(){
   lessons().forEach(function(lesson){
     const option = document.createElement("option");
     option.value = lesson.first;
-    option.textContent = "الدرس " + ar(lesson.no) + " — " + lesson.title;
+    option.textContent = "\u2066الدرس " + ar(lesson.no) + "\u2069 — " + lesson.title;
     if(lesson.key === currentLesson) option.selected = true;
     select.appendChild(option);
   });
