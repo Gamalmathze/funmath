@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشبكات (٣-٨) — درس تفاعلي — الصف السادس</title>
+<meta name="description" content="أطوي الشبكة إلى مجسم، وأحكم هل تصلح شبكة لمكعب، وأحدّد الأوجه المتقابلة">
+<style>
+:root{
+ --bg:#f3f6fa;--surface:#fff;--surface-soft:#edf4f7;--primary:#1e4e68;--primary-dark:#123346;
+ --primary-light:#e0eff6;--teal:#0d9488;--teal-light:#ccfbf1;--accent:#d97706;--accent-light:#fef3c7;
+ --success:#15803d;--success-bg:#dcfce7;--error:#dc2626;--error-bg:#fee2e2;--text:#13222e;--muted:#4b5e6d;
+ --border:#c9d6e0;--shadow:0 8px 24px rgba(18,51,70,.09);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:21px;line-height:1.65}
+.main{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+.stage-card{display:none;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.stage-card.active{display:block}
+.hero-banner{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#17607f);color:#fff;border-radius:var(--radius);padding:26px 22px;margin-bottom:18px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hero-tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:.8em}
+.hero-banner h1{margin:6px 0 8px;font-size:1.6em;line-height:1.35}
+.attribution-pill{background:var(--accent-light);color:#7c4a03;border-radius:999px;padding:6px 16px;font-weight:700;font-size:.8em}
+h2{color:var(--primary);font-size:1.28em;margin:0 0 6px}
+h3{color:var(--primary);font-size:1.06em;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:.9em;margin:0 0 16px}
+.info-box{background:var(--primary-light);border-radius:14px;padding:16px}
+.teal-box{background:var(--teal-light);border-radius:14px;padding:16px}
+.warn-box{background:var(--accent-light);border-radius:14px;padding:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+.journey-mini{display:flex;flex-wrap:wrap;gap:6px;font-size:.78em}
+.journey-item{background:#fff;border-radius:10px;padding:4px 9px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.journey-item .num{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;line-height:18px;font-size:.85em;margin-left:5px}
+.btn{font:inherit;font-size:.95em;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;min-height:46px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-soft{background:var(--teal-light);color:#0f5f57}
+.btn-outline{background:#fff;border:2px solid var(--border);color:var(--primary)}
+.btn:disabled{opacity:.6;cursor:default}
+.nav-footer{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.tabs-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab-btn{font:inherit;font-size:.82em;background:var(--surface-soft);border:2px solid transparent;border-radius:11px;padding:8px 14px;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:#fff}
+.idea-panel,.track-panel{display:none;margin-top:10px}
+.q-block{background:var(--surface-soft);border-radius:14px;padding:14px;margin:12px 0}
+.q-title{font-weight:700;margin-bottom:10px;font-size:.98em}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:620px){.options-grid{grid-template-columns:1fr}}
+.opt-btn{font:inherit;font-size:.92em;background:#fff;border:2px solid var(--border);border-radius:11px;padding:10px 12px;cursor:pointer;text-align:right}
+.opt-btn.correct{background:var(--success-bg);border-color:var(--success)}
+.opt-btn.wrong{background:var(--error-bg);border-color:var(--error)}
+.num-input{font:inherit;font-size:.95em;padding:9px 12px;border:2px solid var(--border);border-radius:11px;width:170px}
+.num-input-sm{width:120px}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:.9em}
+.feedback.show{display:block}
+.feedback.ok{background:var(--success-bg);color:#0f5c2c}
+.feedback.hint{background:var(--accent-light);color:#7c4a03}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:var(--surface);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:14px;font-size:.82em}
+.progress{height:10px;background:var(--border);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:.88em;margin:10px 0}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:right}
+th{background:var(--primary-light)}
+details{background:var(--surface-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.cert{background:linear-gradient(135deg,#fdf6e3,#fef3c7);border:3px solid var(--accent);border-radius:20px;padding:26px;text-align:center}
+.cert .name{font-size:1.5em;font-weight:800;color:var(--primary-dark);margin:10px 0}
+.foot{text-align:center;color:var(--muted);font-size:.8em;margin-top:26px}
+.lb{margin-top:16px;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px}
+.lb-title{font-weight:800;color:var(--primary);margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.8em}
+.lb-table th,.lb-table td{border:1px solid var(--border);padding:5px 7px;text-align:center}
+.lb-table tr.lb-me{background:var(--accent-light)}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid var(--border);border-radius:10px;font:inherit;font-size:.9em}
+.lb-note{color:var(--muted);font-size:.85em}
+.badge{display:inline-block;background:var(--surface-soft);border-radius:999px;padding:4px 12px;font-size:.8em;margin:0 4px 6px 0}
+.badge.unlocked{background:var(--success-bg);color:#0f5c2c;font-weight:700}
+.view{display:none}
+.view.active{display:block}
+.quiz-shell{background:#FBF7EC;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.quiz-shell h1{font-size:1.15em;text-align:center;color:#007A3D;margin:6px 0}
+.qmeta{display:flex;justify-content:space-between;font-size:.82em;color:#5A6B60}
+.qbar{height:10px;background:#E8D5B0;border-radius:6px;overflow:hidden;margin:8px 0 12px}
+.qbar i{display:block;height:100%;width:0;background:#007A3D;transition:width .3s}
+.qcard{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:4px solid #007A3D}
+.qcard .q{font-size:1.05em;line-height:1.9;margin-bottom:12px}
+.qcard .opt{display:block;width:100%;text-align:right;font:inherit;font-size:.95em;padding:12px;border:2px solid #BFD8C4;background:#fff;border-radius:11px;margin:8px 0;cursor:pointer}
+.qcard .opt.ok{background:#d7f3e1;border-color:#007A3D}
+.qcard .opt.bad{background:#fde0dd;border-color:#C8102E}
+.res{text-align:center;padding:16px 6px}
+.res .big{font-size:2em;font-weight:800;color:#007A3D}
+.hintbtn{font:inherit;font-size:.85em;padding:8px 12px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer}
+.hintbox{margin-top:8px;padding:9px 11px;background:#fff8e1;border-radius:10px;font-size:.88em;display:none}
+.hintbox.show{display:block}
+.gamewrap{background:#e0f2fe;border-radius:var(--radius);padding:16px}
+.gamewrap header{background:linear-gradient(135deg,#0e7490,#155e75);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.gamewrap header h1{margin:6px 0;font-size:1.15em}
+.gpill{display:inline-block;background:#fff;border-radius:999px;padding:5px 13px;font-weight:800;font-size:.8em;color:#155e75;margin:4px}
+.gopt{display:block;width:100%;text-align:center;font:inherit;font-size:.95em;font-weight:700;padding:12px;margin:8px 0;border:2px solid #d7e3ea;border-radius:12px;background:#fff;cursor:pointer}
+.gopt.ok{background:#d7f3e1;border-color:#007A3D}
+.gopt.bad{background:#fde0dd;border-color:#C8102E}
+</style>
+</head>
+<body>
+<div class="view" id="lessonView">
+<div class="hud"><span id="hudStage">المرحلة ١ / ٩</span><span>النقاط: <strong id="pts">٠</strong></span><span class="progress"><i id="hudBar"></i></span></div>
+<div class="main">
+<section class="stage-card active" id="stage-1">
+<div class="hero-banner">
+  <div class="hero-meta"><span class="hero-tag">📚 المادة: الرياضيات</span><span class="hero-tag">🎓 الصف السادس (الفصل الدراسي الأول)</span><span class="hero-tag">⏱️ الزمن: ٤٠ - ٤٥ دقيقة</span></div>
+  <h1>الدرس التفاعلي الكامل: الشبكات (٣-٨)</h1>
+  <p style="font-size:1em;margin:10px 0 18px;opacity:.95">أطوي الشبكة إلى مجسم، وأحكم هل تصلح شبكة لمكعب، وأحدّد الأوجه المتقابلة</p>
+  <span class="attribution-pill">✨ إعداد الأستاذ/ جمال زيد</span>
+</div>
+<div class="grid-2">
+  <div class="info-box"><h3>🎯 أهداف التعلم (عبارات أستطيع)</h3><ul style="margin:0;padding-right:22px"><li>أعرف أن الشبكة هي الشكل المستوي الذي يُطوى إلى مجسم</li><li>أحكم هل شبكة معيّنة تصلح لتكوين مكعب أم لا</li><li>أحدّد الأوجه المتقابلة في شبكة المكعب</li><li>أرسم شبكة تناسب مجسمًا معطى</li><li>أختار الشبكة المناسبة لمجسم من بين عدة شبكات</li></ul></div>
+  <div class="teal-box"><h3>🧭 مراحل الرحلة التعليمية (٩ محطات)</h3><div class="journey-mini"><div class="journey-item"><span class="num">1</span>البداية والأهداف</div><div class="journey-item"><span class="num">2</span>التعلم القبلي</div><div class="journey-item"><span class="num">3</span>التمهيد والإثارة</div><div class="journey-item"><span class="num">4</span>سير الدرس والتقويم</div><div class="journey-item"><span class="num">5</span>تفريد التعلم</div><div class="journey-item"><span class="num">6</span>اللعبة التعليمية</div><div class="journey-item"><span class="num">7</span>بطاقة الخروج</div><div class="journey-item"><span class="num">8</span>الاختبار القصير</div><div class="journey-item"><span class="num">9</span>شهادة التقدير</div></div></div>
+</div>
+<div style="text-align:center;margin-top:24px"><button class="btn btn-primary" style="font-size:1.05em;padding:15px 36px" data-act="goToStage" data-args="2">🚀 ابدأ التعلم الآن</button></div>
+</section>
+<section class="stage-card" id="stage-2"><h2>٢. التعلم القبلي (٤ دقائق)</h2><p class="subtitle">لنراجع معًا المهارات الأساسية قبل الانطلاق في الدرس.</p><div class="q-block" id="pk0"><div class="q-title">١. المكعب له كم وجهًا؟</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="checkInput" data-args="'pk0',['٦','6'],'صحيح، ٦ أوجه مربعة.','مثل النرد.'">تحقق</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢. الأوجه المتقابلة في المكعب:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'pk1',true,window.__EL,'صحيح، المتقابلة لا تتلاقى.','في الجهتين.'">لا تتلاقى</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk1',false,window.__EL,'صحيح، المتقابلة لا تتلاقى.','في الجهتين.'">متلاصقة</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk1',false,window.__EL,'صحيح، المتقابلة لا تتلاقى.','في الجهتين.'">متطابقة فقط</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣. مجموع النقاط في الأوجه المتقابلة لحجر النرد:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',true,window.__EL,'صحيح، ٧ دائمًا.','١+٦، ٢+٥، ٣+٤.'">٧</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',false,window.__EL,'صحيح، ٧ دائمًا.','١+٦، ٢+٥، ٣+٤.'">٦</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',false,window.__EL,'صحيح، ٧ دائمًا.','١+٦، ٢+٥، ٣+٤.'">٥</button></div><div class="feedback" id="fb-pk2"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="1">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="3">التالي: التمهيد والإثارة ➡️</button></div></section>
+<section class="stage-card" id="stage-3"><h2>٣. التمهيد والإثارة 🔍 (٣ دقائق)</h2>
+<div class="teal-box" style="margin-bottom:16px"><h3>✨ صندوق مفتوح… من ورقة واحدة</h3><p style="font-size:1em;margin:8px 0">أعطت المعلمة كل طالب ورقة مقسّمة إلى ستة مربعات، وقالت: «اطووها لتصنعوا مكعبًا». بعض الطلاب نجحوا، وبعضهم بقيت عندهم مربعات متداخلة. فما الشرط الذي يجعل الشبكة تصلح لمكعب؟</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-soft" data-act="runHook" data-args="0">عدد المربعات</button><button class="btn btn-soft" data-act="runHook" data-args="1">الطي</button><button class="btn btn-soft" data-act="runHook" data-args="2">الاسم</button></div></div>
+<div class="q-block" id="hookPuzzleBox" style="display:none"><div id="hookPromptText" class="q-title"></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input num-input-sm" id="hookAnsIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="checkHook" data-args="">تحقق</button></div>
+<div class="feedback" id="fb-hook"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="2">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="4">التالي: سير الدرس والتقويم ➡️</button></div></section>
+<section class="stage-card" id="stage-4"><h2>٤. سير الدرس والتقويم التكويني (١٧ دقيقة)</h2><p class="subtitle">تدرّج عبر الأفكار، وجرّب الأمثلة المحلولة والأنشطة التفاعلية قبل الانتقال.</p>
+<div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" data-act="showIdea" data-args="1">الفكرة ١: ما الشبكة؟</button><button class="tab-btn" data-act="showIdea" data-args="2">الفكرة ٢: هل تصلح الشبكة؟</button><button class="tab-btn" data-act="showIdea" data-args="3">الفكرة ٣: الأوجه المتقابلة</button><button class="tab-btn" data-act="showIdea" data-args="4">الفكرة ٤: ارسم وطابق</button></div><div class="idea-panel" id="idea-1" style="display:block"><div class="info-box"><h3>مجسم مفروش</h3><p><strong>الشبكة</strong> هي الشكل المستوي الذي يمكن طيّه لتكوين مجسم ثلاثي الأبعاد.</p><p>إذا فرشت مكعبًا على الورقة، حصلت على شبكة من ٦ مربعات. وإذا فرشت منشورًا ثلاثيًا، حصلت على ٣ مستطيلات ومثلثين.</p><table><tr><th>المجسم</th><th>شبكته</th></tr><tr><td>مكعب</td><td>٦ مربعات</td></tr><tr><td>هرم مربع القاعدة</td><td>مربع + ٤ مثلثات</td></tr><tr><td>منشور ثلاثي</td><td>٣ مستطيلات + مثلثان</td></tr></table></div><div class="q-block" id="i1_0"><div class="q-title">شبكة هرم مربع القاعدة تتكوّن من:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',true,window.__EL,'صحيح، قاعدة مربعة و٤ أوجه مثلثة.','قاعدة + أوجه جانبية.'">مربع و٤ مثلثات</button><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',false,window.__EL,'صحيح، قاعدة مربعة و٤ أوجه مثلثة.','قاعدة + أوجه جانبية.'">٦ مربعات</button><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',false,window.__EL,'صحيح، قاعدة مربعة و٤ أوجه مثلثة.','قاعدة + أوجه جانبية.'">٣ مستطيلات</button></div><div class="feedback" id="fb-i1_0"></div></div></div><div class="idea-panel" id="idea-2" style="display:none"><div class="teal-box"><h3>شرطان للنجاح</h3><p>لكي تصلح الشبكة لمكعب:</p><ol><li>أن تكون ٦ مربعات متطابقة.</li><li>أن تُغلق عند الطي دون أن يتداخل وجهان في المكان نفسه.</li></ol><p>ستة مربعات في صف واحد لا تصلح: عند الطي تبقى أربعة أوجه في صف واحد ولا تُغلق المكعب.</p></div><div class="q-block" id="i2_0"><div class="q-title">٦ مربعات في صف واحد: هل تصلح شبكة مكعب؟</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i2_0',false,window.__EL,'صحيح، لا تُغلق عند الطي.','تخيّل الطي.'">نعم</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_0',true,window.__EL,'صحيح، لا تُغلق عند الطي.','تخيّل الطي.'">لا</button></div><div class="feedback" id="fb-i2_0"></div></div><div class="q-block" id="i2_1"><div class="q-title">شبكة فيها ٥ مربعات فقط:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i2_1',false,window.__EL,'صحيح، المكعب يحتاج ٦ أوجه.','عدّ المربعات.'">تصلح لمكعب</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_1',true,window.__EL,'صحيح، المكعب يحتاج ٦ أوجه.','عدّ المربعات.'">لا تصلح</button></div><div class="feedback" id="fb-i2_1"></div></div></div><div class="idea-panel" id="idea-3" style="display:none"><div class="warn-box"><h3>لا تتلاصق على الشبكة</h3><p>الأوجه المتقابلة في المكعب لا تتلاصق عند الطي، لذلك لا يمكن أن تكون متلاصقة على الشبكة.</p><p>مثال: إذا كانت الشبكة على شكل صليب، فالوجه الأوسط يقابل الوجه الذي يفصله مربع واحد في كل اتجاه.</p><p>وحيلة النرد: مجموع الأوجه المتقابلة ٧، فإذا كان أحد الوجهين ٥ فالمقابل ٢.</p></div><div class="q-block" id="i3_0"><div class="q-title">في حجر نرد، إذا كان الوجه ٥ فالمقابل:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',true,window.__EL,'صحيح، ٧ − ٥ = ٢.','المجموع ٧.'">٢</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',false,window.__EL,'صحيح، ٧ − ٥ = ٢.','المجموع ٧.'">٣</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',false,window.__EL,'صحيح، ٧ − ٥ = ٢.','المجموع ٧.'">٦</button></div><div class="feedback" id="fb-i3_0"></div></div><div class="q-block" id="i3_1"><div class="q-title">هل يمكن أن يكون وجهان متقابلان متلاصقين على الشبكة؟</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',false,window.__EL,'صحيح، المتقابلان لا يتلاصقان.','عند الطي.'">نعم</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',true,window.__EL,'صحيح، المتقابلان لا يتلاصقان.','عند الطي.'">لا</button></div><div class="feedback" id="fb-i3_1"></div></div></div><div class="idea-panel" id="idea-4" style="display:none"><div class="info-box"><h3>من المجسم إلى الشبكة</h3><p>لرسم شبكة: افرد أوجه المجسم واحدًا واحدًا على الورقة بحيث تبقى متصلة عند الحواف المشتركة.</p><p>وللمطابقة بين شبكة ومجسم: قس أطوال الأضلاع، وتأكد أن عدد الأوجه وشكلها يناسب المجسم.</p><p>مثال: منشور مستطيلات أبعاده ٤ × ٢ × ٣ يحتاج شبكة فيها مستطيلات ٤×٢ و٤×٣ و٢×٣.</p></div><div class="q-block" id="i4_0"><div class="q-title">منشور ثلاثي يحتاج في شبكته:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',true,window.__EL,'صحيح، قاعدتان مثلثتان و٣ أوجه مستطيلة.','قاعدتان.'">مثلثين و٣ مستطيلات</button><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',false,window.__EL,'صحيح، قاعدتان مثلثتان و٣ أوجه مستطيلة.','قاعدتان.'">٤ مثلثات</button><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',false,window.__EL,'صحيح، قاعدتان مثلثتان و٣ أوجه مستطيلة.','قاعدتان.'">٦ مربعات</button></div><div class="feedback" id="fb-i4_0"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="3">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="5">التالي: تفريد التعلم والتمايز ➡️</button></div></section>
+<section class="stage-card" id="stage-5"><h2>٥. تفريد التعلم والتمايز — اختر مسارك (٦ دقائق)</h2><p class="subtitle">ثلاثة مسارات بمستويات مختلفة، اختر ما يناسبك ويمكنك تجربة أكثر من مسار.</p>
+<div class="tabs-bar"><button class="tab-btn active" data-act="showTrack" data-args="1">مسار ١: احكم على الشبكة</button><button class="tab-btn" data-act="showTrack" data-args="2">مسار ٢: الأوجه المتقابلة</button><button class="tab-btn" data-act="showTrack" data-args="3">مسار ٣: طابق الشبكة بالمجسم</button></div><div class="track-panel" id="track-1" style="display:block"><div class="info-box"><h3>مسار ١: احكم على الشبكة</h3><p>اقرأ وصف الشبكة واحكم هل تصلح.</p></div><div class="q-block" id="tr1_0"><div class="q-title">٦ مربعات مرتبة على شكل صليب. هل تصلح لمكعب؟</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',true,window.__EL,'صحيح، الصليب من الشبكات الصحيحة.','تُغلق عند الطي.'">نعم</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',false,window.__EL,'صحيح، الصليب من الشبكات الصحيحة.','تُغلق عند الطي.'">لا</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">شبكة فيها ٧ مربعات. هل تصلح لمكعب؟</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',false,window.__EL,'صحيح، المكعب ٦ أوجه فقط.','المكعب ٦ أوجه.'">نعم</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',true,window.__EL,'صحيح، المكعب ٦ أوجه فقط.','المكعب ٦ أوجه.'">لا</button></div><div class="feedback" id="fb-tr1_1"></div></div></div><div class="track-panel" id="track-2" style="display:none"><div class="info-box"><h3>مسار ٢: الأوجه المتقابلة</h3><p>استخدم قاعدة المجموع ٧.</p></div><div class="q-block" id="tr2_0"><div class="q-title">وجه عليه ٣ في حجر نرد. المقابل:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',true,window.__EL,'صحيح، ٧ − ٣ = ٤.','المجموع ٧.'">٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',false,window.__EL,'صحيح، ٧ − ٣ = ٤.','المجموع ٧.'">٢</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',false,window.__EL,'صحيح، ٧ − ٣ = ٤.','المجموع ٧.'">٦</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">وجهان مجموعهما ٧ في النرد يكونان:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',true,window.__EL,'صحيح، المتقابلان مجموعهما ٧.','قاعدة النرد.'">متقابلين</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',false,window.__EL,'صحيح، المتقابلان مجموعهما ٧.','قاعدة النرد.'">متلاصقين</button></div><div class="feedback" id="fb-tr2_1"></div></div></div><div class="track-panel" id="track-3" style="display:none"><div class="info-box"><h3>مسار ٣: طابق الشبكة بالمجسم</h3><p>اختر الشبكة المناسبة.</p></div><div class="q-block" id="tr3_0"><div class="q-title">شبكة فيها مربع و٤ مثلثات تناسب:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',true,window.__EL,'صحيح، هرم مربع القاعدة.','قاعدة مربعة.'">هرمًا مربع القاعدة</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',false,window.__EL,'صحيح، هرم مربع القاعدة.','قاعدة مربعة.'">مكعبًا</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',false,window.__EL,'صحيح، هرم مربع القاعدة.','قاعدة مربعة.'">منشورًا ثلاثيًا</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">شبكة فيها مثلثان و٣ مستطيلات تناسب:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',true,window.__EL,'صحيح، منشور ثلاثي.','قاعدتان مثلثتان.'">منشورًا ثلاثيًا</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',false,window.__EL,'صحيح، منشور ثلاثي.','قاعدتان مثلثتان.'">هرمًا</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',false,window.__EL,'صحيح، منشور ثلاثي.','قاعدتان مثلثتان.'">مكعبًا</button></div><div class="feedback" id="fb-tr3_1"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="4">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="6">التالي: اللعبة التعليمية ➡️</button></div></section>
+<section class="stage-card" id="stage-6"><h2>٦. اللعبة التعليمية: مصنع الصناديق 🎮 (٧ دقائق)</h2><p class="subtitle">اجمع الشارات الثلاث: <span id="gameLevelLabel">المحطة ١ من ٣</span></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><span class="hero-tag" id="gBadge1">🔒 محطة ١: عدّ</span><span class="hero-tag" id="gBadge2">🔒 محطة ٢: احكم</span><span class="hero-tag" id="gBadge3">🔒 محطة ٣: النرد</span></div><div class="q-block" id="game-lvl-1" style="display:block"><div class="q-title">شبكة المكعب تحتاج:</div><div class="options-grid"><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="1,window.__EL">٦ مربعات</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="1,window.__EL">٤ مربعات</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="1,window.__EL">٨ مربعات</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none"><div class="q-title">٦ مربعات في صف واحد:</div><div class="options-grid"><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="2,window.__EL">تصلح</button><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="2,window.__EL">لا تصلح</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none"><div class="q-title">وجه ٤، فالمقابل:</div><div class="options-grid"><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="3,window.__EL">٣</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="3,window.__EL">٢</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="3,window.__EL">٥</button></div><div class="feedback" id="fb-g3"></div></div>
+<div class="teal-box" id="game-win" style="display:none;text-align:center"><h3>🎉 أكملت اللعبة!</h3><p style="font-size:1em">أحسنت! صنعت كل الصناديق.</p></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="5">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="7">التالي: بطاقة الخروج ➡️</button></div></section>
+<section class="stage-card" id="stage-7"><h2>٧. التقويم الختامي — بطاقة الخروج (دقيقتان)</h2><p class="subtitle">أجب عن الأسئلة الثلاثة لتثبيت ما تعلمته قبل الاختبار القصير.</p><div class="q-block" id="ex2"><div class="q-title">١. الشبكة هي:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',true,window.__EL,'صحيح، شكل يُطوى.','مستوٍ.'">شكل مستوٍ يُطوى إلى مجسم</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',false,window.__EL,'صحيح، شكل يُطوى.','مستوٍ.'">مجسم ثلاثي الأبعاد</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',false,window.__EL,'صحيح، شكل يُطوى.','مستوٍ.'">خط</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٢. شبكة المكعب عدد مربعاتها:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',false,window.__EL,'صحيح، ٦.','عدد الأوجه.'">٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',true,window.__EL,'صحيح، ٦.','عدد الأوجه.'">٦</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',false,window.__EL,'صحيح، ٦.','عدد الأوجه.'">٨</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٣. الأوجه المتقابلة على الشبكة:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',true,window.__EL,'صحيح، لا تتلاصق.','عند الطي.'">لا تتلاصق</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',false,window.__EL,'صحيح، لا تتلاصق.','عند الطي.'">متلاصقة</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',false,window.__EL,'صحيح، لا تتلاصق.','عند الطي.'">متطابقة دائمًا</button></div><div class="feedback" id="fb-ex4"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="6">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="8">التالي: الاختبار القصير ➡️</button></div></section>
+<section class="stage-card" id="stage-8"><h2>٨. الاختبار القصير (٣ دقائق)</h2><p class="subtitle">عشرة أسئلة تغطي الدرس كله، والتصحيح فوري بعد النتيجة.</p><div id="sqBox"></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="7">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="9">التالي: شهادة التقدير ➡️</button></div></section>
+<section class="stage-card" id="stage-9"><h2>٩. شهادة التقدير الرقمية</h2><p class="subtitle">اكتب اسمك ثم اطبع الشهادة أو صوّرها.</p>
+<div class="q-block"><label><strong>اسمك:</strong></label> <input class="num-input" id="certNameIn" placeholder="اكتب اسمك" oninput="showCert()"></div>
+<div class="cert"><div style="font-size:1.1em">🏅 شهادة تقدير</div><div class="name" id="certName">بطل الرياضيات</div><div>لإتمام درس <strong>الشبكات (٣-٨)</strong></div><div style="margin-top:8px;font-size:.9em">الصف السادس</div><div style="margin-top:14px">✨ إعداد الأستاذ/ جمال زيد ✨</div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="8">⬅️ العودة للاختبار</button><button class="btn btn-primary" data-act="window.print" data-args="">🖨️ طباعة الشهادة</button></div></section>
+<div class="foot">إعداد الأستاذ جمال زيد</div></div></div>
+<div class="view" id="quizView"><div class="main"><div class="quiz-shell">
+<h1 id="quizTitle"></h1>
+<div class="qmeta"><span id="qNum"></span><span id="qScore"></span></div>
+<div class="qbar"><i id="qBar"></i></div>
+<div id="quizCard" class="qcard"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<div class="view" id="gameView"><div class="main"><div class="gamewrap">
+<header><h1 id="gameTitle"></h1><div><span class="gpill" id="gLevel"></span><span class="gpill" id="gScore"></span></div></header>
+<div id="gameCard" class="qcard" style="margin-top:12px"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<script>
+var LESSON = {"id": "g6-nets", "grade": 6, "gradeLabel": "الصف السادس", "code": "٣-٨", "title": "الشبكات", "subtitle": "أطوي الشبكة إلى مجسم، وأحكم هل تصلح شبكة لمكعب، وأحدّد الأوجه المتقابلة", "objectives": ["أعرف أن الشبكة هي الشكل المستوي الذي يُطوى إلى مجسم", "أحكم هل شبكة معيّنة تصلح لتكوين مكعب أم لا", "أحدّد الأوجه المتقابلة في شبكة المكعب", "أرسم شبكة تناسب مجسمًا معطى", "أختار الشبكة المناسبة لمجسم من بين عدة شبكات"], "journey": ["البداية والأهداف", "التعلم القبلي", "التمهيد والإثارة", "سير الدرس والتقويم", "تفريد التعلم", "اللعبة التعليمية", "بطاقة الخروج", "الاختبار القصير", "شهادة التقدير"], "prior": [{"q": "المكعب له كم وجهًا؟", "ans": ["٦", "6"], "ok": "صحيح، ٦ أوجه مربعة.", "hint": "مثل النرد."}, {"q": "الأوجه المتقابلة في المكعب:", "opts": ["لا تتلاقى", "متلاصقة", "متطابقة فقط"], "ansIdx": 0, "ok": "صحيح، المتقابلة لا تتلاقى.", "hint": "في الجهتين."}, {"q": "مجموع النقاط في الأوجه المتقابلة لحجر النرد:", "opts": ["٧", "٦", "٥"], "ansIdx": 0, "ok": "صحيح، ٧ دائمًا.", "hint": "١+٦، ٢+٥، ٣+٤."}], "hook": {"title": "صندوق مفتوح… من ورقة واحدة", "story": "أعطت المعلمة كل طالب ورقة مقسّمة إلى ستة مربعات، وقالت: «اطووها لتصنعوا مكعبًا». بعض الطلاب نجحوا، وبعضهم بقيت عندهم مربعات متداخلة. فما الشرط الذي يجعل الشبكة تصلح لمكعب؟", "prompts": [{"label": "عدد المربعات", "prompt": "كم مربعًا تحتاج شبكة المكعب؟ اكتب بالأرقام.", "ans": "٦"}, {"label": "الطي", "prompt": "عند طي الشبكة، الأوجه المتقابلة هل تتلاقى أم لا؟", "ans": "لا"}, {"label": "الاسم", "prompt": "الشكل المستوي الذي يُطوى إلى مجسم يسمى…", "ans": "شبكة"}], "ok": "أحسنت! الشبكة ستة مربعات مرتبة بحيث تُغلق عند الطي دون تداخل.", "hint": "تخيّل الطي خطوة بخطوة."}, "ideas": [{"tab": "الفكرة ١: ما الشبكة؟", "html": "<div class=\"info-box\"><h3>مجسم مفروش</h3><p><strong>الشبكة</strong> هي الشكل المستوي الذي يمكن طيّه لتكوين مجسم ثلاثي الأبعاد.</p><p>إذا فرشت مكعبًا على الورقة، حصلت على شبكة من ٦ مربعات. وإذا فرشت منشورًا ثلاثيًا، حصلت على ٣ مستطيلات ومثلثين.</p><table><tr><th>المجسم</th><th>شبكته</th></tr><tr><td>مكعب</td><td>٦ مربعات</td></tr><tr><td>هرم مربع القاعدة</td><td>مربع + ٤ مثلثات</td></tr><tr><td>منشور ثلاثي</td><td>٣ مستطيلات + مثلثان</td></tr></table></div>", "checks": [{"q": "شبكة هرم مربع القاعدة تتكوّن من:", "opts": ["مربع و٤ مثلثات", "٦ مربعات", "٣ مستطيلات"], "ansIdx": 0, "ok": "صحيح، قاعدة مربعة و٤ أوجه مثلثة.", "hint": "قاعدة + أوجه جانبية."}]}, {"tab": "الفكرة ٢: هل تصلح الشبكة؟", "html": "<div class=\"teal-box\"><h3>شرطان للنجاح</h3><p>لكي تصلح الشبكة لمكعب:</p><ol><li>أن تكون ٦ مربعات متطابقة.</li><li>أن تُغلق عند الطي دون أن يتداخل وجهان في المكان نفسه.</li></ol><p>ستة مربعات في صف واحد لا تصلح: عند الطي تبقى أربعة أوجه في صف واحد ولا تُغلق المكعب.</p></div>", "checks": [{"q": "٦ مربعات في صف واحد: هل تصلح شبكة مكعب؟", "opts": ["نعم", "لا"], "ansIdx": 1, "ok": "صحيح، لا تُغلق عند الطي.", "hint": "تخيّل الطي."}, {"q": "شبكة فيها ٥ مربعات فقط:", "opts": ["تصلح لمكعب", "لا تصلح"], "ansIdx": 1, "ok": "صحيح، المكعب يحتاج ٦ أوجه.", "hint": "عدّ المربعات."}]}, {"tab": "الفكرة ٣: الأوجه المتقابلة", "html": "<div class=\"warn-box\"><h3>لا تتلاصق على الشبكة</h3><p>الأوجه المتقابلة في المكعب لا تتلاصق عند الطي، لذلك لا يمكن أن تكون متلاصقة على الشبكة.</p><p>مثال: إذا كانت الشبكة على شكل صليب، فالوجه الأوسط يقابل الوجه الذي يفصله مربع واحد في كل اتجاه.</p><p>وحيلة النرد: مجموع الأوجه المتقابلة ٧، فإذا كان أحد الوجهين ٥ فالمقابل ٢.</p></div>", "checks": [{"q": "في حجر نرد، إذا كان الوجه ٥ فالمقابل:", "opts": ["٢", "٣", "٦"], "ansIdx": 0, "ok": "صحيح، ٧ − ٥ = ٢.", "hint": "المجموع ٧."}, {"q": "هل يمكن أن يكون وجهان متقابلان متلاصقين على الشبكة؟", "opts": ["نعم", "لا"], "ansIdx": 1, "ok": "صحيح، المتقابلان لا يتلاصقان.", "hint": "عند الطي."}]}, {"tab": "الفكرة ٤: ارسم وطابق", "html": "<div class=\"info-box\"><h3>من المجسم إلى الشبكة</h3><p>لرسم شبكة: افرد أوجه المجسم واحدًا واحدًا على الورقة بحيث تبقى متصلة عند الحواف المشتركة.</p><p>وللمطابقة بين شبكة ومجسم: قس أطوال الأضلاع، وتأكد أن عدد الأوجه وشكلها يناسب المجسم.</p><p>مثال: منشور مستطيلات أبعاده ٤ × ٢ × ٣ يحتاج شبكة فيها مستطيلات ٤×٢ و٤×٣ و٢×٣.</p></div>", "checks": [{"q": "منشور ثلاثي يحتاج في شبكته:", "opts": ["مثلثين و٣ مستطيلات", "٤ مثلثات", "٦ مربعات"], "ansIdx": 0, "ok": "صحيح، قاعدتان مثلثتان و٣ أوجه مستطيلة.", "hint": "قاعدتان."}]}], "tracks": [{"name": "مسار ١: احكم على الشبكة", "intro": "اقرأ وصف الشبكة واحكم هل تصلح.", "items": [{"q": "٦ مربعات مرتبة على شكل صليب. هل تصلح لمكعب؟", "opts": ["نعم", "لا"], "ansIdx": 0, "ok": "صحيح، الصليب من الشبكات الصحيحة.", "hint": "تُغلق عند الطي."}, {"q": "شبكة فيها ٧ مربعات. هل تصلح لمكعب؟", "opts": ["نعم", "لا"], "ansIdx": 1, "ok": "صحيح، المكعب ٦ أوجه فقط.", "hint": "المكعب ٦ أوجه."}]}, {"name": "مسار ٢: الأوجه المتقابلة", "intro": "استخدم قاعدة المجموع ٧.", "items": [{"q": "وجه عليه ٣ في حجر نرد. المقابل:", "opts": ["٤", "٢", "٦"], "ansIdx": 0, "ok": "صحيح، ٧ − ٣ = ٤.", "hint": "المجموع ٧."}, {"q": "وجهان مجموعهما ٧ في النرد يكونان:", "opts": ["متقابلين", "متلاصقين"], "ansIdx": 0, "ok": "صحيح، المتقابلان مجموعهما ٧.", "hint": "قاعدة النرد."}]}, {"name": "مسار ٣: طابق الشبكة بالمجسم", "intro": "اختر الشبكة المناسبة.", "items": [{"q": "شبكة فيها مربع و٤ مثلثات تناسب:", "opts": ["هرمًا مربع القاعدة", "مكعبًا", "منشورًا ثلاثيًا"], "ansIdx": 0, "ok": "صحيح، هرم مربع القاعدة.", "hint": "قاعدة مربعة."}, {"q": "شبكة فيها مثلثان و٣ مستطيلات تناسب:", "opts": ["منشورًا ثلاثيًا", "هرمًا", "مكعبًا"], "ansIdx": 0, "ok": "صحيح، منشور ثلاثي.", "hint": "قاعدتان مثلثتان."}]}], "game": {"name": "مصنع الصناديق", "levels": [{"badge": "محطة ١: عدّ", "q": "شبكة المكعب تحتاج:", "opts": ["٦ مربعات", "٤ مربعات", "٨ مربعات"], "ansIdx": 0, "ok": "صحيح! ٦ أوجه.", "hint": "عدد أوجه المكعب."}, {"badge": "محطة ٢: احكم", "q": "٦ مربعات في صف واحد:", "opts": ["تصلح", "لا تصلح"], "ansIdx": 1, "ok": "صحيح! لا تُغلق.", "hint": "تخيّل الطي."}, {"badge": "محطة ٣: النرد", "q": "وجه ٤، فالمقابل:", "opts": ["٣", "٢", "٥"], "ansIdx": 0, "ok": "صحيح! ٧ − ٤ = ٣.", "hint": "المجموع ٧."}], "win": "أحسنت! صنعت كل الصناديق."}, "exit": [{"q": "الشبكة هي:", "opts": ["شكل مستوٍ يُطوى إلى مجسم", "مجسم ثلاثي الأبعاد", "خط"], "ansIdx": 0, "ok": "صحيح، شكل يُطوى.", "hint": "مستوٍ."}, {"q": "شبكة المكعب عدد مربعاتها:", "opts": ["٤", "٦", "٨"], "ansIdx": 1, "ok": "صحيح، ٦.", "hint": "عدد الأوجه."}, {"q": "الأوجه المتقابلة على الشبكة:", "opts": ["لا تتلاصق", "متلاصقة", "متطابقة دائمًا"], "ansIdx": 0, "ok": "صحيح، لا تتلاصق.", "hint": "عند الطي."}], "gameView": {"name": "مصنع الصناديق", "win": "أحسنت يا بطل! أتقنت الشبكات 🌟", "levels": [{"q": "المحطة ١: شبكة الهرم مربع القاعدة:", "opts": ["مربع و٤ مثلثات", "٦ مربعات", "٣ مستطيلات"], "ansIdx": 0, "why": "قاعدة + أوجه جانبية.", "hint": "قاعدة مربعة."}, {"q": "المحطة ٢: هل تصلح ٦ مربعات على شكل حرف L لمكعب؟", "opts": ["نعم", "لا"], "ansIdx": 1, "why": "شكل L لا يُغلق المكعب.", "hint": "تخيّل الطي."}, {"q": "المحطة ٣: وجه ٦ في النرد. المقابل:", "opts": ["١", "٢", "٣"], "ansIdx": 0, "why": "٧ − ٦ = ١.", "hint": "المجموع ٧."}, {"q": "المحطة ٤: شبكة منشور ثلاثي:", "opts": ["مثلثان و٣ مستطيلات", "٤ مثلثات", "٦ مربعات"], "ansIdx": 0, "why": "قاعدتان و٣ أوجه.", "hint": "قاعدتان."}, {"q": "المحطة ٥: عدد أوجه المكعب في الشبكة:", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "مثل النرد."}, {"q": "المحطة ٦: أي شبكة تناسب المكعب؟", "opts": ["٦ مربعات متصلة تُغلق عند الطي", "٥ مربعات", "٧ مربعات"], "ansIdx": 0, "why": "الشرطان معًا.", "hint": "٦ وتُغلق."}]}, "quiz": [{"q": "الشبكة هي:", "opts": ["شكل مستوٍ يُطوى إلى مجسم", "مجسم ثلاثي الأبعاد", "خط مستقيم"], "ansIdx": 0, "explain": "الشبكة مفروش المجسم."}, {"q": "شبكة المكعب:", "opts": ["٦ مربعات", "٤ مربعات", "٨ مربعات"], "ansIdx": 0, "explain": "للمكعب ٦ أوجه."}, {"q": "شبكة الهرم مربع القاعدة:", "opts": ["مربع و٤ مثلثات", "٦ مربعات", "٣ مستطيلات"], "ansIdx": 0, "explain": "قاعدة وأوجه جانبية مثلثة."}, {"q": "شبكة المنشور الثلاثي:", "opts": ["مثلثان و٣ مستطيلات", "٤ مثلثات", "٦ مربعات"], "ansIdx": 0, "explain": "قاعدتان مثلثتان."}, {"q": "٦ مربعات في صف واحد:", "opts": ["لا تصلح لمكعب", "تصلح لمكعب", "تصلح لهرم"], "ansIdx": 0, "explain": "لا تُغلق."}, {"q": "الأوجه المتقابلة في المكعب:", "opts": ["لا تتلاصق على الشبكة", "متلاصقة", "متطابقة فقط"], "ansIdx": 0, "explain": "المتقابلان لا يتلاصقان."}, {"q": "في حجر النرد مجموع الوجهين المتقابلين:", "opts": ["٧", "٦", "٥"], "ansIdx": 0, "explain": "١+٦، ٢+٥، ٣+٤."}, {"q": "وجه عليه ٢ في النرد. المقابل:", "opts": ["٥", "٣", "٦"], "ansIdx": 0, "explain": "٧ − ٢ = ٥."}, {"q": "شبكة فيها ٧ مربعات:", "opts": ["لا تصلح لمكعب", "تصلح لمكعب"], "ansIdx": 0, "explain": "المكعب ٦ أوجه."}, {"q": "لرسم شبكة صحيحة يجب أن:", "opts": ["تبقى الأوجه متصلة عند الحواف المشتركة", "تُفصل كل الأوجه", "تتكرر الأوجه"], "ansIdx": 0, "explain": "الاتصال عند الحواف شرط."}], "quizLevels": {"1": [{"q": "الشبكة تُطوى إلى:", "opts": ["مجسم", "خط", "زاوية"], "ansIdx": 0, "why": "الشبكة مفروش المجسم.", "hint": "ثلاثي الأبعاد."}, {"q": "شبكة المكعب عدد مربعاتها:", "opts": ["٦", "٤", "٨"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "مثل النرد."}, {"q": "شبكة الهرم مربع القاعدة تحتوي:", "opts": ["مربعًا و٤ مثلثات", "٦ مربعات"], "ansIdx": 0, "why": "قاعدة وأوجه مثلثة.", "hint": "مثلثات."}, {"q": "شبكة المنشور الثلاثي تحتوي:", "opts": ["مثلثين و٣ مستطيلات", "٤ مثلثات"], "ansIdx": 0, "why": "قاعدتان.", "hint": "مثلثان."}, {"q": "المكعب له ...... أوجه:", "opts": ["٦", "٨", "١٢"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "مربعات."}, {"q": "الأوجه المتقابلة في المكعب:", "opts": ["لا تتلاصق", "متلاصقة"], "ansIdx": 0, "why": "لا تتلاصق عند الطي.", "hint": "الجهة الأخرى."}, {"q": "مجموع الأوجه المتقابلة في النرد:", "opts": ["٧", "٦"], "ansIdx": 0, "why": "دائمًا ٧.", "hint": "١+٦."}, {"q": "وجه ٣ في النرد، المقابل:", "opts": ["٤", "٢"], "ansIdx": 0, "why": "٧ − ٣.", "hint": "المجموع ٧."}, {"q": "٦ مربعات في صف واحد:", "opts": ["لا تصلح", "تصلح"], "ansIdx": 0, "why": "لا تُغلق.", "hint": "الطي."}, {"q": "شبكة فيها ٥ مربعات:", "opts": ["لا تصلح لمكعب", "تصلح لمكعب"], "ansIdx": 0, "why": "ناقص وجه.", "hint": "المكعب ٦."}, {"q": "الشبكة تكون:", "opts": ["مستوية", "مجسمة"], "ansIdx": 0, "why": "الشبكة مستوية.", "hint": "ورقة."}, {"q": "الوجه هو:", "opts": ["سطح مستوٍ", "خط"], "ansIdx": 0, "why": "الوجه سطح.", "hint": "سطح."}], "2": [{"q": "أي شبكة لا تصلح لمكعب؟", "opts": ["٦ مربعات في صف واحد", "٦ مربعات على شكل صليب", "٦ مربعات على شكل حرف T"], "ansIdx": 0, "why": "الصف الواحد لا يُغلق.", "hint": "تخيّل الطي."}, {"q": "شبكة لمكعب فيها وجه ١. الوجه المقابل له:", "opts": ["٦", "٢", "٣"], "ansIdx": 0, "why": "٧ − ١ = ٦.", "hint": "المجموع ٧."}, {"q": "منشور مستطيلات أبعاده ٤×٢×٣. شبكته تحتوي مستطيلات:", "opts": ["٤×٢ و٤×٣ و٢×٣", "٤×٤ فقط", "مربعات فقط"], "ansIdx": 0, "why": "أوجه المنشور بأبعاد الأضلاع.", "hint": "ثلاثة أبعاد."}, {"q": "شبكة فيها مربع و٤ مثلثات متطابقة تناسب:", "opts": ["هرمًا مربع القاعدة", "مكعبًا"], "ansIdx": 0, "why": "قاعدة مربعة و٤ أوجه.", "hint": "قاعدة واحدة."}, {"q": "عدد أوجه المنشور الثلاثي في شبكته:", "opts": ["٥", "٦"], "ansIdx": 0, "why": "٢ + ٣.", "hint": "قاعدتان."}, {"q": "إذا كان الوجه ٢ و٥ متقابلين، فمجموعهما:", "opts": ["٧", "٦"], "ansIdx": 0, "why": "متقابلان في النرد.", "hint": "قاعدة النرد."}, {"q": "لطيّ شبكة مكعب يجب أن يكون عدد المربعات:", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "عدد الأوجه."}, {"q": "أي مما يلي ليس شبكة لمجسم؟", "opts": ["٤ مربعات متفرقة", "صليب من ٦ مربعات", "مربع و٤ مثلثات"], "ansIdx": 0, "why": "المربعات المتفرقة لا تُغلق مجسمًا.", "hint": "الاتصال شرط."}, {"q": "شبكة المكعب يمكن أن تكون على شكل:", "opts": ["صليب", "دائرة", "مثلث"], "ansIdx": 0, "why": "الصليب من أشهر الشبكات.", "hint": "٦ مربعات متصلة."}, {"q": "عند طي الشبكة، الحواف المتلاصقة تصبح:", "opts": ["حرفًا مشتركًا", "وجهًا", "رأسًا"], "ansIdx": 0, "why": "الحواف المشتركة تصبح أحرفًا.", "hint": "خط التقاء."}, {"q": "شبكة الهرم الثلاثي تحتوي:", "opts": ["٤ مثلثات", "مربعًا و٤ مثلثات"], "ansIdx": 0, "why": "قاعدة مثلثة و٣ أوجه.", "hint": "كلها مثلثات."}, {"q": "أي عبارة صحيحة؟", "opts": ["الأوجه المتقابلة لا تتلاصق على الشبكة", "كل الأوجه متلاصقة", "الشبكة مجسم"], "ansIdx": 0, "why": "قاعدة الشبكة.", "hint": "المتقابلان."}], "3": [{"q": "شبكة مكعب فيها ٤ مربعات في صف ومربعان على جانبيه. هل تصلح؟", "opts": ["نعم، وهي من الشبكات الصحيحة", "لا، لأن الصف طويل", "لا، لأنها ٦ مربعات"], "ansIdx": 0, "why": "صف من ٤ مع مربعين جانبيين شبكة صحيحة.", "hint": "جرّب الطي ذهنيًا."}, {"q": "لماذا لا تصلح ٦ مربعات في صف واحد؟", "opts": ["لأنها تُكوّن أنبوبًا مفتوحًا من الطرفين", "لأن المربعات صغيرة", "لأنها ٦"], "ansIdx": 0, "why": "لا يبقى وجهان لإغلاق الطرفين.", "hint": "أين الغطاء؟"}, {"q": "في نرد، إذا كان الوجهان ٢ و٦ متقابلين فمجموعهما:", "opts": ["٨ وليس ٧ فالوصف خطأ", "٧", "٦"], "ansIdx": 0, "why": "المتقابلان مجموعهما ٧، فـ٢+٦=٨ لا يكونان متقابلين.", "hint": "احسب المجموع."}, {"q": "منشور ثلاثي قاعدته مثلث متساوي الأضلاع طول ضلعه ٣ وارتفاعه ٥. شبكته تحتوي مستطيلات:", "opts": ["٣×٥ ثلاثة مستطيلات", "٣×٣", "٥×٥"], "ansIdx": 0, "why": "الأوجه الجانبية ٣×٥.", "hint": "الضلع × الارتفاع."}, {"q": "كم شبكة مختلفة يمكن أن يأخذها المكعب؟", "opts": ["أكثر من واحدة", "واحدة فقط", "لا شيء"], "ansIdx": 0, "why": "للمكعب ١١ شبكة مختلفة.", "hint": "جرّب ترتيبات مختلفة."}, {"q": "شبكة تُغلق إلى مجسم له قاعدتان متطابقتان و٤ أوجه مستطيلة. المجسم:", "opts": ["منشور رباعي", "هرم رباعي", "مكعب فقط"], "ansIdx": 0, "why": "قاعدتان متطابقتان = منشور.", "hint": "قاعدتان."}, {"q": "ما الشرط الأساسي لصلاحية أي شبكة؟", "opts": ["أن تُغلق إلى المجسم دون تداخل", "أن تكون كبيرة", "أن تكون ملونة"], "ansIdx": 0, "why": "الإغلاق دون تداخل هو الشرط.", "hint": "الطي."}, {"q": "شبكة فيها ٦ مربعات لكن وجهان يقعان في المكان نفسه عند الطي:", "opts": ["لا تصلح", "تصلح"], "ansIdx": 0, "why": "التداخل يمنع تكوين المكعب.", "hint": "تداخل."}, {"q": "إذا كان الوجه ٣ مقابل ٤، فما مجموع الوجهين ١ و٦؟", "opts": ["٧", "٥", "١٠"], "ansIdx": 0, "why": "١+٦=٧ وهما متقابلان.", "hint": "قاعدة النرد."}, {"q": "لماذا نحتاج الشبكات؟", "opts": ["لتصميم العلب وحساب الورق اللازم", "لقياس الكتلة", "لحساب الزمن"], "ansIdx": 0, "why": "الشبكات تستخدم في تصميم العلب.", "hint": "تطبيق حياتي."}, {"q": "شبكة فيها مثلثان متطابقان و٣ مستطيلات متطابقة. المجسم:", "opts": ["منشور ثلاثي", "هرم ثلاثي"], "ansIdx": 0, "why": "قاعدتان + مستطيلات.", "hint": "قاعدتان."}, {"q": "أي مما يلي يمنع شبكة من أن تصلح لمكعب؟", "opts": ["أن يتداخل وجهان في الموضع نفسه", "أن تكون المربعات متطابقة", "أن تكون ٦ مربعات"], "ansIdx": 0, "why": "التداخل يبطل الشبكة.", "hint": "الموضع نفسه."}]}, "ar": ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "١٠"]};
+var QUIZLEVELS = {"1": [{"q": "الشبكة تُطوى إلى:", "opts": ["مجسم", "خط", "زاوية"], "ansIdx": 0, "why": "الشبكة مفروش المجسم.", "hint": "ثلاثي الأبعاد."}, {"q": "شبكة المكعب عدد مربعاتها:", "opts": ["٦", "٤", "٨"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "مثل النرد."}, {"q": "شبكة الهرم مربع القاعدة تحتوي:", "opts": ["مربعًا و٤ مثلثات", "٦ مربعات"], "ansIdx": 0, "why": "قاعدة وأوجه مثلثة.", "hint": "مثلثات."}, {"q": "شبكة المنشور الثلاثي تحتوي:", "opts": ["مثلثين و٣ مستطيلات", "٤ مثلثات"], "ansIdx": 0, "why": "قاعدتان.", "hint": "مثلثان."}, {"q": "المكعب له ...... أوجه:", "opts": ["٦", "٨", "١٢"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "مربعات."}, {"q": "الأوجه المتقابلة في المكعب:", "opts": ["لا تتلاصق", "متلاصقة"], "ansIdx": 0, "why": "لا تتلاصق عند الطي.", "hint": "الجهة الأخرى."}, {"q": "مجموع الأوجه المتقابلة في النرد:", "opts": ["٧", "٦"], "ansIdx": 0, "why": "دائمًا ٧.", "hint": "١+٦."}, {"q": "وجه ٣ في النرد، المقابل:", "opts": ["٤", "٢"], "ansIdx": 0, "why": "٧ − ٣.", "hint": "المجموع ٧."}, {"q": "٦ مربعات في صف واحد:", "opts": ["لا تصلح", "تصلح"], "ansIdx": 0, "why": "لا تُغلق.", "hint": "الطي."}, {"q": "شبكة فيها ٥ مربعات:", "opts": ["لا تصلح لمكعب", "تصلح لمكعب"], "ansIdx": 0, "why": "ناقص وجه.", "hint": "المكعب ٦."}, {"q": "الشبكة تكون:", "opts": ["مستوية", "مجسمة"], "ansIdx": 0, "why": "الشبكة مستوية.", "hint": "ورقة."}, {"q": "الوجه هو:", "opts": ["سطح مستوٍ", "خط"], "ansIdx": 0, "why": "الوجه سطح.", "hint": "سطح."}], "2": [{"q": "أي شبكة لا تصلح لمكعب؟", "opts": ["٦ مربعات في صف واحد", "٦ مربعات على شكل صليب", "٦ مربعات على شكل حرف T"], "ansIdx": 0, "why": "الصف الواحد لا يُغلق.", "hint": "تخيّل الطي."}, {"q": "شبكة لمكعب فيها وجه ١. الوجه المقابل له:", "opts": ["٦", "٢", "٣"], "ansIdx": 0, "why": "٧ − ١ = ٦.", "hint": "المجموع ٧."}, {"q": "منشور مستطيلات أبعاده ٤×٢×٣. شبكته تحتوي مستطيلات:", "opts": ["٤×٢ و٤×٣ و٢×٣", "٤×٤ فقط", "مربعات فقط"], "ansIdx": 0, "why": "أوجه المنشور بأبعاد الأضلاع.", "hint": "ثلاثة أبعاد."}, {"q": "شبكة فيها مربع و٤ مثلثات متطابقة تناسب:", "opts": ["هرمًا مربع القاعدة", "مكعبًا"], "ansIdx": 0, "why": "قاعدة مربعة و٤ أوجه.", "hint": "قاعدة واحدة."}, {"q": "عدد أوجه المنشور الثلاثي في شبكته:", "opts": ["٥", "٦"], "ansIdx": 0, "why": "٢ + ٣.", "hint": "قاعدتان."}, {"q": "إذا كان الوجه ٢ و٥ متقابلين، فمجموعهما:", "opts": ["٧", "٦"], "ansIdx": 0, "why": "متقابلان في النرد.", "hint": "قاعدة النرد."}, {"q": "لطيّ شبكة مكعب يجب أن يكون عدد المربعات:", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "عدد الأوجه."}, {"q": "أي مما يلي ليس شبكة لمجسم؟", "opts": ["٤ مربعات متفرقة", "صليب من ٦ مربعات", "مربع و٤ مثلثات"], "ansIdx": 0, "why": "المربعات المتفرقة لا تُغلق مجسمًا.", "hint": "الاتصال شرط."}, {"q": "شبكة المكعب يمكن أن تكون على شكل:", "opts": ["صليب", "دائرة", "مثلث"], "ansIdx": 0, "why": "الصليب من أشهر الشبكات.", "hint": "٦ مربعات متصلة."}, {"q": "عند طي الشبكة، الحواف المتلاصقة تصبح:", "opts": ["حرفًا مشتركًا", "وجهًا", "رأسًا"], "ansIdx": 0, "why": "الحواف المشتركة تصبح أحرفًا.", "hint": "خط التقاء."}, {"q": "شبكة الهرم الثلاثي تحتوي:", "opts": ["٤ مثلثات", "مربعًا و٤ مثلثات"], "ansIdx": 0, "why": "قاعدة مثلثة و٣ أوجه.", "hint": "كلها مثلثات."}, {"q": "أي عبارة صحيحة؟", "opts": ["الأوجه المتقابلة لا تتلاصق على الشبكة", "كل الأوجه متلاصقة", "الشبكة مجسم"], "ansIdx": 0, "why": "قاعدة الشبكة.", "hint": "المتقابلان."}], "3": [{"q": "شبكة مكعب فيها ٤ مربعات في صف ومربعان على جانبيه. هل تصلح؟", "opts": ["نعم، وهي من الشبكات الصحيحة", "لا، لأن الصف طويل", "لا، لأنها ٦ مربعات"], "ansIdx": 0, "why": "صف من ٤ مع مربعين جانبيين شبكة صحيحة.", "hint": "جرّب الطي ذهنيًا."}, {"q": "لماذا لا تصلح ٦ مربعات في صف واحد؟", "opts": ["لأنها تُكوّن أنبوبًا مفتوحًا من الطرفين", "لأن المربعات صغيرة", "لأنها ٦"], "ansIdx": 0, "why": "لا يبقى وجهان لإغلاق الطرفين.", "hint": "أين الغطاء؟"}, {"q": "في نرد، إذا كان الوجهان ٢ و٦ متقابلين فمجموعهما:", "opts": ["٨ وليس ٧ فالوصف خطأ", "٧", "٦"], "ansIdx": 0, "why": "المتقابلان مجموعهما ٧، فـ٢+٦=٨ لا يكونان متقابلين.", "hint": "احسب المجموع."}, {"q": "منشور ثلاثي قاعدته مثلث متساوي الأضلاع طول ضلعه ٣ وارتفاعه ٥. شبكته تحتوي مستطيلات:", "opts": ["٣×٥ ثلاثة مستطيلات", "٣×٣", "٥×٥"], "ansIdx": 0, "why": "الأوجه الجانبية ٣×٥.", "hint": "الضلع × الارتفاع."}, {"q": "كم شبكة مختلفة يمكن أن يأخذها المكعب؟", "opts": ["أكثر من واحدة", "واحدة فقط", "لا شيء"], "ansIdx": 0, "why": "للمكعب ١١ شبكة مختلفة.", "hint": "جرّب ترتيبات مختلفة."}, {"q": "شبكة تُغلق إلى مجسم له قاعدتان متطابقتان و٤ أوجه مستطيلة. المجسم:", "opts": ["منشور رباعي", "هرم رباعي", "مكعب فقط"], "ansIdx": 0, "why": "قاعدتان متطابقتان = منشور.", "hint": "قاعدتان."}, {"q": "ما الشرط الأساسي لصلاحية أي شبكة؟", "opts": ["أن تُغلق إلى المجسم دون تداخل", "أن تكون كبيرة", "أن تكون ملونة"], "ansIdx": 0, "why": "الإغلاق دون تداخل هو الشرط.", "hint": "الطي."}, {"q": "شبكة فيها ٦ مربعات لكن وجهان يقعان في المكان نفسه عند الطي:", "opts": ["لا تصلح", "تصلح"], "ansIdx": 0, "why": "التداخل يمنع تكوين المكعب.", "hint": "تداخل."}, {"q": "إذا كان الوجه ٣ مقابل ٤، فما مجموع الوجهين ١ و٦؟", "opts": ["٧", "٥", "١٠"], "ansIdx": 0, "why": "١+٦=٧ وهما متقابلان.", "hint": "قاعدة النرد."}, {"q": "لماذا نحتاج الشبكات؟", "opts": ["لتصميم العلب وحساب الورق اللازم", "لقياس الكتلة", "لحساب الزمن"], "ansIdx": 0, "why": "الشبكات تستخدم في تصميم العلب.", "hint": "تطبيق حياتي."}, {"q": "شبكة فيها مثلثان متطابقان و٣ مستطيلات متطابقة. المجسم:", "opts": ["منشور ثلاثي", "هرم ثلاثي"], "ansIdx": 0, "why": "قاعدتان + مستطيلات.", "hint": "قاعدتان."}, {"q": "أي مما يلي يمنع شبكة من أن تصلح لمكعب؟", "opts": ["أن يتداخل وجهان في الموضع نفسه", "أن تكون المربعات متطابقة", "أن تكون ٦ مربعات"], "ansIdx": 0, "why": "التداخل يبطل الشبكة.", "hint": "الموضع نفسه."}]};
+var GAME = {"name": "مصنع الصناديق", "win": "أحسنت يا بطل! أتقنت الشبكات 🌟", "levels": [{"q": "المحطة ١: شبكة الهرم مربع القاعدة:", "opts": ["مربع و٤ مثلثات", "٦ مربعات", "٣ مستطيلات"], "ansIdx": 0, "why": "قاعدة + أوجه جانبية.", "hint": "قاعدة مربعة."}, {"q": "المحطة ٢: هل تصلح ٦ مربعات على شكل حرف L لمكعب؟", "opts": ["نعم", "لا"], "ansIdx": 1, "why": "شكل L لا يُغلق المكعب.", "hint": "تخيّل الطي."}, {"q": "المحطة ٣: وجه ٦ في النرد. المقابل:", "opts": ["١", "٢", "٣"], "ansIdx": 0, "why": "٧ − ٦ = ١.", "hint": "المجموع ٧."}, {"q": "المحطة ٤: شبكة منشور ثلاثي:", "opts": ["مثلثان و٣ مستطيلات", "٤ مثلثات", "٦ مربعات"], "ansIdx": 0, "why": "قاعدتان و٣ أوجه.", "hint": "قاعدتان."}, {"q": "المحطة ٥: عدد أوجه المكعب في الشبكة:", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٦ أوجه.", "hint": "مثل النرد."}, {"q": "المحطة ٦: أي شبكة تناسب المكعب؟", "opts": ["٦ مربعات متصلة تُغلق عند الطي", "٥ مربعات", "٧ مربعات"], "ansIdx": 0, "why": "الشرطان معًا.", "hint": "٦ وتُغلق."}]};
+
+/* ---------- helpers ---------- */
+function arDigits(s){return String(s).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+function normAr(s){
+  var t=String(s===null||s===undefined?'':s).trim();
+  t=t.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});
+  t=t.replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0);});
+  t=t.replace(/[\u064B-\u0652\u0640]/g,'');
+  t=t.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  t=t.replace(/٫/g,'.').replace(/٬/g,'').replace(/,/g,'');
+  t=t.replace(/\s+/g,' ');
+  return t.toLowerCase();
+}
+function ansKey(s){return normAr(s).replace(/[\s.،,؛:!?؟'"()\[\]]/g,'');}
+var audioCtx=null;
+function beep(type){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    var f={ok:660,err:220,win:880,click:440}[type]||440;
+    o.frequency.value=f;o.type='sine';g.gain.value=0.07;
+    o.start();o.stop(audioCtx.currentTime+ (type==='win'?0.35:0.12));
+  }catch(e){}
+}
+var points=0;
+function addPoints(k,p){points+=p;var el=document.getElementById('pts');if(el)el.textContent=arDigits(points);}
+
+/* ---------- stage navigation ---------- */
+var STAGES=LESSON.journey.length;
+function goToStage(n){
+  document.querySelectorAll('.stage-card').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('stage-'+n);
+  if(el)el.classList.add('active');
+  var hud=document.getElementById('hudStage'); if(hud)hud.textContent='المرحلة '+arDigits(n)+' / '+arDigits(STAGES);
+  var bar=document.getElementById('hudBar'); if(bar)bar.style.width=(n/STAGES*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===9)showCert();
+}
+
+/* ---------- generic checkers ---------- */
+function checkMCQ(blockId,isOk,btn,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  var fb=document.getElementById('fb-'+blockId);
+  if(isOk){btn.classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{btn.classList.add('wrong');fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+function checkInput(blockId,ansList,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  var inputs=block.querySelectorAll('input');
+  var allOk=true;
+  for(var k=0;k<ansList.length;k++){
+    var v=ansKey(inputs[k]?inputs[k].value:'');
+    if(v!==ansKey(String(ansList[k]))){allOk=false;break;}
+  }
+  var fb=document.getElementById('fb-'+blockId);
+  if(allOk){fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+
+/* ---------- hook ---------- */
+var hookAns=null;
+function runHook(i){
+  beep('click');
+  var h=LESSON.hook.prompts[i];
+  hookAns=h.ans;
+  document.getElementById('hookPromptText').innerHTML=h.prompt;
+  document.getElementById('hookPuzzleBox').style.display='block';
+  document.getElementById('hookAnsIn').value='';
+  var fb=document.getElementById('fb-hook');fb.className='feedback';fb.textContent='';
+  document.getElementById('hookAnsIn').focus();
+}
+function checkHook(){
+  var v=ansKey(document.getElementById('hookAnsIn').value);
+  var fb=document.getElementById('fb-hook');
+  if(hookAns!==null&&v===ansKey(String(hookAns))){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+LESSON.hook.ok;addPoints('hook',15);beep('ok');
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+LESSON.hook.hint;beep('err');}
+}
+
+/* ---------- ideas & tracks ---------- */
+function showIdea(n){
+  beep('click');
+  document.querySelectorAll('#stage-4 .idea-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('idea-'+n).style.display='block';
+  document.querySelectorAll('#lessonTabs .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+function showTrack(n){
+  beep('click');
+  document.querySelectorAll('#stage-5 .track-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('track-'+n).style.display='block';
+  document.querySelectorAll('#stage-5 .tabs-bar .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+
+/* ---------- game (inside lesson) ---------- */
+function checkGameLevel(i,btn){
+  var lv=LESSON.game.levels[i-1];
+  var block=document.getElementById('game-lvl-'+i);
+  var fb=document.getElementById('fb-g'+i);
+  var isOk=false;
+  if(lv.opts){
+    isOk=!!btn&&btn.dataset.ok==='1';
+    block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+    if(btn)btn.classList.add(isOk?'correct':'wrong');
+  }else{
+    var inputs=block.querySelectorAll('input');isOk=true;
+    for(var k=0;k<lv.ans.length;k++){
+      if(ansKey(inputs[k]?inputs[k].value:'')!==ansKey(String(lv.ans[k]))){isOk=false;break;}
+    }
+  }
+  if(isOk){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+lv.ok;addPoints('g'+i,20);beep('ok');
+    document.getElementById('gBadge'+i).classList.add('unlocked');
+    document.getElementById('gBadge'+i).innerHTML='🏅 '+lv.badge;
+    setTimeout(function(){
+      block.style.display='none';
+      if(i<LESSON.game.levels.length){
+        document.getElementById('game-lvl-'+(i+1)).style.display='block';
+        document.getElementById('gameLevelLabel').textContent='المحطة '+arDigits(i+1)+' من '+arDigits(LESSON.game.levels.length);
+      }else{
+        document.getElementById('game-win').style.display='block';beep('win');
+      }
+    },800);
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+lv.hint;beep('err');}
+}
+
+/* ---------- certificate ---------- */
+function showCert(){
+  var nm=document.getElementById('certNameIn');
+  var out=document.getElementById('certName');
+  if(out&&nm)out.textContent=nm.value.trim()||'بطل الرياضيات';
+}
+
+/* ---------- short quiz (stage 8) ---------- */
+var sqSel={},sqGraded=false;
+function renderShortQuiz(){
+  var box=document.getElementById('sqBox');if(!box||box.dataset.done)return;
+  var h='';
+  LESSON.quiz.forEach(function(item,idx){
+    h+='<div class="q-block"><div class="q-title">'+arDigits(idx+1)+'. '+item.q+'</div>';
+    if(item.opts){
+      h+='<div class="options-grid">';
+      item.opts.forEach(function(o,oi){
+        h+='<button class="opt-btn" data-act="sqPick" data-args="'+idx+','+oi+',window.__EL">'+o+'</button>';
+      });
+      h+='</div>';
+    }else{
+      h+='<div><input class="num-input" id="sq-in-'+idx+'" placeholder="اكتب الإجابة"></div>';
+    }
+    h+='<div class="feedback" id="fb-sq'+idx+'"></div></div>';
+  });
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;"><button class="btn btn-primary" data-act="gradeShortQuiz" data-args="">📊 أظهر النتيجة</button><button class="btn btn-soft" id="sqRetry" style="display:none" data-act="resetShortQuiz" data-args="">🔁 إعادة</button></div><div id="sqResult"></div>';
+  box.innerHTML=h;box.dataset.done='1';
+}
+function sqPick(idx,oi,btn){
+  if(sqGraded)return;
+  sqSel[idx]=oi;
+  btn.parentElement.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  btn.classList.add('correct');
+}
+function gradeShortQuiz(){
+  if(sqGraded)return;
+  sqGraded=true;
+  var score=0;
+  LESSON.quiz.forEach(function(item,idx){
+    var ok=false;
+    if(item.opts){ok=(sqSel[idx]===item.ansIdx);}
+    else{var el=document.getElementById('sq-in-'+idx);ok=el&&ansKey(el.value)===ansKey(String(item.ans));}
+    if(ok)score++;
+    var fb=document.getElementById('fb-sq'+idx);
+    fb.className='feedback show '+(ok?'ok':'hint');
+    fb.innerHTML=(ok?'✅ ':'💡 ')+(item.explain||'');
+  });
+  document.getElementById('sqRetry').style.display='inline-flex';
+  document.getElementById('sqResult').innerHTML='<div class="info-box" style="text-align:center;margin-top:12px;">درجتك: <strong>'+arDigits(score)+'</strong> من '+arDigits(LESSON.quiz.length)+'</div>';
+  addPoints('shortquiz',score*5);
+  beep(score>=LESSON.quiz.length-2?'win':'err');
+}
+function resetShortQuiz(){
+  sqGraded=false;sqSel={};
+  document.getElementById('sqBox').dataset.done='';
+  document.getElementById('sqResult').innerHTML='';
+  renderShortQuiz();
+}
+
+/* ---------- leaderboard module ---------- */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME_ID='g6-nets';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return arDigits(m)+':'+arDigits(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-note">ترتيبك: '+arDigits(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&String(me.grade)===String(e.grade)?' class="lb-me"':'')+'><td>'+arDigits(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+arDigits(e.grade)+'</td><td>'+arDigits(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed,gameId){
+    if(!API||!mount)return;
+    var gid=gameId||GAME_ID;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:gid,score:score,timeMs:elapsed})})
+          .then(function(r){return r.json();}).then(function(res){d.remove();load(res&&res.rank);}).catch(function(){d.remove();body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+      });
+    }
+    function load(rank){
+      fetch(API+'/api/board?game='+gid).then(function(r){return r.json();}).then(function(data){
+        body.innerHTML=boardHtml(data.board,me,rank);showForm();
+      }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+    }
+    load(null);
+  }
+  return {finish:finish};
+})();
+
+/* ---------- quiz level view (?quiz=1..3) ---------- */
+var qState={level:null,qs:[],i:0,score:0,tries:0,t0:0};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startQuizLevel(lv){
+  qState.level=lv;qState.i=0;qState.score=0;qState.tries=0;
+  var qs=JSON.parse(JSON.stringify(QUIZLEVELS[lv]));
+  qs=shuffle(qs).slice(0,12);
+  qs.forEach(function(q){if(q.opts){var c=q.opts[q.ansIdx];shuffle(q.opts);q.ansIdx=q.opts.indexOf(c);}});
+  qState.qs=qs;qState.t0=Date.now();
+  renderQuizQ();
+}
+function renderQuizQ(){
+  var q=qState.qs[qState.i];
+  var box=document.getElementById('quizCard');
+  var pct=Math.round(qState.i/qState.qs.length*100);
+  document.getElementById('qBar').style.width=pct+'%';
+  document.getElementById('qNum').textContent='سؤال '+arDigits(qState.i+1)+' من '+arDigits(qState.qs.length);
+  document.getElementById('qScore').textContent='النقاط: '+arDigits(qState.score);
+  var h='<div class="q">'+q.q+'</div>';
+  if(q.opts){
+    q.opts.forEach(function(o,oi){h+='<button class="opt" data-act="pickQuiz" data-args="'+oi+',window.__EL">'+o+'</button>';});
+  }else{
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="qIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="submitQuizText" data-args="">تحقق</button></div>';
+  }
+  h+='<div class="fb" id="qFb"></div><div class="hintbox" id="qHint">'+((q.hint)?('💡 '+q.hint):'')+'</div>';
+  box.innerHTML=h;
+}
+function pickQuiz(oi,btn){
+  var q=qState.qs[qState.i];
+  var ok=(oi===q.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function submitQuizText(){
+  var q=qState.qs[qState.i];
+  var el=document.getElementById('qIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(q.ans));
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function nextQuizQ(){
+  qState.i++;
+  if(qState.i<qState.qs.length)renderQuizQ();else finishQuizLevel();
+}
+function finishQuizLevel(){
+  var elapsed=Date.now()-qState.t0;
+  var box=document.getElementById('quizCard');
+  document.getElementById('qBar').style.width='100%';
+  box.innerHTML='<div class="res"><div class="big">'+arDigits(qState.score)+' / '+arDigits(qState.qs.length)+'</div><p>'+(qState.score>=qState.qs.length-2?'🎉 ممتاز! وصلت إلى معيار الإتقان.':'💪 محاولة جيدة! راجع التفسيرات وأعد المحاولة.')+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" data-act="retryQuizLevel" data-args="">🔁 إعادة المحاولة</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),qState.score,elapsed,'g6-nets-q'+qState.level);
+}
+function retryQuizLevel(){qState.tries++;startQuizLevel(qState.level);}
+
+/* ---------- game view (?game=1) ---------- */
+var gState={i:0,score:0,t0:0};
+function startGame(){
+  gState.i=0;gState.score=0;gState.t0=Date.now();
+  renderGameLevel();
+}
+function renderGameLevel(){
+  var lv=GAME.levels[gState.i];
+  var box=document.getElementById('gameCard');
+  document.getElementById('gLevel').textContent='المحطة '+arDigits(gState.i+1)+' من '+arDigits(GAME.levels.length);
+  document.getElementById('gScore').textContent='النقاط: '+arDigits(gState.score);
+  var h='<div class="q">'+lv.q+'</div>';
+  if(lv.opts){lv.opts.forEach(function(o,oi){h+='<button class="gopt" data-act="pickGame" data-args="'+oi+',window.__EL">'+o+'</button>';});}
+  else{h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="gIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="submitGameText" data-args="">تحقق</button></div>';}
+  h+='<div class="fb" id="gFb"></div><div class="hintbox" id="gHint">💡 '+(lv.hint||'')+'</div>';
+  box.innerHTML=h;
+}
+function pickGame(oi,btn){
+  var lv=GAME.levels[gState.i];
+  var ok=(oi===lv.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function submitGameText(){
+  var lv=GAME.levels[gState.i];
+  var el=document.getElementById('gIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(lv.ans));
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function nextGame(){
+  gState.i++;
+  if(gState.i<GAME.levels.length)renderGameLevel();else finishGame();
+}
+function finishGame(){
+  var elapsed=Date.now()-gState.t0;
+  var box=document.getElementById('gameCard');
+  box.innerHTML='<div class="res"><div class="big">🏆 '+arDigits(gState.score)+' / '+arDigits(GAME.levels.length)+'</div><p>'+GAME.win+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" data-act="startGame" data-args="">🔁 العب مرة أخرى</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),gState.score,elapsed,'g6-nets-game');
+  beep('win');
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  renderShortQuiz();
+  var q=new URLSearchParams(location.search||'');
+  var lv=q.get('quiz');
+  if(lv&&/^[123]$/.test(lv)){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('quizView').classList.add('active');
+    document.getElementById('quizTitle').textContent='اختبر نفسك: '+LESSON.title+' ('+LESSON.code+') — المستوى '+['١','٢','٣'][+lv-1];
+    startQuizLevel(+lv);
+    return;
+  }
+  if(q.get('game')){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('gameView').classList.add('active');
+    document.getElementById('gameTitle').textContent='لعبة '+GAME.name;
+    startGame();
+    return;
+  }
+  document.getElementById('lessonView').classList.add('active');
+  goToStage(1);
+}
+window.addEventListener('DOMContentLoaded',boot);
+</script>
+<script>
+/* ---- delegation engine: no inline handlers (works inside in-app browsers) ---- */
+(function(){
+  function resolve(path){
+    var parts=String(path).split('.'), obj=window, i;
+    for(i=0;i<parts.length;i++){ obj=obj[parts[i]]; if(obj===undefined||obj===null) return null; }
+    return obj;
+  }
+  function buildArgs(str, el){
+    if(!str) return [];
+    try{
+      window.__EL=el;
+      var f=new Function('return ['+str+'];');
+      return f();
+    }catch(e){ return []; }
+  }
+  document.addEventListener('click', function(ev){
+    var el=ev.target;
+    while(el && el!==document && !(el.getAttribute && el.getAttribute('data-act'))) el=el.parentNode;
+    if(!el || el===document || !el.getAttribute) return;
+    var act=el.getAttribute('data-act');
+    if(!act) return;
+    var fn=resolve(act);
+    if(typeof fn!=='function') return;
+    var args=buildArgs(el.getAttribute('data-args'), el);
+    ev.preventDefault();
+    fn.apply(null, args);
+  }, true);
+})();
+</script>
+</body>
+</html>
