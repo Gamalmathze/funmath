@@ -298,6 +298,7 @@ function ar(value){
     .replace(/[0-9]/g, function(d){ return digits[Number(d)]; })
     .replace(/\./g, "٫");
 }
+function arNo(s){ return ar(s).replace(/[\u0660-\u0669]/g, "\u200E$&"); }
 function fmtScore(value){
   const rounded = Math.round(value * 100) / 100;
   return ar(Number.isInteger(rounded) ? rounded : rounded.toFixed(2).replace(/0+$/,"").replace(/\.$/,""));
@@ -364,7 +365,7 @@ function buildLessonNav(){
   lessons().forEach(function(lesson){
     const option = document.createElement("option");
     option.value = lesson.first;
-    option.textContent = "\u2066الدرس " + ar(lesson.no) + "\u2069 — " + lesson.title;
+    option.textContent = "الدرس " + arNo(lesson.no) + " — " + lesson.title;
     if(lesson.key === currentLesson) option.selected = true;
     select.appendChild(option);
   });
@@ -374,7 +375,7 @@ function buildLessonNav(){
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "lesson-item" + (lesson.key === currentLesson ? " current" : "");
-    btn.innerHTML = "<b>الدرس <span class=\"ltr\">" + esc(ar(lesson.no)) + "</span> — " + esc(lesson.title) + "</b>" +
+    btn.innerHTML = "<b>الدرس <span class=\"ltr\">" + esc(arNo(lesson.no)) + "</span> — " + esc(lesson.title) + "</b>" +
       "<small>" + ar(lesson.count) + " أسئلة • " + ar(lesson.marks) + " درجة • أُنجز " + ar(lesson.done) + " من " + ar(lesson.count) + "</small>";
     btn.addEventListener("click", function(){
       goTo(lesson.first);
@@ -439,7 +440,7 @@ function renderQuestion(){
 
   let html = "<article class=\"card\">";
   html += "<div class=\"badges\">" +
-    "<span class=\"badge lesson\">الدرس <span class=\"ltr\">" + esc(ar(q.lesson_no)) + "</span> — " + esc(q.lesson_title) + "</span>" +
+    "<span class=\"badge lesson\">الدرس <span class=\"ltr\">" + esc(arNo(q.lesson_no)) + "</span> — " + esc(q.lesson_title) + "</span>" +
     "<span class=\"badge " + levelClass(q.level) + "\">المستوى: " + esc(q.level) + "</span>" +
     "<span class=\"badge marks\">الدرجة: " + ar(q.marks) + "</span>" +
     "<span class=\"badge\">" + esc(q.type) + "</span>" +
@@ -670,7 +671,7 @@ function renderResult(){
     QUESTIONS.forEach(function(q, i){
       if(q.lesson_no === lesson.no && q.lesson_title === lesson.title) lessonEarned += earnedFor(i);
     });
-    html += "<tr><td style=\"text-align:right\"><span class=\"ltr\">" + esc(ar(lesson.no)) + "</span> — " +
+    html += "<tr><td style=\"text-align:right\"><span class=\"ltr\">" + esc(arNo(lesson.no)) + "</span> — " +
       esc(lesson.title) + "</td><td>" + fmtScore(lessonEarned) + "</td><td>" + ar(lesson.marks) + "</td></tr>";
   });
   html += "</tbody></table></div></div>";
@@ -680,7 +681,7 @@ function renderResult(){
   QUESTIONS.forEach(function(q, i){
     const status = statusFor(i);
     html += "<button type=\"button\" class=\"review-item\" data-review-index=\"" + i + "\">" +
-      "<span><b>السؤال " + ar(q.seq) + "</b> — الدرس <span class=\"ltr\">" + esc(ar(q.lesson_no)) + "</span> " +
+      "<span><b>السؤال " + ar(q.seq) + "</b> — الدرس <span class=\"ltr\">" + esc(arNo(q.lesson_no)) + "</span> " +
       esc(q.lesson_title) + "<br><small>" + fmtScore(earnedFor(i)) + " من " + ar(q.marks) + " درجة</small></span>" +
       "<span class=\"status " + status.cls + "\">" + status.text + "</span></button>";
   });
