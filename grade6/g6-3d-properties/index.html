@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خصائص الأشكال ثلاثية الأبعاد ومقاطعها العرضية (٢-٨) — درس تفاعلي — الصف السادس</title>
+<meta name="description" content="أعدّ الأوجه والأحرف والرؤوس، وأميّز المنشور من الهرم، وأتعرّف إلى المقطع العرضي للمجسم">
+<style>
+:root{
+ --bg:#f3f6fa;--surface:#fff;--surface-soft:#edf4f7;--primary:#1e4e68;--primary-dark:#123346;
+ --primary-light:#e0eff6;--teal:#0d9488;--teal-light:#ccfbf1;--accent:#d97706;--accent-light:#fef3c7;
+ --success:#15803d;--success-bg:#dcfce7;--error:#dc2626;--error-bg:#fee2e2;--text:#13222e;--muted:#4b5e6d;
+ --border:#c9d6e0;--shadow:0 8px 24px rgba(18,51,70,.09);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:21px;line-height:1.65}
+.main{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+.stage-card{display:none;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.stage-card.active{display:block}
+.hero-banner{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#17607f);color:#fff;border-radius:var(--radius);padding:26px 22px;margin-bottom:18px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hero-tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:.8em}
+.hero-banner h1{margin:6px 0 8px;font-size:1.6em;line-height:1.35}
+.attribution-pill{background:var(--accent-light);color:#7c4a03;border-radius:999px;padding:6px 16px;font-weight:700;font-size:.8em}
+h2{color:var(--primary);font-size:1.28em;margin:0 0 6px}
+h3{color:var(--primary);font-size:1.06em;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:.9em;margin:0 0 16px}
+.info-box{background:var(--primary-light);border-radius:14px;padding:16px}
+.teal-box{background:var(--teal-light);border-radius:14px;padding:16px}
+.warn-box{background:var(--accent-light);border-radius:14px;padding:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+.journey-mini{display:flex;flex-wrap:wrap;gap:6px;font-size:.78em}
+.journey-item{background:#fff;border-radius:10px;padding:4px 9px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.journey-item .num{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;line-height:18px;font-size:.85em;margin-left:5px}
+.btn{font:inherit;font-size:.95em;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;min-height:46px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-soft{background:var(--teal-light);color:#0f5f57}
+.btn-outline{background:#fff;border:2px solid var(--border);color:var(--primary)}
+.btn:disabled{opacity:.6;cursor:default}
+.nav-footer{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.tabs-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab-btn{font:inherit;font-size:.82em;background:var(--surface-soft);border:2px solid transparent;border-radius:11px;padding:8px 14px;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:#fff}
+.idea-panel,.track-panel{display:none;margin-top:10px}
+.q-block{background:var(--surface-soft);border-radius:14px;padding:14px;margin:12px 0}
+.q-title{font-weight:700;margin-bottom:10px;font-size:.98em}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:620px){.options-grid{grid-template-columns:1fr}}
+.opt-btn{font:inherit;font-size:.92em;background:#fff;border:2px solid var(--border);border-radius:11px;padding:10px 12px;cursor:pointer;text-align:right}
+.opt-btn.correct{background:var(--success-bg);border-color:var(--success)}
+.opt-btn.wrong{background:var(--error-bg);border-color:var(--error)}
+.num-input{font:inherit;font-size:.95em;padding:9px 12px;border:2px solid var(--border);border-radius:11px;width:170px}
+.num-input-sm{width:120px}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:.9em}
+.feedback.show{display:block}
+.feedback.ok{background:var(--success-bg);color:#0f5c2c}
+.feedback.hint{background:var(--accent-light);color:#7c4a03}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:var(--surface);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:14px;font-size:.82em}
+.progress{height:10px;background:var(--border);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:.88em;margin:10px 0}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:right}
+th{background:var(--primary-light)}
+details{background:var(--surface-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.cert{background:linear-gradient(135deg,#fdf6e3,#fef3c7);border:3px solid var(--accent);border-radius:20px;padding:26px;text-align:center}
+.cert .name{font-size:1.5em;font-weight:800;color:var(--primary-dark);margin:10px 0}
+.foot{text-align:center;color:var(--muted);font-size:.8em;margin-top:26px}
+.lb{margin-top:16px;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px}
+.lb-title{font-weight:800;color:var(--primary);margin-bottom:8px}
+.lb-table{width:100%;border-collapse:collapse;font-size:.8em}
+.lb-table th,.lb-table td{border:1px solid var(--border);padding:5px 7px;text-align:center}
+.lb-table tr.lb-me{background:var(--accent-light)}
+.lb-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lb-form input,.lb-form select{flex:1;min-width:0;padding:9px;border:1.5px solid var(--border);border-radius:10px;font:inherit;font-size:.9em}
+.lb-note{color:var(--muted);font-size:.85em}
+.badge{display:inline-block;background:var(--surface-soft);border-radius:999px;padding:4px 12px;font-size:.8em;margin:0 4px 6px 0}
+.badge.unlocked{background:var(--success-bg);color:#0f5c2c;font-weight:700}
+.view{display:none}
+.view.active{display:block}
+.quiz-shell{background:#FBF7EC;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.quiz-shell h1{font-size:1.15em;text-align:center;color:#007A3D;margin:6px 0}
+.qmeta{display:flex;justify-content:space-between;font-size:.82em;color:#5A6B60}
+.qbar{height:10px;background:#E8D5B0;border-radius:6px;overflow:hidden;margin:8px 0 12px}
+.qbar i{display:block;height:100%;width:0;background:#007A3D;transition:width .3s}
+.qcard{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:4px solid #007A3D}
+.qcard .q{font-size:1.05em;line-height:1.9;margin-bottom:12px}
+.qcard .opt{display:block;width:100%;text-align:right;font:inherit;font-size:.95em;padding:12px;border:2px solid #BFD8C4;background:#fff;border-radius:11px;margin:8px 0;cursor:pointer}
+.qcard .opt.ok{background:#d7f3e1;border-color:#007A3D}
+.qcard .opt.bad{background:#fde0dd;border-color:#C8102E}
+.res{text-align:center;padding:16px 6px}
+.res .big{font-size:2em;font-weight:800;color:#007A3D}
+.hintbtn{font:inherit;font-size:.85em;padding:8px 12px;border:2px solid #d9b64a;border-radius:10px;background:#fff8e1;cursor:pointer}
+.hintbox{margin-top:8px;padding:9px 11px;background:#fff8e1;border-radius:10px;font-size:.88em;display:none}
+.hintbox.show{display:block}
+.gamewrap{background:#e0f2fe;border-radius:var(--radius);padding:16px}
+.gamewrap header{background:linear-gradient(135deg,#0e7490,#155e75);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.gamewrap header h1{margin:6px 0;font-size:1.15em}
+.gpill{display:inline-block;background:#fff;border-radius:999px;padding:5px 13px;font-weight:800;font-size:.8em;color:#155e75;margin:4px}
+.gopt{display:block;width:100%;text-align:center;font:inherit;font-size:.95em;font-weight:700;padding:12px;margin:8px 0;border:2px solid #d7e3ea;border-radius:12px;background:#fff;cursor:pointer}
+.gopt.ok{background:#d7f3e1;border-color:#007A3D}
+.gopt.bad{background:#fde0dd;border-color:#C8102E}
+</style>
+</head>
+<body>
+<div class="view" id="lessonView">
+<div class="hud"><span id="hudStage">المرحلة ١ / ٩</span><span>النقاط: <strong id="pts">٠</strong></span><span class="progress"><i id="hudBar"></i></span></div>
+<div class="main">
+<section class="stage-card active" id="stage-1">
+<div class="hero-banner">
+  <div class="hero-meta"><span class="hero-tag">📚 المادة: الرياضيات</span><span class="hero-tag">🎓 الصف السادس (الفصل الدراسي الأول)</span><span class="hero-tag">⏱️ الزمن: ٤٠ - ٤٥ دقيقة</span></div>
+  <h1>الدرس التفاعلي الكامل: خصائص الأشكال ثلاثية الأبعاد ومقاطعها العرضية (٢-٨)</h1>
+  <p style="font-size:1em;margin:10px 0 18px;opacity:.95">أعدّ الأوجه والأحرف والرؤوس، وأميّز المنشور من الهرم، وأتعرّف إلى المقطع العرضي للمجسم</p>
+  <span class="attribution-pill">✨ إعداد الأستاذ/ جمال زيد</span>
+</div>
+<div class="grid-2">
+  <div class="info-box"><h3>🎯 أهداف التعلم (عبارات أستطيع)</h3><ul style="margin:0;padding-right:22px"><li>أعدّ أوجه المجسم وأحرفه ورؤوسه</li><li>أميّز المنشور من الهرم من خصائص الأوجه</li><li>أسمّي المجسم من وصف أوجهه وحوافه ورؤوسه</li><li>أتعرّف إلى المقطع العرضي الناتج عن قطع المجسم بمستوٍ</li><li>أستنتج شكل المقطع العرضي من نوع المجسم واتجاه القطع</li></ul></div>
+  <div class="teal-box"><h3>🧭 مراحل الرحلة التعليمية (٩ محطات)</h3><div class="journey-mini"><div class="journey-item"><span class="num">1</span>البداية والأهداف</div><div class="journey-item"><span class="num">2</span>التعلم القبلي</div><div class="journey-item"><span class="num">3</span>التمهيد والإثارة</div><div class="journey-item"><span class="num">4</span>سير الدرس والتقويم</div><div class="journey-item"><span class="num">5</span>تفريد التعلم</div><div class="journey-item"><span class="num">6</span>اللعبة التعليمية</div><div class="journey-item"><span class="num">7</span>بطاقة الخروج</div><div class="journey-item"><span class="num">8</span>الاختبار القصير</div><div class="journey-item"><span class="num">9</span>شهادة التقدير</div></div></div>
+</div>
+<div style="text-align:center;margin-top:24px"><button class="btn btn-primary" style="font-size:1.05em;padding:15px 36px" data-act="goToStage" data-args="2">🚀 ابدأ التعلم الآن</button></div>
+</section>
+<section class="stage-card" id="stage-2"><h2>٢. التعلم القبلي (٤ دقائق)</h2><p class="subtitle">لنراجع معًا المهارات الأساسية قبل الانطلاق في الدرس.</p><div class="q-block" id="pk0"><div class="q-title">١. المكعب له كم وجهًا؟</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="checkInput" data-args="'pk0',['٦','6'],'صحيح، ٦ أوجه.','مثل حجر النرد.'">تحقق</button></div><div class="feedback" id="fb-pk0"></div></div><div class="q-block" id="pk1"><div class="q-title">٢. الحافة هي:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'pk1',true,window.__EL,'صحيح، الحافة خط التقاء وجهين.','خط بين وجهين.'">الخط الذي يلتقي فيه وجهان</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk1',false,window.__EL,'صحيح، الحافة خط التقاء وجهين.','خط بين وجهين.'">الوجه المستوي</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk1',false,window.__EL,'صحيح، الحافة خط التقاء وجهين.','خط بين وجهين.'">النقطة التي تلتقي فيها الحواف</button></div><div class="feedback" id="fb-pk1"></div></div><div class="q-block" id="pk2"><div class="q-title">٣. الرأس هو:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',true,window.__EL,'صحيح، الرأس نقطة.','نقطة.'">نقطة تلتقي فيها الحواف</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',false,window.__EL,'صحيح، الرأس نقطة.','نقطة.'">وجه مستوٍ</button><button class="opt-btn" data-act="checkMCQ" data-args="'pk2',false,window.__EL,'صحيح، الرأس نقطة.','نقطة.'">خط</button></div><div class="feedback" id="fb-pk2"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="1">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="3">التالي: التمهيد والإثارة ➡️</button></div></section>
+<section class="stage-card" id="stage-3"><h2>٣. التمهيد والإثارة 🔍 (٣ دقائق)</h2>
+<div class="teal-box" style="margin-bottom:16px"><h3>✨ مها والسكين… قطع الهرم</h3><p style="font-size:1em;margin:8px 0">صنعت مها مجسمًا لهرم ثماني، ثم قطعتـه بسكين بحرص ونظرت إلى السطح الناتج. قالت: «أستطيع أن أحصل على مثلث، وعلى شبه منحرف، وعلى مضلع ثماني». فهل يمكن أن ينتج مربع أو دائرة؟</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-soft" data-act="runHook" data-args="0">عدد الأوجه</button><button class="btn btn-soft" data-act="runHook" data-args="1">الاسم</button><button class="btn btn-soft" data-act="runHook" data-args="2">القطع</button></div></div>
+<div class="q-block" id="hookPuzzleBox" style="display:none"><div id="hookPromptText" class="q-title"></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label><strong>الإجابة =</strong></label><input class="num-input num-input-sm" id="hookAnsIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="checkHook" data-args="">تحقق</button></div>
+<div class="feedback" id="fb-hook"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="2">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="4">التالي: سير الدرس والتقويم ➡️</button></div></section>
+<section class="stage-card" id="stage-4"><h2>٤. سير الدرس والتقويم التكويني (١٧ دقيقة)</h2><p class="subtitle">تدرّج عبر الأفكار، وجرّب الأمثلة المحلولة والأنشطة التفاعلية قبل الانتقال.</p>
+<div class="tabs-bar" id="lessonTabs"><button class="tab-btn active" data-act="showIdea" data-args="1">الفكرة ١: الأوجه والأحرف والرؤوس</button><button class="tab-btn" data-act="showIdea" data-args="2">الفكرة ٢: المنشور والهرم</button><button class="tab-btn" data-act="showIdea" data-args="3">الفكرة ٣: المقطع العرضي</button><button class="tab-btn" data-act="showIdea" data-args="4">الفكرة ٤: سمِّ المجسم</button></div><div class="idea-panel" id="idea-1" style="display:block"><div class="info-box"><h3>ثلاثة أعداد لكل مجسم</h3><p><strong>الوجه</strong>: سطح مستوٍ. <strong>الحافة</strong>: الخط الذي يلتقي فيه وجهان. <strong>الرأس</strong>: النقطة التي تلتقي فيها الحواف.</p><table><tr><th>المجسم</th><th>الأوجه</th><th>الأحرف</th><th>الرؤوس</th></tr><tr><td>مكعب</td><td>٦</td><td>١٢</td><td>٨</td></tr><tr><td>متوازي مستطيلات</td><td>٦</td><td>١٢</td><td>٨</td></tr><tr><td>هرم مربع القاعدة</td><td>٥</td><td>٨</td><td>٥</td></tr><tr><td>منشور ثلاثي</td><td>٥</td><td>٩</td><td>٦</td></tr></table></div><div class="q-block" id="i1_0"><div class="q-title">هرم قاعدته مربعة. عدد رؤوسه:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',false,window.__EL,'صحيح، ٤ في القاعدة + ١ في القمة.','لا تنسَ القمة.'">٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',true,window.__EL,'صحيح، ٤ في القاعدة + ١ في القمة.','لا تنسَ القمة.'">٥</button><button class="opt-btn" data-act="checkMCQ" data-args="'i1_0',false,window.__EL,'صحيح، ٤ في القاعدة + ١ في القمة.','لا تنسَ القمة.'">٨</button></div><div class="feedback" id="fb-i1_0"></div></div></div><div class="idea-panel" id="idea-2" style="display:none"><div class="teal-box"><h3>وجهان أم وجه واحد؟</h3><p><strong>المنشور</strong>: وجهان متطابقان ومتوازيان (القاعدتان)، والأوجه الأخرى مستطيلات.</p><p><strong>الهرم</strong>: وجه واحد مضلع (القاعدة)، والأوجه الأخرى مثلثات تلتقي في رأس واحد.</p><table><tr><th>الوصف</th><th>النوع</th></tr><tr><td>وجهان متطابقان متوازيان + مستطيلات</td><td>منشور</td></tr><tr><td>قاعدة واحدة + مثلثات تلتقي في قمة</td><td>هرم</td></tr></table></div><div class="q-block" id="i2_0"><div class="q-title">مجسم له وجهان متطابقان متوازيان وأوجه جانبية مستطيلة. هو:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i2_0',true,window.__EL,'صحيح، هذا المنشور.','وجهان متطابقان.'">منشور</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_0',false,window.__EL,'صحيح، هذا المنشور.','وجهان متطابقان.'">هرم</button></div><div class="feedback" id="fb-i2_0"></div></div><div class="q-block" id="i2_1"><div class="q-title">مجسم له ٤ أوجه مثلثة تلتقي في رأس واحد. هو:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i2_1',false,window.__EL,'صحيح، هذا هرم ثلاثي.','تلتقي في قمة.'">منشور ثلاثي</button><button class="opt-btn" data-act="checkMCQ" data-args="'i2_1',true,window.__EL,'صحيح، هذا هرم ثلاثي.','تلتقي في قمة.'">هرم ثلاثي</button></div><div class="feedback" id="fb-i2_1"></div></div></div><div class="idea-panel" id="idea-3" style="display:none"><div class="warn-box"><h3>سكين ومستوٍ</h3><p><strong>المقطع العرضي</strong> هو السطح الناتج عن قطع مجسم بمستوٍ.</p><p>شكله يعتمد على:</p><ul><li>نوع المجسم.</li><li>اتجاه القطع: أفقي، رأسي، أو مائل.</li></ul><p>أمثلة: قطع مكعب بمستوٍ أفقي يعطي مربعًا. قطع هرم بمستوٍ موازٍ لقاعدته يعطي مضلعًا مشابهًا للقاعدة (أصغر).</p></div><div class="q-block" id="i3_0"><div class="q-title">قطع مكعب بمستوٍ أفقي موازٍ لوجهه. المقطع:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',true,window.__EL,'صحيح، المقطع مربع.','الأوجه مربعات.'">مربع</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',false,window.__EL,'صحيح، المقطع مربع.','الأوجه مربعات.'">مثلث</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_0',false,window.__EL,'صحيح، المقطع مربع.','الأوجه مربعات.'">دائرة</button></div><div class="feedback" id="fb-i3_0"></div></div><div class="q-block" id="i3_1"><div class="q-title">هرم ثماني قُطع بمستوٍ موازٍ لقاعدته. المقطع:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',true,window.__EL,'صحيح، المقطع مشابه للقاعدة.','موازٍ للقاعدة.'">مضلع ثماني أصغر</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',false,window.__EL,'صحيح، المقطع مشابه للقاعدة.','موازٍ للقاعدة.'">مثلث</button><button class="opt-btn" data-act="checkMCQ" data-args="'i3_1',false,window.__EL,'صحيح، المقطع مشابه للقاعدة.','موازٍ للقاعدة.'">دائرة</button></div><div class="feedback" id="fb-i3_1"></div></div></div><div class="idea-panel" id="idea-4" style="display:none"><div class="info-box"><h3>من الأعداد إلى الاسم</h3><p>استخدم الأعداد لتعرف المجسم:</p><table><tr><th>الأوجه</th><th>الأحرف</th><th>الرؤوس</th><th>المجسم</th></tr><tr><td>٦</td><td>١٢</td><td>٨</td><td>مكعب أو متوازي مستطيلات</td></tr><tr><td>٥</td><td>٨</td><td>٥</td><td>هرم مربع القاعدة</td></tr><tr><td>٥</td><td>٩</td><td>٦</td><td>منشور ثلاثي</td></tr></table></div><div class="q-block" id="i4_0"><div class="q-title">مجسم له ٦ أوجه متطابقة و٨ رؤوس. هو:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',true,window.__EL,'صحيح، المكعب.','٦ أوجه متطابقة.'">مكعب</button><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',false,window.__EL,'صحيح، المكعب.','٦ أوجه متطابقة.'">هرم</button><button class="opt-btn" data-act="checkMCQ" data-args="'i4_0',false,window.__EL,'صحيح، المكعب.','٦ أوجه متطابقة.'">منشور ثلاثي</button></div><div class="feedback" id="fb-i4_0"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="3">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="5">التالي: تفريد التعلم والتمايز ➡️</button></div></section>
+<section class="stage-card" id="stage-5"><h2>٥. تفريد التعلم والتمايز — اختر مسارك (٦ دقائق)</h2><p class="subtitle">ثلاثة مسارات بمستويات مختلفة، اختر ما يناسبك ويمكنك تجربة أكثر من مسار.</p>
+<div class="tabs-bar"><button class="tab-btn active" data-act="showTrack" data-args="1">مسار ١: عدّ الخصائص</button><button class="tab-btn" data-act="showTrack" data-args="2">مسار ٢: صنّف المجسم</button><button class="tab-btn" data-act="showTrack" data-args="3">مسار ٣: المقطع العرضي</button></div><div class="track-panel" id="track-1" style="display:block"><div class="info-box"><h3>مسار ١: عدّ الخصائص</h3><p>احسب الأوجه والأحرف والرؤوس.</p></div><div class="q-block" id="tr1_0"><div class="q-title">منشور ثلاثي: عدد أوجهه:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',true,window.__EL,'صحيح، ٢ قاعدة + ٣ مستطيلات.','قاعدتان وثلاثة جوانب.'">٥</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',false,window.__EL,'صحيح، ٢ قاعدة + ٣ مستطيلات.','قاعدتان وثلاثة جوانب.'">٦</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_0',false,window.__EL,'صحيح، ٢ قاعدة + ٣ مستطيلات.','قاعدتان وثلاثة جوانب.'">٤</button></div><div class="feedback" id="fb-tr1_0"></div></div><div class="q-block" id="tr1_1"><div class="q-title">هرم مربع القاعدة: عدد أحرفه:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',false,window.__EL,'صحيح، ٤ في القاعدة + ٤ من القمة.','٤ + ٤.'">٤</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',true,window.__EL,'صحيح، ٤ في القاعدة + ٤ من القمة.','٤ + ٤.'">٨</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr1_1',false,window.__EL,'صحيح، ٤ في القاعدة + ٤ من القمة.','٤ + ٤.'">١٢</button></div><div class="feedback" id="fb-tr1_1"></div></div></div><div class="track-panel" id="track-2" style="display:none"><div class="info-box"><h3>مسار ٢: صنّف المجسم</h3><p>حدّد المنشور والهرم من الوصف.</p></div><div class="q-block" id="tr2_0"><div class="q-title">مجسم له ٥ أوجه: قاعدة مربعة و٤ مثلثات. هو:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',true,window.__EL,'صحيح، هذا هرم.','مثلثات تلتقي في قمة.'">هرم مربع القاعدة</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',false,window.__EL,'صحيح، هذا هرم.','مثلثات تلتقي في قمة.'">منشور رباعي</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_0',false,window.__EL,'صحيح، هذا هرم.','مثلثات تلتقي في قمة.'">مكعب</button></div><div class="feedback" id="fb-tr2_0"></div></div><div class="q-block" id="tr2_1"><div class="q-title">مجسم له ٦ أوجه: قاعدتان مثلثتان و٣ مستطيلات. هو:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',true,window.__EL,'صحيح، منشور ثلاثي.','قاعدتان متطابقتان.'">منشور ثلاثي</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',false,window.__EL,'صحيح، منشور ثلاثي.','قاعدتان متطابقتان.'">هرم ثلاثي</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr2_1',false,window.__EL,'صحيح، منشور ثلاثي.','قاعدتان متطابقتان.'">مكعب</button></div><div class="feedback" id="fb-tr2_1"></div></div></div><div class="track-panel" id="track-3" style="display:none"><div class="info-box"><h3>مسار ٣: المقطع العرضي</h3><p>توقّع شكل المقطع.</p></div><div class="q-block" id="tr3_0"><div class="q-title">قطع متوازي مستطيلات بمستوٍ رأسي موازٍ لوجه جانبي. المقطع:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',true,window.__EL,'صحيح، مستطيل.','الأوجه مستطيلات.'">مستطيل</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',false,window.__EL,'صحيح، مستطيل.','الأوجه مستطيلات.'">مثلث</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_0',false,window.__EL,'صحيح، مستطيل.','الأوجه مستطيلات.'">دائرة</button></div><div class="feedback" id="fb-tr3_0"></div></div><div class="q-block" id="tr3_1"><div class="q-title">أي شكل لا يمكن أن ينتج من قطع مكعب بمستوٍ؟</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',true,window.__EL,'صحيح، المكعب أوجهه مضلعات ولا يعطي دائرة.','الأوجه مستقيمة.'">دائرة</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',false,window.__EL,'صحيح، المكعب أوجهه مضلعات ولا يعطي دائرة.','الأوجه مستقيمة.'">مربع</button><button class="opt-btn" data-act="checkMCQ" data-args="'tr3_1',false,window.__EL,'صحيح، المكعب أوجهه مضلعات ولا يعطي دائرة.','الأوجه مستقيمة.'">مثلث</button></div><div class="feedback" id="fb-tr3_1"></div></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="4">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="6">التالي: اللعبة التعليمية ➡️</button></div></section>
+<section class="stage-card" id="stage-6"><h2>٦. اللعبة التعليمية: ورشة المجسمات 🎮 (٧ دقائق)</h2><p class="subtitle">اجمع الشارات الثلاث: <span id="gameLevelLabel">المحطة ١ من ٣</span></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><span class="hero-tag" id="gBadge1">🔒 محطة ١: عدّ</span><span class="hero-tag" id="gBadge2">🔒 محطة ٢: صنّف</span><span class="hero-tag" id="gBadge3">🔒 محطة ٣: اقطع</span></div><div class="q-block" id="game-lvl-1" style="display:block"><div class="q-title">مكعب: عدد أحرفه:</div><div class="options-grid"><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="1,window.__EL">٦</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="1,window.__EL">٨</button><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="1,window.__EL">١٢</button></div><div class="feedback" id="fb-g1"></div></div><div class="q-block" id="game-lvl-2" style="display:none"><div class="q-title">قاعدة واحدة ومثلثات تلتقي في قمة:</div><div class="options-grid"><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="2,window.__EL">منشور</button><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="2,window.__EL">هرم</button></div><div class="feedback" id="fb-g2"></div></div><div class="q-block" id="game-lvl-3" style="display:none"><div class="q-title">قطع مكعب أفقيًا: المقطع:</div><div class="options-grid"><button class="opt-btn" data-ok="1" data-act="checkGameLevel" data-args="3,window.__EL">مربع</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="3,window.__EL">مثلث</button><button class="opt-btn" data-ok="0" data-act="checkGameLevel" data-args="3,window.__EL">خماسي</button></div><div class="feedback" id="fb-g3"></div></div>
+<div class="teal-box" id="game-win" style="display:none;text-align:center"><h3>🎉 أكملت اللعبة!</h3><p style="font-size:1em">أحسنت! أكملت ورشة المجسمات.</p></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="5">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="7">التالي: بطاقة الخروج ➡️</button></div></section>
+<section class="stage-card" id="stage-7"><h2>٧. التقويم الختامي — بطاقة الخروج (دقيقتان)</h2><p class="subtitle">أجب عن الأسئلة الثلاثة لتثبيت ما تعلمته قبل الاختبار القصير.</p><div class="q-block" id="ex2"><div class="q-title">١. الخط الذي يلتقي فيه وجهان:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',true,window.__EL,'صحيح، الحافة.','خط.'">الحافة</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',false,window.__EL,'صحيح، الحافة.','خط.'">الرأس</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex2',false,window.__EL,'صحيح، الحافة.','خط.'">القاعدة</button></div><div class="feedback" id="fb-ex2"></div></div><div class="q-block" id="ex3"><div class="q-title">٢. الهرم له قاعدة ......</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',true,window.__EL,'صحيح، قاعدة واحدة.','قمة واحدة.'">واحدة</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',false,window.__EL,'صحيح، قاعدة واحدة.','قمة واحدة.'">اثنتان</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex3',false,window.__EL,'صحيح، قاعدة واحدة.','قمة واحدة.'">ثلاث</button></div><div class="feedback" id="fb-ex3"></div></div><div class="q-block" id="ex4"><div class="q-title">٣. المقطع العرضي ينتج عن:</div><div class="options-grid"><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',true,window.__EL,'صحيح، القطع بمستوٍ.','سكين ومستوٍ.'">قطع المجسم بمستوٍ</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',false,window.__EL,'صحيح، القطع بمستوٍ.','سكين ومستوٍ.'">دوران المجسم</button><button class="opt-btn" data-act="checkMCQ" data-args="'ex4',false,window.__EL,'صحيح، القطع بمستوٍ.','سكين ومستوٍ.'">تكبير المجسم</button></div><div class="feedback" id="fb-ex4"></div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="6">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="8">التالي: الاختبار القصير ➡️</button></div></section>
+<section class="stage-card" id="stage-8"><h2>٨. الاختبار القصير (٣ دقائق)</h2><p class="subtitle">عشرة أسئلة تغطي الدرس كله، والتصحيح فوري بعد النتيجة.</p><div id="sqBox"></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="7">⬅️ السابق</button><button class="btn btn-primary" data-act="goToStage" data-args="9">التالي: شهادة التقدير ➡️</button></div></section>
+<section class="stage-card" id="stage-9"><h2>٩. شهادة التقدير الرقمية</h2><p class="subtitle">اكتب اسمك ثم اطبع الشهادة أو صوّرها.</p>
+<div class="q-block"><label><strong>اسمك:</strong></label> <input class="num-input" id="certNameIn" placeholder="اكتب اسمك" oninput="showCert()"></div>
+<div class="cert"><div style="font-size:1.1em">🏅 شهادة تقدير</div><div class="name" id="certName">بطل الرياضيات</div><div>لإتمام درس <strong>خصائص الأشكال ثلاثية الأبعاد ومقاطعها العرضية (٢-٨)</strong></div><div style="margin-top:8px;font-size:.9em">الصف السادس</div><div style="margin-top:14px">✨ إعداد الأستاذ/ جمال زيد ✨</div></div>
+<div class="nav-footer"><button class="btn btn-outline" data-act="goToStage" data-args="8">⬅️ العودة للاختبار</button><button class="btn btn-primary" data-act="window.print" data-args="">🖨️ طباعة الشهادة</button></div></section>
+<div class="foot">إعداد الأستاذ جمال زيد</div></div></div>
+<div class="view" id="quizView"><div class="main"><div class="quiz-shell">
+<h1 id="quizTitle"></h1>
+<div class="qmeta"><span id="qNum"></span><span id="qScore"></span></div>
+<div class="qbar"><i id="qBar"></i></div>
+<div id="quizCard" class="qcard"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<div class="view" id="gameView"><div class="main"><div class="gamewrap">
+<header><h1 id="gameTitle"></h1><div><span class="gpill" id="gLevel"></span><span class="gpill" id="gScore"></span></div></header>
+<div id="gameCard" class="qcard" style="margin-top:12px"></div>
+<div class="foot">إعداد الأستاذ جمال زيد</div>
+</div></div></div>
+<script>
+var LESSON = {"id": "g6-3d-properties", "grade": 6, "gradeLabel": "الصف السادس", "code": "٢-٨", "title": "خصائص الأشكال ثلاثية الأبعاد ومقاطعها العرضية", "subtitle": "أعدّ الأوجه والأحرف والرؤوس، وأميّز المنشور من الهرم، وأتعرّف إلى المقطع العرضي للمجسم", "objectives": ["أعدّ أوجه المجسم وأحرفه ورؤوسه", "أميّز المنشور من الهرم من خصائص الأوجه", "أسمّي المجسم من وصف أوجهه وحوافه ورؤوسه", "أتعرّف إلى المقطع العرضي الناتج عن قطع المجسم بمستوٍ", "أستنتج شكل المقطع العرضي من نوع المجسم واتجاه القطع"], "journey": ["البداية والأهداف", "التعلم القبلي", "التمهيد والإثارة", "سير الدرس والتقويم", "تفريد التعلم", "اللعبة التعليمية", "بطاقة الخروج", "الاختبار القصير", "شهادة التقدير"], "prior": [{"q": "المكعب له كم وجهًا؟", "ans": ["٦", "6"], "ok": "صحيح، ٦ أوجه.", "hint": "مثل حجر النرد."}, {"q": "الحافة هي:", "opts": ["الخط الذي يلتقي فيه وجهان", "الوجه المستوي", "النقطة التي تلتقي فيها الحواف"], "ansIdx": 0, "ok": "صحيح، الحافة خط التقاء وجهين.", "hint": "خط بين وجهين."}, {"q": "الرأس هو:", "opts": ["نقطة تلتقي فيها الحواف", "وجه مستوٍ", "خط"], "ansIdx": 0, "ok": "صحيح، الرأس نقطة.", "hint": "نقطة."}], "hook": {"title": "مها والسكين… قطع الهرم", "story": "صنعت مها مجسمًا لهرم ثماني، ثم قطعتـه بسكين بحرص ونظرت إلى السطح الناتج. قالت: «أستطيع أن أحصل على مثلث، وعلى شبه منحرف، وعلى مضلع ثماني». فهل يمكن أن ينتج مربع أو دائرة؟", "prompts": [{"label": "عدد الأوجه", "prompt": "هرم قاعدته مربعة: كم وجهًا له؟ اكتب بالأرقام.", "ans": "٥"}, {"label": "الاسم", "prompt": "مجسم بوجهين متطابقين متوازيين وأوجه جانبية مستطيلة يسمى…", "ans": "منشور"}, {"label": "القطع", "prompt": "سطح ناتج عن قطع المجسم بمستوٍ يسمى المقطع…", "ans": "العرضي"}], "ok": "أحسنت! شكل المقطع يعتمد على المجسم واتجاه القطع، وليس كل شكل ممكنًا.", "hint": "فكّر في الأوجه التي يقطعها المستوي."}, "ideas": [{"tab": "الفكرة ١: الأوجه والأحرف والرؤوس", "html": "<div class=\"info-box\"><h3>ثلاثة أعداد لكل مجسم</h3><p><strong>الوجه</strong>: سطح مستوٍ. <strong>الحافة</strong>: الخط الذي يلتقي فيه وجهان. <strong>الرأس</strong>: النقطة التي تلتقي فيها الحواف.</p><table><tr><th>المجسم</th><th>الأوجه</th><th>الأحرف</th><th>الرؤوس</th></tr><tr><td>مكعب</td><td>٦</td><td>١٢</td><td>٨</td></tr><tr><td>متوازي مستطيلات</td><td>٦</td><td>١٢</td><td>٨</td></tr><tr><td>هرم مربع القاعدة</td><td>٥</td><td>٨</td><td>٥</td></tr><tr><td>منشور ثلاثي</td><td>٥</td><td>٩</td><td>٦</td></tr></table></div>", "checks": [{"q": "هرم قاعدته مربعة. عدد رؤوسه:", "opts": ["٤", "٥", "٨"], "ansIdx": 1, "ok": "صحيح، ٤ في القاعدة + ١ في القمة.", "hint": "لا تنسَ القمة."}]}, {"tab": "الفكرة ٢: المنشور والهرم", "html": "<div class=\"teal-box\"><h3>وجهان أم وجه واحد؟</h3><p><strong>المنشور</strong>: وجهان متطابقان ومتوازيان (القاعدتان)، والأوجه الأخرى مستطيلات.</p><p><strong>الهرم</strong>: وجه واحد مضلع (القاعدة)، والأوجه الأخرى مثلثات تلتقي في رأس واحد.</p><table><tr><th>الوصف</th><th>النوع</th></tr><tr><td>وجهان متطابقان متوازيان + مستطيلات</td><td>منشور</td></tr><tr><td>قاعدة واحدة + مثلثات تلتقي في قمة</td><td>هرم</td></tr></table></div>", "checks": [{"q": "مجسم له وجهان متطابقان متوازيان وأوجه جانبية مستطيلة. هو:", "opts": ["منشور", "هرم"], "ansIdx": 0, "ok": "صحيح، هذا المنشور.", "hint": "وجهان متطابقان."}, {"q": "مجسم له ٤ أوجه مثلثة تلتقي في رأس واحد. هو:", "opts": ["منشور ثلاثي", "هرم ثلاثي"], "ansIdx": 1, "ok": "صحيح، هذا هرم ثلاثي.", "hint": "تلتقي في قمة."}]}, {"tab": "الفكرة ٣: المقطع العرضي", "html": "<div class=\"warn-box\"><h3>سكين ومستوٍ</h3><p><strong>المقطع العرضي</strong> هو السطح الناتج عن قطع مجسم بمستوٍ.</p><p>شكله يعتمد على:</p><ul><li>نوع المجسم.</li><li>اتجاه القطع: أفقي، رأسي، أو مائل.</li></ul><p>أمثلة: قطع مكعب بمستوٍ أفقي يعطي مربعًا. قطع هرم بمستوٍ موازٍ لقاعدته يعطي مضلعًا مشابهًا للقاعدة (أصغر).</p></div>", "checks": [{"q": "قطع مكعب بمستوٍ أفقي موازٍ لوجهه. المقطع:", "opts": ["مربع", "مثلث", "دائرة"], "ansIdx": 0, "ok": "صحيح، المقطع مربع.", "hint": "الأوجه مربعات."}, {"q": "هرم ثماني قُطع بمستوٍ موازٍ لقاعدته. المقطع:", "opts": ["مضلع ثماني أصغر", "مثلث", "دائرة"], "ansIdx": 0, "ok": "صحيح، المقطع مشابه للقاعدة.", "hint": "موازٍ للقاعدة."}]}, {"tab": "الفكرة ٤: سمِّ المجسم", "html": "<div class=\"info-box\"><h3>من الأعداد إلى الاسم</h3><p>استخدم الأعداد لتعرف المجسم:</p><table><tr><th>الأوجه</th><th>الأحرف</th><th>الرؤوس</th><th>المجسم</th></tr><tr><td>٦</td><td>١٢</td><td>٨</td><td>مكعب أو متوازي مستطيلات</td></tr><tr><td>٥</td><td>٨</td><td>٥</td><td>هرم مربع القاعدة</td></tr><tr><td>٥</td><td>٩</td><td>٦</td><td>منشور ثلاثي</td></tr></table></div>", "checks": [{"q": "مجسم له ٦ أوجه متطابقة و٨ رؤوس. هو:", "opts": ["مكعب", "هرم", "منشور ثلاثي"], "ansIdx": 0, "ok": "صحيح، المكعب.", "hint": "٦ أوجه متطابقة."}]}], "tracks": [{"name": "مسار ١: عدّ الخصائص", "intro": "احسب الأوجه والأحرف والرؤوس.", "items": [{"q": "منشور ثلاثي: عدد أوجهه:", "opts": ["٥", "٦", "٤"], "ansIdx": 0, "ok": "صحيح، ٢ قاعدة + ٣ مستطيلات.", "hint": "قاعدتان وثلاثة جوانب."}, {"q": "هرم مربع القاعدة: عدد أحرفه:", "opts": ["٤", "٨", "١٢"], "ansIdx": 1, "ok": "صحيح، ٤ في القاعدة + ٤ من القمة.", "hint": "٤ + ٤."}]}, {"name": "مسار ٢: صنّف المجسم", "intro": "حدّد المنشور والهرم من الوصف.", "items": [{"q": "مجسم له ٥ أوجه: قاعدة مربعة و٤ مثلثات. هو:", "opts": ["هرم مربع القاعدة", "منشور رباعي", "مكعب"], "ansIdx": 0, "ok": "صحيح، هذا هرم.", "hint": "مثلثات تلتقي في قمة."}, {"q": "مجسم له ٦ أوجه: قاعدتان مثلثتان و٣ مستطيلات. هو:", "opts": ["منشور ثلاثي", "هرم ثلاثي", "مكعب"], "ansIdx": 0, "ok": "صحيح، منشور ثلاثي.", "hint": "قاعدتان متطابقتان."}]}, {"name": "مسار ٣: المقطع العرضي", "intro": "توقّع شكل المقطع.", "items": [{"q": "قطع متوازي مستطيلات بمستوٍ رأسي موازٍ لوجه جانبي. المقطع:", "opts": ["مستطيل", "مثلث", "دائرة"], "ansIdx": 0, "ok": "صحيح، مستطيل.", "hint": "الأوجه مستطيلات."}, {"q": "أي شكل لا يمكن أن ينتج من قطع مكعب بمستوٍ؟", "opts": ["دائرة", "مربع", "مثلث"], "ansIdx": 0, "ok": "صحيح، المكعب أوجهه مضلعات ولا يعطي دائرة.", "hint": "الأوجه مستقيمة."}]}], "game": {"name": "ورشة المجسمات", "levels": [{"badge": "محطة ١: عدّ", "q": "مكعب: عدد أحرفه:", "opts": ["٦", "٨", "١٢"], "ansIdx": 2, "ok": "صحيح! ١٢ حرفًا.", "hint": "أكثر من الأوجه."}, {"badge": "محطة ٢: صنّف", "q": "قاعدة واحدة ومثلثات تلتقي في قمة:", "opts": ["منشور", "هرم"], "ansIdx": 1, "ok": "صحيح! هرم.", "hint": "قمة واحدة."}, {"badge": "محطة ٣: اقطع", "q": "قطع مكعب أفقيًا: المقطع:", "opts": ["مربع", "مثلث", "خماسي"], "ansIdx": 0, "ok": "صحيح! مربع.", "hint": "الأوجه مربعات."}], "win": "أحسنت! أكملت ورشة المجسمات."}, "exit": [{"q": "الخط الذي يلتقي فيه وجهان:", "opts": ["الحافة", "الرأس", "القاعدة"], "ansIdx": 0, "ok": "صحيح، الحافة.", "hint": "خط."}, {"q": "الهرم له قاعدة ......", "opts": ["واحدة", "اثنتان", "ثلاث"], "ansIdx": 0, "ok": "صحيح، قاعدة واحدة.", "hint": "قمة واحدة."}, {"q": "المقطع العرضي ينتج عن:", "opts": ["قطع المجسم بمستوٍ", "دوران المجسم", "تكبير المجسم"], "ansIdx": 0, "ok": "صحيح، القطع بمستوٍ.", "hint": "سكين ومستوٍ."}], "gameView": {"name": "ورشة المجسمات", "win": "أحسنت يا بطل! أتقنت خصائص المجسمات 🌟", "levels": [{"q": "المحطة ١: هرم مربع القاعدة: عدد أوجهه؟", "opts": ["٤", "٥", "٦"], "ansIdx": 1, "why": "قاعدة + ٤ مثلثات.", "hint": "لا تنسَ القاعدة."}, {"q": "المحطة ٢: منشور ثلاثي: عدد رؤوسه؟", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٣ + ٣ = ٦.", "hint": "قاعدتان."}, {"q": "المحطة ٣: مجسم بوجهين متطابقين متوازيين:", "opts": ["منشور", "هرم"], "ansIdx": 0, "why": "هذا تعريف المنشور.", "hint": "وجهان."}, {"q": "المحطة ٤: قطع هرم بمستوٍ موازٍ لقاعدته:", "opts": ["مضلع مشابه للقاعدة", "دائرة", "خط"], "ansIdx": 0, "why": "المقطع موازٍ للقاعدة.", "hint": "شبيه بالقاعدة."}, {"q": "المحطة ٥: ٦ أوجه متطابقة و١٢ حرفًا و٨ رؤوس:", "opts": ["مكعب", "هرم", "منشور ثلاثي"], "ansIdx": 0, "why": "خصائص المكعب.", "hint": "أوجه متطابقة."}, {"q": "المحطة ٦: أي مجسم لا يعطي مقطعًا دائريًا؟", "opts": ["المكعب", "الأسطوانة", "الكرة"], "ansIdx": 0, "why": "المكعب أوجهه مضلعات.", "hint": "الأوجه مستقيمة."}]}, "quiz": [{"q": "الحافة هي:", "opts": ["الخط الذي يلتقي فيه وجهان", "سطح مستوٍ", "نقطة"], "ansIdx": 0, "explain": "الحافة خط التقاء وجهين."}, {"q": "المكعب: عدد الأحرف:", "opts": ["٦", "١٢", "٨"], "ansIdx": 1, "explain": "١٢ حرفًا."}, {"q": "الهرم له:", "opts": ["قاعدة واحدة", "قاعدتان", "ثلاث قواعد"], "ansIdx": 0, "explain": "الهرم قاعدة واحدة وقمة."}, {"q": "المنشور له:", "opts": ["وجهان متطابقان متوازيان", "قاعدة واحدة", "أوجه مثلثة فقط"], "ansIdx": 0, "explain": "قاعدتان متطابقتان."}, {"q": "هرم مربع القاعدة: عدد الأوجه:", "opts": ["٤", "٥", "٦"], "ansIdx": 1, "explain": "قاعدة + ٤ مثلثات."}, {"q": "المقطع العرضي ينتج عن:", "opts": ["قطع المجسم بمستوٍ", "دوران المجسم", "قلب المجسم"], "ansIdx": 0, "explain": "القطع بمستوٍ."}, {"q": "قطع مكعب بمستوٍ أفقي:", "opts": ["مربع", "دائرة", "مثلث"], "ansIdx": 0, "explain": "الأوجه مربعات."}, {"q": "منشور ثلاثي: عدد الأحرف:", "opts": ["٩", "٦", "١٢"], "ansIdx": 0, "explain": "٣ + ٣ + ٣ = ٩."}, {"q": "مجسم له ٦ أوجه متطابقة و٨ رؤوس:", "opts": ["مكعب", "هرم", "منشور ثلاثي"], "ansIdx": 0, "explain": "خصائص المكعب."}, {"q": "أي شكل لا ينتج من قطع مكعب؟", "opts": ["دائرة", "مربع", "مثلث"], "ansIdx": 0, "explain": "أوجه المكعب مضلعات."}], "quizLevels": {"1": [{"q": "الوجه هو:", "opts": ["سطح مستوٍ", "خط", "نقطة"], "ansIdx": 0, "why": "الوجه سطح مستوٍ.", "hint": "سطح."}, {"q": "الرأس هو:", "opts": ["نقطة تلتقي فيها الحواف", "سطح", "خط"], "ansIdx": 0, "why": "الرأس نقطة.", "hint": "نقطة."}, {"q": "المكعب: عدد الأوجه:", "opts": ["٤", "٦", "٨"], "ansIdx": 1, "why": "٦ أوجه.", "hint": "مثل النرد."}, {"q": "المكعب: عدد الرؤوس:", "opts": ["٦", "٨", "١٢"], "ansIdx": 1, "why": "٨ رؤوس.", "hint": "أقل من ١٢."}, {"q": "الهرم ينتهي بـ:", "opts": ["قمة واحدة", "قاعدتين", "ثلاث قمم"], "ansIdx": 0, "why": "قمة واحدة.", "hint": "رأس علوي."}, {"q": "المنشور قاعدتاه:", "opts": ["متطابقتان ومتوازيتان", "مختلفتان", "مثلثتان دائمًا"], "ansIdx": 0, "why": "شرط المنشور.", "hint": "متطابقتان."}, {"q": "أوجه الهرم الجانبية:", "opts": ["مثلثات", "مستطيلات", "دوائر"], "ansIdx": 0, "why": "مثلثات تلتقي في القمة.", "hint": "مثلثات."}, {"q": "أوجه المنشور الجانبية:", "opts": ["مستطيلات", "مثلثات", "مربعات دائمًا"], "ansIdx": 0, "why": "مستطيلات.", "hint": "ليست مثلثات."}, {"q": "المقطع العرضي هو:", "opts": ["سطح ناتج عن القطع", "حافة", "رأس"], "ansIdx": 0, "why": "سطح القطع.", "hint": "سطح."}, {"q": "قطع متوازي مستطيلات أفقيًا:", "opts": ["مستطيل", "مثلث", "دائرة"], "ansIdx": 0, "why": "الأوجه مستطيلات.", "hint": "مستطيل."}, {"q": "هرم مربع القاعدة: عدد الرؤوس:", "opts": ["٤", "٥", "٦"], "ansIdx": 1, "why": "٤ + ١.", "hint": "لا تنسَ القمة."}, {"q": "منشور ثلاثي: عدد الأوجه:", "opts": ["٥", "٦", "٤"], "ansIdx": 0, "why": "٢ + ٣.", "hint": "قاعدتان."}], "2": [{"q": "مجسم له ٥ أوجه و٩ أحرف و٦ رؤوس:", "opts": ["منشور ثلاثي", "هرم مربع القاعدة", "مكعب"], "ansIdx": 0, "why": "٥ أوجه و٩ أحرف = منشور ثلاثي.", "hint": "قاعدتان مثلثتان."}, {"q": "مجسم له ٥ أوجه و٨ أحرف و٥ رؤوس:", "opts": ["هرم مربع القاعدة", "منشور ثلاثي", "مكعب"], "ansIdx": 0, "why": "٥ رؤوس دليل الهرم.", "hint": "قمة واحدة."}, {"q": "قطع هرم بمستوٍ موازٍ لقاعدته:", "opts": ["مضلع مشابه للقاعدة", "دائرة", "نقطة"], "ansIdx": 0, "why": "المقطع موازٍ للقاعدة.", "hint": "شبيه بالقاعدة."}, {"q": "أي مجسم له وجهان متطابقان متوازيان؟", "opts": ["المنشور", "الهرم"], "ansIdx": 0, "why": "شرط المنشور.", "hint": "وجهان."}, {"q": "عدد أحرف هرم مربع القاعدة:", "opts": ["٤", "٨", "١٢"], "ansIdx": 1, "why": "٤ + ٤.", "hint": "من القاعدة ومن القمة."}, {"q": "مقطع مكعب بمستوٍ رأسي موازٍ لوجه:", "opts": ["مربع", "مثلث", "دائرة"], "ansIdx": 0, "why": "الوجه مربع.", "hint": "موازٍ لوجه."}, {"q": "أي مما يلي ليس مجسمًا متعدد الأوجه؟", "opts": ["الكرة", "المكعب", "الهرم"], "ansIdx": 0, "why": "الكرة سطح منحنٍ.", "hint": "لا أوجه مستوية."}, {"q": "منشور رباعي قاعدته مربعة: عدد أوجهه:", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٢ + ٤.", "hint": "قاعدتان وأربعة جوانب."}, {"q": "إذا كان للمجسم ٦ أوجه و١٢ حرفًا و٨ رؤوس فهو:", "opts": ["مكعب أو متوازي مستطيلات", "هرم", "منشور ثلاثي"], "ansIdx": 0, "why": "الخصائص المشتركة.", "hint": "٦ و١٢ و٨."}, {"q": "مقطع كرة بمستوٍ:", "opts": ["دائرة", "مربع", "مثلث"], "ansIdx": 0, "why": "الكرة تعطي دائرة.", "hint": "سطح منحنٍ."}, {"q": "عدد أوجه منشور ثلاثي:", "opts": ["٥", "٤", "٦"], "ansIdx": 0, "why": "٢ + ٣.", "hint": "قاعدتان."}, {"q": "لماذا لا يعطي المكعب مقطعًا دائريًا؟", "opts": ["لأن أوجهه مضلعات مستقيمة", "لأنه كبير", "لأنه مجسم"], "ansIdx": 0, "why": "القطع ينتج من الأوجه المستقيمة.", "hint": "لا انحناء."}], "3": [{"q": "هرم ثماني قُطع بمستوٍ موازٍ لقاعدته. المقطع:", "opts": ["مضلع ثماني أصغر", "مثلث", "مربع"], "ansIdx": 0, "why": "المقطع يوازي القاعدة فيشبهها.", "hint": "شبيه بالقاعدة."}, {"q": "مجسم له ٨ أوجه مثلثة و١٢ حرفًا و٦ رؤوس:", "opts": ["هرم سداسي", "منشور سداسي", "مكعب"], "ansIdx": 0, "why": "هرم قاعدته سداسية: ٦ مثلثات + قاعدة.", "hint": "٦ رؤوس في القاعدة."}, {"q": "قطع منشور ثلاثي بمستوٍ موازٍ لقاعدته:", "opts": ["مثلث", "مستطيل", "خماسي"], "ansIdx": 0, "why": "المقطع مشابه للقاعدة المثلثة.", "hint": "القاعدة مثلثة."}, {"q": "أي عبارة صحيحة عن المقطع العرضي؟", "opts": ["شكله يعتمد على اتجاه القطع", "شكله ثابت دائمًا", "لا علاقة له بالمجسم"], "ansIdx": 0, "why": "الاتجاه يغيّر الشكل.", "hint": "أفقي أم رأسي؟"}, {"q": "عدد رؤوس منشور رباعي:", "opts": ["٨", "٦", "١٢"], "ansIdx": 0, "why": "٤ + ٤.", "hint": "قاعدتان."}, {"q": "قطع مكعب بمستوٍ يمر برؤوس متقابلة قد يعطي:", "opts": ["مستطيلًا", "دائرة", "نقطة"], "ansIdx": 0, "why": "المقطع قد يكون مستطيلًا.", "hint": "يمر بحواف."}, {"q": "مجسم أوجهه كلها مربعات متطابقة وأحرفه ١٢:", "opts": ["مكعب", "هرم", "منشور ثلاثي"], "ansIdx": 0, "why": "المكعب.", "hint": "كل الأوجه مربعات."}, {"q": "لماذا ينتج عن قطع الهرم مثلث في بعض الحالات؟", "opts": ["لأن أوجهه الجانبية مثلثات", "لأن قاعدته مربعة", "لأنه مجسم"], "ansIdx": 0, "why": "القطع يعبر أوجهًا مثلثة.", "hint": "أوجهه الجانبية."}, {"q": "أي مجسم يعطي مقطعًا دائمًا دائريًا عند أي قطع أفقي؟", "opts": ["الأسطوانة", "المكعب", "الهرم"], "ansIdx": 0, "why": "مقطع الأسطوانة الأفقي دائرة.", "hint": "سطح منحنٍ منتظم."}, {"q": "منشور خماسي: عدد أحرفه:", "opts": ["١٥", "١٠", "١٢"], "ansIdx": 0, "why": "٥ + ٥ + ٥ = ١٥.", "hint": "ثلاث مجموعات من ٥."}, {"q": "إذا كان للمجسم ٤ أوجه مثلثة و٤ رؤوس فهو:", "opts": ["هرم ثلاثي", "منشور ثلاثي", "مكعب"], "ansIdx": 0, "why": "هرم قاعدته مثلثة.", "hint": "٤ رؤوس."}, {"q": "أي مما يلي ليس من خصائص المنشور؟", "opts": ["قمة واحدة تلتقي فيها كل الأوجه الجانبية", "قاعدتان متطابقتان", "أوجه جانبية مستطيلة"], "ansIdx": 0, "why": "القمة الواحدة من خصائص الهرم.", "hint": "أيهما للهرم؟"}]}, "ar": ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "١٠"]};
+var QUIZLEVELS = {"1": [{"q": "الوجه هو:", "opts": ["سطح مستوٍ", "خط", "نقطة"], "ansIdx": 0, "why": "الوجه سطح مستوٍ.", "hint": "سطح."}, {"q": "الرأس هو:", "opts": ["نقطة تلتقي فيها الحواف", "سطح", "خط"], "ansIdx": 0, "why": "الرأس نقطة.", "hint": "نقطة."}, {"q": "المكعب: عدد الأوجه:", "opts": ["٤", "٦", "٨"], "ansIdx": 1, "why": "٦ أوجه.", "hint": "مثل النرد."}, {"q": "المكعب: عدد الرؤوس:", "opts": ["٦", "٨", "١٢"], "ansIdx": 1, "why": "٨ رؤوس.", "hint": "أقل من ١٢."}, {"q": "الهرم ينتهي بـ:", "opts": ["قمة واحدة", "قاعدتين", "ثلاث قمم"], "ansIdx": 0, "why": "قمة واحدة.", "hint": "رأس علوي."}, {"q": "المنشور قاعدتاه:", "opts": ["متطابقتان ومتوازيتان", "مختلفتان", "مثلثتان دائمًا"], "ansIdx": 0, "why": "شرط المنشور.", "hint": "متطابقتان."}, {"q": "أوجه الهرم الجانبية:", "opts": ["مثلثات", "مستطيلات", "دوائر"], "ansIdx": 0, "why": "مثلثات تلتقي في القمة.", "hint": "مثلثات."}, {"q": "أوجه المنشور الجانبية:", "opts": ["مستطيلات", "مثلثات", "مربعات دائمًا"], "ansIdx": 0, "why": "مستطيلات.", "hint": "ليست مثلثات."}, {"q": "المقطع العرضي هو:", "opts": ["سطح ناتج عن القطع", "حافة", "رأس"], "ansIdx": 0, "why": "سطح القطع.", "hint": "سطح."}, {"q": "قطع متوازي مستطيلات أفقيًا:", "opts": ["مستطيل", "مثلث", "دائرة"], "ansIdx": 0, "why": "الأوجه مستطيلات.", "hint": "مستطيل."}, {"q": "هرم مربع القاعدة: عدد الرؤوس:", "opts": ["٤", "٥", "٦"], "ansIdx": 1, "why": "٤ + ١.", "hint": "لا تنسَ القمة."}, {"q": "منشور ثلاثي: عدد الأوجه:", "opts": ["٥", "٦", "٤"], "ansIdx": 0, "why": "٢ + ٣.", "hint": "قاعدتان."}], "2": [{"q": "مجسم له ٥ أوجه و٩ أحرف و٦ رؤوس:", "opts": ["منشور ثلاثي", "هرم مربع القاعدة", "مكعب"], "ansIdx": 0, "why": "٥ أوجه و٩ أحرف = منشور ثلاثي.", "hint": "قاعدتان مثلثتان."}, {"q": "مجسم له ٥ أوجه و٨ أحرف و٥ رؤوس:", "opts": ["هرم مربع القاعدة", "منشور ثلاثي", "مكعب"], "ansIdx": 0, "why": "٥ رؤوس دليل الهرم.", "hint": "قمة واحدة."}, {"q": "قطع هرم بمستوٍ موازٍ لقاعدته:", "opts": ["مضلع مشابه للقاعدة", "دائرة", "نقطة"], "ansIdx": 0, "why": "المقطع موازٍ للقاعدة.", "hint": "شبيه بالقاعدة."}, {"q": "أي مجسم له وجهان متطابقان متوازيان؟", "opts": ["المنشور", "الهرم"], "ansIdx": 0, "why": "شرط المنشور.", "hint": "وجهان."}, {"q": "عدد أحرف هرم مربع القاعدة:", "opts": ["٤", "٨", "١٢"], "ansIdx": 1, "why": "٤ + ٤.", "hint": "من القاعدة ومن القمة."}, {"q": "مقطع مكعب بمستوٍ رأسي موازٍ لوجه:", "opts": ["مربع", "مثلث", "دائرة"], "ansIdx": 0, "why": "الوجه مربع.", "hint": "موازٍ لوجه."}, {"q": "أي مما يلي ليس مجسمًا متعدد الأوجه؟", "opts": ["الكرة", "المكعب", "الهرم"], "ansIdx": 0, "why": "الكرة سطح منحنٍ.", "hint": "لا أوجه مستوية."}, {"q": "منشور رباعي قاعدته مربعة: عدد أوجهه:", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٢ + ٤.", "hint": "قاعدتان وأربعة جوانب."}, {"q": "إذا كان للمجسم ٦ أوجه و١٢ حرفًا و٨ رؤوس فهو:", "opts": ["مكعب أو متوازي مستطيلات", "هرم", "منشور ثلاثي"], "ansIdx": 0, "why": "الخصائص المشتركة.", "hint": "٦ و١٢ و٨."}, {"q": "مقطع كرة بمستوٍ:", "opts": ["دائرة", "مربع", "مثلث"], "ansIdx": 0, "why": "الكرة تعطي دائرة.", "hint": "سطح منحنٍ."}, {"q": "عدد أوجه منشور ثلاثي:", "opts": ["٥", "٤", "٦"], "ansIdx": 0, "why": "٢ + ٣.", "hint": "قاعدتان."}, {"q": "لماذا لا يعطي المكعب مقطعًا دائريًا؟", "opts": ["لأن أوجهه مضلعات مستقيمة", "لأنه كبير", "لأنه مجسم"], "ansIdx": 0, "why": "القطع ينتج من الأوجه المستقيمة.", "hint": "لا انحناء."}], "3": [{"q": "هرم ثماني قُطع بمستوٍ موازٍ لقاعدته. المقطع:", "opts": ["مضلع ثماني أصغر", "مثلث", "مربع"], "ansIdx": 0, "why": "المقطع يوازي القاعدة فيشبهها.", "hint": "شبيه بالقاعدة."}, {"q": "مجسم له ٨ أوجه مثلثة و١٢ حرفًا و٦ رؤوس:", "opts": ["هرم سداسي", "منشور سداسي", "مكعب"], "ansIdx": 0, "why": "هرم قاعدته سداسية: ٦ مثلثات + قاعدة.", "hint": "٦ رؤوس في القاعدة."}, {"q": "قطع منشور ثلاثي بمستوٍ موازٍ لقاعدته:", "opts": ["مثلث", "مستطيل", "خماسي"], "ansIdx": 0, "why": "المقطع مشابه للقاعدة المثلثة.", "hint": "القاعدة مثلثة."}, {"q": "أي عبارة صحيحة عن المقطع العرضي؟", "opts": ["شكله يعتمد على اتجاه القطع", "شكله ثابت دائمًا", "لا علاقة له بالمجسم"], "ansIdx": 0, "why": "الاتجاه يغيّر الشكل.", "hint": "أفقي أم رأسي؟"}, {"q": "عدد رؤوس منشور رباعي:", "opts": ["٨", "٦", "١٢"], "ansIdx": 0, "why": "٤ + ٤.", "hint": "قاعدتان."}, {"q": "قطع مكعب بمستوٍ يمر برؤوس متقابلة قد يعطي:", "opts": ["مستطيلًا", "دائرة", "نقطة"], "ansIdx": 0, "why": "المقطع قد يكون مستطيلًا.", "hint": "يمر بحواف."}, {"q": "مجسم أوجهه كلها مربعات متطابقة وأحرفه ١٢:", "opts": ["مكعب", "هرم", "منشور ثلاثي"], "ansIdx": 0, "why": "المكعب.", "hint": "كل الأوجه مربعات."}, {"q": "لماذا ينتج عن قطع الهرم مثلث في بعض الحالات؟", "opts": ["لأن أوجهه الجانبية مثلثات", "لأن قاعدته مربعة", "لأنه مجسم"], "ansIdx": 0, "why": "القطع يعبر أوجهًا مثلثة.", "hint": "أوجهه الجانبية."}, {"q": "أي مجسم يعطي مقطعًا دائمًا دائريًا عند أي قطع أفقي؟", "opts": ["الأسطوانة", "المكعب", "الهرم"], "ansIdx": 0, "why": "مقطع الأسطوانة الأفقي دائرة.", "hint": "سطح منحنٍ منتظم."}, {"q": "منشور خماسي: عدد أحرفه:", "opts": ["١٥", "١٠", "١٢"], "ansIdx": 0, "why": "٥ + ٥ + ٥ = ١٥.", "hint": "ثلاث مجموعات من ٥."}, {"q": "إذا كان للمجسم ٤ أوجه مثلثة و٤ رؤوس فهو:", "opts": ["هرم ثلاثي", "منشور ثلاثي", "مكعب"], "ansIdx": 0, "why": "هرم قاعدته مثلثة.", "hint": "٤ رؤوس."}, {"q": "أي مما يلي ليس من خصائص المنشور؟", "opts": ["قمة واحدة تلتقي فيها كل الأوجه الجانبية", "قاعدتان متطابقتان", "أوجه جانبية مستطيلة"], "ansIdx": 0, "why": "القمة الواحدة من خصائص الهرم.", "hint": "أيهما للهرم؟"}]};
+var GAME = {"name": "ورشة المجسمات", "win": "أحسنت يا بطل! أتقنت خصائص المجسمات 🌟", "levels": [{"q": "المحطة ١: هرم مربع القاعدة: عدد أوجهه؟", "opts": ["٤", "٥", "٦"], "ansIdx": 1, "why": "قاعدة + ٤ مثلثات.", "hint": "لا تنسَ القاعدة."}, {"q": "المحطة ٢: منشور ثلاثي: عدد رؤوسه؟", "opts": ["٦", "٥", "٨"], "ansIdx": 0, "why": "٣ + ٣ = ٦.", "hint": "قاعدتان."}, {"q": "المحطة ٣: مجسم بوجهين متطابقين متوازيين:", "opts": ["منشور", "هرم"], "ansIdx": 0, "why": "هذا تعريف المنشور.", "hint": "وجهان."}, {"q": "المحطة ٤: قطع هرم بمستوٍ موازٍ لقاعدته:", "opts": ["مضلع مشابه للقاعدة", "دائرة", "خط"], "ansIdx": 0, "why": "المقطع موازٍ للقاعدة.", "hint": "شبيه بالقاعدة."}, {"q": "المحطة ٥: ٦ أوجه متطابقة و١٢ حرفًا و٨ رؤوس:", "opts": ["مكعب", "هرم", "منشور ثلاثي"], "ansIdx": 0, "why": "خصائص المكعب.", "hint": "أوجه متطابقة."}, {"q": "المحطة ٦: أي مجسم لا يعطي مقطعًا دائريًا؟", "opts": ["المكعب", "الأسطوانة", "الكرة"], "ansIdx": 0, "why": "المكعب أوجهه مضلعات.", "hint": "الأوجه مستقيمة."}]};
+
+/* ---------- helpers ---------- */
+function arDigits(s){return String(s).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+function normAr(s){
+  var t=String(s===null||s===undefined?'':s).trim();
+  t=t.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});
+  t=t.replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0);});
+  t=t.replace(/[\u064B-\u0652\u0640]/g,'');
+  t=t.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  t=t.replace(/٫/g,'.').replace(/٬/g,'').replace(/,/g,'');
+  t=t.replace(/\s+/g,' ');
+  return t.toLowerCase();
+}
+function ansKey(s){return normAr(s).replace(/[\s.،,؛:!?؟'"()\[\]]/g,'');}
+var audioCtx=null;
+function beep(type){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    var f={ok:660,err:220,win:880,click:440}[type]||440;
+    o.frequency.value=f;o.type='sine';g.gain.value=0.07;
+    o.start();o.stop(audioCtx.currentTime+ (type==='win'?0.35:0.12));
+  }catch(e){}
+}
+var points=0;
+function addPoints(k,p){points+=p;var el=document.getElementById('pts');if(el)el.textContent=arDigits(points);}
+
+/* ---------- stage navigation ---------- */
+var STAGES=LESSON.journey.length;
+function goToStage(n){
+  document.querySelectorAll('.stage-card').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('stage-'+n);
+  if(el)el.classList.add('active');
+  var hud=document.getElementById('hudStage'); if(hud)hud.textContent='المرحلة '+arDigits(n)+' / '+arDigits(STAGES);
+  var bar=document.getElementById('hudBar'); if(bar)bar.style.width=(n/STAGES*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===9)showCert();
+}
+
+/* ---------- generic checkers ---------- */
+function checkMCQ(blockId,isOk,btn,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  var fb=document.getElementById('fb-'+blockId);
+  if(isOk){btn.classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{btn.classList.add('wrong');fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+function checkInput(blockId,ansList,okMsg,hintMsg,pts){
+  var block=document.getElementById(blockId);
+  var inputs=block.querySelectorAll('input');
+  var allOk=true;
+  for(var k=0;k<ansList.length;k++){
+    var v=ansKey(inputs[k]?inputs[k].value:'');
+    if(v!==ansKey(String(ansList[k]))){allOk=false;break;}
+  }
+  var fb=document.getElementById('fb-'+blockId);
+  if(allOk){fb.className='feedback show ok';fb.innerHTML='✅ '+okMsg;addPoints(blockId,pts||10);beep('ok');}
+  else{fb.className='feedback show hint';fb.innerHTML='💡 '+hintMsg;beep('err');}
+}
+
+/* ---------- hook ---------- */
+var hookAns=null;
+function runHook(i){
+  beep('click');
+  var h=LESSON.hook.prompts[i];
+  hookAns=h.ans;
+  document.getElementById('hookPromptText').innerHTML=h.prompt;
+  document.getElementById('hookPuzzleBox').style.display='block';
+  document.getElementById('hookAnsIn').value='';
+  var fb=document.getElementById('fb-hook');fb.className='feedback';fb.textContent='';
+  document.getElementById('hookAnsIn').focus();
+}
+function checkHook(){
+  var v=ansKey(document.getElementById('hookAnsIn').value);
+  var fb=document.getElementById('fb-hook');
+  if(hookAns!==null&&v===ansKey(String(hookAns))){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+LESSON.hook.ok;addPoints('hook',15);beep('ok');
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+LESSON.hook.hint;beep('err');}
+}
+
+/* ---------- ideas & tracks ---------- */
+function showIdea(n){
+  beep('click');
+  document.querySelectorAll('#stage-4 .idea-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('idea-'+n).style.display='block';
+  document.querySelectorAll('#lessonTabs .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+function showTrack(n){
+  beep('click');
+  document.querySelectorAll('#stage-5 .track-panel').forEach(function(p){p.style.display='none';});
+  document.getElementById('track-'+n).style.display='block';
+  document.querySelectorAll('#stage-5 .tabs-bar .tab-btn').forEach(function(b,i){b.classList.toggle('active',i+1===n);});
+}
+
+/* ---------- game (inside lesson) ---------- */
+function checkGameLevel(i,btn){
+  var lv=LESSON.game.levels[i-1];
+  var block=document.getElementById('game-lvl-'+i);
+  var fb=document.getElementById('fb-g'+i);
+  var isOk=false;
+  if(lv.opts){
+    isOk=!!btn&&btn.dataset.ok==='1';
+    block.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+    if(btn)btn.classList.add(isOk?'correct':'wrong');
+  }else{
+    var inputs=block.querySelectorAll('input');isOk=true;
+    for(var k=0;k<lv.ans.length;k++){
+      if(ansKey(inputs[k]?inputs[k].value:'')!==ansKey(String(lv.ans[k]))){isOk=false;break;}
+    }
+  }
+  if(isOk){
+    fb.className='feedback show ok';fb.innerHTML='✅ '+lv.ok;addPoints('g'+i,20);beep('ok');
+    document.getElementById('gBadge'+i).classList.add('unlocked');
+    document.getElementById('gBadge'+i).innerHTML='🏅 '+lv.badge;
+    setTimeout(function(){
+      block.style.display='none';
+      if(i<LESSON.game.levels.length){
+        document.getElementById('game-lvl-'+(i+1)).style.display='block';
+        document.getElementById('gameLevelLabel').textContent='المحطة '+arDigits(i+1)+' من '+arDigits(LESSON.game.levels.length);
+      }else{
+        document.getElementById('game-win').style.display='block';beep('win');
+      }
+    },800);
+  }else{fb.className='feedback show hint';fb.innerHTML='💡 '+lv.hint;beep('err');}
+}
+
+/* ---------- certificate ---------- */
+function showCert(){
+  var nm=document.getElementById('certNameIn');
+  var out=document.getElementById('certName');
+  if(out&&nm)out.textContent=nm.value.trim()||'بطل الرياضيات';
+}
+
+/* ---------- short quiz (stage 8) ---------- */
+var sqSel={},sqGraded=false;
+function renderShortQuiz(){
+  var box=document.getElementById('sqBox');if(!box||box.dataset.done)return;
+  var h='';
+  LESSON.quiz.forEach(function(item,idx){
+    h+='<div class="q-block"><div class="q-title">'+arDigits(idx+1)+'. '+item.q+'</div>';
+    if(item.opts){
+      h+='<div class="options-grid">';
+      item.opts.forEach(function(o,oi){
+        h+='<button class="opt-btn" data-act="sqPick" data-args="'+idx+','+oi+',window.__EL">'+o+'</button>';
+      });
+      h+='</div>';
+    }else{
+      h+='<div><input class="num-input" id="sq-in-'+idx+'" placeholder="اكتب الإجابة"></div>';
+    }
+    h+='<div class="feedback" id="fb-sq'+idx+'"></div></div>';
+  });
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;"><button class="btn btn-primary" data-act="gradeShortQuiz" data-args="">📊 أظهر النتيجة</button><button class="btn btn-soft" id="sqRetry" style="display:none" data-act="resetShortQuiz" data-args="">🔁 إعادة</button></div><div id="sqResult"></div>';
+  box.innerHTML=h;box.dataset.done='1';
+}
+function sqPick(idx,oi,btn){
+  if(sqGraded)return;
+  sqSel[idx]=oi;
+  btn.parentElement.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('correct','wrong');});
+  btn.classList.add('correct');
+}
+function gradeShortQuiz(){
+  if(sqGraded)return;
+  sqGraded=true;
+  var score=0;
+  LESSON.quiz.forEach(function(item,idx){
+    var ok=false;
+    if(item.opts){ok=(sqSel[idx]===item.ansIdx);}
+    else{var el=document.getElementById('sq-in-'+idx);ok=el&&ansKey(el.value)===ansKey(String(item.ans));}
+    if(ok)score++;
+    var fb=document.getElementById('fb-sq'+idx);
+    fb.className='feedback show '+(ok?'ok':'hint');
+    fb.innerHTML=(ok?'✅ ':'💡 ')+(item.explain||'');
+  });
+  document.getElementById('sqRetry').style.display='inline-flex';
+  document.getElementById('sqResult').innerHTML='<div class="info-box" style="text-align:center;margin-top:12px;">درجتك: <strong>'+arDigits(score)+'</strong> من '+arDigits(LESSON.quiz.length)+'</div>';
+  addPoints('shortquiz',score*5);
+  beep(score>=LESSON.quiz.length-2?'win':'err');
+}
+function resetShortQuiz(){
+  sqGraded=false;sqSel={};
+  document.getElementById('sqBox').dataset.done='';
+  document.getElementById('sqResult').innerHTML='';
+  renderShortQuiz();
+}
+
+/* ---------- leaderboard module ---------- */
+window.LB=(function(){
+  var API=window.FUNMATH_LB_API||'https://funmath-board.mr-math551985.workers.dev';
+  var GAME_ID='g6-3d-properties';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return arDigits(m)+':'+arDigits(s<10?'0'+s:s);}
+  function prof(){try{return JSON.parse(localStorage.getItem('lbProf')||'null')||{};}catch(e){return {};}}
+  function save(p){try{localStorage.setItem('lbProf',JSON.stringify(p));}catch(e){}}
+  function boardHtml(board,me,rank){
+    var h='';
+    if(rank)h+='<div class="lb-note">ترتيبك: '+arDigits(rank)+' 🎉</div>';
+    if(!board||!board.length)return h+'<div class="lb-note">كن أول من يسجّل اسمه!</div>';
+    h+='<table class="lb-table"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>النقاط</th><th>الوقت</th></tr>';
+    for(var i=0;i<board.length&&i<10;i++){var e=board[i];
+      h+='<tr'+(me.name===e.name&&String(me.grade)===String(e.grade)?' class="lb-me"':'')+'><td>'+arDigits(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+arDigits(e.grade)+'</td><td>'+arDigits(e.score)+'</td><td>'+fmt(e.timeMs)+'</td></tr>';}
+    return h+'</table>';
+  }
+  function finish(mount,score,elapsed,gameId){
+    if(!API||!mount)return;
+    var gid=gameId||GAME_ID;
+    var me=prof();
+    var box=document.createElement('div');box.className='lb';
+    box.innerHTML='<div class="lb-title">🏆 لوحة الشرف</div><div class="lb-body"><div class="lb-note">جارٍ التحميل…</div></div>';
+    mount.appendChild(box);
+    var body=box.querySelector('.lb-body');
+    function showForm(){
+      var d=document.createElement('div');d.className='lb-form';
+      d.innerHTML='<input id="lbName" maxlength="12" placeholder="اسمك الأول" value="'+esc(me.name||'')+'">'+
+        '<select id="lbGrade"><option value="">الصف</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option></select>'+
+        '<button class="btn lb-btn" id="lbGo" type="button">سجّل نتيجتي</button>';
+      if(me.grade)d.querySelector('#lbGrade').value=me.grade;
+      body.appendChild(d);
+      d.querySelector('#lbGo').addEventListener('click',function(){
+        var name=d.querySelector('#lbName').value.trim();
+        var grade=d.querySelector('#lbGrade').value;
+        if(!name||!grade){d.querySelector('#lbName').focus();return;}
+        me={name:name,grade:grade};save(me);
+        d.querySelector('#lbGo').disabled=true;
+        fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,grade:grade,game:gid,score:score,timeMs:elapsed})})
+          .then(function(r){return r.json();}).then(function(res){d.remove();load(res&&res.rank);}).catch(function(){d.remove();body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+      });
+    }
+    function load(rank){
+      fetch(API+'/api/board?game='+gid).then(function(r){return r.json();}).then(function(data){
+        body.innerHTML=boardHtml(data.board,me,rank);showForm();
+      }).catch(function(){body.innerHTML='<div class="lb-note">لوحة الشرف غير متاحة الآن</div>';});
+    }
+    load(null);
+  }
+  return {finish:finish};
+})();
+
+/* ---------- quiz level view (?quiz=1..3) ---------- */
+var qState={level:null,qs:[],i:0,score:0,tries:0,t0:0};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startQuizLevel(lv){
+  qState.level=lv;qState.i=0;qState.score=0;qState.tries=0;
+  var qs=JSON.parse(JSON.stringify(QUIZLEVELS[lv]));
+  qs=shuffle(qs).slice(0,12);
+  qs.forEach(function(q){if(q.opts){var c=q.opts[q.ansIdx];shuffle(q.opts);q.ansIdx=q.opts.indexOf(c);}});
+  qState.qs=qs;qState.t0=Date.now();
+  renderQuizQ();
+}
+function renderQuizQ(){
+  var q=qState.qs[qState.i];
+  var box=document.getElementById('quizCard');
+  var pct=Math.round(qState.i/qState.qs.length*100);
+  document.getElementById('qBar').style.width=pct+'%';
+  document.getElementById('qNum').textContent='سؤال '+arDigits(qState.i+1)+' من '+arDigits(qState.qs.length);
+  document.getElementById('qScore').textContent='النقاط: '+arDigits(qState.score);
+  var h='<div class="q">'+q.q+'</div>';
+  if(q.opts){
+    q.opts.forEach(function(o,oi){h+='<button class="opt" data-act="pickQuiz" data-args="'+oi+',window.__EL">'+o+'</button>';});
+  }else{
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="qIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="submitQuizText" data-args="">تحقق</button></div>';
+  }
+  h+='<div class="fb" id="qFb"></div><div class="hintbox" id="qHint">'+((q.hint)?('💡 '+q.hint):'')+'</div>';
+  box.innerHTML=h;
+}
+function pickQuiz(oi,btn){
+  var q=qState.qs[qState.i];
+  var ok=(oi===q.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function submitQuizText(){
+  var q=qState.qs[qState.i];
+  var el=document.getElementById('qIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(q.ans));
+  var fb=document.getElementById('qFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(q.why||'');
+  if(ok)qState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextQuizQ,700);
+}
+function nextQuizQ(){
+  qState.i++;
+  if(qState.i<qState.qs.length)renderQuizQ();else finishQuizLevel();
+}
+function finishQuizLevel(){
+  var elapsed=Date.now()-qState.t0;
+  var box=document.getElementById('quizCard');
+  document.getElementById('qBar').style.width='100%';
+  box.innerHTML='<div class="res"><div class="big">'+arDigits(qState.score)+' / '+arDigits(qState.qs.length)+'</div><p>'+(qState.score>=qState.qs.length-2?'🎉 ممتاز! وصلت إلى معيار الإتقان.':'💪 محاولة جيدة! راجع التفسيرات وأعد المحاولة.')+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" data-act="retryQuizLevel" data-args="">🔁 إعادة المحاولة</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),qState.score,elapsed,'g6-3d-properties-q'+qState.level);
+}
+function retryQuizLevel(){qState.tries++;startQuizLevel(qState.level);}
+
+/* ---------- game view (?game=1) ---------- */
+var gState={i:0,score:0,t0:0};
+function startGame(){
+  gState.i=0;gState.score=0;gState.t0=Date.now();
+  renderGameLevel();
+}
+function renderGameLevel(){
+  var lv=GAME.levels[gState.i];
+  var box=document.getElementById('gameCard');
+  document.getElementById('gLevel').textContent='المحطة '+arDigits(gState.i+1)+' من '+arDigits(GAME.levels.length);
+  document.getElementById('gScore').textContent='النقاط: '+arDigits(gState.score);
+  var h='<div class="q">'+lv.q+'</div>';
+  if(lv.opts){lv.opts.forEach(function(o,oi){h+='<button class="gopt" data-act="pickGame" data-args="'+oi+',window.__EL">'+o+'</button>';});}
+  else{h+='<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="num-input" id="gIn" placeholder="اكتب الإجابة"><button class="btn btn-primary" data-act="submitGameText" data-args="">تحقق</button></div>';}
+  h+='<div class="fb" id="gFb"></div><div class="hintbox" id="gHint">💡 '+(lv.hint||'')+'</div>';
+  box.innerHTML=h;
+}
+function pickGame(oi,btn){
+  var lv=GAME.levels[gState.i];
+  var ok=(oi===lv.ansIdx);
+  btn.classList.add(ok?'ok':'bad');
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function submitGameText(){
+  var lv=GAME.levels[gState.i];
+  var el=document.getElementById('gIn');
+  var ok=el&&ansKey(el.value)===ansKey(String(lv.ans));
+  var fb=document.getElementById('gFb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✅ ':'💡 ')+(lv.why||'');
+  if(ok)gState.score++;
+  beep(ok?'ok':'err');
+  setTimeout(nextGame,800);
+}
+function nextGame(){
+  gState.i++;
+  if(gState.i<GAME.levels.length)renderGameLevel();else finishGame();
+}
+function finishGame(){
+  var elapsed=Date.now()-gState.t0;
+  var box=document.getElementById('gameCard');
+  box.innerHTML='<div class="res"><div class="big">🏆 '+arDigits(gState.score)+' / '+arDigits(GAME.levels.length)+'</div><p>'+GAME.win+'</p><div id="lbMount"></div><button class="btn btn-soft" style="margin-top:12px" data-act="startGame" data-args="">🔁 العب مرة أخرى</button></div>';
+  window.LB.finish(document.getElementById('lbMount'),gState.score,elapsed,'g6-3d-properties-game');
+  beep('win');
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  renderShortQuiz();
+  var q=new URLSearchParams(location.search||'');
+  var lv=q.get('quiz');
+  if(lv&&/^[123]$/.test(lv)){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('quizView').classList.add('active');
+    document.getElementById('quizTitle').textContent='اختبر نفسك: '+LESSON.title+' ('+LESSON.code+') — المستوى '+['١','٢','٣'][+lv-1];
+    startQuizLevel(+lv);
+    return;
+  }
+  if(q.get('game')){
+    document.getElementById('lessonView').classList.remove('active');
+    document.getElementById('gameView').classList.add('active');
+    document.getElementById('gameTitle').textContent='لعبة '+GAME.name;
+    startGame();
+    return;
+  }
+  document.getElementById('lessonView').classList.add('active');
+  goToStage(1);
+}
+window.addEventListener('DOMContentLoaded',boot);
+</script>
+<script>
+/* ---- delegation engine: no inline handlers (works inside in-app browsers) ---- */
+(function(){
+  function resolve(path){
+    var parts=String(path).split('.'), obj=window, i;
+    for(i=0;i<parts.length;i++){ obj=obj[parts[i]]; if(obj===undefined||obj===null) return null; }
+    return obj;
+  }
+  function buildArgs(str, el){
+    if(!str) return [];
+    try{
+      window.__EL=el;
+      var f=new Function('return ['+str+'];');
+      return f();
+    }catch(e){ return []; }
+  }
+  document.addEventListener('click', function(ev){
+    var el=ev.target;
+    while(el && el!==document && !(el.getAttribute && el.getAttribute('data-act'))) el=el.parentNode;
+    if(!el || el===document || !el.getAttribute) return;
+    var act=el.getAttribute('data-act');
+    if(!act) return;
+    var fn=resolve(act);
+    if(typeof fn!=='function') return;
+    var args=buildArgs(el.getAttribute('data-args'), el);
+    ev.preventDefault();
+    fn.apply(null, args);
+  }, true);
+})();
+</script>
+</body>
+</html>
