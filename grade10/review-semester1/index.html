@@ -59,7 +59,7 @@
   .progress{height:9px; background:#dfeae1; border-radius:999px; overflow:hidden; margin-top:9px}
   .progress-bar{height:100%; width:0; background:var(--teal); border-radius:999px; transition:width .35s ease}
   .progress-note{font-size:.9rem; color:var(--muted); margin-top:4px}
-  .lesson-nav{display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:11px}
+  .lesson-nav{display:grid; grid-template-columns:1fr; gap:10px; margin-top:11px}
   select.lesson-select{
     width:100%; min-height:50px; border:1.5px solid #b9d8d3; border-radius:13px;
     background:#fff; color:var(--ink); padding:7px 12px; font-weight:700;
@@ -244,10 +244,9 @@
     <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
     <div class="progress-note" id="progressNote"></div>
     <div class="lesson-nav">
-      <select class="lesson-select" id="lessonSelect" aria-label="اختر درساً للانتقال إليه"></select>
       <button type="button" class="btn secondary" id="lessonListBtn">قائمة الدروس</button>
     </div>
-    <div class="lesson-list" id="lessonList"></div>
+    <div class="lesson-list open" id="lessonList"></div>
     <div class="q-strip" id="questionStrip" aria-label="أرقام الأسئلة"></div>
   </section>
 
@@ -358,17 +357,8 @@ function lessons(){
   return seen;
 }
 function buildLessonNav(){
-  const select = document.getElementById("lessonSelect");
   const list = document.getElementById("lessonList");
   const currentLesson = QUESTIONS[current].lesson_no + "|" + QUESTIONS[current].lesson_title;
-  select.innerHTML = "";
-  lessons().forEach(function(lesson){
-    const option = document.createElement("option");
-    option.value = lesson.first;
-    option.textContent = "الدرس " + arNo(lesson.no) + " — " + lesson.title;
-    if(lesson.key === currentLesson) option.selected = true;
-    select.appendChild(option);
-  });
   const grid = document.createElement("div");
   grid.className = "lesson-grid";
   lessons().forEach(function(lesson){
@@ -718,9 +708,6 @@ function renderResult(){
 document.getElementById("prevBtn").addEventListener("click", function(){ goTo(current - 1); });
 document.getElementById("nextBtn").addEventListener("click", function(){ goTo(current + 1); });
 document.getElementById("finishBtn").addEventListener("click", renderResult);
-document.getElementById("lessonSelect").addEventListener("change", function(event){
-  goTo(Number(event.target.value));
-});
 document.getElementById("lessonListBtn").addEventListener("click", function(){
   document.getElementById("lessonList").classList.toggle("open");
 });
